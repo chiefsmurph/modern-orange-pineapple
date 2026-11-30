@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { homeCards } from "@/lib/shop-cards";
+import { classicCards, homeCards } from "@/lib/shop-cards";
 import { BENEFITS, BENEFIT_HIGHLIGHT, HERO_LINE } from "@/lib/home-copy";
 import { FOUNDING50, founding50Parts, type Founding50Line } from "@/lib/founding50";
 import { ROYALTY } from "@/lib/ideas";
@@ -15,7 +15,7 @@ import WildLightbox from "@/components/WildLightbox";
 import MopCrew from "@/components/MopCrew";
 import { wildPhotos, type WildPhoto } from "@/lib/wild.generated";
 import { mixWild } from "@/lib/wild";
-import InViewVideo from "@/components/InViewVideo";
+import StoreSection from "@/components/StoreSection";
 import { Fragment, useEffect, useState } from "react";
 import { takeHomeRestore } from "@/lib/home-scroll";
 
@@ -131,8 +131,20 @@ export default function HomePage({ founding50 }: { founding50: Founding50Line | 
         )}
       </header>
 
+      {/* Classic Tees first (John 11/29): the first shirts a visitor sees. */}
+      <section className={`${styles.classic} ${styles.fadeIn}`} aria-labelledby="classic-tees">
+        <h2 id="classic-tees" className={styles.classicHeading}>Classic Tees</h2>
+        <p className={styles.classicSub}>Gildan heavyweight cotton. Free shipping.</p>
+        <div className={styles.grid}>
+          {classicCards().map((card, index) => (
+            <div key={card.href} className={styles.cell}>
+              <ProductCard card={card} priority={index < 2} position={index + 1} />
+            </div>
+          ))}
+        </div>
+      </section>
       {wildPhotos.length > 0 && <WildStrip photos={wild?.strip ?? null} onOpen={(p) => openWild(p, "strip")} />}
-      {/* The featured cards first (lib/catalog/copy.ts `featured`: the Sky Tee, Day, the shorts, ...), then the rest. */}
+      {/* The featured cards (lib/catalog/copy.ts `featured`: the Sky Tee, Day, the shorts, ...), then the rest. */}
       <section
         className={`${styles.grid} ${styles.fadeIn}`}
         aria-label="Products"
@@ -142,53 +154,9 @@ export default function HomePage({ founding50 }: { founding50: Founding50Line | 
             <ProductCard card={card} priority={index === 0} position={index + 1} />
           </div>
         ))}
-        <div className={`${styles.cell} ${styles.wide}`}>
-          <div className="product-card featured-store">
-            <a
-              href="https://www.google.com/maps?q=Under the Sea Gallery, 833 b, 725 Embarcadero, Morro Bay, CA 93442"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="store-maps-link"
-              aria-label="Directions to Under The Sea Gallery, Morro Bay"
-            >
-              <InViewVideo
-                src="/videos/underthesea-web.mp4"
-                poster="/images/underthesea-poster.webp"
-                width={540}
-                height={960}
-                style={{
-                  width: "100%",
-                  maxWidth: "400px",
-                  borderRadius: "12px",
-                  margin: "auto",
-                  display: "block",
-                }}
-              />
-            </a>
-            <p className="store-caption">
-              <b>
-                Premium Pelican In Clouds
-                <br />
-                Morro Bay Edition
-              </b>
-              <br />
-              <br />
-              Now available at{" "}
-              <strong>Harborwalk Convenience / Under The Sea Gallery</strong>
-              <br />
-              in Morro Bay, California – tap for directions&nbsp;
-              <a
-                href="https://undertheseagallery.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="store-site-link"
-              >
-                or here specifically to go to their website
-              </a>
-            </p>
-          </div>
-        </div>
       </section>
+
+      <StoreSection />
 
       <OutInTheWild
         photos={wild?.grid ?? null}

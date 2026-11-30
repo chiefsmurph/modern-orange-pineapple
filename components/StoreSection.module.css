@@ -1,0 +1,12 @@
+.section { max-width: 1000px; margin: 2rem auto; padding: 0 0.5rem; }
+.heading { margin: 0 0 1rem; font-size: 1.5rem; color: #14232b; text-shadow: 0 0 10px rgba(255,255,255,.75); }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.card { padding: 1.25rem; border-radius: 16px; background: rgba(255,255,255,.88); color: #14232b; text-align: center; }
+.edition { margin: .75rem 0 0; font-weight: 800; }
+.name { margin: .75rem 0 .25rem; font-size: 1.1rem; }
+.address { margin: 0 0 .5rem; font-size: .95rem; }
+.carries { margin: 0 0 .75rem; font-size: .9rem; font-weight: 400; }
+.links { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1rem; }
+.directions { display: inline-block; padding: .5rem 1.1rem; border-radius: 999px; background: #ee7a30; color: #fff; font-weight: 800; text-decoration: none; }
+.site { align-self: center; color: #14232b; text-decoration: underline; font-size: .9rem; }
+@media (max-width: 768px) { .cards { grid-template-columns: 1fr; gap: 16px; } }
