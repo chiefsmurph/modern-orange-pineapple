@@ -88,12 +88,16 @@ export const shopCards = (): ShopCard[] =>
   [
     ...shopProducts.map((p) => ({ rank: p.rank, card: catalogCard(p) })),
     ...legacy.products
-      .filter(onSaleLegacy)
+      .filter((p) => onSaleLegacy(p) && !p.collection)
       .map((p) => ({ rank: p.rank ?? Infinity, card: legacyCard(p) })),
   ]
     // a stable sort: same-rank cards keep their order, generated ones first
     .sort((a, b) => a.rank - b.rank)
     .map((c) => c.card);
+
+/** The Classic Tees collection (public/products.ts `collection`), shown first on the home page, above the grid. */
+export const classicCards = (): ShopCard[] =>
+  legacy.products.filter((p) => p.collection === "classic-tees" && onSaleLegacy(p)).map(legacyCard);
 
 /**
  * The first cards on the home grid, in lib/catalog/copy.ts `featured` order: each

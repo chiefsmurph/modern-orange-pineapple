@@ -27,6 +27,9 @@ type Rule = { base: number; sale: number; sizes?: Record<string, number> };
  * price with the same cents that keeps $3 (cost table: see the sale report / commit).
  * Prices never end in round numbers.
  */
+// Classic Tees: $23.73 -> $19.73 (S-XL), $25.73 -> $21.73 (2XL). Cost $5.07 (S-XL) / $7.00 (2XL) + ~$6.19 shipping.
+const CLASSIC_RULES: Rule[] = [{ base: 2373, sale: 1973 }, { base: 2573, sale: 2173 }];
+
 export const SALE_RULES: Record<string, Rule[]> = {
   "day-all-over": [{ base: 4476, sale: 3476, sizes: { "2XL": 3676 } }],
   "dusk-all-over": [{ base: 4476, sale: 3476, sizes: { "2XL": 3676 } }],
@@ -51,6 +54,12 @@ export const SALE_RULES: Record<string, Rule[]> = {
   // Older hand-written Yoycol products (public/products.ts): the sale replaces the all-in total.
   "supersize-alpaca-tee": [{ base: 4476, sale: 3476 }],
   "curious-otter-allover-tee": [{ base: 4476, sale: 3476 }],
+  "classic-big-alpaca-tee": CLASSIC_RULES,
+  "classic-ufo-desert-alpaca-tee": CLASSIC_RULES,
+  "classic-ufo-floatie-alpaca-tee": CLASSIC_RULES,
+  "classic-star-tee": CLASSIC_RULES,
+  "classic-pelican-tee": CLASSIC_RULES,
+  "classic-rabbit-tee": CLASSIC_RULES,
   "blue-sky-cotton-shorts": [{ base: 4443, sale: 3443 }, { base: 4643, sale: 3643 }, { base: 4843, sale: 3843 }],
 };
 
