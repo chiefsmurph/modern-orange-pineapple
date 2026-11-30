@@ -3,13 +3,15 @@
 // except an older one with a `rank`, which sits among the generated ones.
 import legacy, {
   getDelivery,
+  getBaseTotalPrice,
   getPriceLabel,
+  getTotalPrice,
   getProductImages,
   vendorDelivery,
   type Product,
 } from "../public/products.ts";
 import { shopProducts, type ShopProduct } from "./catalog/index.ts";
-import { imageSetFor, imagesFor, normalizeSelection, optionNames, priceLabel, syncedQuery } from "./catalog/select.ts";
+import { imageSetFor, imagesFor, normalizeSelection, optionNames, priceLabel, syncedQuery, wasPriceLabel } from "./catalog/select.ts";
 import { featured, shortName, valueLabel } from "./catalog/copy.ts";
 import { featuredCardImages } from "./catalog/featured.generated.ts";
 import { getShopProduct } from "./catalog/index.ts";
@@ -21,6 +23,8 @@ export type ShopCard = {
   shortTitle: string;
   image: string;
   price: string;
+  /** The normal price, struck through, while the sale lowers this card (lib/sale.ts). */
+  wasPrice?: string;
   freeShipping: boolean;
   delivery: string;
   fabricNote?: string;
@@ -30,12 +34,20 @@ export type ShopCard = {
   swatches?: { src: string; label: string }[];
 };
 
+/** Struck-through normal price for an older product while it's on sale. */
+const legacyWas = (product: Product): { wasPrice?: string } => {
+  const sizes = product.sizePrices ? Object.keys(product.sizePrices) : [];
+  const onSale = [undefined, ...sizes].some((s) => getTotalPrice(product, s) < getBaseTotalPrice(product, s));
+  return onSale ? { wasPrice: getPriceLabel({ ...product, id: "" }) } : {};
+};
+
 export const legacyCard = (product: Product): ShopCard => ({
   href: `/${product.id}`,
   title: product.title,
   shortTitle: shortName(product.id, product.title),
   image: getProductImages(product)[0],
   price: getPriceLabel(product),
+  ...legacyWas(product),
   freeShipping: !!product.freeShippingMode,
   delivery: getDelivery(product).text,
   fabricNote: product.fabricNote,
@@ -47,6 +59,7 @@ export const catalogCard = (product: ShopProduct): ShopCard => ({
   shortTitle: shortName(product.slug, product.title),
   image: product.card ?? imagesFor(product, normalizeSelection(product))[0],
   price: priceLabel(product),
+  ...(wasPriceLabel(product) ? { wasPrice: wasPriceLabel(product) } : {}),
   // The catalog prices include US shipping.
   freeShipping: true,
   delivery: vendorDelivery[product.delivery].text,
@@ -103,6 +116,7 @@ export const featuredCards = (): ShopCard[] =>
         href: `/${p.slug}${query ? `?${query}` : ""}`,
         image: featuredCardImages[f.slug] ?? card.image,
         price: priceLabel(p, f.pick ?? {}),
+        wasPrice: wasPriceLabel(p, f.pick ?? {}),
       },
     ];
   });

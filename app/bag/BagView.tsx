@@ -88,7 +88,9 @@ export default function BagView() {
                         {v.title}
                       </Link>
                       {v.summary && <span className={own.variant}>{v.summary}</span>}
-                      <span className={own.unit}>{money(v.unitPrice)} each</span>
+                      <span className={own.unit}>
+                        {v.wasPrice !== undefined && <s className={own.was}>{money(v.wasPrice)}</s>} {money(v.unitPrice)} each
+                      </span>
                       <div className={own.controls}>
                         <div className={own.stepper} role="group" aria-label={`Quantity of ${v.title}`}>
                           <button

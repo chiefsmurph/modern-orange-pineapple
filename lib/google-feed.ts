@@ -5,10 +5,11 @@
 //                      feed in Meta's spelling ("in stock") and with JPEG images
 //                      only (Meta's catalog takes JPG/PNG/GIF; our extra photos are WebP).
 import { shopProducts, type ShopProduct } from "./catalog/index.ts";
-import { catalogProductIdFor, imageSetFor, imagesFor, optionNames, syncedQuery } from "./catalog/select.ts";
+import { catalogProductIdFor, imageSetFor, imagesFor, optionNames, syncedQuery, variantPrice } from "./catalog/select.ts";
+import { SALE_FEED_DATES } from "./sale.ts";
 import { valueLabel } from "./catalog/copy.ts";
 import { withoutAddedDefaults } from "./catalog/added.ts";
-import legacy, { getTotalPrice, getProductImages, legacyVariantCombos } from "../public/products.ts";
+import legacy, { getBaseTotalPrice, getTotalPrice, getProductImages, legacyVariantCombos } from "../public/products.ts";
 import { onSaleLegacy } from "./shop-cards.ts";
 
 /**
@@ -101,6 +102,12 @@ export const FEED_UTM: Record<FeedFlavor, string> = {
 
 export function googleFeedXml(products: ShopProduct[], now = new Date(), flavor: FeedFlavor = "google"): string {
   const items: string[] = [];
+  // Inside the sale window: g:price stays the normal price, g:sale_price + effective date carry the sale.
+  const nowMs = now.getTime();
+  const saleLines = (base: number, sale: number) =>
+    sale < base
+      ? [`<g:sale_price>${sale.toFixed(2)} USD</g:sale_price>`, `<g:sale_price_effective_date>${SALE_FEED_DATES}</g:sale_price_effective_date>`]
+      : [];
   for (const p of products) {
     const names = optionNames(p);
     for (const v of p.variants) {
@@ -132,6 +139,7 @@ export function googleFeedXml(products: ShopProduct[], now = new Date(), flavor:
           `<g:image_link>${xml(abs(hero))}</g:image_link>`,
           ...extra.map((src) => `<g:additional_image_link>${xml(abs(src))}</g:additional_image_link>`),
           `<g:price>${v.price.toFixed(2)} USD</g:price>`,
+          ...saleLines(v.price, variantPrice(p, v, nowMs)),
           `<g:availability>${flavor === "meta" ? "in stock" : "in_stock"}</g:availability>`,
           "<g:condition>new</g:condition>",
           `<g:brand>${xml(BRAND)}</g:brand>`,
@@ -181,7 +189,8 @@ export function googleFeedXml(products: ShopProduct[], now = new Date(), flavor:
       const extra = flavor === "meta" ? [] : images.filter((src) => src !== images[0]).slice(0, 3);
       // The catalog's v.price above already includes US shipping (freeShippingMode);
       // getTotalPrice is the same all-in total for an older product.
-      const price = getTotalPrice(p, opts.size);
+      const price = getBaseTotalPrice(p, opts.size);
+      const salePrice = getTotalPrice(p, opts.size, nowMs);
       const summary = opts.color ? opts.color : "";
       const title = `${p.title}${summary ? ` - ${summary}` : ""}${opts.size ? `, size ${opts.size}` : ""}`.slice(0, 150);
       const query = Object.entries(opts)
@@ -199,6 +208,7 @@ export function googleFeedXml(products: ShopProduct[], now = new Date(), flavor:
           `<g:image_link>${xml(abs(hero))}</g:image_link>`,
           ...extra.map((src) => `<g:additional_image_link>${xml(abs(src))}</g:additional_image_link>`),
           `<g:price>${price.toFixed(2)} USD</g:price>`,
+          ...saleLines(price, salePrice),
           `<g:availability>${flavor === "meta" ? "in stock" : "in_stock"}</g:availability>`,
           "<g:condition>new</g:condition>",
           `<g:brand>${xml(BRAND)}</g:brand>`,

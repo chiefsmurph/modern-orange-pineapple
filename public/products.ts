@@ -1,4 +1,5 @@
 import type { DesignId } from "@/lib/artists";
+import { saleClockNow, salePriceFor } from "../lib/sale.ts";
 
 export type ProductOptions = Partial<Record<"color" | "back" | "size", string[]>>;
 
@@ -172,15 +173,19 @@ export const getItemPrice = ({ price, sizePrices }: Product, size?: string) =>
   (size ? sizePrices?.[size] : undefined) ?? price;
 
 /** Price + shipping, for a size when the price depends on it (no size: the base `price`). */
-export const getTotalPrice = (product: Product, size?: string) =>
+export const getBaseTotalPrice = (product: Product, size?: string) =>
   parseFloat((product.shipping.cost / 100 + getItemPrice(product, size)).toFixed(2));
 
+/** What the customer pays now: the base total, or the sale price inside the sale window (lib/sale.ts). */
+export const getTotalPrice = (product: Product, size?: string, now: number = saleClockNow()) =>
+  salePriceFor(product.id, size, getBaseTotalPrice(product, size), now);
+
 /** "$45" for a picked size or a one-price product, else "From $45" (as the catalog's priceLabel). */
-export const getPriceLabel = (product: Product, size?: string) => {
-  if (size || !product.sizePrices) return `$${getTotalPrice(product, size)}`;
-  const totals = (product.options.size ?? []).map((s) => getTotalPrice(product, s));
-  const min = Math.min(getTotalPrice(product), ...totals);
-  const max = Math.max(getTotalPrice(product), ...totals);
+export const getPriceLabel = (product: Product, size?: string, now: number = saleClockNow()) => {
+  if (size || !product.sizePrices) return `$${getTotalPrice(product, size, now)}`;
+  const totals = (product.options.size ?? []).map((s) => getTotalPrice(product, s, now));
+  const min = Math.min(getTotalPrice(product, undefined, now), ...totals);
+  const max = Math.max(getTotalPrice(product, undefined, now), ...totals);
   return min === max ? `$${min}` : `From $${min}`;
 };
 

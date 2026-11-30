@@ -15,7 +15,7 @@ type Props = {
 };
 
 export default function ProductCard({ card, priority = false, position }: Props) {
-  const { href, title, shortTitle, image, price, freeShipping, delivery, fabricNote, swatches } = card;
+  const { href, title, shortTitle, image, price, wasPrice, freeShipping, delivery, fabricNote, swatches } = card;
   return (
     <Link
       href={href}
@@ -43,7 +43,11 @@ export default function ProductCard({ card, priority = false, position }: Props)
         <span className={styles.fullTitle}>{title}</span>
         <span className={styles.shortTitle}>{shortTitle}</span>
       </h3>
-      <p className={styles.price}>{price}</p>
+      <p className={styles.price}>
+        {wasPrice && <s className={styles.was}>{wasPrice}</s>}
+        {wasPrice && " "}
+        <span className={wasPrice ? styles.nowPrice : undefined}>{price}</span>
+      </p>
       {swatches && swatches.length > 0 && (
         <div className={styles.swatches} aria-label={`${swatches.length} skies`}>
           {swatches.map((s) => (
