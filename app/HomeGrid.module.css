@@ -303,3 +303,8 @@ main.main {
     font-size: 0.95rem;
   }
 }
+
+/* Classic Tees: the first section on the home page */
+.classic { margin: 0 0 2rem; }
+.classicHeading { margin: 0; font-size: 1.6rem; color: #14232b; text-shadow: 0 0 10px rgba(255,255,255,.75); }
+.classicSub { margin: .25rem 0 1rem; font-size: .9rem; font-weight: 700; color: #14232b; text-shadow: 0 0 10px rgba(255,255,255,.75); }

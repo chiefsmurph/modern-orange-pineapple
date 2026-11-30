@@ -26,6 +26,12 @@ import { onSaleLegacy } from "./shop-cards.ts";
 const LEGACY_CHECKOUT_JPEG: Record<string, string> = {
   "blue-sky-cotton-shorts": "/images/blue-sky-cotton-shorts/worn-front-shorts-crop-v2-checkout.jpg",
   "curious-otter-allover-tee": "/images/curious-otter-allover-tee/checkout.jpg",
+  "classic-big-alpaca-tee": "/images/classic-big-alpaca-tee/checkout.jpg",
+  "classic-ufo-desert-alpaca-tee": "/images/classic-ufo-desert-alpaca-tee/checkout.jpg",
+  "classic-ufo-floatie-alpaca-tee": "/images/classic-ufo-floatie-alpaca-tee/checkout.jpg",
+  "classic-star-tee": "/images/classic-star-tee/checkout.jpg",
+  "classic-pelican-tee": "/images/classic-pelican-tee/checkout.jpg",
+  "classic-rabbit-tee": "/images/classic-rabbit-tee/checkout.jpg",
 };
 
 /** Same idea as LEGACY_CHECKOUT_JPEG, for an older product with a color option: one JPEG per color. */

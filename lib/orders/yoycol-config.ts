@@ -14,7 +14,21 @@ export type YoycolProduct = {
   colorHex: string;
   /** What the dashboard template is called, for John. */
   templateName: string;
+  /** Classic Tees: the SKU carries the template id (ADS-<spu>-<designCode>-<colorHex>-<size>) instead of 00000. */
+  designInSku?: boolean;
 };
+
+/** Classic Tees (Gildan 5000, Yoycol SPU 2MTXMD79): SKU = ADS-2MTXMD79-<template id>-<colour hex>-<size>. */
+export const CLASSIC_TEE_SPU = "2MTXMD79";
+const classic = (designCode: string, colorHex: string, templateName: string): YoycolProduct => ({
+  spu: CLASSIC_TEE_SPU,
+  designCode,
+  colorHex,
+  templateName,
+  designInSku: true,
+});
+export const CLASSIC_NATURAL = "E8E7E0";
+export const CLASSIC_SAND = "C5B9AC";
 
 export const yoycolProducts: Record<string, YoycolProduct> = {
   // Template 13559492 "Clouds In Sky Shirt", tee 3MTXVYM32 (Yoycol API, read 2026-10-11).
@@ -33,6 +47,13 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
     colorHex: "FFFFFF",
     templateName: "Curious Otter – Big, No Text (Morro Bay)",
   },
+  // Classic Tees (John 11/29): template ids confirmed from a real Yoycol order.
+  "classic-big-alpaca-tee": classic("Q9815", CLASSIC_NATURAL, "Big Alpaca Centered - Natural"),
+  "classic-ufo-desert-alpaca-tee": classic("Q9824", CLASSIC_NATURAL, "UFO Desert Visitors Alpaca No City - Natural"),
+  "classic-ufo-floatie-alpaca-tee": classic("Q981F", CLASSIC_NATURAL, "UFO Floatie Abduction Alpaca No City - Natural"),
+  "classic-star-tee": classic("Q97Z7", CLASSIC_NATURAL, "Star - Natural"),
+  "classic-pelican-tee": classic("Q97YQ", CLASSIC_NATURAL, "Pelican - Natural"),
+  "classic-rabbit-tee": classic("Q97BN", CLASSIC_SAND, "Rabbit Big Print - Sand"),
   // Template 13560173 "Clouds Cotton Shorts", shorts 3MPXZT40.
   "blue-sky-cotton-shorts": {
     spu: "3MPXZT40",
@@ -62,7 +83,7 @@ export const yoycolFor = (
 };
 
 export const yoycolSku = (p: YoycolProduct, size: string) =>
-  `ADS-${p.spu}-00000-${p.colorHex}-${size.toUpperCase()}`;
+  `ADS-${p.spu}-${p.designInSku ? p.designCode : "00000"}-${p.colorHex}-${size.toUpperCase()}`;
 
 // --- Multi-colourway Yoycol products (one SPU, one designCode per colour) ---
 //

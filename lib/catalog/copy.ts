@@ -192,6 +192,12 @@ export const shortNames: Record<string, string> = {
   "alpaca-polo": "Alpaca Polo",
   "star-polo": "Star Polo",
   "curious-otter-allover-tee": "Curious Otter All-Over",
+  "classic-big-alpaca-tee": "Big Alpaca Classic",
+  "classic-ufo-desert-alpaca-tee": "UFO Desert Visitors Alpaca Classic",
+  "classic-ufo-floatie-alpaca-tee": "UFO Floatie Abduction Alpaca Classic",
+  "classic-star-tee": "Star Classic",
+  "classic-pelican-tee": "Pelican Classic",
+  "classic-rabbit-tee": "Rabbit Classic",
 };
 
 /** The phone card's name for a product: its short name, else the full one. */

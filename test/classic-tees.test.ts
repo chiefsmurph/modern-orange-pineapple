@@ -1,0 +1,123 @@
+// Classic Tees (John 11/29): Gildan 5000 via Yoycol SPU 2MTXMD79, and the home-page store section.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { buildItem } from "../lib/orders/build-items.ts";
+import legacy, { getPriceLabel, getTotalPrice, getBaseTotalPrice } from "../public/products.ts";
+import { classicCards, homeCards, legacyCard } from "../lib/shop-cards.ts";
+import { stores, mapsHref } from "../lib/stores.ts";
+import { googleFeedXml } from "../lib/google-feed.ts";
+import { shopProducts } from "../lib/catalog/index.ts";
+
+const DESIGNS: [string, string, string][] = [
+  ["classic-big-alpaca-tee", "Q9815", "E8E7E0"],
+  ["classic-ufo-desert-alpaca-tee", "Q9824", "E8E7E0"],
+  ["classic-ufo-floatie-alpaca-tee", "Q981F", "E8E7E0"],
+  ["classic-star-tee", "Q97Z7", "E8E7E0"],
+  ["classic-pelican-tee", "Q97YQ", "E8E7E0"],
+  ["classic-rabbit-tee", "Q97BN", "C5B9AC"],
+];
+const SIZES = ["S", "M", "L", "XL", "2XL"];
+const BEFORE = Date.parse("2026-11-29T12:00:00Z");
+const DURING = Date.parse("2026-12-02T12:00:00Z");
+const AFTER = Date.parse("2026-12-08T12:00:00Z");
+
+test("SKU per design and size: ADS-2MTXMD79-<template>-<colour hex>-<size>", () => {
+  for (const [slug, code, hex] of DESIGNS)
+    for (const size of SIZES) {
+      const { item } = buildItem(slug, { size }, 1, {}, { now: BEFORE });
+      assert.equal(item.supplier, "yoycol");
+      assert.equal(item.manual, undefined, "no one-size-up shift for classic tees");
+      assert.deepEqual(item.yoycol, { designCode: code, skuCode: `ADS-2MTXMD79-${code}-${hex}-${size}` });
+    }
+});
+
+test("only S-2XL are sold", () => {
+  for (const [slug] of DESIGNS) {
+    assert.deepEqual(legacy.products.find((p) => p.id === slug)!.options.size, SIZES);
+    assert.throws(() => buildItem(slug, { size: "3XL" }, 1, {}), /invalid size/);
+  }
+});
+
+test("prices: 23.73 (S-XL) / 25.73 (2XL), 19.73 / 21.73 in the sale window, back to normal after", () => {
+  for (const [slug] of DESIGNS) {
+    const p = legacy.products.find((x) => x.id === slug)!;
+    for (const size of SIZES) {
+      const normal = size === "2XL" ? 25.73 : 23.73;
+      const sale = size === "2XL" ? 21.73 : 19.73;
+      assert.equal(getBaseTotalPrice(p, size), normal);
+      assert.equal(getTotalPrice(p, size, BEFORE), normal);
+      assert.equal(getTotalPrice(p, size, DURING), sale);
+      assert.equal(getTotalPrice(p, size, AFTER), normal);
+      // the checkout charges exactly the shown price, with no shipping on top
+      for (const [now, shown] of [[BEFORE, normal], [DURING, sale], [AFTER, normal]] as const) {
+        const { item, shippingCents } = buildItem(slug, { size }, 1, {}, { now });
+        assert.equal(item.unitAmount + shippingCents, Math.round(shown * 100));
+        assert.equal(shippingCents, 0);
+      }
+    }
+  }
+});
+
+test("other products' prices are untouched", () => {
+  const otter = legacy.products.find((p) => p.id === "curious-otter-allover-tee")!;
+  assert.equal(getTotalPrice(otter, "M", BEFORE), 44.76);
+  assert.equal(getTotalPrice(otter, "M", DURING), 34.76);
+});
+
+test("cards: Classic Tees come first and are not repeated in the main grid", () => {
+  const cards = classicCards();
+  assert.deepEqual(cards.map((c) => c.href), DESIGNS.map(([s]) => `/${s}`));
+  const main = new Set(homeCards().map((c) => c.href));
+  for (const c of cards) assert.ok(!main.has(c.href));
+  assert.match(legacyCard(legacy.products.find((p) => p.id === "classic-star-tee")!).price, /^From \$/);
+  assert.equal(getPriceLabel(legacy.products.find((p) => p.id === "classic-star-tee")!, "M", BEFORE), "$23.73");
+});
+
+test("Google feed: sale_price inside the window only", () => {
+  const during = googleFeedXml(shopProducts, new Date(DURING));
+  const before = googleFeedXml(shopProducts, new Date(BEFORE));
+  assert.match(during, /23\.73 USD/);
+  assert.match(during, /19\.73 USD/);
+  assert.match(during, /21\.73 USD/);
+  assert.doesNotMatch(before, /19\.73 USD/);
+});
+
+test("copy never claims Comfort Colors", () => {
+  for (const [slug] of DESIGNS) {
+    const p = legacy.products.find((x) => x.id === slug)!;
+    assert.doesNotMatch(p.description, /comfort colors/i);
+    assert.match(p.description, /Gildan heavyweight cotton, printed in the USA/);
+  }
+});
+
+test("Find MOP in stores: both shops, right addresses and maps links, between the grid and Out in the wild", () => {
+  assert.deepEqual(stores.map((s) => s.name), ["Music Heals Inc.", "Harborwalk Convenience / Under The Sea Gallery"]);
+  const [ps, mb] = stores;
+  assert.equal(ps.street, "280 N Palm Canyon Dr");
+  assert.equal(ps.cityLine, "Palm Springs, CA 92262");
+  assert.equal(mapsHref(ps.mapsQuery), "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Music Heals Inc., 280 N Palm Canyon Dr, Palm Springs, CA 92262"));
+  assert.equal(mb.street, "833B Embarcadero");
+  assert.equal(mb.cityLine, "Morro Bay, CA 93442");
+  assert.equal(mapsHref(mb.mapsQuery), "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Under the Sea Gallery, 833B Embarcadero, Morro Bay, CA 93442"));
+  assert.doesNotMatch(mapsHref(mb.mapsQuery), /725/);
+  assert.equal(ps.carries, "MOP tees, including the Rabbit, Alpaca and the Music Heals Edition.");
+  assert.match(mb.edition!, /Premium Pelican In Clouds, Morro Bay Edition/);
+  assert.equal(mb.site!.href, "https://undertheseagallery.com/");
+  // the component renders every store from this list; the page places it after the grid, before the wild section
+  const comp = readFileSync(new URL("../components/StoreSection.tsx", import.meta.url), "utf8");
+  assert.match(comp, /stores\.map/);
+  assert.match(comp, /Get directions/);
+  assert.match(comp, /Find MOP in stores/);
+  const home = readFileSync(new URL("../app/HomePage.tsx", import.meta.url), "utf8");
+  const at = (s: string) => home.indexOf(s);
+  assert.ok(at("Classic Tees</h2>") > 0 && at("Classic Tees</h2>") < at('aria-label="Products"'));
+  assert.ok(at('aria-label="Products"') < at("<StoreSection />") && at("<StoreSection />") < at("<OutInTheWild"));
+  assert.doesNotMatch(home, /underthesea-web\.mp4/);
+  // videos are small web encodes that ship with the repo (.gitignore allows *-web.mp4)
+  for (const s of stores) {
+    assert.match(s.video, /-web\.mp4$/);
+    assert.ok(readFileSync(new URL(`../public${s.video}`, import.meta.url)).length < 2_500_000);
+    assert.ok(readFileSync(new URL(`../public${s.poster}`, import.meta.url)).length < 60_000);
+  }
+});

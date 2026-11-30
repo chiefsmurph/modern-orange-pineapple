@@ -69,6 +69,8 @@ export type Product = {
    * before it was retired still map to a supplier and royalty.
    */
   retired?: { redirectTo: string };
+  /** Home-page collection: a product in one is shown in that section, not in the main grid. */
+  collection?: "classic-tees";
   /**
    * Replaced by the generated catalog product with the SAME id (lib/catalog):
    * that one gets the page, the card and new checkouts. This entry is kept only
@@ -484,6 +486,114 @@ const products: { products: Product[] } = {
         name: "Standard Shipping",
         cost: 752,
       },
+      freeShippingMode: true,
+      pageBackground: false,
+    },
+    {
+      id: "classic-big-alpaca-tee",
+      collection: "classic-tees",
+      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template Q9815, lib/orders/yoycol-config.ts). $23.73, $25.73 in 2XL, free shipping:
+      // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price).
+      title: "Big Alpaca Classic Tee",
+      description:
+        "The big alpaca, centered on the chest, shades on.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Natural\n- Made to order, ships in about 3-4 weeks",
+      price: 23.73,
+      sizePrices: { "2XL": 25.73 },
+      options: { size: ["S", "M", "L", "XL", "2XL"] },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q9815" },
+      design: "smoking-alpaca",
+      images: ["/images/classic-big-alpaca-tee/front.webp", "/images/classic-big-alpaca-tee/model-front.webp"],
+      shipping: { name: "Free shipping", cost: 0 },
+      freeShippingMode: true,
+      pageBackground: false,
+    },
+    {
+      id: "classic-ufo-desert-alpaca-tee",
+      collection: "classic-tees",
+      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template Q9824, lib/orders/yoycol-config.ts). $23.73, $25.73 in 2XL, free shipping:
+      // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price).
+      title: "UFO Desert Visitors Alpaca Classic Tee",
+      description:
+        "An alpaca in shades under a desert sunset, with a UFO on a visit. Out of this world.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Natural\n- Made to order, ships in about 3-4 weeks",
+      price: 23.73,
+      sizePrices: { "2XL": 25.73 },
+      options: { size: ["S", "M", "L", "XL", "2XL"] },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q9824" },
+      design: "smoking-alpaca",
+      images: ["/images/classic-ufo-desert-alpaca-tee/front.webp", "/images/classic-ufo-desert-alpaca-tee/model-front.webp"],
+      shipping: { name: "Free shipping", cost: 0 },
+      freeShippingMode: true,
+      pageBackground: false,
+    },
+    {
+      id: "classic-ufo-floatie-alpaca-tee",
+      collection: "classic-tees",
+      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template Q981F, lib/orders/yoycol-config.ts). $23.73, $25.73 in 2XL, free shipping:
+      // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price).
+      title: "UFO Floatie Abduction Alpaca Classic Tee",
+      description:
+        "An alpaca floating in the ocean on a floatie, getting abducted by a UFO. Out of this world.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Natural\n- Made to order, ships in about 3-4 weeks",
+      price: 23.73,
+      sizePrices: { "2XL": 25.73 },
+      options: { size: ["S", "M", "L", "XL", "2XL"] },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q981F" },
+      design: "smoking-alpaca",
+      images: ["/images/classic-ufo-floatie-alpaca-tee/front.webp", "/images/classic-ufo-floatie-alpaca-tee/model-front.webp"],
+      shipping: { name: "Free shipping", cost: 0 },
+      freeShippingMode: true,
+      pageBackground: false,
+    },
+    {
+      id: "classic-star-tee",
+      collection: "classic-tees",
+      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template Q97Z7, lib/orders/yoycol-config.ts). $23.73, $25.73 in 2XL, free shipping:
+      // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price).
+      title: "Star Classic Tee",
+      description:
+        "The original MOP star, painted bright yellow, front and center.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Natural\n- Made to order, ships in about 3-4 weeks",
+      price: 23.73,
+      sizePrices: { "2XL": 25.73 },
+      options: { size: ["S", "M", "L", "XL", "2XL"] },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q97Z7" },
+      design: "original-star",
+      images: ["/images/classic-star-tee/front.webp", "/images/classic-star-tee/model-front.webp"],
+      shipping: { name: "Free shipping", cost: 0 },
+      freeShippingMode: true,
+      pageBackground: false,
+    },
+    {
+      id: "classic-pelican-tee",
+      collection: "classic-tees",
+      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template Q97YQ, lib/orders/yoycol-config.ts). $23.73, $25.73 in 2XL, free shipping:
+      // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price).
+      title: "Pelican Classic Tee",
+      description:
+        "The MOP pelican, perched on its post.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Natural\n- Made to order, ships in about 3-4 weeks",
+      price: 23.73,
+      sizePrices: { "2XL": 25.73 },
+      options: { size: ["S", "M", "L", "XL", "2XL"] },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q97YQ" },
+      design: "pelican-classic",
+      images: ["/images/classic-pelican-tee/front.webp", "/images/classic-pelican-tee/model-front.webp"],
+      shipping: { name: "Free shipping", cost: 0 },
+      freeShippingMode: true,
+      pageBackground: false,
+    },
+    {
+      id: "classic-rabbit-tee",
+      collection: "classic-tees",
+      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template Q97BN, lib/orders/yoycol-config.ts). $23.73, $25.73 in 2XL, free shipping:
+      // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price).
+      title: "Rabbit Classic Tee",
+      description:
+        "The classy rabbit in a monocle and orange bow tie, big print.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Sand\n- Made to order, ships in about 3-4 weeks",
+      price: 23.73,
+      sizePrices: { "2XL": 25.73 },
+      options: { size: ["S", "M", "L", "XL", "2XL"] },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q97BN" },
+      design: "classy-rabbit",
+      images: ["/images/classic-rabbit-tee/front.webp", "/images/classic-rabbit-tee/model-front.webp"],
+      shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,
       pageBackground: false,
     },

@@ -83,6 +83,11 @@ export const designs = {
     title: "Beanie",
     credits: [{ artist: "janette-garcia", role: "Beanie" }],
   },
+  // The classy rabbit: no outside artist to credit (rights settled, John 10/11).
+  "classy-rabbit": {
+    title: "Classy Rabbit",
+    credits: [],
+  },
   "pelican-classic": {
     title: "Classic",
     credits: [],
