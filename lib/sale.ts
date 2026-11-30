@@ -6,8 +6,8 @@
 // Pure module (no imports): used by the browser, the server and next.config.ts.
 // Time is a plain epoch-ms argument so tests can inject "now".
 
-/** Mon 2026-11-30 00:00 PST through Sun 2026-12-06 23:59:59 PST. */
-export const SALE_START = "2026-11-30T08:00:00Z";
+/** Sun 2026-11-29 21:00 PST (midnight ET, John moved it up) through Sun 2026-12-06 23:59:59 PST. */
+export const SALE_START = "2026-11-30T05:00:00Z";
 export const SALE_END = "2026-12-07T07:59:59Z";
 /** Cyber Monday proper: Mon 11/30 Pacific. From Tue 12/1 00:00 PST the banner says Cyber Week. */
 export const SALE_MONDAY_END = "2026-12-01T07:59:59Z";
@@ -16,7 +16,7 @@ export const SALE_START_MS = Date.parse(SALE_START);
 export const SALE_END_MS = Date.parse(SALE_END) + 1000;
 export const SALE_MONDAY_END_MS = Date.parse(SALE_MONDAY_END) + 1000;
 /** For Google/Meta feeds (ISO 8601 with offset). */
-export const SALE_FEED_DATES = "2026-11-30T00:00-0800/2026-12-06T23:59-0800";
+export const SALE_FEED_DATES = "2026-11-29T21:00-0800/2026-12-06T23:59-0800";
 
 type Rule = { base: number; sale: number; sizes?: Record<string, number> };
 

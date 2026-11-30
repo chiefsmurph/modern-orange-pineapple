@@ -16,8 +16,8 @@ import { feedId } from "../lib/google-feed.ts";
 import { catalogCard } from "../lib/shop-cards.ts";
 
 const T = (iso: string) => Date.parse(iso);
-const BEFORE = T("2026-11-30T07:59:59Z");
-const START = T("2026-11-30T08:00:00Z");
+const BEFORE = T("2026-11-30T04:59:59Z");
+const START = T("2026-11-30T05:00:00Z");
 const MONDAY_LAST = T("2026-12-01T07:59:59Z");
 const TUE = T("2026-12-01T08:00:00Z");
 const LAST = T("2026-12-07T07:59:59Z");
@@ -176,7 +176,7 @@ test("feeds: g:price never changes; g:sale_price + effective date only inside th
     assert.ok(!before.includes("sale_price"));
     assert.ok(!after.includes("sale_price"));
     assert.ok(during.includes("<g:sale_price>24.73 USD</g:sale_price>"));
-    assert.ok(during.includes("<g:sale_price_effective_date>2026-11-30T00:00-0800/2026-12-06T23:59-0800</g:sale_price_effective_date>"));
+    assert.ok(during.includes("<g:sale_price_effective_date>2026-11-29T21:00-0800/2026-12-06T23:59-0800</g:sale_price_effective_date>"));
     // stripping the sale lines and the build date gives exactly the normal feed
     const strip = (x: string) =>
       x.replace(/\n\s*<g:sale_price(_effective_date)?>[^\n]*<\/g:sale_price(_effective_date)?>/g, "").replace(/<lastBuildDate>[^\n]*\n/, "");
