@@ -16,6 +16,7 @@ import { catalogFulfilment } from "../catalog/fulfilment.generated.ts";
 import {
   canonicalValue,
   findVariant,
+  variantPrice,
   imageSetFor,
   imagesFor,
   normalizeSelection,
@@ -24,6 +25,7 @@ import {
 } from "../catalog/select.ts";
 import { optionTitle, valueLabel } from "../catalog/copy.ts";
 import { addedDefault } from "../catalog/added.ts";
+import { saleClockNow } from "../sale.ts";
 import { yoycolFor, yoycolForColor, yoycolSku, yoycolSizeShiftUp } from "./yoycol-config.ts";
 
 /** Slugs that ship one size up at Yoycol (yoycol-config.ts, John 2026-11-07). */
@@ -93,7 +95,7 @@ export function buildItem(
    * superseded by a catalog product (webhook line-item fallback), so map it the
    * old way. New checkouts always get the catalog product.
    */
-  { inFlight = false }: { inFlight?: boolean } = {}
+  { inFlight = false, now = saleClockNow() }: { inFlight?: boolean; /** epoch ms; the sale window is decided by this (tests inject it) */ now?: number } = {}
 ): PricedItem {
   if (!Number.isInteger(qty) || qty < 1 || qty > 20) throw new CheckoutError("invalid quantity");
 
@@ -118,7 +120,7 @@ export function buildItem(
       // Free shipping: the item carries the whole total. Otherwise the item is the
       // price alone and shipping is charged once (shippingCents). Either follows the
       // size when it has its own price (sizePrices: the shorts' 4XL/5XL).
-      unitAmount: cents(legacy.freeShippingMode ? getTotalPrice(legacy, opts.size) : getItemPrice(legacy, opts.size)),
+      unitAmount: cents(legacy.freeShippingMode ? getTotalPrice(legacy, opts.size, now) : getItemPrice(legacy, opts.size)),
     };
     if (legacy.vendor.platform === "yoycol") {
       const y = yoycolFor(legacy.id, env) ?? yoycolForColor(legacy.id, opts.color, opts.back, env);
@@ -180,7 +182,7 @@ export function buildItem(
       supplier: "printful",
       qty,
       opts: { ...variant.opts },
-      unitAmount: cents(variant.price),
+      unitAmount: cents(variantPrice(product, variant, now)),
       printful: { syncVariantId: ids.syncVariantId },
     },
     // The catalog prices include US shipping.

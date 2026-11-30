@@ -231,3 +231,7 @@
     box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
   }
 }
+
+/* Cyber Week sale: the normal price struck through next to the sale price (lib/sale.ts) */
+.was { opacity: 0.6; font-weight: 400; margin-right: 0.15em; }
+.nowPrice { color: #d90429; font-weight: 800; }

@@ -2,6 +2,7 @@
 // which images and credits a selection shows, and price ranges.
 // No framework imports, relative imports with extensions: the unit tests run
 // these files directly under `node --test`.
+import { saleClockNow, salePriceFor, wasPriceFor } from "../sale.ts";
 import { OPTION_ORDER } from "./types.ts";
 import type {
   CatalogImageSet,
@@ -127,10 +128,32 @@ export const isAvailable = (
   value: string
 ) => variantsMatching(product, { ...sel, [name]: value }).length > 0;
 
+/** What a variant costs now: its price, or the sale price inside the sale window (lib/sale.ts). */
+export const variantPrice = (
+  product: { slug?: string },
+  v: Pick<CatalogVariant, "opts" | "price">,
+  now: number = saleClockNow()
+) => salePriceFor(product.slug, v.opts.size, v.price, now);
+
+/** The struck-through price: the variant's normal price while it's on sale, else undefined. */
+export const variantWasPrice = (
+  product: { slug?: string },
+  v: Pick<CatalogVariant, "opts" | "price">,
+  now: number = saleClockNow()
+) => wasPriceFor(product.slug, v.opts.size, v.price, now);
+
 export const priceRange = (
-  product: Pick<CatalogProduct, "variants">,
-  sel: Selection = {}
+  product: Pick<CatalogProduct, "variants"> & { slug?: string },
+  sel: Selection = {},
+  now: number = saleClockNow()
 ) => {
+  const prices = variantsMatching(product, sel).map((v) => variantPrice(product, v, now));
+  if (prices.length === 0) return undefined;
+  return { min: Math.min(...prices), max: Math.max(...prices) };
+};
+
+/** The normal (not sale) price range, for the struck-through "was" price. */
+export const basePriceRange = (product: Pick<CatalogProduct, "variants">, sel: Selection = {}) => {
   const prices = variantsMatching(product, sel).map((v) => v.price);
   if (prices.length === 0) return undefined;
   return { min: Math.min(...prices), max: Math.max(...prices) };
@@ -141,12 +164,25 @@ export const formatPrice = (n: number) =>
 
 /** "$35", or "From $35" when sizes/styles differ. */
 export const priceLabel = (
-  product: Pick<CatalogProduct, "variants">,
-  sel: Selection = {}
+  product: Pick<CatalogProduct, "variants"> & { slug?: string },
+  sel: Selection = {},
+  now: number = saleClockNow()
 ) => {
-  const r = priceRange(product, sel);
+  const r = priceRange(product, sel, now);
   if (!r) return "";
   return r.min === r.max ? formatPrice(r.min) : `From ${formatPrice(r.min)}`;
+};
+
+/** The normal price label ("$34.73"), only while the sale lowers this product/selection; else undefined. */
+export const wasPriceLabel = (
+  product: Pick<CatalogProduct, "variants"> & { slug?: string },
+  sel: Selection = {},
+  now: number = saleClockNow()
+): string | undefined => {
+  const base = basePriceRange(product, sel);
+  const now_ = priceRange(product, sel, now);
+  if (!base || !now_ || (base.min === now_.min && base.max === now_.max)) return undefined;
+  return base.min === base.max ? formatPrice(base.min) : `From ${formatPrice(base.min)}`;
 };
 
 /**

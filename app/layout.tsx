@@ -1,6 +1,7 @@
 import { QueryProvider } from "@/components/QueryProvider";
 import { Analytics } from "@/components/Analytics";
 import PaidEngagement from "@/components/PaidEngagement";
+import SaleBanner from "@/components/SaleBanner";
 import BagButton from "@/components/BagButton";
 import SiteFooter from "@/components/SiteFooter";
 import { Orbitron } from "next/font/google";
@@ -80,6 +81,11 @@ export default function RootLayout({
       </head>
       <body>
         {/* Static sky/sea backdrop (13 KB WebP / 8.5 KB AVIF) — replaces the 8.8 MB autoplay video. */}
+        {/* test instances only (MOP_SALE_NOW set): lets the browser share the forced clock */}
+        {process.env.MOP_SALE_NOW && !Number.isNaN(Date.parse(process.env.MOP_SALE_NOW)) && (
+          <script dangerouslySetInnerHTML={{ __html: `window.__MOP_SALE_OFFSET=${Date.parse(process.env.MOP_SALE_NOW) - Date.now()};` }} />
+        )}
+        <SaleBanner />
         <div className="site-bg" aria-hidden="true" />
         <QueryProvider>{children}</QueryProvider>
         {/* Instagram + Etsy, on every page */}

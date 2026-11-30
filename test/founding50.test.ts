@@ -200,7 +200,9 @@ test("the line sits right under the benefits row, in the header; the code wears 
   assert.match(phone, /\.founding \{[^}]*font-size: 0\.68rem;/);
 });
 
-test("no 'was $X' pricing anywhere a price is shown: no strike-through, no regular/compare-at price", () => {
+// Exception (Cyber Week sale, John 2026-11-29): a strike-through is allowed ONLY when it is the
+// time-boxed sale's normal price from lib/sale.ts (wasPrice / was*), never a standing compare-at price.
+test("no 'was $X' pricing anywhere a price is shown: no strike-through, no regular/compare-at price (except the time-boxed sale's)", () => {
   for (const f of ["app/HomePage.tsx", "app/[productId]/ProductClientView.tsx", "app/[productId]/CatalogProductView.tsx", "components/ProductCard.tsx", "app/bag/page.tsx"]) {
     let src = "";
     try {
@@ -208,7 +210,10 @@ test("no 'was $X' pricing anywhere a price is shown: no strike-through, no regul
     } catch {
       continue;
     }
-    assert.doesNotMatch(src, /<del[\s>]|<s>|<strike|compare_?at|regular price|was \$\{|>\s*was \$/i, f);
+    // the sale's struck price: <s className={...was}>{was...}</s>, fed by lib/sale.ts
+    const saleStrike = /<s className=\{[^}]*was\}[^>]*>\{was[A-Za-z]*\}<\/s>/g;
+    if (saleStrike.test(src)) assert.match(src, /wasPrice|wasPriceLabel|variantWasPrice/, `${f}: the strike must come from lib/sale.ts`);
+    assert.doesNotMatch(src.replace(saleStrike, ""), /<del[\s>]|<s>|<s |<strike|compare_?at|regular price|was \$\{|>\s*was \$/i, f);
   }
 });
 

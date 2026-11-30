@@ -148,3 +148,7 @@
     line-height: 1.3;
   }
 }
+
+/* Cyber Week sale: normal price struck through beside the sale price */
+.was { opacity: 0.6; font-weight: 400; margin-right: 0.2em; }
+.nowPrice { color: #d90429; font-weight: 800; }

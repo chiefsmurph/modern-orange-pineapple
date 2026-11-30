@@ -7,7 +7,7 @@
 // before. It can't go in the bag yet (lib/bag.ts and the bag checkout only know
 // the line-up), so its page has "Buy now" and no "Add to bag".
 import type { ShopProduct } from "./catalog/index.ts";
-import { getTotalPrice, legacyVariantCombos, type Product } from "../public/products.ts";
+import { getBaseTotalPrice, legacyVariantCombos, type Product } from "../public/products.ts";
 import { getArtist, getDesign } from "./artists.ts";
 
 export type PageProduct = Pick<
@@ -72,8 +72,8 @@ export function legacyPageProduct(p: Product): PageProduct | null {
     fabricNote: p.fabricNote,
     sizeNote: p.sizeNote,
     options,
-    // what the customer pays, as on the old page and in buildItem (free shipping: price + shipping)
-    variants: combos.map((opts) => ({ opts, price: getTotalPrice(p, opts.size), status: "DECIDED" })),
+    // the normal price (CatalogProductView applies the sale by slug, lib/sale.ts); as on the old page and in buildItem (free shipping: price + shipping)
+    variants: combos.map((opts) => ({ opts, price: getBaseTotalPrice(p, opts.size), status: "DECIDED" })),
     images: Array.isArray(p.images)
       ? [{ when: {}, images: p.images }]
       : Object.entries(p.images).flatMap(([color, images]) => {

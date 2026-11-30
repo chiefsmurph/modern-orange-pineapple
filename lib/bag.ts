@@ -8,7 +8,7 @@
 import { useSyncExternalStore } from "react";
 import legacy from "../public/products.ts";
 import { shopProducts, type ShopProduct } from "./catalog/index.ts";
-import { imageSetFor, imagesFor, optionNames, syncedQuery } from "./catalog/select.ts";
+import { imageSetFor, imagesFor, optionNames, syncedQuery, variantPrice, variantWasPrice } from "./catalog/select.ts";
 import { valueLabel } from "./catalog/copy.ts";
 import { feedId } from "./google-feed.ts";
 
@@ -27,11 +27,13 @@ export type BagLineView = BagLine & {
   summary: string;
   /** Dollars, from the catalog. */
   unitPrice: number;
+  /** The normal price, while the sale lowers this line (lib/sale.ts); else undefined. */
+  wasPrice?: number;
   image: string;
   href: string;
 };
 
-type Indexed = { product: ShopProduct; opts: Record<string, string>; price: number };
+type Indexed = { product: ShopProduct; opts: Record<string, string>; price: number /* base; the sale is applied per call (time) */ };
 let index: Map<string, Indexed> | null = null;
 const bagIndex = () => {
   if (index) return index;
@@ -57,13 +59,16 @@ export function lineView(line: BagLine): BagLineView | null {
   const hit = bagIndex().get(line.id);
   if (!hit || offSale(hit.product.slug)) return null;
   const { product, opts, price } = hit;
+  const v = { opts, price };
+  const was = variantWasPrice(product, v);
   const query = syncedQuery("", optionNames(product), opts);
   return {
     ...line,
     slug: product.slug,
     title: product.title,
     summary: variantSummary(product, opts),
-    unitPrice: price,
+    unitPrice: variantPrice(product, v),
+    ...(was !== undefined ? { wasPrice: was } : {}),
     image: imageSetFor(product, opts)?.checkout ?? imagesFor(product, opts)[0],
     href: `/${product.slug}${query ? `?${query}` : ""}`,
   };

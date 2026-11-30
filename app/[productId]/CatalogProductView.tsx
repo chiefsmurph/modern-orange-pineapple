@@ -18,6 +18,9 @@ import {
   keepPhotoPosition,
   priceLabel,
   syncedQuery,
+  variantPrice,
+  variantWasPrice,
+  wasPriceLabel,
 } from "@/lib/catalog/select";
 import { catalogFabricNote, catalogSizeNote, optionTitle, valueLabel } from "@/lib/catalog/copy";
 import { crossLinkFor } from "@/lib/catalog";
@@ -92,7 +95,9 @@ export default function CatalogProductView({
       return next;
     });
 
-  const variant = findVariant(product, sel);
+  const baseVariant = findVariant(product, sel);
+  // the sale price while the sale runs (lib/sale.ts); the buy buttons and analytics get this one
+  const variant = baseVariant && { ...baseVariant, price: variantPrice(product, baseVariant) };
   // "Also as an all-over: Day" (lib/catalog/copy.ts), only when that product is on sale.
   const crossLink = crossLinkFor(product.slug, sel);
   const images = imagesFor(product, sel);
@@ -127,6 +132,8 @@ export default function CatalogProductView({
   const [photosReady, setPhotosReady] = useState(false);
   const { size: _size, ...withoutSize } = sel;
   const price = variant ? formatPrice(variant.price) : priceLabel(product, withoutSize);
+  const wasBase = baseVariant ? variantWasPrice(product, baseVariant) : undefined;
+  const was = baseVariant ? (wasBase !== undefined ? formatPrice(wasBase) : undefined) : wasPriceLabel(product, withoutSize);
   const delivery = vendorDelivery[product.delivery];
   const summary = names
     .filter((n) => sel[n])
@@ -147,7 +154,11 @@ export default function CatalogProductView({
 
       <h1 className={styles.title}>{product.title}</h1>
       <RatingSummary data={reviews} styles={reviewStyles} />
-      <p className={styles.price}>{price}</p>
+      <p className={styles.price}>
+        {was && <s className={own.was} aria-label={`was ${was}`}>{was}</s>}
+        {was && " "}
+        <span className={was ? own.nowPrice : undefined}>{price}</span>
+      </p>
       <LikeButton slug={product.slug} opts={sel} />
       {fabricNote && (
         <p className={styles.fabricNote}>{fabricNote}</p>
@@ -307,7 +318,7 @@ export default function CatalogProductView({
 
       <div className={own.buyBar}>
         <p className={own.buySummary}>
-          <b>{price}</b>
+          {was && <s className={own.was}>{was}</s>} <b>{price}</b>
           {summary && <span> · {summary}</span>}
         </p>
         <AddToBag
