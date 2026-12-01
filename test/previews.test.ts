@@ -148,3 +148,22 @@ test("Morro Bay pitch: Classic Tees ($12) first, All-Over Premium ($24) second, 
   const page = readFileSync(path.join(ROOT, "app/preview/[slug]/page.tsx"), "utf8");
   assert.doesNotMatch(page, /Modern Orange Pineapple/);
 });
+
+test("shop pages: simple layout, own items only, UFO shop switch, prices in the section header", () => {
+  const names = (slug: string) => getPreview(slug)!.options!.map((o) => o.name);
+  assert.deepEqual(names("desert-mischief-d20d01d7"), ["Mid-Mod Postcard"]);
+  assert.deepEqual(names("ps-homeboys-2fd4ef04"), ["Pool Day", "70s Stripes"]);
+  assert.ok(names("palm-springs-adfc8506").includes("Pool Day"));
+  assert.ok(!names("desert-e6215eaa").includes("Pool Day"));
+  for (const slug of ["desert-mischief-d20d01d7", "ps-homeboys-2fd4ef04", "boss-dog-e66a70da", "music-heals-7bbfa550", "palm-springs-adfc8506", "desert-e6215eaa"]) {
+    const p = getPreview(slug)!;
+    assert.equal(p.layout, "simple");
+    assert.match(p.headline, /^MOP Clothing · /);
+    assert.match(p.options![0].section!.title, /\$12 wholesale · \$15 consignment/);
+    assert.equal(p.options![0].section!.sub, "Suggested retail $24.73");
+    assert.equal(p.options!.filter((o) => o.section).length, 1);
+    assert.match(p.credit!, /john@mopclothing\.com/);
+  }
+  assert.deepEqual(names("boss-dog-e66a70da"), ["Pelican", "Star", "UFO Floatie Abduction", "Joshua Tree UFO Tortoise"]);
+  assert.deepEqual(names("music-heals-7bbfa550"), ["Rabbit", "Big Alpaca", "UFO Desert Visitors"]);
+});

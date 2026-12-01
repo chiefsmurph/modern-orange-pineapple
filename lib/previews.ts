@@ -277,5 +277,76 @@ export const previews: Preview[] = [
   },
 ];
 
+// Shop pages for the Palm Springs / desert line (12/01). Simple layout: one mockup + name per item,
+// prices once in the section header. Each page keeps its own image folder (the preview tests need it).
+// Mockups are the Yoycol Gildan 5000 Natural/Sand renders of the listed Etsy designs.
+const SHOP_CREDIT = "john@mopclothing.com \u00b7 IG @mopclothingco";
+const SHOP_SECTION = {
+  title: "Simple Tees: $12 wholesale \u00b7 $15 consignment",
+  sub: "Suggested retail $24.73",
+  featured: true,
+};
+const DESIGN_NAMES = {
+  "mid-mod-postcard": "Mid-Mod Postcard",
+  "pool-day": "Pool Day",
+  "70s-stripes": "70s Stripes",
+  "desert-visitors": "UFO Desert Visitors",
+  "floatie-abduction": "UFO Floatie Abduction",
+  "jt-ufo-tortoise": "Joshua Tree UFO Tortoise",
+  "big-alpaca": "Big Alpaca",
+  pelican: "Pelican",
+  rabbit: "Rabbit",
+  star: "Star",
+} as const;
+type DesignKey = keyof typeof DESIGN_NAMES;
+const shopItems = (slug: string, keys: DesignKey[]): PreviewOption[] =>
+  keys.map((k, i) => ({
+    name: DESIGN_NAMES[k],
+    ...(i === 0 ? { section: SHOP_SECTION } : {}),
+    featured: true,
+    tier: "Classic tee \u00b7 $12 wholesale",
+    line: `Gildan 5000 classic tee. ${DESIGN_NAMES[k]}.`,
+    wholesale: "$12",
+    retail: "$24.73",
+    ships: "Printed to order",
+    images: [img(slug, k, 1000, 1000, `${DESIGN_NAMES[k]} tee mockup`, DESIGN_NAMES[k])],
+  }));
+const shopPage = (slug: string, headline: string, keys: DesignKey[]): Preview => ({
+  slug,
+  headline,
+  line: "",
+  gallery: [],
+  layout: "simple",
+  credit: SHOP_CREDIT,
+  options: shopItems(slug, keys),
+});
+
+// Per-shop picks (John 12/01): the shops on one block get different designs. Switch a design
+// between shops by editing these two lists (and copying its .webp into the other shop's folder).
+const BOSS_DOG_PICKS: DesignKey[] = ["pelican", "star", "floatie-abduction", "jt-ufo-tortoise"];
+const MUSIC_HEALS_PICKS: DesignKey[] = ["rabbit", "big-alpaca", "desert-visitors"];
+
+export const SHOP_SLUGS = {
+  desertMischief: "desert-mischief-d20d01d7",
+  psHomeboys: "ps-homeboys-2fd4ef04",
+  bossDog: "boss-dog-e66a70da",
+  musicHeals: "music-heals-7bbfa550",
+  palmSprings: "palm-springs-adfc8506",
+  desert: "desert-e6215eaa",
+} as const;
+
+previews.push(
+  shopPage(SHOP_SLUGS.desertMischief, "MOP Clothing \u00b7 picked for Desert Mischief", ["mid-mod-postcard"]),
+  shopPage(SHOP_SLUGS.psHomeboys, "MOP Clothing \u00b7 picked for PS Homeboys", ["pool-day", "70s-stripes"]),
+  shopPage(SHOP_SLUGS.bossDog, "MOP Clothing \u00b7 picked for Boss Dog Art & Friends", BOSS_DOG_PICKS),
+  shopPage(SHOP_SLUGS.musicHeals, "MOP Clothing \u00b7 picked for Music Heals", MUSIC_HEALS_PICKS),
+  shopPage(SHOP_SLUGS.palmSprings, "MOP Clothing \u00b7 Palm Springs collection", [
+    "mid-mod-postcard", "pool-day", "70s-stripes", "desert-visitors", "floatie-abduction",
+  ]),
+  shopPage(SHOP_SLUGS.desert, "MOP Clothing \u00b7 Desert collection", [
+    "jt-ufo-tortoise", "desert-visitors", "star", "big-alpaca",
+  ]),
+);
+
 export const getPreview = (slug: string) =>
   previews.find((p) => p.slug === slug);
