@@ -127,17 +127,17 @@ test("no preview names a trademark or business (outreach research 10/13)", () =>
 
 test("Morro Bay pitch: Classic Tees ($12) first, All-Over Premium ($24) second, prices shown, MOP Clothing brand", () => {
   const p = getPreview("morro-bay-0b7d6793")!;
-  assert.deepEqual(p.options!.map((o) => o.name), ["Morro Rock + Otter tee", "Otter line-art tee (color)", "Curious Otter tee", "Morro Rock tee", "Curious Otter", "Morro Rock", "Morro Rock \u00b7 Harbor"]);
+  assert.deepEqual(p.options!.map((o) => o.name), ["Morro Rock + Otter tee", "Curious Otter tee", "Morro Rock tee", "Curious Otter", "Morro Rock", "Morro Rock \u00b7 Harbor"]);
   for (const o of p.options!) {
     assert.match(o.wholesale, /^\$\d+$/);
     assert.match(o.retail, /^\$\d+(\.\d\d)?$/);
     assert.ok(o.images.length >= 1, o.name);
   }
-  const [classic, premium] = [p.options!.slice(0, 4), p.options!.slice(4)];
+  const [classic, premium] = [p.options!.slice(0, 3), p.options!.slice(3)];
   for (const o of classic) assert.deepEqual([o.wholesale, o.retail], ["$12", "$24.73"], o.name);
   for (const o of premium) assert.deepEqual([o.wholesale, o.retail], ["$24", "$45"], o.name);
   assert.equal(p.options![0].section?.title, "Classic Tees");
-  assert.equal(p.options![4].section?.title, "All-Over Premium");
+  assert.equal(p.options![3].section?.title, "All-Over Premium");
   assert.equal(p.line, "Start with Classic Tees at $12. All-overs are the premium display option.");
   assert.match(JSON.stringify(p), /Vanessa Kay \(CC BY 3\.0\)/);
   assert.match(p.terms!, /Sizes S–2XL, 3XL available/);

@@ -158,19 +158,6 @@ export const previews: Preview[] = [
         ],
       },
       {
-        name: "Otter line-art tee (color)",
-        featured: true,
-        tier: "Classic tee \u00b7 $12 wholesale",
-        line: "Gildan 5000 classic tee. A sea otter in fine engraved lines, in natural otter browns with blue water lines, Morro Bay, CA below. Black and Natural.",
-        wholesale: "$12",
-        retail: "$24.73",
-        ships: "Printed to order",
-        images: [
-          IMG("gildan-otterline-black", "Black tee with a color line-engraved sea otter in warm browns and cream, blue water lines, Morro Bay, CA below", "Black"),
-          IMG("gildan-otterline-natural", "Natural tee with the color line-engraved sea otter in browns, blue water lines and Morro Bay, CA in blue", "Natural"),
-        ],
-      },
-      {
         name: "Curious Otter tee",
         featured: true,
         tier: "Classic tee \u00b7 $12 wholesale",
