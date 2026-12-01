@@ -256,10 +256,11 @@
 .simpleSection { margin: 28px 0 0; }
 .simpleTitle { font-size: 1.3rem; margin: 0; }
 .simpleSub { margin: 4px 0 14px; opacity: 0.75; }
-.simpleGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+.simpleGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }  /* phones: one full-width shirt per row */
 .simpleItem { margin: 0; }
 .simpleImgs { display: flex; gap: 4px; }
 .simpleImgs img { width: 100%; height: auto; flex: 1 1 0; min-width: 0; border-radius: 8px; }
-.simpleName { margin-top: 6px; font-size: 0.95rem; text-align: center; }
+.simpleName { margin-top: 8px; font-size: 1.05rem; text-align: center; }
 .simpleFoot { margin: 32px 0 8px; font-size: 0.75rem; opacity: 0.65; text-align: center; line-height: 1.6; }
-@media (min-width: 700px) { .simpleGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 600px) { .simpleGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; } }
+@media (min-width: 900px) { .simpleGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

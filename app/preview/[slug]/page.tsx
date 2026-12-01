@@ -174,7 +174,7 @@ function SimplePreview({ p }: { p: NonNullable<ReturnType<typeof getPreview>> })
                 <div className={styles.simpleImgs}>
                   {o.images.slice(0, o.simpleCount ?? 1).map((g) => (
                     <Image key={g.src} src={g.src} alt={g.alt} width={g.width} height={g.height}
-                      sizes="(max-width: 600px) 45vw, 280px" />
+                      sizes="(max-width: 600px) 92vw, 320px" />
                   ))}
                 </div>
                 <figcaption className={styles.simpleName}>
