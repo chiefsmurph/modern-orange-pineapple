@@ -158,6 +158,11 @@ function SimplePreview({ p }: { p: NonNullable<ReturnType<typeof getPreview>> })
       </Link>
       <header className={styles.hero}>
         <h1 className={styles.headline}>{p.headline}</h1>
+        {p.privateFor && (
+          <p className={styles.line} style={{ fontSize: "0.85em", opacity: 0.8 }}>
+            A private page made just for {p.privateFor}. Not listed on our site.
+          </p>
+        )}
       </header>
       {sections.map((s) => (
         <section key={s.title} className={styles.simpleSection} aria-label={s.title}>
