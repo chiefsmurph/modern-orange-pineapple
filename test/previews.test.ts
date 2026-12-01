@@ -136,10 +136,13 @@ test("Morro Bay pitch: Classic Tees ($12) first, All-Over Premium ($24) second, 
   const [classic, premium] = [p.options!.slice(0, 3), p.options!.slice(3)];
   for (const o of classic) assert.deepEqual([o.wholesale, o.retail], ["$12", "$24.73"], o.name);
   for (const o of premium) assert.deepEqual([o.wholesale, o.retail], ["$24", "$45"], o.name);
-  assert.equal(p.options![0].section?.title, "Classic Tees");
-  assert.equal(p.options![3].section?.title, "All-Over Premium");
+  assert.equal(p.options![0].section?.title, "Simple Tees: $12 wholesale");
+  assert.equal(p.options![3].section?.title, "All-Overs: $24 wholesale");
   assert.equal(p.line, "Start with Classic Tees at $12. All-overs are the premium display option.");
   assert.match(JSON.stringify(p), /Vanessa Kay \(CC BY 3\.0\)/);
+  assert.equal(p.layout, "simple");
+  assert.equal(p.options![0].simpleCount, 2);
+  assert.match(p.credit!, /Vanessa Kay \(CC BY 3\.0\)/);
   assert.match(p.terms!, /Sizes S–2XL, 3XL available/);
   assert.doesNotMatch(JSON.stringify(p), /minimum|exclusive|not sold online|only for/i);
   const page = readFileSync(path.join(ROOT, "app/preview/[slug]/page.tsx"), "utf8");

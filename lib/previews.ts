@@ -27,6 +27,10 @@ export type Preview = {
   options?: PreviewOption[];
   /** Small line under the options (order terms). */
   terms?: string;
+  /** "simple": two sections of one-image tiles (name only), prices in the section header. */
+  layout?: "simple";
+  /** Small footer credit line (simple layout). */
+  credit?: string;
 };
 
 export type PreviewOption = {
@@ -44,6 +48,8 @@ export type PreviewOption = {
   /** Lead time to ship, e.g. "Ships in 1 week". Shown next to the price. */
   ships?: string;
   images: PreviewImage[];
+  /** Simple layout: how many of the leading images to show side by side (default 1). */
+  simpleCount?: number;
 };
 
 const img = (
@@ -141,11 +147,14 @@ export const previews: Preview[] = [
     headline: "Morro Bay designs for your shop",
     line: "Start with Classic Tees at $12. All-overs are the premium display option.",
     gallery: [],
+    layout: "simple",
+    credit: "Morro Rock photo: Vanessa Kay (CC BY 3.0)",
     terms: "Sizes S\u20132XL, 3XL available",
     options: [
       {
         name: "Morro Rock + Otter tee",
-        section: { title: "Classic Tees", sub: "Start here: $12 wholesale each. Gildan 5000 cotton tee, printed to order.", featured: true },
+        section: { title: "Simple Tees: $12 wholesale", sub: "Suggested retail $24.73", featured: true },
+        simpleCount: 2,
         featured: true,
         tier: "Classic tee \u00b7 $12 wholesale",
         line: "Gildan 5000 classic tee. Morro Rock at sunrise with a sea otter, Morro Bay, CA below. Black and Natural.",
@@ -183,7 +192,7 @@ export const previews: Preview[] = [
       },
       {
         name: "Curious Otter",
-        section: { title: "All-Over Premium", sub: "The step-up: printed edge to edge, a display piece. $24 wholesale." },
+        section: { title: "All-Overs: $24 wholesale", sub: "Suggested retail $45" },
         tier: "Premium \u00b7 printed edge to edge",
         line: "All-over print, edge to edge on soft cotton. Our favourite.",
         wholesale: "$24",

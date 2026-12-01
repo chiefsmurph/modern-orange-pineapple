@@ -49,6 +49,8 @@ export default async function PreviewPage({ params }: Props) {
   const p = getPreview(slug);
   if (!p) notFound();
 
+  if (p.layout === "simple") return <SimplePreview p={p} />;
+
   return (
     <main className={styles.page}>
       <Link href="/" className={styles.brand}>
@@ -133,6 +135,48 @@ export default async function PreviewPage({ params }: Props) {
       {p.terms && <p className={styles.line}>{p.terms}</p>}
 
       <p className={styles.foot}>Private preview · mockups, not final products</p>
+    </main>
+  );
+}
+
+function SimplePreview({ p }: { p: NonNullable<ReturnType<typeof getPreview>> }) {
+  const sections: { title: string; sub: string; items: NonNullable<typeof p.options> }[] = [];
+  for (const o of p.options ?? []) {
+    if (o.section) sections.push({ title: o.section.title, sub: o.section.sub, items: [] });
+    sections[sections.length - 1]?.items.push(o);
+  }
+  return (
+    <main className={styles.page}>
+      <Link href="/" className={styles.brand}>
+        MOP Clothing
+        <i className={styles.brandSub}>mopclothing.com</i>
+      </Link>
+      <header className={styles.hero}>
+        <h1 className={styles.headline}>{p.headline}</h1>
+      </header>
+      {sections.map((s) => (
+        <section key={s.title} className={styles.simpleSection} aria-label={s.title}>
+          <h2 className={styles.simpleTitle}>{s.title}</h2>
+          <p className={styles.simpleSub}>{s.sub}</p>
+          <div className={styles.simpleGrid}>
+            {s.items.map((o) => (
+              <figure key={o.name} className={styles.simpleItem}>
+                <div className={styles.simpleImgs}>
+                  {o.images.slice(0, o.simpleCount ?? 1).map((g) => (
+                    <Image key={g.src} src={g.src} alt={g.alt} width={g.width} height={g.height}
+                      sizes="(max-width: 600px) 45vw, 280px" />
+                  ))}
+                </div>
+                <figcaption className={styles.simpleName}>{o.name}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))}
+      <p className={styles.simpleFoot}>
+        Sizes S&ndash;2XL &middot; mopclothing.com
+        {p.credit && <><br />{p.credit}</>}
+      </p>
     </main>
   );
 }
