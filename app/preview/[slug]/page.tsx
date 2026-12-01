@@ -177,7 +177,10 @@ function SimplePreview({ p }: { p: NonNullable<ReturnType<typeof getPreview>> })
                       sizes="(max-width: 600px) 45vw, 280px" />
                   ))}
                 </div>
-                <figcaption className={styles.simpleName}>{o.name}</figcaption>
+                <figcaption className={styles.simpleName}>
+                  {o.name}
+                  {o.simpleColors && <span style={{ display: "block", fontSize: "0.75em", opacity: 0.75 }}>{o.simpleColors}</span>}
+                </figcaption>
               </figure>
             ))}
           </div>

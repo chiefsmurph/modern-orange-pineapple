@@ -52,6 +52,8 @@ export type PreviewOption = {
   images: PreviewImage[];
   /** Simple layout: how many of the leading images to show side by side (default 1). */
   simpleCount?: number;
+  /** Simple layout: small color line under the name, e.g. "Black · Natural". */
+  simpleColors?: string;
 };
 
 const img = (
@@ -157,7 +159,7 @@ export const previews: Preview[] = [
       {
         name: "Morro Rock + Otter tee",
         section: { title: "Simple Tees: $12 wholesale", sub: "Suggested retail $24\u2013$31", featured: true },
-        simpleCount: 2,
+        simpleColors: "Black \u00b7 Natural",
         featured: true,
         tier: "Classic tee \u00b7 $12 wholesale",
         line: "Gildan 5000 classic tee. Morro Rock at sunrise with a sea otter, Morro Bay, CA below. Black and Natural.",

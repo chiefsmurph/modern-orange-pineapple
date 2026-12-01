@@ -141,7 +141,8 @@ test("Morro Bay pitch: Classic Tees ($12) first, All-Over Premium ($24) second, 
   assert.equal(p.line, "Start with Classic Tees at $12. All-overs are the premium display option.");
   assert.match(JSON.stringify(p), /Vanessa Kay \(CC BY 3\.0\)/);
   assert.equal(p.layout, "simple");
-  assert.equal(p.options![0].simpleCount, 2);
+  assert.equal(p.options![0].simpleCount, undefined);
+  assert.equal(p.options![0].simpleColors, "Black \u00b7 Natural");
   assert.match(p.credit!, /Vanessa Kay \(CC BY 3\.0\)/);
   assert.match(p.terms!, /Sizes S–2XL, 3XL available/);
   assert.doesNotMatch(JSON.stringify(p), /minimum|exclusive|not sold online|only for/i);
