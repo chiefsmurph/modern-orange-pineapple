@@ -127,7 +127,7 @@ test("no preview names a trademark or business (outreach research 10/13)", () =>
 
 test("Morro Bay pitch: Classic Tees ($12) first, All-Over Premium ($24) second, prices shown, MOP Clothing brand", () => {
   const p = getPreview("morro-bay-0b7d6793")!;
-  assert.deepEqual(p.options!.map((o) => o.name), ["Morro Rock + Otter tee", "Otter line-art tee", "Curious Otter tee", "Morro Rock tee", "Curious Otter", "Morro Rock", "Morro Rock \u00b7 Harbor", "Morro Rock \u00b7 Silhouette"]);
+  assert.deepEqual(p.options!.map((o) => o.name), ["Morro Rock + Otter tee", "Otter line-art tee (color)", "Curious Otter tee", "Morro Rock tee", "Curious Otter", "Morro Rock", "Morro Rock \u00b7 Harbor"]);
   for (const o of p.options!) {
     assert.match(o.wholesale, /^\$\d+$/);
     assert.match(o.retail, /^\$\d+(\.\d\d)?$/);
