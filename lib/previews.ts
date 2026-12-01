@@ -31,6 +31,8 @@ export type Preview = {
   layout?: "simple";
   /** Small footer credit line (simple layout). */
   credit?: string;
+  /** Shop name for the small "private page made just for" line under the title. */
+  privateFor?: string;
 };
 
 export type PreviewOption = {
@@ -144,6 +146,7 @@ export const previews: Preview[] = [
   },
   {
     slug: MORRO,
+    privateFor: "your shop",
     headline: "Morro Bay designs for your shop",
     line: "Start with Classic Tees at $12. All-overs are the premium display option.",
     gallery: [],
@@ -153,13 +156,13 @@ export const previews: Preview[] = [
     options: [
       {
         name: "Morro Rock + Otter tee",
-        section: { title: "Simple Tees: $12 wholesale", sub: "Suggested retail $24.73", featured: true },
+        section: { title: "Simple Tees: $12 wholesale", sub: "Suggested retail $24\u2013$31", featured: true },
         simpleCount: 2,
         featured: true,
         tier: "Classic tee \u00b7 $12 wholesale",
         line: "Gildan 5000 classic tee. Morro Rock at sunrise with a sea otter, Morro Bay, CA below. Black and Natural.",
         wholesale: "$12",
-        retail: "$24.73",
+        retail: "$24\u2013$31",
         ships: "Printed to order",
         images: [
           IMG("gildan-rock-otter-black", "Black tee with an arched print of Morro Rock at sunrise and a sea otter, Morro Bay, CA below", "Black \u00b7 rock: Vanessa Kay (CC BY 3.0), otter: Erin Strand / USFWS (public domain)"),
@@ -172,7 +175,7 @@ export const previews: Preview[] = [
         tier: "Classic tee \u00b7 $12 wholesale",
         line: "Gildan 5000 classic tee. The Curious Otter as a round chest print, Morro Bay, CA below. Natural.",
         wholesale: "$12",
-        retail: "$24.73",
+        retail: "$24\u2013$31",
         ships: "Printed to order",
         images: [
           IMG("gildan-otterfront-natural", "Natural tee with a round chest print of a sea otter floating on its back, Morro Bay, CA below", "Natural \u00b7 photo: Erin Strand / USFWS (public domain)"),
@@ -184,7 +187,7 @@ export const previews: Preview[] = [
         tier: "Classic tee \u00b7 $12 wholesale",
         line: "Gildan 5000 classic tee. Morro Rock and a tall ship in the harbor, in an arch, Morro Bay, CA below. Natural.",
         wholesale: "$12",
-        retail: "$24.73",
+        retail: "$24\u2013$31",
         ships: "Printed to order",
         images: [
           IMG("gildan-rockfront-natural", "Natural tee with an arched chest print of Morro Rock and a tall ship in the harbor, Morro Bay, CA below", "Natural \u00b7 photo: MOP Clothing"),
@@ -192,11 +195,11 @@ export const previews: Preview[] = [
       },
       {
         name: "Curious Otter",
-        section: { title: "All-Overs: $24 wholesale", sub: "Suggested retail $45" },
+        section: { title: "All-Overs: $24 wholesale", sub: "Suggested retail $45\u2013$54" },
         tier: "Premium \u00b7 printed edge to edge",
         line: "All-over print, edge to edge on soft cotton. Our favourite.",
         wholesale: "$24",
-        retail: "$45",
+        retail: "$45\u2013$54",
         ships: "Ships in 2\u20133 weeks",
         images: [
           IMG("otter-allover-front", "All-over tee: a sea otter floating on its back in blue water, with Morro Bay, CA script", "Front \u00b7 photo: Erin Strand / USFWS (public domain)"),
@@ -210,7 +213,7 @@ export const previews: Preview[] = [
         tier: "Premium \u00b7 printed edge to edge",
         line: "All-over print, edge to edge on soft cotton.",
         wholesale: "$24",
-        retail: "$45",
+        retail: "$45\u2013$54",
         ships: "Ships in 2\u20133 weeks",
         images: [
           IMG("rock-allover-front", "All-over tee: Morro Rock at sunrise over the beach, with Morro Bay, CA script", "Front \u00b7 photo: Vanessa Kay (CC BY 3.0)"),
@@ -223,7 +226,7 @@ export const previews: Preview[] = [
         tier: "Premium \u00b7 printed edge to edge",
         line: "All-over print, edge to edge on soft cotton.",
         wholesale: "$24",
-        retail: "$45",
+        retail: "$45\u2013$54",
         ships: "Ships in 2\u20133 weeks",
         images: [
           IMG("rock-harbor-front", "All-over tee: Morro Rock under blue sky and clouds from the bay, with a tall ship at anchor and Morro Bay, CA script", "Front \u00b7 photo: MOP Clothing"),
@@ -283,7 +286,7 @@ export const previews: Preview[] = [
 const SHOP_CREDIT = "john@mopclothing.com \u00b7 IG @mopclothingco";
 const SHOP_SECTION = {
   title: "Simple Tees: $12 wholesale \u00b7 $15 consignment",
-  sub: "Suggested retail $24.73",
+  sub: "Suggested retail $24\u2013$31",
   featured: true,
 };
 const DESIGN_NAMES = {
@@ -307,12 +310,13 @@ const shopItems = (slug: string, keys: DesignKey[]): PreviewOption[] =>
     tier: "Classic tee \u00b7 $12 wholesale",
     line: `Gildan 5000 classic tee. ${DESIGN_NAMES[k]}.`,
     wholesale: "$12",
-    retail: "$24.73",
+    retail: "$24\u2013$31",
     ships: "Printed to order",
     images: [img(slug, k, 1000, 1000, `${DESIGN_NAMES[k]} tee mockup`, DESIGN_NAMES[k])],
   }));
-const shopPage = (slug: string, headline: string, keys: DesignKey[]): Preview => ({
+const shopPage = (slug: string, headline: string, keys: DesignKey[], privateFor?: string): Preview => ({
   slug,
+  ...(privateFor ? { privateFor } : {}),
   headline,
   line: "",
   gallery: [],
@@ -336,10 +340,10 @@ export const SHOP_SLUGS = {
 } as const;
 
 previews.push(
-  shopPage(SHOP_SLUGS.desertMischief, "MOP Clothing \u00b7 picked for Desert Mischief", ["mid-mod-postcard"]),
-  shopPage(SHOP_SLUGS.psHomeboys, "MOP Clothing \u00b7 picked for PS Homeboys", ["pool-day", "70s-stripes"]),
-  shopPage(SHOP_SLUGS.bossDog, "MOP Clothing \u00b7 picked for Boss Dog Art & Friends", BOSS_DOG_PICKS),
-  shopPage(SHOP_SLUGS.musicHeals, "MOP Clothing \u00b7 picked for Music Heals", MUSIC_HEALS_PICKS),
+  shopPage(SHOP_SLUGS.desertMischief, "MOP Clothing \u00b7 picked for Desert Mischief", ["mid-mod-postcard"], "Desert Mischief"),
+  shopPage(SHOP_SLUGS.psHomeboys, "MOP Clothing \u00b7 picked for PS Homeboys", ["pool-day", "70s-stripes"], "PS Homeboys"),
+  shopPage(SHOP_SLUGS.bossDog, "MOP Clothing \u00b7 picked for Boss Dog Art & Friends", BOSS_DOG_PICKS, "Boss Dog Art & Friends"),
+  shopPage(SHOP_SLUGS.musicHeals, "MOP Clothing \u00b7 picked for Music Heals", MUSIC_HEALS_PICKS, "Music Heals"),
   shopPage(SHOP_SLUGS.palmSprings, "MOP Clothing \u00b7 Palm Springs collection", [
     "mid-mod-postcard", "pool-day", "70s-stripes", "desert-visitors", "floatie-abduction",
   ]),

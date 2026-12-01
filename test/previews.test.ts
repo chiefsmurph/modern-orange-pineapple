@@ -134,8 +134,8 @@ test("Morro Bay pitch: Classic Tees ($12) first, All-Over Premium ($24) second, 
     assert.ok(o.images.length >= 1, o.name);
   }
   const [classic, premium] = [p.options!.slice(0, 3), p.options!.slice(3)];
-  for (const o of classic) assert.deepEqual([o.wholesale, o.retail], ["$12", "$24.73"], o.name);
-  for (const o of premium) assert.deepEqual([o.wholesale, o.retail], ["$24", "$45"], o.name);
+  for (const o of classic) assert.deepEqual([o.wholesale, o.retail], ["$12", "$24\u2013$31"], o.name);
+  for (const o of premium) assert.deepEqual([o.wholesale, o.retail], ["$24", "$45\u2013$54"], o.name);
   assert.equal(p.options![0].section?.title, "Simple Tees: $12 wholesale");
   assert.equal(p.options![3].section?.title, "All-Overs: $24 wholesale");
   assert.equal(p.line, "Start with Classic Tees at $12. All-overs are the premium display option.");
@@ -160,7 +160,7 @@ test("shop pages: simple layout, own items only, UFO shop switch, prices in the 
     assert.equal(p.layout, "simple");
     assert.match(p.headline, /^MOP Clothing · /);
     assert.match(p.options![0].section!.title, /\$12 wholesale · \$15 consignment/);
-    assert.equal(p.options![0].section!.sub, "Suggested retail $24.73");
+    assert.equal(p.options![0].section!.sub, "Suggested retail $24\u2013$31");
     assert.equal(p.options!.filter((o) => o.section).length, 1);
     assert.match(p.credit!, /john@mopclothing\.com/);
   }

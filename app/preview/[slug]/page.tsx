@@ -60,6 +60,11 @@ export default async function PreviewPage({ params }: Props) {
 
       <header className={styles.hero}>
         <h1 className={styles.headline}>{p.headline}</h1>
+        {p.privateFor && (
+          <p className={styles.line} style={{ fontSize: "0.85em", opacity: 0.8 }}>
+            A private page made just for {p.privateFor}. Not listed on our site.
+          </p>
+        )}
         <p className={styles.line}>{p.line}</p>
         <ArtistCredit design={p.design} className={styles.credit} />
       </header>
