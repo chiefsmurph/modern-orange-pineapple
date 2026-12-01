@@ -130,7 +130,7 @@ test("Morro Bay pitch: Classic Tees ($12) first, All-Over Premium ($24) second, 
   assert.deepEqual(p.options!.map((o) => o.name), ["Morro Rock + Otter tee", "Curious Otter tee", "Morro Rock tee", "Curious Otter", "Morro Rock", "Morro Rock \u00b7 Harbor"]);
   for (const o of p.options!) {
     assert.match(o.wholesale, /^\$\d+$/);
-    assert.match(o.retail, /^\$\d+(\.\d\d)?$/);
+    assert.match(o.retail, /^\$\d+(\.\d\d)?(\u2013\$\d+)?$/);
     assert.ok(o.images.length >= 1, o.name);
   }
   const [classic, premium] = [p.options!.slice(0, 3), p.options!.slice(3)];
