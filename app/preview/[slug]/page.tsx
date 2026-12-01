@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -91,7 +92,14 @@ export default async function PreviewPage({ params }: Props) {
       )}
 
       {p.options?.map((o) => (
-        <section key={o.name} className={styles.option} aria-label={o.name}>
+        <Fragment key={o.name}>
+        {o.section && (
+          <div className={`${styles.sectionHead} ${o.section.featured ? styles.sectionFeatured : ""}`}>
+            <h2 className={styles.sectionTitle}>{o.section.title}</h2>
+            <p className={styles.sectionSub}>{o.section.sub}</p>
+          </div>
+        )}
+        <section className={`${styles.option} ${o.featured ? styles.optionFeatured : ""}`} aria-label={o.name}>
           {o.tier && <p className={styles.tier}>{o.tier}</p>}
           <h2 className={styles.optionName}>{o.name}</h2>
           <div className={styles.swipe}>
@@ -119,6 +127,7 @@ export default async function PreviewPage({ params }: Props) {
           </p>
           {o.ships && <p className={styles.ships}>{o.ships}</p>}
         </section>
+        </Fragment>
       ))}
 
       {p.terms && <p className={styles.line}>{p.terms}</p>}

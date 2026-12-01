@@ -37,6 +37,10 @@ export type PreviewOption = {
   /** Wholesale = per shirt to the shop; never MOP's cost. */
   wholesale: string;
   retail: string;
+  /** Section heading shown above this option (set on the first option of each section). */
+  section?: { title: string; sub: string; featured?: boolean };
+  /** Highlighted card (the lead product of a pitch). */
+  featured?: boolean;
   /** Lead time to ship, e.g. "Ships in 1 week". Shown next to the price. */
   ships?: string;
   images: PreviewImage[];
@@ -135,12 +139,64 @@ export const previews: Preview[] = [
   {
     slug: MORRO,
     headline: "Morro Bay designs for your shop",
-    line: "Swipe each one to see front, back and on a person.",
+    line: "Start with Classic Tees at $12. All-overs are the premium display option.",
     gallery: [],
     terms: "Sizes S\u20132XL, 3XL available",
     options: [
       {
+        name: "Morro Rock + Otter tee",
+        section: { title: "Classic Tees", sub: "Start here: $12 wholesale each. Gildan 5000 cotton tee, printed to order.", featured: true },
+        featured: true,
+        tier: "Classic tee \u00b7 $12 wholesale",
+        line: "Gildan 5000 classic tee. Morro Rock at sunrise with a sea otter, Morro Bay, CA below. Black and Natural.",
+        wholesale: "$12",
+        retail: "$24.73",
+        ships: "Printed to order",
+        images: [
+          IMG("gildan-rock-otter-black", "Black tee with an arched print of Morro Rock at sunrise and a sea otter, Morro Bay, CA below", "Black \u00b7 rock: Vanessa Kay (CC BY 3.0), otter: Erin Strand / USFWS (public domain)"),
+          IMG("gildan-rock-otter-natural", "Natural tee with the same Morro Rock and otter arch print", "Natural"),
+        ],
+      },
+      {
+        name: "Otter line-art tee",
+        featured: true,
+        tier: "Classic tee \u00b7 $12 wholesale",
+        line: "Gildan 5000 classic tee. A sea otter in fine engraved lines, Morro Bay, CA below. Black and Natural.",
+        wholesale: "$12",
+        retail: "$24.73",
+        ships: "Printed to order",
+        images: [
+          IMG("gildan-otterline-black", "Black tee with a line-engraved sea otter and Morro Bay, CA below", "Black"),
+          IMG("gildan-otterline-natural", "Natural tee with the line-engraved sea otter", "Natural"),
+        ],
+      },
+      {
+        name: "Curious Otter tee",
+        featured: true,
+        tier: "Classic tee \u00b7 $12 wholesale",
+        line: "Gildan 5000 classic tee. The Curious Otter as a round chest print, Morro Bay, CA below. Natural.",
+        wholesale: "$12",
+        retail: "$24.73",
+        ships: "Printed to order",
+        images: [
+          IMG("gildan-otterfront-natural", "Natural tee with a round chest print of a sea otter floating on its back, Morro Bay, CA below", "Natural \u00b7 photo: Erin Strand / USFWS (public domain)"),
+        ],
+      },
+      {
+        name: "Morro Rock tee",
+        featured: true,
+        tier: "Classic tee \u00b7 $12 wholesale",
+        line: "Gildan 5000 classic tee. Morro Rock and a tall ship in the harbor, in an arch, Morro Bay, CA below. Natural.",
+        wholesale: "$12",
+        retail: "$24.73",
+        ships: "Printed to order",
+        images: [
+          IMG("gildan-rockfront-natural", "Natural tee with an arched chest print of Morro Rock and a tall ship in the harbor, Morro Bay, CA below", "Natural \u00b7 photo: MOP Clothing"),
+        ],
+      },
+      {
         name: "Curious Otter",
+        section: { title: "All-Over Premium", sub: "The step-up: printed edge to edge, a display piece. $24 wholesale." },
         tier: "Premium \u00b7 printed edge to edge",
         line: "All-over print, edge to edge on soft cotton. Our favourite.",
         wholesale: "$24",
@@ -190,32 +246,6 @@ export const previews: Preview[] = [
           IMG("rock-silhouette-front", "All-over tee: Morro Rock in silhouette against a backlit sky and sun glare on the bay, with Morro Bay, CA script", "Front \u00b7 photo: MOP Clothing"),
           IMG("rock-silhouette-model", "Morro Rock Silhouette all-over tee worn", "Worn"),
           IMG("rock-silhouette-back", "Back of the Morro Rock Silhouette all-over tee: the MOP bunny logo and a small sea otter badge", "Back"),
-        ],
-      },
-      {
-        name: "Morro Rock + Otter tee",
-        line: "Comfort Colors heavyweight garment-dyed cotton. Shown in Black and Butter; also comes in Bay (sage).",
-        wholesale: "$20",
-        retail: "$37",
-        ships: "Ships in ~1 week",
-        images: [
-          IMG("rock-tee-black", "Black tee with an arched print of Morro Rock and a sea otter, Morro Bay, CA below, worn", "Black"),
-          IMG("rock-tee-black-flat", "The black Morro Rock and otter tee, laid flat", "Black, flat"),
-          IMG("rock-tee-butter", "Butter yellow tee with the same Morro Rock and otter print, worn", "Butter"),
-          IMG("rock-tee-butter-flat", "The butter Morro Rock and otter tee, laid flat", "Butter, flat"),
-        ],
-      },
-      {
-        name: "Otter line-art tee",
-        line: "Comfort Colors heavyweight garment-dyed cotton.",
-        wholesale: "$20",
-        retail: "$37",
-        ships: "Ships in ~1 week",
-        images: [
-          IMG("otter-tee-black", "Black tee with a line drawing of a floating sea otter, Morro Bay, CA below, worn", "Black"),
-          IMG("otter-tee-black-flat", "The black otter line-art tee, laid flat", "Black, flat"),
-          IMG("otter-tee-butter", "Butter yellow tee with the otter line drawing, worn", "Butter"),
-          IMG("otter-tee-butter-flat", "The butter otter line-art tee, laid flat", "Butter, flat"),
         ],
       },
     ],

@@ -132,6 +132,37 @@
   min-width: 0;
 }
 
+.sectionHead {
+  width: 100%;
+  margin-top: 1.4rem;
+  text-align: center;
+}
+.sectionTitle {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px #ff8c00, 0 0 16px #ff8c00;
+}
+.sectionSub {
+  margin: 0.3rem 0 0;
+  color: #fff;
+  font-size: 0.9rem;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.75);
+}
+.sectionFeatured .sectionTitle {
+  font-size: 2.1rem;
+}
+.optionFeatured {
+  padding: 0.9rem 0.6rem 1rem;
+  border: 2px solid #ff8c00;
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: 0 0 18px rgba(255, 140, 0, 0.55);
+}
+
 .tier {
   margin: 0;
   padding: 0.2rem 0.7rem;

@@ -5,6 +5,7 @@
 // shows itself if the sale is on. Cyber Monday's label on Mon 11/30 (Pacific), Cyber
 // Week after. The page reloads itself when the sale starts or ends while it's open,
 // so every price on screen follows the clock.
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SALE_END_MS, SALE_START_MS, saleActive, saleClockNow, saleLabels } from "@/lib/sale";
 import styles from "./SaleBanner.module.css";
@@ -22,6 +23,8 @@ export function countdownText(ms: number): string {
 
 export default function SaleBanner() {
   const [now, setNow] = useState<number | null>(null);
+  // Private wholesale previews (/preview/...) quote shop prices; the retail sale never shows there.
+  const onPreview = (usePathname() ?? "").startsWith("/preview/");
 
   useEffect(() => {
     setNow(saleClockNow());
@@ -36,7 +39,7 @@ export default function SaleBanner() {
     };
   }, []);
 
-  if (now === null || !saleActive(now)) return null;
+  if (onPreview || now === null || !saleActive(now)) return null;
   const { headline, detail } = saleLabels(now);
   return (
     <div className={styles.banner} role="region" aria-label="Sale">
