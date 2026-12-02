@@ -173,8 +173,9 @@ test("las vegas page: UFO tees first, all-overs $24, no Las Vegas/casino wording
   const p = getPreview("las-vegas-5c1e9a47")!;
   assert.equal(p.layout, "simple");
   assert.equal(p.headline, "MOP for Las Vegas");
-  assert.deepEqual(p.options!.map((o) => o.name), ["UFO Desert Visitors", "UFO Floatie Abduction", "Joshua Tree UFO Tortoise", "Rabbit", "Alpaca All-Over", "Pelican All-Over"]);
-  assert.equal(p.options!.filter((o) => o.section).length, 2);
+  assert.deepEqual(p.options!.map((o) => o.name), ["UFO Desert Visitors", "UFO Floatie Abduction", "Joshua Tree UFO Tortoise", "Rabbit", "Alpaca All-Over", "Pelican All-Over", "Crooner Rabbit", "Red Rock Alpaca", "Night City UFO"]);
+  assert.equal(p.options!.filter((o) => o.section).length, 3);
+  assert.match(p.credit!, /BLM Nevada \(CC BY 2\.0\)/);
   assert.equal(p.options![4].wholesale, "$24");
   assert.match(p.credit!, /john@mopclothing\.com/);
   assert.doesNotMatch(p.options!.flatMap((o) => [o.name, o.line, ...o.images.flatMap((i) => [i.alt, i.caption])]).join(" "), /vegas|casino|hotel/i);

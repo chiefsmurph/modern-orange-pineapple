@@ -358,6 +358,10 @@ previews.push(
 // Las Vegas collection (12/02): cold-email page for Las Vegas indie shops. Reuses the existing desert UFO tees
 // and the real-sky all-overs; no "Las Vegas" in any design, no casino/hotel names. Reuse only, no new art.
 const LV = SHOP_SLUGS.lasVegas;
+const LV_EXCLUSIVE = {
+  title: "Las Vegas exclusives (concepts, printed once a shop says yes)",
+  sub: "$24 wholesale \u00b7 suggested retail $45\u2013$54 \u00b7 made for one shop first",
+};
 const LV_ALLOVER = {
   title: "All-Overs: $24 wholesale",
   sub: "Suggested retail $45\u2013$54 \u00b7 printed edge to edge on a real sky",
@@ -383,7 +387,25 @@ previews.push({
       ships: "Printed to order",
       images: [img(LV, name, w, h, alt, title)],
     })),
+    ...(
+      [
+        ["crooner-rabbit", "Crooner Rabbit", 1000, 990, "Concept all-over tee: the monocle bow-tie rabbit at a vintage microphone inside a glowing neon ring on deep violet"],
+        ["red-rock-alpaca", "Red Rock Alpaca", 1000, 990, "Concept all-over tee: the sunglasses alpaca over a desert canyon ridge under a dramatic sunset sky"],
+        ["night-city-ufo", "Night City UFO", 1000, 990, "Concept all-over tee: a Desert Visitors UFO beaming light over a glowing night city skyline"],
+      ] as const
+    ).map(([name, title, w, h, alt], i): PreviewOption => ({
+      name: title,
+      ...(i === 0 ? { section: LV_EXCLUSIVE } : {}),
+      featured: true,
+      tier: "Concept \u00b7 $24 wholesale",
+      line: `${title}, concept.`,
+      wholesale: "$24",
+      retail: "$45\u2013$54",
+      ships: "Printed once a shop says yes",
+      images: [img(LV, name, w, h, alt, title)],
+    })),
   ],
+  credit: `${SHOP_CREDIT} \u00b7 Red Rock sky photo: BLM Nevada (CC BY 2.0)`,
 });
 
 export const getPreview = (slug: string) =>
