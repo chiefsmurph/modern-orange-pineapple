@@ -168,3 +168,14 @@ test("shop pages: simple layout, own items only, UFO shop switch, prices in the 
   assert.deepEqual(names("boss-dog-e66a70da"), ["Pelican", "Star", "UFO Floatie Abduction", "Joshua Tree UFO Tortoise"]);
   assert.deepEqual(names("music-heals-7bbfa550"), ["Rabbit", "Big Alpaca", "UFO Desert Visitors"]);
 });
+
+test("las vegas page: UFO tees first, all-overs $24, no Las Vegas/casino wording in designs", () => {
+  const p = getPreview("las-vegas-5c1e9a47")!;
+  assert.equal(p.layout, "simple");
+  assert.equal(p.headline, "MOP for Las Vegas");
+  assert.deepEqual(p.options!.map((o) => o.name), ["UFO Desert Visitors", "UFO Floatie Abduction", "Joshua Tree UFO Tortoise", "Rabbit", "Alpaca All-Over", "Pelican All-Over"]);
+  assert.equal(p.options!.filter((o) => o.section).length, 2);
+  assert.equal(p.options![4].wholesale, "$24");
+  assert.match(p.credit!, /john@mopclothing\.com/);
+  assert.doesNotMatch(p.options!.flatMap((o) => [o.name, o.line, ...o.images.flatMap((i) => [i.alt, i.caption])]).join(" "), /vegas|casino|hotel/i);
+});

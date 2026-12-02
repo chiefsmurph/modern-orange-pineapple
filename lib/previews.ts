@@ -339,6 +339,7 @@ export const SHOP_SLUGS = {
   musicHeals: "music-heals-7bbfa550",
   palmSprings: "palm-springs-adfc8506",
   desert: "desert-e6215eaa",
+  lasVegas: "las-vegas-5c1e9a47",
 } as const;
 
 previews.push(
@@ -353,6 +354,37 @@ previews.push(
     "jt-ufo-tortoise", "desert-visitors", "star", "big-alpaca",
   ]),
 );
+
+// Las Vegas collection (12/02): cold-email page for Las Vegas indie shops. Reuses the existing desert UFO tees
+// and the real-sky all-overs; no "Las Vegas" in any design, no casino/hotel names. Reuse only, no new art.
+const LV = SHOP_SLUGS.lasVegas;
+const LV_ALLOVER = {
+  title: "All-Overs: $24 wholesale",
+  sub: "Suggested retail $45\u2013$54 \u00b7 printed edge to edge on a real sky",
+};
+previews.push({
+  ...shopPage(LV, "MOP for Las Vegas", ["desert-visitors", "floatie-abduction", "jt-ufo-tortoise", "rabbit"]),
+  line: "Desert UFO tees first, for the Area 51 crowd, then the MOP characters on real-sky all-overs.",
+  options: [
+    ...shopItems(LV, ["desert-visitors", "floatie-abduction", "jt-ufo-tortoise", "rabbit"]),
+    ...(
+      [
+        ["alpaca-allover", "Alpaca All-Over", 1200, 1129, "All-over tee: the alpaca in sunglasses and an orange jacket on a dusk sky"],
+        ["pelican-allover", "Pelican All-Over", 1200, 1100, "All-over tee: the MOP pelican on a blue sky"],
+      ] as const
+    ).map(([name, title, w, h, alt], i): PreviewOption => ({
+      name: title,
+      ...(i === 0 ? { section: LV_ALLOVER } : {}),
+      featured: true,
+      tier: "All-over \u00b7 $24 wholesale",
+      line: `${title}, printed edge to edge.`,
+      wholesale: "$24",
+      retail: "$45\u2013$54",
+      ships: "Printed to order",
+      images: [img(LV, name, w, h, alt, title)],
+    })),
+  ],
+});
 
 export const getPreview = (slug: string) =>
   previews.find((p) => p.slug === slug);
