@@ -159,6 +159,7 @@ function SimplePreview({ p }: { p: NonNullable<ReturnType<typeof getPreview>> })
       </Link>
       <header className={styles.hero}>
         <h1 className={styles.headline}>{p.headline}</h1>
+        {p.line && <p className={styles.line}>{p.line}</p>}
         {p.privateFor && (
           <p className={styles.line} style={{ fontSize: "0.85em", opacity: 0.8 }}>
             A private page made just for {p.privateFor}. Not listed on our site.
@@ -187,6 +188,7 @@ function SimplePreview({ p }: { p: NonNullable<ReturnType<typeof getPreview>> })
           </div>
         </section>
       ))}
+      {p.terms && <p className={styles.line}>{p.terms}</p>}
       <p className={styles.simpleFoot}>
         Sizes S&ndash;2XL &middot; mopclothing.com
         {p.credit && <><br />{p.credit}</>}

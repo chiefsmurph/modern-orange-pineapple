@@ -1,0 +1,57 @@
+[
+  {
+    "slug": "recycled-propaganda-0f86bc07",
+    "shop": "Recycled Propaganda",
+    "intro": "Irreverent hand-drawn art and apparel is exactly your lane, so we led with our hand-drawn characters, a rabbit crooner and a sunglasses alpaca, then the UFO line. Congrats on Best Art Gallery 2025 from LV Weekly.",
+    "designs": [
+      "crooner-rabbit",
+      "red-rock-alpaca",
+      "rabbit",
+      "big-alpaca",
+      "desert-visitors",
+      "floatie-abduction",
+      "jt-ufo-tortoise",
+      "night-city-ufo"
+    ]
+  },
+  {
+    "slug": "nightmare-toys-1b8ec5c3",
+    "shop": "Nightmare Toys",
+    "intro": "Weird indie graphic tees deserve some oddball company: our strangest hand-drawn characters first, then UFOs.",
+    "designs": [
+      "pelican",
+      "big-alpaca",
+      "rabbit",
+      "star",
+      "desert-visitors",
+      "floatie-abduction",
+      "night-city-ufo"
+    ]
+  },
+  {
+    "slug": "fergusons-downtown-the-gather-house-2ed76e25",
+    "shop": "Fergusons Downtown / The Gather House",
+    "intro": "Made for local-maker months: original designs from a small independent maker line, printed to order in small runs. UFO tees first, then our characters.",
+    "designs": [
+      "desert-visitors",
+      "floatie-abduction",
+      "jt-ufo-tortoise",
+      "night-city-ufo",
+      "pelican",
+      "rabbit",
+      "big-alpaca"
+    ]
+  },
+  {
+    "slug": "outpost-alien-museum-47439f0e",
+    "shop": "Outpost 51 Alien Museum",
+    "intro": "Gift-shop tees for an alien museum: four UFO designs ready to go.",
+    "designs": [
+      "desert-visitors",
+      "floatie-abduction",
+      "jt-ufo-tortoise",
+      "night-city-ufo"
+    ],
+    "edition": "Outpost 51"
+  }
+]

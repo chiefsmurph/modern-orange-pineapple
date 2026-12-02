@@ -3,6 +3,8 @@
 // in no sitemap, and linked from nowhere on the site. Images live in
 // public/preview/<slug>/ (WebP, ≤300 KB each).
 import type { DesignId } from "./artists";
+import shopPageData from "../shops/shop-pages.json" with { type: "json" };
+import { SHOP_DESIGNS, type ShopPageEntry } from "./shop-designs.ts";
 import type { SketchStep } from "@/components/SketchToShirt";
 
 export type PreviewImage = {
@@ -368,7 +370,7 @@ const LV_ALLOVER = {
 };
 previews.push({
   ...shopPage(LV, "MOP for Las Vegas", ["desert-visitors", "floatie-abduction", "jt-ufo-tortoise", "rabbit"]),
-  line: "Desert UFO tees first, for the Area 51 crowd, then the MOP characters on real-sky all-overs.",
+  line: "Desert UFO tees first, then the MOP characters on real-sky all-overs.",
   options: [
     ...shopItems(LV, ["desert-visitors", "floatie-abduction", "jt-ufo-tortoise", "rabbit"]),
     ...(
@@ -407,6 +409,51 @@ previews.push({
   ],
   credit: `${SHOP_CREDIT} \u00b7 Red Rock sky photo: BLM Nevada (CC BY 2.0)`,
 });
+
+// Data-driven shop pages (shops/shop-pages.json, filled by scripts/gen-shop-pages.mjs from a CSV).
+// One entry per shop = one private page "MOP x <Shop>", same pricing block as the Las Vegas page.
+const SHOP_TEE_SECTION = { title: "Simple Tees: $12 wholesale \u00b7 $15 consignment", sub: "Suggested retail $24\u2013$31", featured: true };
+const SHOP_ALLOVER_SECTION = { title: "All-Overs: $24 wholesale", sub: "Suggested retail $45\u2013$54 \u00b7 printed edge to edge", featured: true };
+const SHOP_CONCEPT_SECTION = { title: "Exclusive concepts: $24 wholesale", sub: "Suggested retail $45\u2013$54 \u00b7 printed once a shop says yes", featured: true };
+const SHOP_KIND = {
+  tee: { section: SHOP_TEE_SECTION, tier: "Classic tee \u00b7 $12 wholesale", wholesale: "$12", retail: "$24\u2013$31", ships: "Printed to order", word: "Gildan 5000 classic tee" },
+  allover: { section: SHOP_ALLOVER_SECTION, tier: "All-over \u00b7 $24 wholesale", wholesale: "$24", retail: "$45\u2013$54", ships: "Printed to order", word: "All-over tee, printed edge to edge" },
+  concept: { section: SHOP_CONCEPT_SECTION, tier: "Concept \u00b7 $24 wholesale", wholesale: "$24", retail: "$45\u2013$54", ships: "Printed once a shop says yes", word: "Concept all-over tee" },
+} as const;
+export const shopPageFromEntry = (e: ShopPageEntry): Preview => {
+  const kinds: (keyof typeof SHOP_KIND)[] = [];
+  for (const k of e.designs) if (!kinds.includes(SHOP_DESIGNS[k].kind)) kinds.push(SHOP_DESIGNS[k].kind);
+  const options: PreviewOption[] = kinds.flatMap((kind) =>
+    e.designs.filter((k) => SHOP_DESIGNS[k].kind === kind).map((k, i): PreviewOption => {
+      const d = SHOP_DESIGNS[k], c = SHOP_KIND[kind];
+      return {
+        name: d.name,
+        ...(i === 0 ? { section: c.section } : {}),
+        featured: true,
+        tier: c.tier,
+        line: `${c.word}. ${d.name}.`,
+        wholesale: c.wholesale,
+        retail: c.retail,
+        ships: c.ships,
+        images: [img(e.slug, k, d.width, d.height, d.alt, d.name)],
+      };
+    })
+  );
+  return {
+    slug: e.slug,
+    privateFor: e.shop,
+    headline: `MOP \u00d7 ${e.shop}`,
+    line: e.intro,
+    gallery: [],
+    layout: "simple",
+    credit: kinds.includes("concept") && e.designs.includes("red-rock-alpaca") ? `${SHOP_CREDIT} \u00b7 Red Rock sky photo: BLM Nevada (CC BY 2.0)` : SHOP_CREDIT,
+    ...(e.edition
+      ? { terms: `Your own ${e.edition} edition: a tee made just for ${e.shop}, designed with you and sold only there. Write john@mopclothing.com to start.` }
+      : {}),
+    options,
+  };
+};
+previews.push(...(shopPageData as ShopPageEntry[]).map(shopPageFromEntry));
 
 export const getPreview = (slug: string) =>
   previews.find((p) => p.slug === slug);

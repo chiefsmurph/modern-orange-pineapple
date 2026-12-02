@@ -180,3 +180,60 @@ test("las vegas page: UFO tees first, all-overs $24, no Las Vegas/casino wording
   assert.match(p.credit!, /john@mopclothing\.com/);
   assert.doesNotMatch(p.options!.flatMap((o) => [o.name, o.line, ...o.images.flatMap((i) => [i.alt, i.caption])]).join(" "), /vegas|casino|hotel/i);
 });
+
+// Data-driven shop pages (shops/shop-pages.json via scripts/gen-shop-pages.mjs)
+import shopEntries from "../shops/shop-pages.json" with { type: "json" };
+import { parseCsv, designsFor, buildEntries } from "../scripts/gen-shop-pages.mjs";
+
+const BANNED_WORDS = /casino|hotel|area\s*51|bellagio|caesars|\bmgm\b|venetian|wynn|luxor|stratosphere|flamingo|mirage|cosmopolitan|excalibur|mandalay|circus circus|golden nugget/i;
+
+test("data-driven shop pages: headline, pricing, contact, noindex, no casino/hotel/Area 51 anywhere", () => {
+  assert.ok(shopEntries.length >= 4);
+  const cfg = readFileSync(path.join(ROOT, "next.config.ts"), "utf8");
+  assert.match(cfg, /X-Robots-Tag", value: "noindex, nofollow"/);
+  for (const e of shopEntries) {
+    const p = getPreview(e.slug)!;
+    assert.ok(p, e.slug);
+    assert.equal(p.layout, "simple");
+    assert.equal(p.headline, `MOP × ${e.shop}`);
+    assert.equal(p.line, e.intro);
+    assert.match(p.credit!, /john@mopclothing\.com/);
+    assert.deepEqual(new Set(p.options!.map((o) => o.name)).size, e.designs.length);
+    for (const o of p.options!) {
+      if (o.tier!.startsWith("Classic tee")) assert.equal(o.wholesale, "$12");
+      else assert.equal(o.wholesale, "$24");
+    }
+    const tees = p.options!.find((o) => o.section?.title.startsWith("Simple Tees"));
+    if (tees) assert.match(tees.section!.title, /\$12 wholesale · \$15 consignment/);
+    const text = [p.headline, p.line, p.terms ?? "", p.credit ?? "", ...p.options!.flatMap((o) => [o.name, o.line, o.tier ?? "", ...o.images.flatMap((i) => [i.alt, i.caption])])].join(" ");
+    assert.doesNotMatch(text, BANNED_WORDS, e.slug);
+  }
+  assert.doesNotMatch(readFileSync(path.join(ROOT, "lib/previews.ts"), "utf8").match(/export const shopPageFromEntry[\s\S]*?previews\.push/)![0], /Area 51/i);
+});
+
+test("the four first shop pages: order, UFO-only Outpost 51 with its edition line", () => {
+  const by = (shop: string) => getPreview(shopEntries.find((e) => e.shop === shop)!.slug)!;
+  const names = (shop: string) => by(shop).options!.map((o) => o.name);
+  assert.deepEqual(names("Outpost 51 Alien Museum").sort(), ["Joshua Tree UFO Tortoise", "Night City UFO", "UFO Desert Visitors", "UFO Floatie Abduction"]);
+  assert.match(by("Outpost 51 Alien Museum").terms!, /Your own Outpost 51 edition/);
+  assert.equal(by("Nightmare Toys").terms, undefined);
+  assert.equal(names("Recycled Propaganda")[0], "Crooner Rabbit");
+  assert.equal(names("Fergusons Downtown / The Gather House")[0], "UFO Desert Visitors");
+  assert.match(by("Recycled Propaganda").credit!, /BLM Nevada \(CC BY 2\.0\)/);
+});
+
+test("CSV -> shop entries: columns, line shorthand, stable slug on re-run, banned words refused", () => {
+  const csv = 'shop,city,state,email,lines_to_pitch,hook\n"Acme, Co",X,NV,a@b.c,ufo;rabbit,"Hi ""there"""\n';
+  const rows = parseCsv(csv);
+  assert.equal(rows[0].shop, "Acme, Co");
+  assert.equal(rows[0].hook, 'Hi "there"');
+  assert.deepEqual(designsFor("rabbit ufo").slice(0, 2), ["rabbit", "desert-visitors"]);
+  assert.throws(() => designsFor("nope"));
+  const a = buildEntries(rows);
+  assert.match(a.entries[0].slug, /^acme-co-[0-9a-f]{8}$/);
+  assert.equal(a.entries[0].intro, 'Hi "there"');
+  const b = buildEntries(rows, a.entries);
+  assert.equal(b.entries.length, 1);
+  assert.equal(b.entries[0].slug, a.entries[0].slug);
+  assert.throws(() => buildEntries([{ shop: "X", lines_to_pitch: "ufo", hook: "near the casino" }]));
+});
