@@ -72,13 +72,34 @@ export const parseDesignCodes = (raw: string | undefined) =>
       .filter(([k, v]) => k && v)
   ) as Record<string, string>;
 
+/**
+ * Extra garment colours of a Classic Tee. Yoycol saves one garment colour per template
+ * ("Designed Colors"), so each colour is its own template: same art and placement, copied
+ * from the Natural one and switched to the colour (2026-12-05). The default colour (Natural)
+ * is the entry in yoycolProducts; the SKU is still ADS-<spu>-<template>-<colour hex>-<size>.
+ *   YOYCOL_DESIGN_CODES="classic-star-tee:White=ABCDE"
+ */
+export const classicColorways: Record<string, Record<string, YoycolProduct>> = {
+  // Template QC6AZ "Star Classic - White" (copy of Q97Z7, White = hex FFFFFF).
+  "classic-star-tee": {
+    White: classic("QC6AZ", "FFFFFF", "Star Classic - White"),
+  },
+};
+
 export const yoycolFor = (
   slug: string,
-  env: Record<string, string | undefined> = process.env
+  env: Record<string, string | undefined> = process.env,
+  color?: string
 ): YoycolProduct | undefined => {
+  const codes = parseDesignCodes(env.YOYCOL_DESIGN_CODES);
+  const colorway = color ? classicColorways[slug]?.[color] : undefined;
+  if (colorway) {
+    const override = codes[`${slug}:${color}`];
+    return override ? { ...colorway, designCode: override } : colorway;
+  }
   const base = yoycolProducts[slug];
   if (!base) return undefined;
-  const override = parseDesignCodes(env.YOYCOL_DESIGN_CODES)[slug];
+  const override = codes[slug];
   return override ? { ...base, designCode: override } : base;
 };
 

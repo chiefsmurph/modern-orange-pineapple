@@ -1,9 +1,9 @@
 // Classic Tees (John 11/29): Gildan 5000 via Yoycol SPU 2MTXMD79, and the home-page store section.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { buildItem } from "../lib/orders/build-items.ts";
-import legacy, { getPriceLabel, getTotalPrice, getBaseTotalPrice } from "../public/products.ts";
+import legacy, { getProductImages, getPriceLabel, getTotalPrice, getBaseTotalPrice } from "../public/products.ts";
 import { classicCards, homeCards, legacyCard } from "../lib/shop-cards.ts";
 import { stores, mapsHref } from "../lib/stores.ts";
 import { googleFeedXml } from "../lib/google-feed.ts";
@@ -30,6 +30,48 @@ test("SKU per design and size: ADS-2MTXMD79-<template>-<colour hex>-<size>", () 
       assert.equal(item.manual, undefined, "no one-size-up shift for classic tees");
       assert.deepEqual(item.yoycol, { designCode: code, skuCode: `ADS-2MTXMD79-${code}-${hex}-${size}` });
     }
+});
+
+test("Star Classic White: its own Yoycol template QC6AZ, white garment hex FFFFFF, same price as Natural", () => {
+  for (const size of SIZES) {
+    const { item, shippingCents, description } = buildItem("classic-star-tee", { color: "White", size }, 1, {}, { now: BEFORE });
+    assert.equal(item.supplier, "yoycol");
+    assert.equal(item.manual, undefined);
+    assert.deepEqual(item.yoycol, { designCode: "QC6AZ", skuCode: `ADS-2MTXMD79-QC6AZ-FFFFFF-${size}` });
+    assert.equal(item.unitAmount + shippingCents, size === "2XL" ? 2573 : 2373);
+    assert.match(description, /White/);
+    assert.equal(item.opts.color, "White");
+  }
+  // Natural is explicit or the default (old bags / feed links have no colour): still Q97Z7 / E8E7E0
+  for (const opts of [{ color: "Natural", size: "M" }, { size: "M" }]) {
+    const { item } = buildItem("classic-star-tee", opts, 1, {}, { now: BEFORE });
+    assert.deepEqual(item.yoycol, { designCode: "Q97Z7", skuCode: "ADS-2MTXMD79-Q97Z7-E8E7E0-M" });
+  }
+  assert.throws(() => buildItem("classic-star-tee", { color: "Black", size: "M" }, 1, {}), /invalid color/);
+  // YOYCOL_DESIGN_CODES can re-point just the White template
+  const { item } = buildItem("classic-star-tee", { color: "White", size: "L" }, 1, { YOYCOL_DESIGN_CODES: "classic-star-tee:White=ZZZZZ" }, { now: BEFORE });
+  assert.equal(item.yoycol?.skuCode, "ADS-2MTXMD79-ZZZZZ-FFFFFF-L");
+});
+
+test("Star Classic colors: Natural first (default), White has its own photos, description lists both", () => {
+  const p = legacy.products.find((x) => x.id === "classic-star-tee")!;
+  assert.deepEqual(p.options.color, ["Natural", "White"]);
+  assert.deepEqual(getProductImages(p), ["/images/classic-star-tee/front.webp", "/images/classic-star-tee/model-front.webp"]);
+  assert.deepEqual(getProductImages(p, "White"), ["/images/classic-star-tee/white-front.webp", "/images/classic-star-tee/white-model-front.webp"]);
+  for (const src of [...getProductImages(p, "White"), "/images/classic-star-tee/white-checkout.jpg"])
+    assert.ok(existsSync(new URL(`../public${src}`, import.meta.url)), src);
+  assert.match(p.description, /Colors: Natural, White/);
+  assert.doesNotMatch(p.description, /Color: Natural/);
+});
+
+test("Google feed lists Star Classic White (new ids) and keeps the Natural ids unchanged", () => {
+  const xml = googleFeedXml(shopProducts, new Date(BEFORE));
+  for (const size of SIZES) {
+    assert.ok(xml.includes(`<g:id>classic-star-tee-white-${size.toLowerCase()}</g:id>`), `white ${size}`);
+    assert.ok(xml.includes(`<g:id>classic-star-tee-${size.toLowerCase()}</g:id>`), `natural ${size}`);
+  }
+  assert.ok(xml.includes("/images/classic-star-tee/white-checkout.jpg"));
+  assert.match(xml, /Star Classic Tee - White, size M/);
 });
 
 test("only S-2XL are sold", () => {

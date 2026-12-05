@@ -36,6 +36,10 @@ const LEGACY_CHECKOUT_JPEG: Record<string, string> = {
 
 /** Same idea as LEGACY_CHECKOUT_JPEG, for an older product with a color option: one JPEG per color. */
 const LEGACY_CHECKOUT_JPEG_BY_COLOR: Record<string, Record<string, string>> = {
+  "classic-star-tee": {
+    Natural: "/images/classic-star-tee/checkout.jpg",
+    White: "/images/classic-star-tee/white-checkout.jpg",
+  },
   "supersize-alpaca-tee": {
     White: "/images/supersize-alpaca-tee/white-checkout.jpg",
     Sky: "/images/supersize-alpaca-tee/sky-checkout.jpg",

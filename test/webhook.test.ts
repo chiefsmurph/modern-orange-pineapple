@@ -9,6 +9,7 @@ import { orderRefFor } from "../lib/orders/session.ts";
 import { yoycolSignature } from "../lib/orders/yoycol.ts";
 import { printfulOrderRequest } from "../lib/orders/printful.ts";
 import { buildOrderRecord } from "../lib/orders/session.ts";
+import { buildItem } from "../lib/orders/build-items.ts";
 import {
   TEST_SECRET,
   fakeFetch,
@@ -270,6 +271,35 @@ test("ORDER_DRY_RUN=1 logs the exact payloads and sends nothing", async () => {
   assert.match(log, /"skuCode": "ADS-3MTXVYM32-00000-FFFFFF-L"/);
   assert.match(log, /DRY-RUN email to John\nSubject: \[DRY RUN\]/);
   assert.doesNotMatch(log, /pf_test_token|SK_TEST|pp_test_token/); // never log secrets
+});
+
+test("Star Classic White: checkout item -> webhook -> Yoycol order is template QC6AZ on the White (FFFFFF) SKU", async () => {
+  const dir = tmpDir();
+  const { fetch, calls } = fakeFetch(happyResponder);
+  const { item } = buildItem("classic-star-tee", { color: "White", size: "L" }, 1, {});
+  const deps = makeDeps(dir, fetch, {});
+  const res = await handleStripeEvent(makeEvent(makeSession([item])), deps);
+  assert.equal(res.body.status, "done");
+  const yc = calls.find((c) => c.url.startsWith("https://www.yoycol.com"))!;
+  assert.equal(yc.body.items[0].designCode, "QC6AZ");
+  assert.equal(yc.body.items[0].skuCode, "ADS-2MTXMD79-QC6AZ-FFFFFF-L");
+  // ORDER_DRY_RUN: the exact payload is logged, nothing is sent
+  const dry = makeDeps(tmpDir(), fakeFetch(happyResponder).fetch, { ORDER_DRY_RUN: "1" });
+  await handleStripeEvent(makeEvent(makeSession([item])), dry);
+  assert.match(dry.logs.join("\n"), /"skuCode": "ADS-2MTXMD79-QC6AZ-FFFFFF-L"/);
+});
+
+test("Star Classic White from Stripe line items (no session metadata) still maps to the White template", async () => {
+  const { fetch, calls } = fakeFetch(happyResponder);
+  const deps = makeDeps(tmpDir(), fetch, {}, {
+    listLineItems: async () => [
+      { quantity: 1, price: { unit_amount: 2573, product: { name: "Star Classic Tee", metadata: { productId: "classic-star-tee", color: "White", size: "2XL" } } } },
+    ],
+  });
+  const res = await handleStripeEvent(makeEvent(makeSession([], { metadata: {}, amount_total: 2573 })), deps);
+  assert.equal(res.body.status, "done");
+  const yc = calls.find((c) => c.url.startsWith("https://www.yoycol.com"))!;
+  assert.equal(yc.body.items[0].skuCode, "ADS-2MTXMD79-QC6AZ-FFFFFF-2XL");
 });
 
 test("sessions from before this code: items come from Stripe line items", async () => {

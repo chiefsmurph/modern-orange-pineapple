@@ -546,17 +546,20 @@ const products: { products: Product[] } = {
     {
       id: "classic-star-tee",
       collection: "classic-tees",
-      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template Q97Z7, lib/orders/yoycol-config.ts). $23.73, $25.73 in 2XL, free shipping:
+      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template Q97Z7 Natural / QC6AZ White, lib/orders/yoycol-config.ts). $23.73, $25.73 in 2XL, free shipping:
       // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price).
       title: "Star Classic Tee",
       description:
-        "The original MOP star, painted bright yellow, front and center.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Natural\n- Made to order, ships in about 3-4 weeks",
+        "The original MOP star, painted bright yellow, front and center.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Colors: Natural, White\n- Made to order, ships in about 3-4 weeks",
       price: 23.73,
       sizePrices: { "2XL": 25.73 },
-      options: { size: ["S", "M", "L", "XL", "2XL"] },
-      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q97Z7" },
+      options: { color: ["Natural", "White"], size: ["S", "M", "L", "XL", "2XL"] },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q97Z7 (Natural), QC6AZ (White)" },
       design: "original-star",
-      images: ["/images/classic-star-tee/front.webp", "/images/classic-star-tee/model-front.webp"],
+      images: {
+        Natural: ["/images/classic-star-tee/front.webp", "/images/classic-star-tee/model-front.webp"],
+        White: ["/images/classic-star-tee/white-front.webp", "/images/classic-star-tee/white-model-front.webp"],
+      },
       shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,
       pageBackground: false,

@@ -106,7 +106,9 @@ export function buildItem(
   if (legacy) {
     const opts: Record<string, string> = {};
     for (const [name, values] of Object.entries(legacy.options)) {
-      const raw = rawOptions[name];
+      // an option added to a product later (catalog/added.ts) means its old value when missing
+      // (bags, feed links and carts made before the White Star Classic have no colour)
+      const raw = rawOptions[name] ?? addedDefault(legacy.id, name);
       const value = typeof raw === "string" ? values.find((v) => v === raw) : undefined;
       if (!value) throw new CheckoutError(`invalid ${name}`);
       opts[name] = value;
@@ -123,7 +125,7 @@ export function buildItem(
       unitAmount: cents(legacy.freeShippingMode ? getTotalPrice(legacy, opts.size, now) : getItemPrice(legacy, opts.size)),
     };
     if (legacy.vendor.platform === "yoycol") {
-      const y = yoycolFor(legacy.id, env) ?? yoycolForColor(legacy.id, opts.color, opts.back, env);
+      const y = yoycolFor(legacy.id, env, opts.color) ?? yoycolForColor(legacy.id, opts.color, opts.back, env);
       if (!y || !opts.size) {
         item.manual = `Yoycol product ${legacy.vendor.productId}: no design code configured`;
       } else {
