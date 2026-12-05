@@ -7191,12 +7191,14 @@ export const catalogProducts: CatalogProduct[] = [
       {
         "when": {},
         "images": [
+          "/images/catalog/clouds-skater-dress/real-front.e2fe2025.webp",
+          "/images/catalog/clouds-skater-dress/real-back.a22c36e5.webp",
           "/images/catalog/clouds-skater-dress/model.2b067ce1.webp",
           "/images/catalog/clouds-skater-dress/flat.e109826f.webp",
           "/images/catalog/clouds-skater-dress/back.a498ad89.webp",
           "/images/catalog/clouds-skater-dress/model-back.ef743be8.webp"
         ],
-        "checkout": "/images/catalog/clouds-skater-dress/model.2b067ce1-checkout.jpg"
+        "checkout": "/images/catalog/clouds-skater-dress/real-front.e2fe2025-checkout.jpg"
       }
     ],
     "credits": [

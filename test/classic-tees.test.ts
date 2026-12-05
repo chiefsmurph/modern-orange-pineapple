@@ -215,3 +215,12 @@ test("John's real photos (12/05) lead: Rabbit (hanger, then worn), Big Alpaca, S
   assert.match(gold.images[0].images[1], /\/real-back\.[0-9a-f]{8}\.webp$/);
   for (const s of gold.images[0].images.slice(0, 2)) assert.ok(exists(s), s);
 });
+
+test("Clouds Skater Dress: John's real hanger photos (12/05) lead, front then back, checkout = the front", () => {
+  const p = shopProducts.find((x) => x.slug === "clouds-skater-dress")!;
+  const set = p.images[0];
+  assert.match(set.images[0], /\/real-front\.[0-9a-f]{8}\.webp$/);
+  assert.match(set.images[1], /\/real-back\.[0-9a-f]{8}\.webp$/);
+  assert.match(set.checkout ?? "", /\/real-front\.[0-9a-f]{8}-checkout\.jpg$/);
+  for (const s of [...set.images.slice(0, 2), set.checkout!]) assert.ok(existsSync(new URL(`../public${s}`, import.meta.url)), s);
+});
