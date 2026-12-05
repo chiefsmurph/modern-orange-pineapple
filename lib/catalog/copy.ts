@@ -26,7 +26,20 @@ const garments: Record<number, Garment> = {
   636: {
     details:
       "- Fabric: 100% combed cotton\n- Fabric weight: 5.3 oz/yd² (180 g/m²)\n- Relaxed fit, cropped length, dropped shoulders\n- Ribbed crew neck",
-    colorLabel: "White / Black",
+    colorLabel: "White / Black / Pink / Orchid",
+  },
+  // Bella+Canvas 1019 micro rib racer tank (the Pelican / Alpaca / Rabbit Tanks, 2026-12-05)
+  1635: {
+    details:
+      "- Bella+Canvas 1019 micro rib racer tank\n- Fabric: 52% Airlume combed and ring-spun cotton, 48% polyester\n- Fabric weight: 5.4 oz/yd² (185 g/m²)\n- Fitted stretch fit, mid-length cut\n- 1×1 micro-ribbed fabric, racer front, high neckline\n- Pre-shrunk",
+    fabricNote: "Not cotton: 52% cotton / 48% polyester",
+    sizeNote: "Fitted: order one size up for a looser fit · 52% cotton, 48% polyester",
+  },
+  // All-Over Print Cotton Crop Top (the Sky Rabbit Crop Top, 2026-12-05)
+  1474: {
+    details:
+      "- Printed edge to edge, front and back\n- Fabric: 95% cotton, 5% elastane\n- Heavyweight: 8.85 oz/yd² (300 g/m²), medium-soft with a little stretch\n- Form-fitting, cropped",
+    sizeNote: "95% cotton, 5% elastane · form-fitting, cropped",
   },
   // SOL'S 11362 Premium Piqué
   810: {
@@ -94,6 +107,25 @@ const intros: { match: RegExp; text: (slug: string) => string; rank: number }[] 
     match: /dress/,
     text: () => "Dress to impress with this all-over cloud print skater dress!",
     rank: 85,
+  },
+  // 2026-12-05 (footage match): the crop-top area gets the Alpaca and Sky Rabbit crops and the three racer tanks.
+  {
+    match: /^sky-rabbit-crop/,
+    text: () => "The MOP rabbit by the left hem of a big blue cloud sky, printed edge to edge on a form-fitting cotton crop top.",
+    rank: 62,
+  },
+  {
+    match: /^alpaca-crop/,
+    text: () => "The smoking alpaca in his sunglasses, coloured in by MOP, on a soft cotton crop top.",
+    rank: 63,
+  },
+  {
+    match: /-tank$/,
+    text: (slug) => {
+      const who = slug.startsWith("pelican") ? "The pelican" : slug.startsWith("alpaca") ? "The smoking alpaca" : "The MOP rabbit";
+      return `${who} on a ribbed racer tank: fitted, high neckline, cropped length. Pink, Navy or White.`;
+    },
+    rank: 64,
   },
   {
     match: /^star-crop/,

@@ -42,8 +42,8 @@ test("'Free US shipping' is true: every card is free shipping, checkout ships to
 test("'made to order' is true of every card; 'Real cotton' stays out of the row while anything on sale isn't cotton", () => {
   for (const c of homeCards()) assert.match(c.delivery, /^Made to order/, c.href);
   const notCotton = homeCards().filter((c) => /not cotton/i.test(c.fabricNote ?? ""));
-  // today: the skater dress (78% polyester) and the snapback (acrylic / wool)
-  assert.deepEqual(notCotton.map((c) => c.href).sort(), ["/clouds-skater-dress", "/star-snapback"]);
+  // today: the skater dress (78% polyester), the snapback (acrylic / wool) and the three racer tanks (52% cotton / 48% polyester)
+  assert.deepEqual(notCotton.map((c) => c.href).sort(), ["/alpaca-tank", "/clouds-skater-dress", "/pelican-tank", "/rabbit-tank", "/star-snapback"]);
   if (notCotton.length) for (const b of BENEFITS) assert.doesNotMatch(b, /cotton/i, b);
 });
 

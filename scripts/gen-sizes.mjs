@@ -26,6 +26,8 @@ const FIT = {
   99: "One size, adjustable snap.",
   1481: "Elastic waist, short 2⅝″ inseam; between sizes, size up.",
   1579: "Cropped, boxy fit; oversized sleeves.",
+  1635: "Fitted stretch rib, mid-length; between sizes, size up.",
+  1474: "Form-fitting, cropped; between sizes, size up.",
 };
 
 const NAMES = [

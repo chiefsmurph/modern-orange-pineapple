@@ -44,9 +44,9 @@ const CASES: { color: string; size: string; syncVariantId: number; catalogId: nu
 
 test("one merged product, three colours, sizes vary by colour", () => {
   assert.equal(p.title, "Rabbit Crop Top");
-  assert.deepEqual(p.options.color, ["White", "Black", "Washed Black"]);
+  assert.deepEqual(p.options.color, ["White", "Black", "Washed Black", "Pale Pink", "Orchid", "Hazy Pink"]); // + 3 AS Colour colours 2026-12-05
   assert.deepEqual(p.options.size, ["XS", "S", "M", "L", "XL", "2XL"]);
-  assert.equal(p.variants.length, 15);
+  assert.equal(p.variants.length, 30); // 15 + Pale Pink / Orchid / Hazy Pink x XS-XL
   // the old classic product is gone, replaced by this one
   assert.equal(getShopProduct("rabbit-crop-top-classic"), undefined);
   // exactly one card/page for the merged product in the real line-up
@@ -112,11 +112,11 @@ test("/rabbit-crop-top-classic redirects permanently to the merged page's White 
   assert.deepEqual(checkoutBlock("rabbit-crop-top-classic"), { status: 410, error: "no longer available" });
 });
 
-test("Google/Meta feeds: one item_group for the merged product, 15 variant items, no live classic-slug items", () => {
+test("Google/Meta feeds: one item_group for the merged product, 30 variant items, no live classic-slug items", () => {
   for (const flavor of ["google", "meta"] as const) {
     const xml = googleFeedXml(shopProducts, new Date("2026-10-30T12:00:00Z"), flavor);
     const groups = [...xml.matchAll(/<g:item_group_id>rabbit-crop-top<\/g:item_group_id>/g)];
-    assert.equal(groups.length, 15, flavor);
+    assert.equal(groups.length, 30, flavor);
     // no live item references the old classic slug as its own product (its photo
     // files, unchanged, still live in a directory of that name — that's fine)
     assert.doesNotMatch(xml, /<g:item_group_id>rabbit-crop-top-classic<\/g:item_group_id>/, flavor);

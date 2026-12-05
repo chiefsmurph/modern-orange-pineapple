@@ -86,9 +86,9 @@ export const categoryFor = (p: Pick<ShopProduct, "printfulCatalogProductId" | "s
         ? "Apparel & Accessories > Clothing > Shorts"
         : "Apparel & Accessories > Clothing > Shirts & Tops";
 
-/** Crop top and dress are cut for women; everything else is unisex. */
+/** Crop top, racer tank and dress are cut for women; everything else is unisex. */
 export const genderFor = (p: Pick<ShopProduct, "printfulCatalogProductId" | "slug">) =>
-  p.printfulCatalogProductId === 636 || p.printfulCatalogProductId === 315 || /crop|dress/.test(p.slug) ? "female" : "unisex";
+  p.printfulCatalogProductId === 636 || p.printfulCatalogProductId === 315 || p.printfulCatalogProductId === 1635 || p.printfulCatalogProductId === 1474 || /crop|dress|tank/.test(p.slug) ? "female" : "unisex";
 
 /**
  * A stable id per variant (Google allows 50 characters). An option added to a

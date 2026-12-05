@@ -258,6 +258,38 @@ export const sizeGuides: Record<number, SizeGuide> = {
     ],
     "fit": "Runs slim — size up."
   },
+  "1474": {
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "rows": [
+      {
+        "label": "Chest width (laid flat)",
+        "values": {
+          "XS": "14⅝",
+          "S": "15⅜",
+          "M": "16⅛",
+          "L": "17¾",
+          "XL": "19¼"
+        }
+      },
+      {
+        "label": "Length",
+        "values": {
+          "XS": "16⅛",
+          "S": "16½",
+          "M": "16⅞",
+          "L": "17½",
+          "XL": "18⅛"
+        }
+      }
+    ],
+    "fit": "Form-fitting, cropped; between sizes, size up."
+  },
   "1481": {
     "sizes": [
       "XS",
@@ -339,5 +371,40 @@ export const sizeGuides: Record<number, SizeGuide> = {
       }
     ],
     "fit": "Cropped, boxy fit; oversized sleeves."
+  },
+  "1635": {
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "rows": [
+      {
+        "label": "Length",
+        "values": {
+          "XS": "18 1/2",
+          "S": "19",
+          "M": "19 5/8",
+          "L": "20 3/8",
+          "XL": "21 1/8",
+          "2XL": "21 7/8"
+        }
+      },
+      {
+        "label": "Chest width (laid flat)",
+        "values": {
+          "XS": "13 1/4",
+          "S": "14",
+          "M": "14 3/4",
+          "L": "15 3/4",
+          "XL": "16 3/4",
+          "2XL": "17 3/4"
+        }
+      }
+    ],
+    "fit": "Fitted stretch rib, mid-length; between sizes, size up."
   }
 };

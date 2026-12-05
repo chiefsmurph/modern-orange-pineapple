@@ -72,9 +72,15 @@ const swatches: Record<number, Record<string, string[]>> = {
     hazypink: ["#cba59b"],
     mineral: ["#8fa7a6"],
     natural: ["#fffaed"],
-    orchid: ["#fff2f4"],
+    orchid: ["#f4e8ee"],
     palepink: ["#ffd4c5"],
     white: ["#ffffff"],
+  },
+  // Bella+Canvas 1019 micro rib racer tank (colour values on the site: Pink / Navy / White)
+  1635: {
+    pink: ["#feb7b9"],
+    navy: ["#1a2d44"],
+    white: ["#fbfbfb"],
   },
   // SOL'S 11362 polo
   810: {

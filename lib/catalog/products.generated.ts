@@ -5920,7 +5920,10 @@ export const catalogProducts: CatalogProduct[] = [
       ],
       "color": [
         "White",
-        "Bone"
+        "Bone",
+        "Pale Pink",
+        "Orchid",
+        "Hazy Pink"
       ],
       "size": [
         "XS",
@@ -6110,6 +6113,276 @@ export const catalogProducts: CatalogProduct[] = [
         },
         "price": 33.46,
         "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "classic",
+          "color": "Pale Pink",
+          "size": "XS"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "classic",
+          "color": "Pale Pink",
+          "size": "S"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "classic",
+          "color": "Pale Pink",
+          "size": "M"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "classic",
+          "color": "Pale Pink",
+          "size": "L"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "classic",
+          "color": "Pale Pink",
+          "size": "XL"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "classic",
+          "color": "Orchid",
+          "size": "XS"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "classic",
+          "color": "Orchid",
+          "size": "S"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "classic",
+          "color": "Orchid",
+          "size": "M"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "classic",
+          "color": "Orchid",
+          "size": "L"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "classic",
+          "color": "Orchid",
+          "size": "XL"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "classic",
+          "color": "Hazy Pink",
+          "size": "XS"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "classic",
+          "color": "Hazy Pink",
+          "size": "S"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "classic",
+          "color": "Hazy Pink",
+          "size": "M"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "classic",
+          "color": "Hazy Pink",
+          "size": "L"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "classic",
+          "color": "Hazy Pink",
+          "size": "XL"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "beanie",
+          "color": "Pale Pink",
+          "size": "XS"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "beanie",
+          "color": "Pale Pink",
+          "size": "S"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "beanie",
+          "color": "Pale Pink",
+          "size": "M"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "beanie",
+          "color": "Pale Pink",
+          "size": "L"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "beanie",
+          "color": "Pale Pink",
+          "size": "XL"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "beanie",
+          "color": "Orchid",
+          "size": "XS"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "beanie",
+          "color": "Orchid",
+          "size": "S"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "beanie",
+          "color": "Orchid",
+          "size": "M"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "beanie",
+          "color": "Orchid",
+          "size": "L"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "beanie",
+          "color": "Orchid",
+          "size": "XL"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "beanie",
+          "color": "Hazy Pink",
+          "size": "XS"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "beanie",
+          "color": "Hazy Pink",
+          "size": "S"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "beanie",
+          "color": "Hazy Pink",
+          "size": "M"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "beanie",
+          "color": "Hazy Pink",
+          "size": "L"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "style": "beanie",
+          "color": "Hazy Pink",
+          "size": "XL"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
       }
     ],
     "images": [
@@ -6160,6 +6433,78 @@ export const catalogProducts: CatalogProduct[] = [
           "/images/catalog/pelican-crop-top/beanie-bone-flat.d090dfaa.webp"
         ],
         "checkout": "/images/catalog/pelican-crop-top/beanie-bone-model-womens-3.e184f77c-checkout.jpg"
+      },
+      {
+        "when": {
+          "style": "classic",
+          "color": "Pale Pink"
+        },
+        "images": [
+          "/images/catalog/pelican-crop-top/classic-pale-pink-model-womens-3.6b72bccc.webp",
+          "/images/catalog/pelican-crop-top/classic-pale-pink-model-womens-lifestyle-2.a9cd7904.webp",
+          "/images/catalog/pelican-crop-top/classic-pale-pink-flat.ac667d0a.webp"
+        ],
+        "checkout": "/images/catalog/pelican-crop-top/classic-pale-pink-model-womens-3.6b72bccc-checkout.jpg"
+      },
+      {
+        "when": {
+          "style": "classic",
+          "color": "Orchid"
+        },
+        "images": [
+          "/images/catalog/pelican-crop-top/classic-orchid-model-womens-3.1b370518.webp",
+          "/images/catalog/pelican-crop-top/classic-orchid-model-womens-lifestyle-2.1a2fc389.webp",
+          "/images/catalog/pelican-crop-top/classic-orchid-flat.55491753.webp"
+        ],
+        "checkout": "/images/catalog/pelican-crop-top/classic-orchid-model-womens-3.1b370518-checkout.jpg"
+      },
+      {
+        "when": {
+          "style": "classic",
+          "color": "Hazy Pink"
+        },
+        "images": [
+          "/images/catalog/pelican-crop-top/classic-hazy-pink-model-womens-3.e158576d.webp",
+          "/images/catalog/pelican-crop-top/classic-hazy-pink-model-womens-lifestyle-2.8f0db1f6.webp",
+          "/images/catalog/pelican-crop-top/classic-hazy-pink-flat.6215da2a.webp"
+        ],
+        "checkout": "/images/catalog/pelican-crop-top/classic-hazy-pink-model-womens-3.e158576d-checkout.jpg"
+      },
+      {
+        "when": {
+          "style": "beanie",
+          "color": "Pale Pink"
+        },
+        "images": [
+          "/images/catalog/pelican-crop-top/beanie-pale-pink-model-womens-3.7b76f35c.webp",
+          "/images/catalog/pelican-crop-top/beanie-pale-pink-model-womens-lifestyle-2.40a691a2.webp",
+          "/images/catalog/pelican-crop-top/beanie-pale-pink-flat.b8573997.webp"
+        ],
+        "checkout": "/images/catalog/pelican-crop-top/beanie-pale-pink-model-womens-3.7b76f35c-checkout.jpg"
+      },
+      {
+        "when": {
+          "style": "beanie",
+          "color": "Orchid"
+        },
+        "images": [
+          "/images/catalog/pelican-crop-top/beanie-orchid-model-womens-3.892fb109.webp",
+          "/images/catalog/pelican-crop-top/beanie-orchid-model-womens-lifestyle-2.f7dc3cf9.webp",
+          "/images/catalog/pelican-crop-top/beanie-orchid-flat.6eeeeede.webp"
+        ],
+        "checkout": "/images/catalog/pelican-crop-top/beanie-orchid-model-womens-3.892fb109-checkout.jpg"
+      },
+      {
+        "when": {
+          "style": "beanie",
+          "color": "Hazy Pink"
+        },
+        "images": [
+          "/images/catalog/pelican-crop-top/beanie-hazy-pink-model-womens-3.d56c86af.webp",
+          "/images/catalog/pelican-crop-top/beanie-hazy-pink-model-womens-lifestyle-2.419c3e88.webp",
+          "/images/catalog/pelican-crop-top/beanie-hazy-pink-flat.fb01d6fd.webp"
+        ],
+        "checkout": "/images/catalog/pelican-crop-top/beanie-hazy-pink-model-womens-3.d56c86af-checkout.jpg"
       }
     ],
     "credits": [
@@ -6984,7 +7329,10 @@ export const catalogProducts: CatalogProduct[] = [
     "options": {
       "color": [
         "White",
-        "Black"
+        "Black",
+        "Pale Pink",
+        "Orchid",
+        "Hazy Pink"
       ],
       "size": [
         "XS",
@@ -7083,6 +7431,126 @@ export const catalogProducts: CatalogProduct[] = [
         },
         "price": 33.46,
         "status": "PROPOSED"
+      },
+      {
+        "opts": {
+          "color": "Pale Pink",
+          "size": "XS"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Pale Pink",
+          "size": "S"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Pale Pink",
+          "size": "M"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Pale Pink",
+          "size": "L"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Pale Pink",
+          "size": "XL"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Orchid",
+          "size": "XS"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Orchid",
+          "size": "S"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Orchid",
+          "size": "M"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Orchid",
+          "size": "L"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Orchid",
+          "size": "XL"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Hazy Pink",
+          "size": "XS"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Hazy Pink",
+          "size": "S"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Hazy Pink",
+          "size": "M"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Hazy Pink",
+          "size": "L"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Hazy Pink",
+          "size": "XL"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
       }
     ],
     "images": [
@@ -7108,6 +7576,39 @@ export const catalogProducts: CatalogProduct[] = [
           "/images/catalog/star-crop-top/black-flat.09e0e920.webp"
         ],
         "checkout": "/images/catalog/star-crop-top/black-model-womens-lifestyle-2.164a40fd-checkout.jpg"
+      },
+      {
+        "when": {
+          "color": "Pale Pink"
+        },
+        "images": [
+          "/images/catalog/star-crop-top/pale-pink-model-womens-lifestyle-2.d4814151.webp",
+          "/images/catalog/star-crop-top/pale-pink-model-womens-3.1b85266b.webp",
+          "/images/catalog/star-crop-top/pale-pink-flat.81a79153.webp"
+        ],
+        "checkout": "/images/catalog/star-crop-top/pale-pink-model-womens-lifestyle-2.d4814151-checkout.jpg"
+      },
+      {
+        "when": {
+          "color": "Orchid"
+        },
+        "images": [
+          "/images/catalog/star-crop-top/orchid-model-womens-lifestyle-2.2b6db2da.webp",
+          "/images/catalog/star-crop-top/orchid-model-womens-3.bf491640.webp",
+          "/images/catalog/star-crop-top/orchid-flat.462ba371.webp"
+        ],
+        "checkout": "/images/catalog/star-crop-top/orchid-model-womens-lifestyle-2.2b6db2da-checkout.jpg"
+      },
+      {
+        "when": {
+          "color": "Hazy Pink"
+        },
+        "images": [
+          "/images/catalog/star-crop-top/hazy-pink-model-womens-lifestyle-2.d88c4d38.webp",
+          "/images/catalog/star-crop-top/hazy-pink-model-womens-3.0a2a4106.webp",
+          "/images/catalog/star-crop-top/hazy-pink-flat.8ee0d12d.webp"
+        ],
+        "checkout": "/images/catalog/star-crop-top/hazy-pink-model-womens-lifestyle-2.d88c4d38-checkout.jpg"
       }
     ],
     "credits": [
@@ -8764,7 +9265,10 @@ export const catalogProducts: CatalogProduct[] = [
       "color": [
         "White",
         "Black",
-        "Washed Black"
+        "Washed Black",
+        "Pale Pink",
+        "Orchid",
+        "Hazy Pink"
       ],
       "size": [
         "XS",
@@ -8905,6 +9409,141 @@ export const catalogProducts: CatalogProduct[] = [
         },
         "price": 36.46,
         "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Pale Pink",
+          "size": "XS"
+        },
+        "price": 33.46,
+        "status": "DECIDED",
+        "printfulCatalogProductId": 636
+      },
+      {
+        "opts": {
+          "color": "Pale Pink",
+          "size": "S"
+        },
+        "price": 33.46,
+        "status": "DECIDED",
+        "printfulCatalogProductId": 636
+      },
+      {
+        "opts": {
+          "color": "Pale Pink",
+          "size": "M"
+        },
+        "price": 33.46,
+        "status": "DECIDED",
+        "printfulCatalogProductId": 636
+      },
+      {
+        "opts": {
+          "color": "Pale Pink",
+          "size": "L"
+        },
+        "price": 33.46,
+        "status": "DECIDED",
+        "printfulCatalogProductId": 636
+      },
+      {
+        "opts": {
+          "color": "Pale Pink",
+          "size": "XL"
+        },
+        "price": 33.46,
+        "status": "DECIDED",
+        "printfulCatalogProductId": 636
+      },
+      {
+        "opts": {
+          "color": "Orchid",
+          "size": "XS"
+        },
+        "price": 33.46,
+        "status": "DECIDED",
+        "printfulCatalogProductId": 636
+      },
+      {
+        "opts": {
+          "color": "Orchid",
+          "size": "S"
+        },
+        "price": 33.46,
+        "status": "DECIDED",
+        "printfulCatalogProductId": 636
+      },
+      {
+        "opts": {
+          "color": "Orchid",
+          "size": "M"
+        },
+        "price": 33.46,
+        "status": "DECIDED",
+        "printfulCatalogProductId": 636
+      },
+      {
+        "opts": {
+          "color": "Orchid",
+          "size": "L"
+        },
+        "price": 33.46,
+        "status": "DECIDED",
+        "printfulCatalogProductId": 636
+      },
+      {
+        "opts": {
+          "color": "Orchid",
+          "size": "XL"
+        },
+        "price": 33.46,
+        "status": "DECIDED",
+        "printfulCatalogProductId": 636
+      },
+      {
+        "opts": {
+          "color": "Hazy Pink",
+          "size": "XS"
+        },
+        "price": 33.46,
+        "status": "DECIDED",
+        "printfulCatalogProductId": 636
+      },
+      {
+        "opts": {
+          "color": "Hazy Pink",
+          "size": "S"
+        },
+        "price": 33.46,
+        "status": "DECIDED",
+        "printfulCatalogProductId": 636
+      },
+      {
+        "opts": {
+          "color": "Hazy Pink",
+          "size": "M"
+        },
+        "price": 33.46,
+        "status": "DECIDED",
+        "printfulCatalogProductId": 636
+      },
+      {
+        "opts": {
+          "color": "Hazy Pink",
+          "size": "L"
+        },
+        "price": 33.46,
+        "status": "DECIDED",
+        "printfulCatalogProductId": 636
+      },
+      {
+        "opts": {
+          "color": "Hazy Pink",
+          "size": "XL"
+        },
+        "price": 33.46,
+        "status": "DECIDED",
+        "printfulCatalogProductId": 636
       }
     ],
     "images": [
@@ -8940,6 +9579,921 @@ export const catalogProducts: CatalogProduct[] = [
           "/images/catalog/rabbit-crop-top/ghost.1bc1a851.webp"
         ],
         "checkout": "/images/catalog/rabbit-crop-top/model.95e49449-checkout.jpg"
+      },
+      {
+        "when": {
+          "color": "Pale Pink"
+        },
+        "images": [
+          "/images/catalog/rabbit-crop-top/pale-pink-model-womens-lifestyle-2.bd1aca58.webp",
+          "/images/catalog/rabbit-crop-top/pale-pink-model-womens-3.0d1d41bf.webp",
+          "/images/catalog/rabbit-crop-top/pale-pink-flat.e1437965.webp"
+        ],
+        "checkout": "/images/catalog/rabbit-crop-top/pale-pink-model-womens-lifestyle-2.bd1aca58-checkout.jpg"
+      },
+      {
+        "when": {
+          "color": "Orchid"
+        },
+        "images": [
+          "/images/catalog/rabbit-crop-top/orchid-model-womens-lifestyle-2.da836654.webp",
+          "/images/catalog/rabbit-crop-top/orchid-model-womens-3.88ebdbe7.webp",
+          "/images/catalog/rabbit-crop-top/orchid-flat.b5712577.webp"
+        ],
+        "checkout": "/images/catalog/rabbit-crop-top/orchid-model-womens-lifestyle-2.da836654-checkout.jpg"
+      },
+      {
+        "when": {
+          "color": "Hazy Pink"
+        },
+        "images": [
+          "/images/catalog/rabbit-crop-top/hazy-pink-model-womens-lifestyle-2.a240ee26.webp",
+          "/images/catalog/rabbit-crop-top/hazy-pink-model-womens-3.7afd66d2.webp",
+          "/images/catalog/rabbit-crop-top/hazy-pink-flat.be81cadf.webp"
+        ],
+        "checkout": "/images/catalog/rabbit-crop-top/hazy-pink-model-womens-lifestyle-2.a240ee26-checkout.jpg"
+      }
+    ],
+    "credits": []
+  },
+  {
+    "slug": "alpaca-crop-top",
+    "title": "Alpaca Crop Top",
+    "supplier": "printful",
+    "delivery": "printful",
+    "printfulCatalogProductId": 636,
+    "options": {
+      "color": [
+        "White",
+        "Natural",
+        "Pale Pink",
+        "Orchid",
+        "Hazy Pink"
+      ],
+      "size": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    "variants": [
+      {
+        "opts": {
+          "color": "White",
+          "size": "XS"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "White",
+          "size": "S"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "White",
+          "size": "M"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "White",
+          "size": "L"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "White",
+          "size": "XL"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Natural",
+          "size": "XS"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Natural",
+          "size": "S"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Natural",
+          "size": "M"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Natural",
+          "size": "L"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Natural",
+          "size": "XL"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Pale Pink",
+          "size": "XS"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Pale Pink",
+          "size": "S"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Pale Pink",
+          "size": "M"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Pale Pink",
+          "size": "L"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Pale Pink",
+          "size": "XL"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Orchid",
+          "size": "XS"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Orchid",
+          "size": "S"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Orchid",
+          "size": "M"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Orchid",
+          "size": "L"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Orchid",
+          "size": "XL"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Hazy Pink",
+          "size": "XS"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Hazy Pink",
+          "size": "S"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Hazy Pink",
+          "size": "M"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Hazy Pink",
+          "size": "L"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Hazy Pink",
+          "size": "XL"
+        },
+        "price": 33.46,
+        "status": "DECIDED"
+      }
+    ],
+    "images": [
+      {
+        "when": {
+          "color": "White"
+        },
+        "images": [
+          "/images/catalog/alpaca-crop-top/white-model-womens-lifestyle-2.866b487c.webp",
+          "/images/catalog/alpaca-crop-top/white-model-womens-3.b49d360e.webp",
+          "/images/catalog/alpaca-crop-top/white-flat.41e21f09.webp"
+        ],
+        "checkout": "/images/catalog/alpaca-crop-top/white-model-womens-lifestyle-2.866b487c-checkout.jpg"
+      },
+      {
+        "when": {
+          "color": "Natural"
+        },
+        "images": [
+          "/images/catalog/alpaca-crop-top/natural-model-womens-lifestyle-2.326c710a.webp",
+          "/images/catalog/alpaca-crop-top/natural-model-womens-3.9699c044.webp",
+          "/images/catalog/alpaca-crop-top/natural-flat.794fa17e.webp"
+        ],
+        "checkout": "/images/catalog/alpaca-crop-top/natural-model-womens-lifestyle-2.326c710a-checkout.jpg"
+      },
+      {
+        "when": {
+          "color": "Pale Pink"
+        },
+        "images": [
+          "/images/catalog/alpaca-crop-top/pale-pink-model-womens-lifestyle-2.f3ed456e.webp",
+          "/images/catalog/alpaca-crop-top/pale-pink-model-womens-3.34953979.webp",
+          "/images/catalog/alpaca-crop-top/pale-pink-flat.ed1d42c6.webp"
+        ],
+        "checkout": "/images/catalog/alpaca-crop-top/pale-pink-model-womens-lifestyle-2.f3ed456e-checkout.jpg"
+      },
+      {
+        "when": {
+          "color": "Orchid"
+        },
+        "images": [
+          "/images/catalog/alpaca-crop-top/orchid-model-womens-lifestyle-2.79ce6ed8.webp",
+          "/images/catalog/alpaca-crop-top/orchid-model-womens-3.9368362f.webp",
+          "/images/catalog/alpaca-crop-top/orchid-flat.7ca8b7a9.webp"
+        ],
+        "checkout": "/images/catalog/alpaca-crop-top/orchid-model-womens-lifestyle-2.79ce6ed8-checkout.jpg"
+      },
+      {
+        "when": {
+          "color": "Hazy Pink"
+        },
+        "images": [
+          "/images/catalog/alpaca-crop-top/hazy-pink-model-womens-lifestyle-2.508c0d07.webp",
+          "/images/catalog/alpaca-crop-top/hazy-pink-model-womens-3.a9b49ca2.webp",
+          "/images/catalog/alpaca-crop-top/hazy-pink-flat.8a5e33e2.webp"
+        ],
+        "checkout": "/images/catalog/alpaca-crop-top/hazy-pink-model-womens-lifestyle-2.508c0d07-checkout.jpg"
+      }
+    ],
+    "credits": [
+      {
+        "lines": [
+          "Original drawing by Austin Maxwell",
+          "Colour & design by MOP"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "pelican-tank",
+    "title": "Pelican Tank",
+    "supplier": "printful",
+    "delivery": "printful",
+    "printfulCatalogProductId": 1635,
+    "options": {
+      "color": [
+        "Pink",
+        "Navy",
+        "White"
+      ],
+      "size": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    "variants": [
+      {
+        "opts": {
+          "color": "Pink",
+          "size": "XS"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Pink",
+          "size": "S"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Pink",
+          "size": "M"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Pink",
+          "size": "L"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Pink",
+          "size": "XL"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Navy",
+          "size": "XS"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Navy",
+          "size": "S"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Navy",
+          "size": "M"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Navy",
+          "size": "L"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Navy",
+          "size": "XL"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "White",
+          "size": "XS"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "White",
+          "size": "S"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "White",
+          "size": "M"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "White",
+          "size": "L"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "White",
+          "size": "XL"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      }
+    ],
+    "images": [
+      {
+        "when": {
+          "color": "Pink"
+        },
+        "images": [
+          "/images/catalog/pelican-tank/pink-flat.66dfad07.webp"
+        ],
+        "checkout": "/images/catalog/pelican-tank/pink-flat.66dfad07-checkout.jpg"
+      },
+      {
+        "when": {
+          "color": "Navy"
+        },
+        "images": [
+          "/images/catalog/pelican-tank/navy-flat.b23540d3.webp"
+        ],
+        "checkout": "/images/catalog/pelican-tank/navy-flat.b23540d3-checkout.jpg"
+      },
+      {
+        "when": {
+          "color": "White"
+        },
+        "images": [
+          "/images/catalog/pelican-tank/white-flat.1f12e165.webp"
+        ],
+        "checkout": "/images/catalog/pelican-tank/white-flat.1f12e165-checkout.jpg"
+      }
+    ],
+    "credits": []
+  },
+  {
+    "slug": "alpaca-tank",
+    "title": "Alpaca Tank",
+    "supplier": "printful",
+    "delivery": "printful",
+    "printfulCatalogProductId": 1635,
+    "options": {
+      "color": [
+        "Pink",
+        "Navy",
+        "White"
+      ],
+      "size": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    "variants": [
+      {
+        "opts": {
+          "color": "Pink",
+          "size": "XS"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Pink",
+          "size": "S"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Pink",
+          "size": "M"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Pink",
+          "size": "L"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Pink",
+          "size": "XL"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Navy",
+          "size": "XS"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Navy",
+          "size": "S"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Navy",
+          "size": "M"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Navy",
+          "size": "L"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Navy",
+          "size": "XL"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "White",
+          "size": "XS"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "White",
+          "size": "S"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "White",
+          "size": "M"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "White",
+          "size": "L"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "White",
+          "size": "XL"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      }
+    ],
+    "images": [
+      {
+        "when": {
+          "color": "Pink"
+        },
+        "images": [
+          "/images/catalog/alpaca-tank/pink-flat.ee5878fb.webp"
+        ],
+        "checkout": "/images/catalog/alpaca-tank/pink-flat.ee5878fb-checkout.jpg"
+      },
+      {
+        "when": {
+          "color": "Navy"
+        },
+        "images": [
+          "/images/catalog/alpaca-tank/navy-flat.a930f4ff.webp"
+        ],
+        "checkout": "/images/catalog/alpaca-tank/navy-flat.a930f4ff-checkout.jpg"
+      },
+      {
+        "when": {
+          "color": "White"
+        },
+        "images": [
+          "/images/catalog/alpaca-tank/white-flat.6b49652d.webp"
+        ],
+        "checkout": "/images/catalog/alpaca-tank/white-flat.6b49652d-checkout.jpg"
+      }
+    ],
+    "credits": [
+      {
+        "lines": [
+          "Original drawing by Austin Maxwell",
+          "Colour & design by MOP"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "rabbit-tank",
+    "title": "Rabbit Tank",
+    "supplier": "printful",
+    "delivery": "printful",
+    "printfulCatalogProductId": 1635,
+    "options": {
+      "color": [
+        "Pink",
+        "Navy",
+        "White"
+      ],
+      "size": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    "variants": [
+      {
+        "opts": {
+          "color": "Pink",
+          "size": "XS"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Pink",
+          "size": "S"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Pink",
+          "size": "M"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Pink",
+          "size": "L"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Pink",
+          "size": "XL"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Navy",
+          "size": "XS"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Navy",
+          "size": "S"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Navy",
+          "size": "M"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Navy",
+          "size": "L"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "Navy",
+          "size": "XL"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "White",
+          "size": "XS"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "White",
+          "size": "S"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "White",
+          "size": "M"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "White",
+          "size": "L"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "color": "White",
+          "size": "XL"
+        },
+        "price": 37.73,
+        "status": "DECIDED"
+      }
+    ],
+    "images": [
+      {
+        "when": {
+          "color": "Pink"
+        },
+        "images": [
+          "/images/catalog/rabbit-tank/pink-flat.4193b467.webp"
+        ],
+        "checkout": "/images/catalog/rabbit-tank/pink-flat.4193b467-checkout.jpg"
+      },
+      {
+        "when": {
+          "color": "Navy"
+        },
+        "images": [
+          "/images/catalog/rabbit-tank/navy-flat.715bc399.webp"
+        ],
+        "checkout": "/images/catalog/rabbit-tank/navy-flat.715bc399-checkout.jpg"
+      },
+      {
+        "when": {
+          "color": "White"
+        },
+        "images": [
+          "/images/catalog/rabbit-tank/white-flat.447cfc63.webp"
+        ],
+        "checkout": "/images/catalog/rabbit-tank/white-flat.447cfc63-checkout.jpg"
+      }
+    ],
+    "credits": []
+  },
+  {
+    "slug": "sky-rabbit-crop-top",
+    "title": "Sky Rabbit Crop Top",
+    "supplier": "printful",
+    "delivery": "printful",
+    "printfulCatalogProductId": 1474,
+    "options": {
+      "size": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    "variants": [
+      {
+        "opts": {
+          "size": "XS"
+        },
+        "price": 38.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "size": "S"
+        },
+        "price": 38.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "size": "M"
+        },
+        "price": 38.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "size": "L"
+        },
+        "price": 38.73,
+        "status": "DECIDED"
+      },
+      {
+        "opts": {
+          "size": "XL"
+        },
+        "price": 38.73,
+        "status": "DECIDED"
+      }
+    ],
+    "images": [
+      {
+        "when": {},
+        "images": [
+          "/images/catalog/sky-rabbit-crop-top/model.67eb4cac.webp",
+          "/images/catalog/sky-rabbit-crop-top/flat.a135ff39.webp",
+          "/images/catalog/sky-rabbit-crop-top/back.70c31861.webp",
+          "/images/catalog/sky-rabbit-crop-top/model2.6a149542.webp"
+        ],
+        "checkout": "/images/catalog/sky-rabbit-crop-top/model.67eb4cac-checkout.jpg"
       }
     ],
     "credits": []

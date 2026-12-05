@@ -2146,6 +2146,126 @@ export const catalogFulfilment: Record<string, FulfilmentEntry> = {
       "beanie|Bone|XL": {
         "syncVariantId": 5567830415,
         "catalogVariantId": 20237
+      },
+      "classic|Pale Pink|XS": {
+        "syncVariantId": 5694003122,
+        "catalogVariantId": 17255
+      },
+      "classic|Pale Pink|S": {
+        "syncVariantId": 5694003129,
+        "catalogVariantId": 17256
+      },
+      "classic|Pale Pink|M": {
+        "syncVariantId": 5694003130,
+        "catalogVariantId": 17257
+      },
+      "classic|Pale Pink|L": {
+        "syncVariantId": 5694003134,
+        "catalogVariantId": 17258
+      },
+      "classic|Pale Pink|XL": {
+        "syncVariantId": 5694003138,
+        "catalogVariantId": 17259
+      },
+      "classic|Orchid|XS": {
+        "syncVariantId": 5694003147,
+        "catalogVariantId": 16104
+      },
+      "classic|Orchid|S": {
+        "syncVariantId": 5694003153,
+        "catalogVariantId": 16105
+      },
+      "classic|Orchid|M": {
+        "syncVariantId": 5694006371,
+        "catalogVariantId": 16106
+      },
+      "classic|Orchid|L": {
+        "syncVariantId": 5694006394,
+        "catalogVariantId": 16107
+      },
+      "classic|Orchid|XL": {
+        "syncVariantId": 5694006397,
+        "catalogVariantId": 16108
+      },
+      "classic|Hazy Pink|XS": {
+        "syncVariantId": 5694006456,
+        "catalogVariantId": 17250
+      },
+      "classic|Hazy Pink|S": {
+        "syncVariantId": 5694006457,
+        "catalogVariantId": 17251
+      },
+      "classic|Hazy Pink|M": {
+        "syncVariantId": 5694006491,
+        "catalogVariantId": 17252
+      },
+      "classic|Hazy Pink|L": {
+        "syncVariantId": 5694006492,
+        "catalogVariantId": 17253
+      },
+      "classic|Hazy Pink|XL": {
+        "syncVariantId": 5694006493,
+        "catalogVariantId": 17254
+      },
+      "beanie|Pale Pink|XS": {
+        "syncVariantId": 5694006494,
+        "catalogVariantId": 17255
+      },
+      "beanie|Pale Pink|S": {
+        "syncVariantId": 5694006501,
+        "catalogVariantId": 17256
+      },
+      "beanie|Pale Pink|M": {
+        "syncVariantId": 5694009055,
+        "catalogVariantId": 17257
+      },
+      "beanie|Pale Pink|L": {
+        "syncVariantId": 5694009062,
+        "catalogVariantId": 17258
+      },
+      "beanie|Pale Pink|XL": {
+        "syncVariantId": 5694009124,
+        "catalogVariantId": 17259
+      },
+      "beanie|Orchid|XS": {
+        "syncVariantId": 5694009156,
+        "catalogVariantId": 16104
+      },
+      "beanie|Orchid|S": {
+        "syncVariantId": 5694009191,
+        "catalogVariantId": 16105
+      },
+      "beanie|Orchid|M": {
+        "syncVariantId": 5694009202,
+        "catalogVariantId": 16106
+      },
+      "beanie|Orchid|L": {
+        "syncVariantId": 5694009301,
+        "catalogVariantId": 16107
+      },
+      "beanie|Orchid|XL": {
+        "syncVariantId": 5694009302,
+        "catalogVariantId": 16108
+      },
+      "beanie|Hazy Pink|XS": {
+        "syncVariantId": 5694009303,
+        "catalogVariantId": 17250
+      },
+      "beanie|Hazy Pink|S": {
+        "syncVariantId": 5694009306,
+        "catalogVariantId": 17251
+      },
+      "beanie|Hazy Pink|M": {
+        "syncVariantId": 5694011638,
+        "catalogVariantId": 17252
+      },
+      "beanie|Hazy Pink|L": {
+        "syncVariantId": 5694011639,
+        "catalogVariantId": 17253
+      },
+      "beanie|Hazy Pink|XL": {
+        "syncVariantId": 5694011642,
+        "catalogVariantId": 17254
       }
     },
     "royalties": [
@@ -2507,6 +2627,66 @@ export const catalogFulfilment: Record<string, FulfilmentEntry> = {
       "Black|2XL": {
         "syncVariantId": 5570366699,
         "catalogVariantId": 52335
+      },
+      "Pale Pink|XS": {
+        "syncVariantId": 5694015506,
+        "catalogVariantId": 17255
+      },
+      "Pale Pink|S": {
+        "syncVariantId": 5694015537,
+        "catalogVariantId": 17256
+      },
+      "Pale Pink|M": {
+        "syncVariantId": 5694019085,
+        "catalogVariantId": 17257
+      },
+      "Pale Pink|L": {
+        "syncVariantId": 5694019109,
+        "catalogVariantId": 17258
+      },
+      "Pale Pink|XL": {
+        "syncVariantId": 5694019156,
+        "catalogVariantId": 17259
+      },
+      "Orchid|XS": {
+        "syncVariantId": 5694019181,
+        "catalogVariantId": 16104
+      },
+      "Orchid|S": {
+        "syncVariantId": 5694019183,
+        "catalogVariantId": 16105
+      },
+      "Orchid|M": {
+        "syncVariantId": 5694019212,
+        "catalogVariantId": 16106
+      },
+      "Orchid|L": {
+        "syncVariantId": 5694019213,
+        "catalogVariantId": 16107
+      },
+      "Orchid|XL": {
+        "syncVariantId": 5694021640,
+        "catalogVariantId": 16108
+      },
+      "Hazy Pink|XS": {
+        "syncVariantId": 5694021653,
+        "catalogVariantId": 17250
+      },
+      "Hazy Pink|S": {
+        "syncVariantId": 5694021665,
+        "catalogVariantId": 17251
+      },
+      "Hazy Pink|M": {
+        "syncVariantId": 5694021694,
+        "catalogVariantId": 17252
+      },
+      "Hazy Pink|L": {
+        "syncVariantId": 5694021707,
+        "catalogVariantId": 17253
+      },
+      "Hazy Pink|XL": {
+        "syncVariantId": 5694021708,
+        "catalogVariantId": 17254
       }
     },
     "royalties": [
@@ -3142,6 +3322,401 @@ export const catalogFulfilment: Record<string, FulfilmentEntry> = {
       "Washed Black|2XL": {
         "syncVariantId": 5607311896,
         "catalogVariantId": 49816
+      },
+      "Pale Pink|XS": {
+        "syncVariantId": 5694011667,
+        "catalogVariantId": 17255
+      },
+      "Pale Pink|S": {
+        "syncVariantId": 5694011668,
+        "catalogVariantId": 17256
+      },
+      "Pale Pink|M": {
+        "syncVariantId": 5694011669,
+        "catalogVariantId": 17257
+      },
+      "Pale Pink|L": {
+        "syncVariantId": 5694011670,
+        "catalogVariantId": 17258
+      },
+      "Pale Pink|XL": {
+        "syncVariantId": 5694011671,
+        "catalogVariantId": 17259
+      },
+      "Orchid|XS": {
+        "syncVariantId": 5694011701,
+        "catalogVariantId": 16104
+      },
+      "Orchid|S": {
+        "syncVariantId": 5694011704,
+        "catalogVariantId": 16105
+      },
+      "Orchid|M": {
+        "syncVariantId": 5694014795,
+        "catalogVariantId": 16106
+      },
+      "Orchid|L": {
+        "syncVariantId": 5694014907,
+        "catalogVariantId": 16107
+      },
+      "Orchid|XL": {
+        "syncVariantId": 5694014908,
+        "catalogVariantId": 16108
+      },
+      "Hazy Pink|XS": {
+        "syncVariantId": 5694014998,
+        "catalogVariantId": 17250
+      },
+      "Hazy Pink|S": {
+        "syncVariantId": 5694015046,
+        "catalogVariantId": 17251
+      },
+      "Hazy Pink|M": {
+        "syncVariantId": 5694015127,
+        "catalogVariantId": 17252
+      },
+      "Hazy Pink|L": {
+        "syncVariantId": 5694015309,
+        "catalogVariantId": 17253
+      },
+      "Hazy Pink|XL": {
+        "syncVariantId": 5694015398,
+        "catalogVariantId": 17254
+      }
+    },
+    "royalties": []
+  },
+  "alpaca-crop-top": {
+    "variants": {
+      "White|XS": {
+        "syncVariantId": 5607252496,
+        "catalogVariantId": 16119
+      },
+      "White|S": {
+        "syncVariantId": 5607252497,
+        "catalogVariantId": 16120
+      },
+      "White|M": {
+        "syncVariantId": 5607252498,
+        "catalogVariantId": 16121
+      },
+      "White|L": {
+        "syncVariantId": 5607252499,
+        "catalogVariantId": 16122
+      },
+      "White|XL": {
+        "syncVariantId": 5607252500,
+        "catalogVariantId": 16123
+      },
+      "Natural|XS": {
+        "syncVariantId": 5607252501,
+        "catalogVariantId": 20228
+      },
+      "Natural|S": {
+        "syncVariantId": 5607252503,
+        "catalogVariantId": 20229
+      },
+      "Natural|M": {
+        "syncVariantId": 5607252504,
+        "catalogVariantId": 20230
+      },
+      "Natural|L": {
+        "syncVariantId": 5607252506,
+        "catalogVariantId": 20231
+      },
+      "Natural|XL": {
+        "syncVariantId": 5607252507,
+        "catalogVariantId": 20232
+      },
+      "Pale Pink|XS": {
+        "syncVariantId": 5694021709,
+        "catalogVariantId": 17255
+      },
+      "Pale Pink|S": {
+        "syncVariantId": 5694021710,
+        "catalogVariantId": 17256
+      },
+      "Pale Pink|M": {
+        "syncVariantId": 5694021717,
+        "catalogVariantId": 17257
+      },
+      "Pale Pink|L": {
+        "syncVariantId": 5694021728,
+        "catalogVariantId": 17258
+      },
+      "Pale Pink|XL": {
+        "syncVariantId": 5694023834,
+        "catalogVariantId": 17259
+      },
+      "Orchid|XS": {
+        "syncVariantId": 5694023835,
+        "catalogVariantId": 16104
+      },
+      "Orchid|S": {
+        "syncVariantId": 5694023836,
+        "catalogVariantId": 16105
+      },
+      "Orchid|M": {
+        "syncVariantId": 5694023852,
+        "catalogVariantId": 16106
+      },
+      "Orchid|L": {
+        "syncVariantId": 5694023870,
+        "catalogVariantId": 16107
+      },
+      "Orchid|XL": {
+        "syncVariantId": 5694023871,
+        "catalogVariantId": 16108
+      },
+      "Hazy Pink|XS": {
+        "syncVariantId": 5694023908,
+        "catalogVariantId": 17250
+      },
+      "Hazy Pink|S": {
+        "syncVariantId": 5694023909,
+        "catalogVariantId": 17251
+      },
+      "Hazy Pink|M": {
+        "syncVariantId": 5694023911,
+        "catalogVariantId": 17252
+      },
+      "Hazy Pink|L": {
+        "syncVariantId": 5694023913,
+        "catalogVariantId": 17253
+      },
+      "Hazy Pink|XL": {
+        "syncVariantId": 5694026816,
+        "catalogVariantId": 17254
+      }
+    },
+    "royalties": [
+      {
+        "artist": "austin",
+        "perItem": 1.5
+      }
+    ]
+  },
+  "pelican-tank": {
+    "variants": {
+      "Pink|XS": {
+        "syncVariantId": 5694019086,
+        "catalogVariantId": 51623
+      },
+      "Pink|S": {
+        "syncVariantId": 5694019087,
+        "catalogVariantId": 51624
+      },
+      "Pink|M": {
+        "syncVariantId": 5694019088,
+        "catalogVariantId": 51625
+      },
+      "Pink|L": {
+        "syncVariantId": 5694019089,
+        "catalogVariantId": 51626
+      },
+      "Pink|XL": {
+        "syncVariantId": 5694019090,
+        "catalogVariantId": 51627
+      },
+      "Navy|XS": {
+        "syncVariantId": 5694019091,
+        "catalogVariantId": 51617
+      },
+      "Navy|S": {
+        "syncVariantId": 5694019092,
+        "catalogVariantId": 51618
+      },
+      "Navy|M": {
+        "syncVariantId": 5694019093,
+        "catalogVariantId": 51619
+      },
+      "Navy|L": {
+        "syncVariantId": 5694019094,
+        "catalogVariantId": 51620
+      },
+      "Navy|XL": {
+        "syncVariantId": 5694019095,
+        "catalogVariantId": 51621
+      },
+      "White|XS": {
+        "syncVariantId": 5694019096,
+        "catalogVariantId": 51635
+      },
+      "White|S": {
+        "syncVariantId": 5694019097,
+        "catalogVariantId": 51636
+      },
+      "White|M": {
+        "syncVariantId": 5694019098,
+        "catalogVariantId": 51637
+      },
+      "White|L": {
+        "syncVariantId": 5694019099,
+        "catalogVariantId": 51638
+      },
+      "White|XL": {
+        "syncVariantId": 5694019100,
+        "catalogVariantId": 51639
+      }
+    },
+    "royalties": []
+  },
+  "alpaca-tank": {
+    "variants": {
+      "Pink|XS": {
+        "syncVariantId": 5694019125,
+        "catalogVariantId": 51623
+      },
+      "Pink|S": {
+        "syncVariantId": 5694019127,
+        "catalogVariantId": 51624
+      },
+      "Pink|M": {
+        "syncVariantId": 5694019128,
+        "catalogVariantId": 51625
+      },
+      "Pink|L": {
+        "syncVariantId": 5694019130,
+        "catalogVariantId": 51626
+      },
+      "Pink|XL": {
+        "syncVariantId": 5694019132,
+        "catalogVariantId": 51627
+      },
+      "Navy|XS": {
+        "syncVariantId": 5694019134,
+        "catalogVariantId": 51617
+      },
+      "Navy|S": {
+        "syncVariantId": 5694019135,
+        "catalogVariantId": 51618
+      },
+      "Navy|M": {
+        "syncVariantId": 5694019137,
+        "catalogVariantId": 51619
+      },
+      "Navy|L": {
+        "syncVariantId": 5694019138,
+        "catalogVariantId": 51620
+      },
+      "Navy|XL": {
+        "syncVariantId": 5694019140,
+        "catalogVariantId": 51621
+      },
+      "White|XS": {
+        "syncVariantId": 5694019141,
+        "catalogVariantId": 51635
+      },
+      "White|S": {
+        "syncVariantId": 5694019143,
+        "catalogVariantId": 51636
+      },
+      "White|M": {
+        "syncVariantId": 5694019144,
+        "catalogVariantId": 51637
+      },
+      "White|L": {
+        "syncVariantId": 5694019146,
+        "catalogVariantId": 51638
+      },
+      "White|XL": {
+        "syncVariantId": 5694019148,
+        "catalogVariantId": 51639
+      }
+    },
+    "royalties": [
+      {
+        "artist": "austin",
+        "perItem": 1.5
+      }
+    ]
+  },
+  "rabbit-tank": {
+    "variants": {
+      "Pink|XS": {
+        "syncVariantId": 5694019166,
+        "catalogVariantId": 51623
+      },
+      "Pink|S": {
+        "syncVariantId": 5694019167,
+        "catalogVariantId": 51624
+      },
+      "Pink|M": {
+        "syncVariantId": 5694019168,
+        "catalogVariantId": 51625
+      },
+      "Pink|L": {
+        "syncVariantId": 5694019169,
+        "catalogVariantId": 51626
+      },
+      "Pink|XL": {
+        "syncVariantId": 5694019170,
+        "catalogVariantId": 51627
+      },
+      "Navy|XS": {
+        "syncVariantId": 5694019171,
+        "catalogVariantId": 51617
+      },
+      "Navy|S": {
+        "syncVariantId": 5694019172,
+        "catalogVariantId": 51618
+      },
+      "Navy|M": {
+        "syncVariantId": 5694019173,
+        "catalogVariantId": 51619
+      },
+      "Navy|L": {
+        "syncVariantId": 5694019174,
+        "catalogVariantId": 51620
+      },
+      "Navy|XL": {
+        "syncVariantId": 5694019175,
+        "catalogVariantId": 51621
+      },
+      "White|XS": {
+        "syncVariantId": 5694019176,
+        "catalogVariantId": 51635
+      },
+      "White|S": {
+        "syncVariantId": 5694019177,
+        "catalogVariantId": 51636
+      },
+      "White|M": {
+        "syncVariantId": 5694019178,
+        "catalogVariantId": 51637
+      },
+      "White|L": {
+        "syncVariantId": 5694019179,
+        "catalogVariantId": 51638
+      },
+      "White|XL": {
+        "syncVariantId": 5694019180,
+        "catalogVariantId": 51639
+      }
+    },
+    "royalties": []
+  },
+  "sky-rabbit-crop-top": {
+    "variants": {
+      "XS": {
+        "syncVariantId": 5607311875,
+        "catalogVariantId": 46224
+      },
+      "S": {
+        "syncVariantId": 5607311876,
+        "catalogVariantId": 46225
+      },
+      "M": {
+        "syncVariantId": 5607311878,
+        "catalogVariantId": 46226
+      },
+      "L": {
+        "syncVariantId": 5607311880,
+        "catalogVariantId": 46227
+      },
+      "XL": {
+        "syncVariantId": 5607311882,
+        "catalogVariantId": 46228
       }
     },
     "royalties": []
