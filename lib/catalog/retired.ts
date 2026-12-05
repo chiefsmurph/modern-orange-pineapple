@@ -17,6 +17,9 @@ export const retiredCatalog: Record<string, { redirectTo: string }> = {
   // Too similar to the Classic tees (same character, same kind of tee): John 2026-12-05.
   "alpaca-tee": { redirectTo: "/classic-big-alpaca-tee" },
   "rabbit-tee": { redirectTo: "/classic-rabbit-tee" },
+  // The Printful Bolt Tee became the Yoycol Bolt Classic (John 2026-12-05). The Star-design
+  // link redirect in next.config.ts is listed first so ?design=star still lands on the Star Classic.
+  "original-star-tee": { redirectTo: "/classic-bolt-tee" },
 };
 
 export const isRetiredCatalog = (slug: string) =>

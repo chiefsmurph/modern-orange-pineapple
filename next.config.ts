@@ -36,15 +36,16 @@ const nextConfig: NextConfig = {
       statusCode: 301 as const,
     }));
     return [
-      ...plain,
       // The Star design is off the Bolt Tee (slug original-star-tee, John 12/05): a link that
-      // asks for it lands on the Star Classic. Other links to the page open the Bolt.
+      // asks for it lands on the Star Classic. Listed BEFORE the plain redirects: the first
+      // match wins, and the plain /original-star-tee -> /classic-bolt-tee would shadow it.
       {
         source: "/original-star-tee",
         has: [{ type: "query" as const, key: "design", value: "star" }],
         destination: "/classic-star-tee",
         statusCode: 301 as const,
       },
+      ...plain,
     ];
   },
   // experimental: {

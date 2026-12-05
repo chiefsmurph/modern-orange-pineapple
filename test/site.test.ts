@@ -35,12 +35,14 @@ test("the old $27 pelican is off the home grid but still in the product data", (
 test("retired URLs redirect permanently: the old pelican to the beanie style, the Printful Sky Shorts to the original shorts, the classic rabbit crop top to White on the merged page", async () => {
   const redirects = await nextConfig.redirects!();
   assert.deepEqual(redirects, [
+    // first: the first match wins, so ?design=star must come before the plain /original-star-tee
+    { source: "/original-star-tee", has: [{ type: "query", key: "design", value: "star" }], destination: "/classic-star-tee", statusCode: 301 },
     { source: "/pelican-beanie-t-shirt", destination: "/pelican-tee?style=beanie", statusCode: 301 },
     { source: "/sky-shorts", destination: "/blue-sky-cotton-shorts", statusCode: 301 },
     { source: "/rabbit-crop-top-classic", destination: "/rabbit-crop-top?color=White", statusCode: 301 },
     { source: "/alpaca-tee", destination: "/classic-big-alpaca-tee", statusCode: 301 },
     { source: "/rabbit-tee", destination: "/classic-rabbit-tee", statusCode: 301 },
-    { source: "/original-star-tee", has: [{ type: "query", key: "design", value: "star" }], destination: "/classic-star-tee", statusCode: 301 },
+    { source: "/original-star-tee", destination: "/classic-bolt-tee", statusCode: 301 },
   ]);
   // the original shorts' own page is live again: nothing sends it away
   assert.ok(!redirects.some((r) => r.source === "/blue-sky-cotton-shorts"));

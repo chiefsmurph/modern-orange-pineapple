@@ -13,7 +13,7 @@ import { featuredCards, homeCards, restCards, shopCards } from "../lib/shop-card
 const ROOT = path.resolve(import.meta.dirname, "..");
 const slugOf = (href: string) => href.split("?")[0].slice(1);
 
-test("the home grid opens with Supersize Alpaca, then Day, Sky, Pelican, then the shorts, Dusk, Bolt Tee (John 11/08; Alpaca and Rabbit retired 12/05)", () => {
+test("the home grid opens with Supersize Alpaca, then Day, Sky, Pelican, then the shorts, Dusk, Bolt Classic (John 11/08; Alpaca and Rabbit retired 12/05)", () => {
   assert.deepEqual(homeCards().slice(0, 7).map((c) => slugOf(c.href)), [
     "supersize-alpaca-tee",
     "day-all-over",
@@ -21,7 +21,7 @@ test("the home grid opens with Supersize Alpaca, then Day, Sky, Pelican, then th
     "pelican-tee",
     "blue-sky-cotton-shorts",
     "dusk-all-over",
-    "original-star-tee",
+    "classic-bolt-tee",
   ]);
   // the picks John chose on 10/13 travel with each card, at the 10/20 prices ($35 tees, $45 all-overs, $45 shorts),
   // Supersize Alpaca at the same displayed $44.76 as the other all-overs (John, approved launch 11/08)
@@ -34,7 +34,7 @@ test("the home grid opens with Supersize Alpaca, then Day, Sky, Pelican, then th
       ["/pelican-tee?version=large&style=beanie", "From $34.73"],
       ["/blue-sky-cotton-shorts", "From $44.43"],
       ["/dusk-all-over", "$44.76"],
-      ["/original-star-tee?design=bolt", "From $34.73"],
+      ["/classic-bolt-tee", "From $23.73"],
     ]
   );
 });

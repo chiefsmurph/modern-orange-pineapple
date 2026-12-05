@@ -289,6 +289,21 @@ test("Star Classic White: checkout item -> webhook -> Yoycol order is template Q
   assert.match(dry.logs.join("\n"), /"skuCode": "ADS-2MTXMD79-QC6AZ-FFFFFF-L"/);
 });
 
+test("Bolt Classic Red/White: checkout item -> webhook -> Yoycol order is the colour's own template and hex (also ORDER_DRY_RUN)", async () => {
+  for (const [color, code, hex] of [["Red", "QC6F6", "FF0000"], ["White", "QC6B8", "FFFFFF"]]) {
+    const { item } = buildItem("classic-bolt-tee", { color, size: "XL" }, 1, {});
+    const { fetch, calls } = fakeFetch(happyResponder);
+    const res = await handleStripeEvent(makeEvent(makeSession([item])), makeDeps(tmpDir(), fetch, {}));
+    assert.equal(res.body.status, "done");
+    const yc = calls.find((c) => c.url.startsWith("https://www.yoycol.com"))!;
+    assert.equal(yc.body.items[0].designCode, code);
+    assert.equal(yc.body.items[0].skuCode, `ADS-2MTXMD79-${code}-${hex}-XL`);
+    const dry = makeDeps(tmpDir(), fakeFetch(happyResponder).fetch, { ORDER_DRY_RUN: "1" });
+    await handleStripeEvent(makeEvent(makeSession([item])), dry);
+    assert.match(dry.logs.join("\n"), new RegExp(`"skuCode": "ADS-2MTXMD79-${code}-${hex}-XL"`));
+  }
+});
+
 test("Star Classic White from Stripe line items (no session metadata) still maps to the White template", async () => {
   const { fetch, calls } = fakeFetch(happyResponder);
   const deps = makeDeps(tmpDir(), fetch, {}, {

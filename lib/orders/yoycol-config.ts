@@ -52,6 +52,8 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
   "classic-ufo-desert-alpaca-tee": classic("Q9824", CLASSIC_NATURAL, "UFO Desert Visitors Alpaca No City - Natural"),
   "classic-ufo-floatie-alpaca-tee": classic("Q981F", CLASSIC_NATURAL, "UFO Floatie Abduction Alpaca No City - Natural"),
   "classic-star-tee": classic("Q97Z7", CLASSIC_NATURAL, "Star - Natural"),
+  // Bolt Classic (John 12/05): White is the default colour; Red is in classicColorways.
+  "classic-bolt-tee": classic("QC6B8", "FFFFFF", "Bolt Classic - White"),
   "classic-pelican-tee": classic("Q97YQ", CLASSIC_NATURAL, "Pelican - Natural"),
   "classic-rabbit-tee": classic("Q97BN", CLASSIC_SAND, "Rabbit Big Print - Sand"),
   // Template 13560173 "Clouds Cotton Shorts", shorts 3MPXZT40.
@@ -83,6 +85,11 @@ export const classicColorways: Record<string, Record<string, YoycolProduct>> = {
   // Template QC6AZ "Star Classic - White" (copy of Q97Z7, White = hex FFFFFF).
   "classic-star-tee": {
     White: classic("QC6AZ", "FFFFFF", "Star Classic - White"),
+  },
+  // Templates QC6B8 "Bolt Classic - White" and QC6F6 "Bolt Classic - Red" (Red = hex FF0000 in the editor).
+  "classic-bolt-tee": {
+    White: classic("QC6B8", "FFFFFF", "Bolt Classic - White"),
+    Red: classic("QC6F6", "FF0000", "Bolt Classic - Red"),
   },
 };
 

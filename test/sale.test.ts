@@ -57,7 +57,6 @@ const TARGETS: [string, string, number, number][] = [
   ["pelican-tee", "M", 34.73, 24.73],
   ["pelican-tee", "2XL", 36.73, 26.73],
   ["pelican-tee", "3XL", 38.73, 28.73],
-  ["original-star-tee", "S", 34.73, 24.73],
   ["sky-tee", "M", 44.76, 34.76], // all-over
   ["day-all-over", "L", 44.76, 34.76],
   ["pelican-polo", "M", 41.42, 31.42],

@@ -74,6 +74,37 @@ test("Google feed lists Star Classic White (new ids) and keeps the Natural ids u
   assert.match(xml, /Star Classic Tee - White, size M/);
 });
 
+test("Bolt Classic: White (default, QC6B8, FFFFFF) and Red (QC6F6, FF0000), own SKUs, same price as the other classics", () => {
+  const p = legacy.products.find((x) => x.id === "classic-bolt-tee")!;
+  assert.deepEqual(p.options.color, ["White", "Red"]);
+  assert.deepEqual(p.options.size, SIZES);
+  for (const [color, code, hex] of [["White", "QC6B8", "FFFFFF"], ["Red", "QC6F6", "FF0000"]])
+    for (const size of SIZES) {
+      const { item, shippingCents } = buildItem("classic-bolt-tee", { color, size }, 1, {}, { now: BEFORE });
+      assert.equal(item.supplier, "yoycol");
+      assert.equal(item.manual, undefined);
+      assert.deepEqual(item.yoycol, { designCode: code, skuCode: `ADS-2MTXMD79-${code}-${hex}-${size}` });
+      assert.equal(item.unitAmount + shippingCents, size === "2XL" ? 2573 : 2373);
+      assert.equal(buildItem("classic-bolt-tee", { color, size }, 1, {}, { now: DURING }).item.unitAmount, size === "2XL" ? 2173 : 1973);
+    }
+  assert.throws(() => buildItem("classic-bolt-tee", { color: "Black", size: "M" }, 1, {}), /invalid color/);
+  assert.match(p.description, /Classic Tee: Gildan heavyweight cotton, printed in the USA/);
+  assert.match(p.description, /Colors: White, Red/);
+  assert.deepEqual(getProductImages(p), ["/images/classic-bolt-tee/white-front.webp", "/images/classic-bolt-tee/white-model-front.webp"]);
+  for (const src of [...getProductImages(p, "White"), ...getProductImages(p, "Red"), "/images/classic-bolt-tee/white-checkout.jpg", "/images/classic-bolt-tee/red-checkout.jpg"])
+    assert.ok(existsSync(new URL(`../public${src}`, import.meta.url)), src);
+  assert.equal(getBaseTotalPrice(p, "M"), 23.73);
+  assert.equal(getBaseTotalPrice(p, "2XL"), 25.73);
+});
+
+test("Google feed lists the Bolt Classic in White and Red, nothing for the retired Bolt Tee", () => {
+  const xml = googleFeedXml(shopProducts, new Date(BEFORE));
+  for (const c of ["white", "red"]) for (const size of SIZES) assert.ok(xml.includes(`<g:id>classic-bolt-tee-${c}-${size.toLowerCase()}</g:id>`), `${c} ${size}`);
+  assert.ok(xml.includes("/images/classic-bolt-tee/red-checkout.jpg") && xml.includes("/images/classic-bolt-tee/white-checkout.jpg"));
+  assert.match(xml, /Bolt Classic Tee - Red, size M/);
+  assert.doesNotMatch(xml, /original-star-tee/);
+});
+
 test("only S-2XL are sold", () => {
   for (const [slug] of DESIGNS) {
     assert.deepEqual(legacy.products.find((p) => p.id === slug)!.options.size, SIZES);
