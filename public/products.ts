@@ -617,7 +617,7 @@ const products: { products: Product[] } = {
       options: { size: ["S", "M", "L", "XL", "2XL"] },
       vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q97BN" },
       design: "classy-rabbit",
-      images: ["/images/classic-rabbit-tee/real-front.webp", "/images/classic-rabbit-tee/front.webp", "/images/classic-rabbit-tee/model-front.webp"],
+      images: ["/images/classic-rabbit-tee/real-front.webp", "/images/classic-rabbit-tee/real-worn.webp", "/images/classic-rabbit-tee/real-detail.webp", "/images/classic-rabbit-tee/front.webp", "/images/classic-rabbit-tee/model-front.webp"],
       shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,
       pageBackground: false,

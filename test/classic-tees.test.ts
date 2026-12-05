@@ -201,7 +201,8 @@ test("Find MOP in stores: both shops, right addresses and maps links, between th
 test("John's real photos (12/05) lead: Rabbit (hanger, then worn), Big Alpaca, Star Natural, Gold Stripes; checkout/feed use the same hanger shot", () => {
   const exists = (src: string) => existsSync(new URL(`../public${src}`, import.meta.url));
   const rabbit = legacy.products.find((x) => x.id === "classic-rabbit-tee")!;
-  assert.deepEqual(getProductImages(rabbit), ["/images/classic-rabbit-tee/real-front.webp", "/images/classic-rabbit-tee/front.webp", "/images/classic-rabbit-tee/model-front.webp"]);
+  assert.deepEqual(getProductImages(rabbit), ["/images/classic-rabbit-tee/real-front.webp", "/images/classic-rabbit-tee/real-worn.webp", "/images/classic-rabbit-tee/real-detail.webp", "/images/classic-rabbit-tee/front.webp", "/images/classic-rabbit-tee/model-front.webp"]);
+  for (const f of ["real-worn", "real-detail"]) assert.ok(exists(`/images/classic-rabbit-tee/${f}.webp`), f);
   const alpaca = legacy.products.find((x) => x.id === "classic-big-alpaca-tee")!;
   assert.equal(getProductImages(alpaca)[0], "/images/classic-big-alpaca-tee/real-front.webp");
   assert.equal(getProductImages(legacy.products.find((x) => x.id === "classic-star-tee")!, "White")[0], "/images/classic-star-tee/white-front.webp");
