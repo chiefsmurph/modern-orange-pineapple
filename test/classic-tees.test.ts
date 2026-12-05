@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { buildItem } from "../lib/orders/build-items.ts";
 import legacy, { getProductImages, getPriceLabel, getTotalPrice, getBaseTotalPrice } from "../public/products.ts";
 import { classicCards, homeCards, legacyCard } from "../lib/shop-cards.ts";
@@ -223,4 +224,15 @@ test("Clouds Skater Dress: John's real hanger photos (12/05) lead, front then ba
   assert.match(set.images[1], /\/real-back\.[0-9a-f]{8}\.webp$/);
   assert.match(set.checkout ?? "", /\/real-front\.[0-9a-f]{8}-checkout\.jpg$/);
   for (const s of [...set.images.slice(0, 2), set.checkout!]) assert.ok(existsSync(new URL(`../public${s}`, import.meta.url)), s);
+});
+
+test("feed image links carry ?v=<content hash> (cache-buster) on image_link and additional_image_link", () => {
+  const xml = googleFeedXml(shopProducts, new Date(BEFORE));
+  const links = [...xml.matchAll(/<g:(?:additional_)?image_link>([^<]+)<\/g:(?:additional_)?image_link>/g)].map((m) => m[1]);
+  assert.ok(links.length > 50);
+  for (const l of links) assert.match(l, /\?v=[0-9a-f]{8}$/, l);
+  const rabbit = links.find((l) => l.includes("/classic-rabbit-tee/real-checkout.jpg"))!;
+  assert.ok(rabbit, "rabbit hero present");
+  const want = createHash("sha256").update(readFileSync(new URL("../public/images/classic-rabbit-tee/real-checkout.jpg", import.meta.url))).digest("hex").slice(0, 8);
+  assert.ok(rabbit.endsWith(`?v=${want}`), "hash follows the file's bytes");
 });

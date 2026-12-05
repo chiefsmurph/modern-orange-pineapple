@@ -4,6 +4,9 @@
 //   /feeds/meta.xml    Meta Commerce Manager (Instagram / Facebook Shop): the same
 //                      feed in Meta's spelling ("in stock") and with JPEG images
 //                      only (Meta's catalog takes JPG/PNG/GIF; our extra photos are WebP).
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { shopProducts, type ShopProduct } from "./catalog/index.ts";
 import { catalogProductIdFor, imageSetFor, imagesFor, optionNames, syncedQuery, variantPrice } from "./catalog/select.ts";
 import { SALE_FEED_DATES } from "./sale.ts";
@@ -65,7 +68,25 @@ const xml = (s: string) =>
     // control characters aren't allowed in XML 1.0
     .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
 
-const abs = (p: string) => `${SITE}${encodeURI(p)}`;
+/**
+ * Cache-buster for feed image URLs: ?v=<8 hex of the file's content>, so Meta/Google re-download
+ * an image whose filename didn't change. Static serving ignores the query. Falls back to a fixed
+ * date when the file can't be read (e.g. an unusual cwd), so the link still carries a version.
+ */
+const IMAGE_VERSION_FALLBACK = "20261205";
+const versionCache = new Map<string, string>();
+const imageVersion = (p: string): string => {
+  let v = versionCache.get(p);
+  if (v) return v;
+  try {
+    v = createHash("sha256").update(readFileSync(path.join(process.cwd(), "public", p))).digest("hex").slice(0, 8);
+  } catch {
+    v = IMAGE_VERSION_FALLBACK;
+  }
+  versionCache.set(p, v);
+  return v;
+};
+const abs = (p: string) => `${SITE}${encodeURI(p)}?v=${imageVersion(p)}`;
 
 /** Google's product taxonomy, by Printful catalog product. */
 export const categoryFor = (p: Pick<ShopProduct, "printfulCatalogProductId" | "slug">) =>
