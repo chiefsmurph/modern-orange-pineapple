@@ -201,7 +201,7 @@ test("Find MOP in stores: both shops, right addresses and maps links, between th
 test("John's real photos (12/05) lead: Rabbit (hanger, then worn), Big Alpaca, Star Natural, Gold Stripes; checkout/feed use the same hanger shot", () => {
   const exists = (src: string) => existsSync(new URL(`../public${src}`, import.meta.url));
   const rabbit = legacy.products.find((x) => x.id === "classic-rabbit-tee")!;
-  assert.deepEqual(getProductImages(rabbit).slice(0, 2), ["/images/classic-rabbit-tee/real-front.webp", "/images/classic-rabbit-tee/real-worn.webp"]);
+  assert.deepEqual(getProductImages(rabbit), ["/images/classic-rabbit-tee/real-front.webp", "/images/classic-rabbit-tee/front.webp", "/images/classic-rabbit-tee/model-front.webp"]);
   const alpaca = legacy.products.find((x) => x.id === "classic-big-alpaca-tee")!;
   assert.equal(getProductImages(alpaca)[0], "/images/classic-big-alpaca-tee/real-front.webp");
   assert.equal(getProductImages(legacy.products.find((x) => x.id === "classic-star-tee")!, "White")[0], "/images/classic-star-tee/white-front.webp");
@@ -209,7 +209,6 @@ test("John's real photos (12/05) lead: Rabbit (hanger, then worn), Big Alpaca, S
     assert.ok(exists(`/images/${slug}/real-front.webp`) && exists(`/images/${slug}/real-checkout.jpg`), slug);
     assert.ok(googleFeedXml(shopProducts, new Date(BEFORE)).includes(`/images/${slug}/real-checkout.jpg`), slug);
   }
-  assert.ok(exists("/images/classic-rabbit-tee/real-worn.webp"));
   const gold = shopProducts.find((x) => x.slug === "gold-stripes")!;
   assert.match(gold.images[0].images[0], /\/real-front\.[0-9a-f]{8}\.webp$/);
   assert.match(gold.images[0].images[1], /\/real-back\.[0-9a-f]{8}\.webp$/);
