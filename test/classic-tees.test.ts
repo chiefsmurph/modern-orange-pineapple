@@ -140,7 +140,10 @@ test("other products' prices are untouched", () => {
 
 test("cards: Classic Tees come first and are not repeated in the main grid", () => {
   const cards = classicCards();
-  assert.deepEqual(cards.map((c) => c.href), DESIGNS.map(([s]) => `/${s}`));
+  // the Bolt Classic (John 12/05) sits after the Star in the row
+  const row = DESIGNS.map(([s]) => `/${s}`);
+  row.splice(row.indexOf("/classic-star-tee") + 1, 0, "/classic-bolt-tee");
+  assert.deepEqual(cards.map((c) => c.href), row);
   const main = new Set(homeCards().map((c) => c.href));
   for (const c of cards) assert.ok(!main.has(c.href));
   assert.match(legacyCard(legacy.products.find((p) => p.id === "classic-star-tee")!).price, /^From \$/);

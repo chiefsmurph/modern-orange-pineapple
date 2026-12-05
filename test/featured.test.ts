@@ -13,15 +13,14 @@ import { featuredCards, homeCards, restCards, shopCards } from "../lib/shop-card
 const ROOT = path.resolve(import.meta.dirname, "..");
 const slugOf = (href: string) => href.split("?")[0].slice(1);
 
-test("the home grid opens with Supersize Alpaca, then Day, Sky, Pelican, then the shorts, Dusk, Bolt Classic (John 11/08; Alpaca and Rabbit retired 12/05)", () => {
-  assert.deepEqual(homeCards().slice(0, 7).map((c) => slugOf(c.href)), [
+test("the home grid opens with Supersize Alpaca, then Day, Sky, Pelican, then the shorts, Dusk (John 11/08; Alpaca and Rabbit retired 12/05)", () => {
+  assert.deepEqual(homeCards().slice(0, 6).map((c) => slugOf(c.href)), [
     "supersize-alpaca-tee",
     "day-all-over",
     "sky-tee",
     "pelican-tee",
     "blue-sky-cotton-shorts",
     "dusk-all-over",
-    "classic-bolt-tee",
   ]);
   // the picks John chose on 10/13 travel with each card, at the 10/20 prices ($35 tees, $45 all-overs, $45 shorts),
   // Supersize Alpaca at the same displayed $44.76 as the other all-overs (John, approved launch 11/08)
@@ -34,7 +33,6 @@ test("the home grid opens with Supersize Alpaca, then Day, Sky, Pelican, then th
       ["/pelican-tee?version=large&style=beanie", "From $34.73"],
       ["/blue-sky-cotton-shorts", "From $44.43"],
       ["/dusk-all-over", "$44.76"],
-      ["/classic-bolt-tee", "From $23.73"],
     ]
   );
 });
@@ -78,7 +76,7 @@ test("Featured photos: no model twice in a row — pelican on the women's model,
   assert.deepEqual(Object.keys(featuredCardImages), featured.items.map((f) => f.slug).filter((s) => getShopProduct(s)));
 });
 
-test("after the first seven: everything else, in the usual order, no repeats; Night and Gold Stripes are still there", () => {
+test("after the first six: everything else, in the usual order, no repeats; Night and Gold Stripes are still there", () => {
   const featuredPaths = featuredCards().map((c) => c.href.split("?")[0]);
   const rest = restCards().map((c) => c.href);
   for (const p of featuredPaths) assert.ok(!rest.includes(p), p);
@@ -88,6 +86,8 @@ test("after the first seven: everything else, in the usual order, no repeats; Ni
   // same order as before for the rest
   assert.deepEqual(rest, shopCards().map((c) => c.href).filter((h) => !featuredPaths.includes(h)));
   assert.deepEqual(homeCards().map((c) => c.href), [...featuredCards(), ...restCards()].map((c) => c.href));
+  // the Bolt Classic lives in the Classic Tees row only: once on the page, never in the main grid
+  assert.ok(!homeCards().some((c) => slugOf(c.href) === "classic-bolt-tee"));
   assert.equal(new Set(homeCards().map((c) => slugOf(c.href))).size, homeCards().length);
 });
 

@@ -215,7 +215,7 @@ export const shortName = (slug: string, title: string) => shortNames[slug] ?? ti
 /**
  * The first cards on the home grid, in this order (John, 11/08): the Supersize
  * Alpaca tee first, then Day, the Sky Tee, the Pelican tee, the Blue Sky Cotton
- * Shorts, Dusk and the Bolt Classic (classic-bolt-tee, was the Printful Bolt Tee) (Alpaca and Rabbit tees retired 12/05).
+ * Shorts, and Dusk (the Printful Bolt Tee, 7th until 12/05, became the Bolt Classic in the Classic Tees row) (Alpaca and Rabbit tees retired 12/05).
  * The alpaca products (Supersize Alpaca, Dusk) are kept non-adjacent on purpose.
  * Everything else follows (catalogRank order) without repeating these.
  * Reorder freely here. (Until 10/16 these were a separate "Featured" section
@@ -243,7 +243,6 @@ export const featured: { items: FeaturedItem[] } = {
     // so none of the three alpaca products (Supersize Alpaca, Alpaca, Dusk) are adjacent.
     { slug: "blue-sky-cotton-shorts" },
     { slug: "dusk-all-over" },
-    { slug: "classic-bolt-tee" },
   ],
 };
 

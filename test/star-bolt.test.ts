@@ -22,7 +22,7 @@ import { optionTitle, valueLabel } from "../lib/catalog/copy.ts";
 import { OPTION_ORDER } from "../lib/catalog/types.ts";
 import { addedDefault, withoutAddedDefaults } from "../lib/catalog/added.ts";
 import { designFromCreditLines } from "../lib/artists.ts";
-import { shopCards, featuredCards } from "../lib/shop-cards.ts";
+import { shopCards, featuredCards, classicCards } from "../lib/shop-cards.ts";
 import { featuredCardImages } from "../lib/catalog/featured.generated.ts";
 import { buildItem, CheckoutError } from "../lib/orders/build-items.ts";
 import { royaltyRows, rulesFor } from "../lib/orders/royalties.ts";
@@ -64,11 +64,12 @@ test("the Printful Bolt Tee is retired (redirects to the Bolt Classic); the star
   assert.deepEqual(JSON.parse(gen), [...OPTION_ORDER]);
 });
 
-test("the home grid's 7th card is the Bolt Classic now, not the Printful Bolt Tee", () => {
+test("the Bolt Classic is in the Classic Tees row (not the main grid); no Printful Bolt Tee card", () => {
   assert.equal(shopCards().filter((c) => c.href.split("?")[0] === `/${SLUG}`).length, 0, "no Bolt Tee card");
   assert.ok(!(SLUG in featuredCardImages));
-  const c = featuredCards()[6];
-  assert.equal(c.href, "/classic-bolt-tee");
+  assert.ok(!featuredCards().some((c) => c.href === "/classic-bolt-tee") && !shopCards().some((c) => c.href === "/classic-bolt-tee"));
+  const c = classicCards().find((x) => x.href === "/classic-bolt-tee")!;
+  assert.ok(c, "in the Classic Tees row");
   assert.equal(c.title, "Bolt Classic Tee");
   assert.equal(c.shortTitle, "Bolt Classic");
   assert.match(c.image, /^\/images\/classic-bolt-tee\/white-front\.webp$/);

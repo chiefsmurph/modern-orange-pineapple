@@ -566,9 +566,9 @@ const products: { products: Product[] } = {
     },
     {
       id: "classic-bolt-tee",
+      collection: "classic-tees",
       // Gildan 5000 via Yoycol (SPU 2MTXMD79; templates QC6B8 White / QC6F6 Red, lib/orders/yoycol-config.ts). $23.73, $25.73 in 2XL, free shipping:
       // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price). Replaces the Printful Bolt Tee (original-star-tee, retired 12/05).
-      // No `collection`: it holds the Bolt Tee's old 7th slot on the home grid (copy.ts featured), not the Classic Tees row.
       title: "Bolt Classic Tee",
       description:
         "The MOP bolt, bright yellow, front and center.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Colors: White, Red\n- Made to order, ships in about 3-4 weeks",
