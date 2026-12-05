@@ -7091,12 +7091,12 @@ export const catalogProducts: CatalogProduct[] = [
           "color": "White"
         },
         "images": [
-          "/images/catalog/star-crop-top/white-real-front.cb643089.webp",
+          "/images/catalog/star-crop-top/white-real-front.169dcfca.webp",
           "/images/catalog/star-crop-top/white-model-womens-lifestyle-2.2d569775.webp",
           "/images/catalog/star-crop-top/white-model-womens-3.396d2753.webp",
           "/images/catalog/star-crop-top/white-flat.c41149fb.webp"
         ],
-        "checkout": "/images/catalog/star-crop-top/white-real-front.cb643089-checkout.jpg"
+        "checkout": "/images/catalog/star-crop-top/white-real-front.169dcfca-checkout.jpg"
       },
       {
         "when": {
@@ -7191,14 +7191,14 @@ export const catalogProducts: CatalogProduct[] = [
       {
         "when": {},
         "images": [
-          "/images/catalog/clouds-skater-dress/real-front.e2fe2025.webp",
-          "/images/catalog/clouds-skater-dress/real-back.a22c36e5.webp",
+          "/images/catalog/clouds-skater-dress/real-front.35f12fb9.webp",
+          "/images/catalog/clouds-skater-dress/real-back.bfaef19a.webp",
           "/images/catalog/clouds-skater-dress/model.2b067ce1.webp",
           "/images/catalog/clouds-skater-dress/flat.e109826f.webp",
           "/images/catalog/clouds-skater-dress/back.a498ad89.webp",
           "/images/catalog/clouds-skater-dress/model-back.ef743be8.webp"
         ],
-        "checkout": "/images/catalog/clouds-skater-dress/real-front.e2fe2025-checkout.jpg"
+        "checkout": "/images/catalog/clouds-skater-dress/real-front.35f12fb9-checkout.jpg"
       }
     ],
     "credits": [
@@ -8567,14 +8567,14 @@ export const catalogProducts: CatalogProduct[] = [
       {
         "when": {},
         "images": [
-          "/images/catalog/gold-stripes/real-front.b75ec332.webp",
-          "/images/catalog/gold-stripes/real-back.e8799c4e.webp",
+          "/images/catalog/gold-stripes/real-front.2e9a868b.webp",
+          "/images/catalog/gold-stripes/real-back.81f708e9.webp",
           "/images/catalog/gold-stripes/flat.03abbb3a.webp",
           "/images/catalog/gold-stripes/model-right-front.d0fa615a.webp",
           "/images/catalog/gold-stripes/back.646bfb9a.webp",
           "/images/catalog/gold-stripes/model2.fac478b4.webp"
         ],
-        "checkout": "/images/catalog/gold-stripes/real-front.b75ec332-checkout.jpg"
+        "checkout": "/images/catalog/gold-stripes/real-front.2e9a868b-checkout.jpg"
       }
     ],
     "credits": [

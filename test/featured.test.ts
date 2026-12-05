@@ -118,6 +118,6 @@ test("the Star Crop Top leads with the sitting photo (card, page and checkout), 
   const pelicanCard = cards.find((c) => c.href === "/pelican-crop-top")!;
   // a seated full-body photo isn't cropped head-to-hips: the card is the photo itself
   assert.equal(star.card, undefined);
-  assert.equal(starCard.image, "/images/catalog/star-crop-top/white-real-front.cb643089.webp");
+  assert.equal(starCard.image, "/images/catalog/star-crop-top/white-real-front.169dcfca.webp");
   assert.match(pelicanCard.image, /-model-womens-3\./);
 });
