@@ -278,6 +278,7 @@ const products: { products: Product[] } = {
           "/images/supersize-alpaca-tee/sky-back.webp",
         ],
         Black: [
+          "/images/supersize-alpaca-tee/black-real-front.webp",
           "/images/supersize-alpaca-tee/black-model-front.webp",
           "/images/supersize-alpaca-tee/black-model-back.webp",
           "/images/supersize-alpaca-tee/black-front.webp",
@@ -300,6 +301,7 @@ const products: { products: Product[] } = {
           "/images/supersize-alpaca-tee/sky-front.webp",
         ],
         Black: [
+          "/images/supersize-alpaca-tee/black-real-front.webp",
           "/images/supersize-alpaca-tee/black-model-front.webp",
           "/images/supersize-alpaca-tee/black-model-back-plain.webp",
           "/images/supersize-alpaca-tee/black-front.webp",
@@ -502,7 +504,7 @@ const products: { products: Product[] } = {
       options: { size: ["S", "M", "L", "XL", "2XL"] },
       vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q9815" },
       design: "smoking-alpaca",
-      images: ["/images/classic-big-alpaca-tee/front.webp", "/images/classic-big-alpaca-tee/model-front.webp"],
+      images: ["/images/classic-big-alpaca-tee/real-front.webp", "/images/classic-big-alpaca-tee/front.webp", "/images/classic-big-alpaca-tee/model-front.webp"],
       shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,
       pageBackground: false,
@@ -557,7 +559,7 @@ const products: { products: Product[] } = {
       vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q97Z7 (Natural), QC6AZ (White)" },
       design: "original-star",
       images: {
-        Natural: ["/images/classic-star-tee/front.webp", "/images/classic-star-tee/model-front.webp"],
+        Natural: ["/images/classic-star-tee/real-front.webp", "/images/classic-star-tee/front.webp", "/images/classic-star-tee/model-front.webp"],
         White: ["/images/classic-star-tee/white-front.webp", "/images/classic-star-tee/white-model-front.webp"],
       },
       shipping: { name: "Free shipping", cost: 0 },
@@ -615,7 +617,7 @@ const products: { products: Product[] } = {
       options: { size: ["S", "M", "L", "XL", "2XL"] },
       vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q97BN" },
       design: "classy-rabbit",
-      images: ["/images/classic-rabbit-tee/front.webp", "/images/classic-rabbit-tee/model-front.webp"],
+      images: ["/images/classic-rabbit-tee/real-front.webp", "/images/classic-rabbit-tee/real-worn.webp", "/images/classic-rabbit-tee/front.webp", "/images/classic-rabbit-tee/model-front.webp"],
       shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,
       pageBackground: false,

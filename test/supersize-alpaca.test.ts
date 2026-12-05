@@ -2,6 +2,7 @@
 // designCode per color, shipped one size up (yoycol-config.ts). 11/08: added
 // a "Back" option (Logo default / Plain), same price, with its own designCode
 // per (color, back) - 6 combos total.
+import { existsSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildItem } from "../lib/orders/build-items.ts";
@@ -101,10 +102,12 @@ test("page: Logo preselected by default; the page offers a Back picker and Plain
   assert.equal(defaultSel.back, "Logo", "Logo is preselected");
 
   for (const color of ["White", "Sky", "Black"]) {
-    const logoImages = imageSetFor(page, { color, back: "Logo" })!.images;
-    const plainImages = imageSetFor(page, { color, back: "Plain" })!.images;
-    assert.deepEqual(logoImages, (p.images as Record<string, string[]>)[color]);
-    assert.deepEqual(plainImages, p.plainBackImages![color], color);
+    // John's real hanger photo (12/05) leads the Black set; drop it to compare the Yoycol mockups' order
+    const noReal = (a: string[]) => a.filter((x) => !/-real-front\.webp$/.test(x));
+    const logoImages = noReal(imageSetFor(page, { color, back: "Logo" })!.images);
+    const plainImages = noReal(imageSetFor(page, { color, back: "Plain" })!.images);
+    assert.deepEqual(noReal(imageSetFor(page, { color, back: "Logo" })!.images), noReal((p.images as Record<string, string[]>)[color]));
+    assert.deepEqual(imageSetFor(page, { color, back: "Plain" })!.images, p.plainBackImages![color], color);
     // Model back swapped to plain; the logo flat-lay back is dropped.
     assert.equal(plainImages[0], logoImages[0], `${color} model-front unchanged`);
     assert.notEqual(plainImages[1], logoImages[1], `${color} model-back swapped`);
@@ -128,10 +131,20 @@ test("pageBackground is a per-color cut-out (John, 11/08: model shot's FRONT, ba
   assert.deepEqual(page.pageBackground, p.pageBackground);
 });
 
+test("Black leads with John's real hanger photo (12/05), in both the Logo and Plain sets; White and Sky don't", () => {
+  const p = legacy.products.find((x) => x.id === SLUG)!;
+  const imgs = p.images as Record<string, string[]>;
+  assert.equal(imgs.Black[0], "/images/supersize-alpaca-tee/black-real-front.webp");
+  assert.equal(p.plainBackImages!.Black[0], "/images/supersize-alpaca-tee/black-real-front.webp");
+  assert.ok(existsSync(new URL("../public/images/supersize-alpaca-tee/black-real-front.webp", import.meta.url)));
+  assert.ok(existsSync(new URL("../public/images/supersize-alpaca-tee/black-real-checkout.jpg", import.meta.url)));
+  for (const c of ["White", "Sky"]) assert.doesNotMatch(imgs[c][0], /real/);
+});
+
 test("gallery order per color: model front, model back, then the flat-lay front, back", () => {
   const p = legacy.products.find((x) => x.id === SLUG)!;
   for (const color of ["White", "Sky", "Black"]) {
-    const images = (p.images as Record<string, string[]>)[color];
+    const images = (p.images as Record<string, string[]>)[color].filter((x) => !/-real-front\.webp$/.test(x));
     assert.equal(images.length, 4, color);
     assert.match(images[0], /model-front\.webp$/, color);
     assert.match(images[1], /model-back\.webp$/, color);

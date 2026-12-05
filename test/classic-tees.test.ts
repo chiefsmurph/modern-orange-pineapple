@@ -56,7 +56,7 @@ test("Star Classic White: its own Yoycol template QC6AZ, white garment hex FFFFF
 test("Star Classic colors: Natural first (default), White has its own photos, description lists both", () => {
   const p = legacy.products.find((x) => x.id === "classic-star-tee")!;
   assert.deepEqual(p.options.color, ["Natural", "White"]);
-  assert.deepEqual(getProductImages(p), ["/images/classic-star-tee/front.webp", "/images/classic-star-tee/model-front.webp"]);
+  assert.deepEqual(getProductImages(p), ["/images/classic-star-tee/real-front.webp", "/images/classic-star-tee/front.webp", "/images/classic-star-tee/model-front.webp"]);
   assert.deepEqual(getProductImages(p, "White"), ["/images/classic-star-tee/white-front.webp", "/images/classic-star-tee/white-model-front.webp"]);
   for (const src of [...getProductImages(p, "White"), "/images/classic-star-tee/white-checkout.jpg"])
     assert.ok(existsSync(new URL(`../public${src}`, import.meta.url)), src);
@@ -196,4 +196,22 @@ test("Find MOP in stores: both shops, right addresses and maps links, between th
     assert.ok(readFileSync(new URL(`../public${s.video}`, import.meta.url)).length < 2_500_000);
     assert.ok(readFileSync(new URL(`../public${s.poster}`, import.meta.url)).length < 60_000);
   }
+});
+
+test("John's real photos (12/05) lead: Rabbit (hanger, then worn), Big Alpaca, Star Natural, Gold Stripes; checkout/feed use the same hanger shot", () => {
+  const exists = (src: string) => existsSync(new URL(`../public${src}`, import.meta.url));
+  const rabbit = legacy.products.find((x) => x.id === "classic-rabbit-tee")!;
+  assert.deepEqual(getProductImages(rabbit).slice(0, 2), ["/images/classic-rabbit-tee/real-front.webp", "/images/classic-rabbit-tee/real-worn.webp"]);
+  const alpaca = legacy.products.find((x) => x.id === "classic-big-alpaca-tee")!;
+  assert.equal(getProductImages(alpaca)[0], "/images/classic-big-alpaca-tee/real-front.webp");
+  assert.equal(getProductImages(legacy.products.find((x) => x.id === "classic-star-tee")!, "White")[0], "/images/classic-star-tee/white-front.webp");
+  for (const slug of ["classic-rabbit-tee", "classic-big-alpaca-tee", "classic-star-tee"]) {
+    assert.ok(exists(`/images/${slug}/real-front.webp`) && exists(`/images/${slug}/real-checkout.jpg`), slug);
+    assert.ok(googleFeedXml(shopProducts, new Date(BEFORE)).includes(`/images/${slug}/real-checkout.jpg`), slug);
+  }
+  assert.ok(exists("/images/classic-rabbit-tee/real-worn.webp"));
+  const gold = shopProducts.find((x) => x.slug === "gold-stripes")!;
+  assert.match(gold.images[0].images[0], /\/real-front\.[0-9a-f]{8}\.webp$/);
+  assert.match(gold.images[0].images[1], /\/real-back\.[0-9a-f]{8}\.webp$/);
+  for (const s of gold.images[0].images.slice(0, 2)) assert.ok(exists(s), s);
 });

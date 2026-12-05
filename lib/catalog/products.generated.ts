@@ -7091,11 +7091,12 @@ export const catalogProducts: CatalogProduct[] = [
           "color": "White"
         },
         "images": [
+          "/images/catalog/star-crop-top/white-real-front.cb643089.webp",
           "/images/catalog/star-crop-top/white-model-womens-lifestyle-2.2d569775.webp",
           "/images/catalog/star-crop-top/white-model-womens-3.396d2753.webp",
           "/images/catalog/star-crop-top/white-flat.c41149fb.webp"
         ],
-        "checkout": "/images/catalog/star-crop-top/white-model-womens-lifestyle-2.2d569775-checkout.jpg"
+        "checkout": "/images/catalog/star-crop-top/white-real-front.cb643089-checkout.jpg"
       },
       {
         "when": {
@@ -8564,12 +8565,14 @@ export const catalogProducts: CatalogProduct[] = [
       {
         "when": {},
         "images": [
+          "/images/catalog/gold-stripes/real-front.b75ec332.webp",
+          "/images/catalog/gold-stripes/real-back.e8799c4e.webp",
           "/images/catalog/gold-stripes/flat.03abbb3a.webp",
           "/images/catalog/gold-stripes/model-right-front.d0fa615a.webp",
           "/images/catalog/gold-stripes/back.646bfb9a.webp",
           "/images/catalog/gold-stripes/model2.fac478b4.webp"
         ],
-        "checkout": "/images/catalog/gold-stripes/flat.03abbb3a-checkout.jpg"
+        "checkout": "/images/catalog/gold-stripes/real-front.b75ec332-checkout.jpg"
       }
     ],
     "credits": [

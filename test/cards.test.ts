@@ -52,9 +52,9 @@ test("generated images: content-hashed names, model shots before the flat, cards
       assert.equal(new Set(set.images).size, set.images.length, `${p.slug}: repeated image`);
       const flatHero = /(^|-)flat$/.test(stems[0]);
       const flatOnly = p.group === "allover" || p.printfulCatalogProductId === 1481;
-      assert.ok(/model/.test(stems[0]) || (flatHero && flatOnly), `${p.slug}: hero ${stems[0]}`);
+      assert.ok(/model|(^|-)real-/.test(stems[0]) || (flatHero && flatOnly), `${p.slug}: hero ${stems[0]}`);
       const flat = stems.findIndex((s) => /(^|-)flat$/.test(s));
-      if (flat > 0) assert.ok(stems.slice(0, flat).every((s) => /model/.test(s)), `${p.slug}: ${stems.join(", ")}`);
+      if (flat > 0) assert.ok(stems.slice(0, flat).every((s) => /model|(^|-)real-/.test(s)), `${p.slug}: ${stems.join(", ")}`);
     }
     if (p.card) {
       assert.match(p.card, /-card\.webp$/);
