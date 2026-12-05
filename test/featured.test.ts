@@ -13,16 +13,14 @@ import { featuredCards, homeCards, restCards, shopCards } from "../lib/shop-card
 const ROOT = path.resolve(import.meta.dirname, "..");
 const slugOf = (href: string) => href.split("?")[0].slice(1);
 
-test("the home grid opens with Supersize Alpaca, then Day, Sky, Alpaca, then the shorts, Dusk, Rabbit, Pelican, Original Star (John 11/08)", () => {
-  assert.deepEqual(homeCards().slice(0, 9).map((c) => slugOf(c.href)), [
+test("the home grid opens with Supersize Alpaca, then Day, Sky, Pelican, then the shorts, Dusk, Original Star (John 11/08; Alpaca and Rabbit retired 12/05)", () => {
+  assert.deepEqual(homeCards().slice(0, 7).map((c) => slugOf(c.href)), [
     "supersize-alpaca-tee",
     "day-all-over",
     "sky-tee",
-    "alpaca-tee",
+    "pelican-tee",
     "blue-sky-cotton-shorts",
     "dusk-all-over",
-    "rabbit-tee",
-    "pelican-tee",
     "original-star-tee",
   ]);
   // the picks John chose on 10/13 travel with each card, at the 10/20 prices ($35 tees, $45 all-overs, $45 shorts),
@@ -33,11 +31,9 @@ test("the home grid opens with Supersize Alpaca, then Day, Sky, Alpaca, then the
       ["/supersize-alpaca-tee", "$44.76"],
       ["/day-all-over?style=beanie", "$44.76"],
       ["/sky-tee?sky=orbital-sunset", "$44.76"],
-      ["/alpaca-tee?version=large&color=True+Navy", "From $34.73"],
+      ["/pelican-tee?version=large&style=beanie", "From $34.73"],
       ["/blue-sky-cotton-shorts", "From $44.43"],
       ["/dusk-all-over", "$44.76"],
-      ["/rabbit-tee?version=large&color=Blossom", "From $34.73"],
-      ["/pelican-tee?version=large&style=beanie", "From $34.73"],
       ["/original-star-tee", "From $34.73"],
     ]
   );
@@ -65,12 +61,10 @@ test("the shorts are the usual Yoycol card: their own photo, free shipping, the 
   assert.deepEqual(shorts, shopCards().find((c) => c.href === "/blue-sky-cotton-shorts"));
 });
 
-test("Featured photos: no model twice in a row — pelican on the women's model, Blossom rabbit on the men's, Sky Tee flat", async () => {
+test("Featured photos: no model twice in a row — pelican on the women's model, Sky Tee flat", async () => {
   const cards = featuredCards();
   const pel = cards.find((c) => c.href.startsWith("/pelican-tee"))!;
-  const rabbit = cards.find((c) => c.href.startsWith("/rabbit-tee"))!;
   assert.match(pel.image, /^\/images\/featured\/pelican-tee\.[0-9a-f]{8}\.webp$/);
-  assert.match(rabbit.image, /^\/images\/featured\/rabbit-tee\.[0-9a-f]{8}\.webp$/);
   assert.match(cards.find((c) => c.href.startsWith("/sky-tee"))!.image, /\/sky-tee\/orbital-sunset-flat\.[0-9a-f]{8}\.webp$/);
   assert.match(cards.find((c) => c.href.startsWith("/day-all-over"))!.image, /\/day-all-over\/beanie-model\..*-card\.webp$/);
   for (const c of cards) {

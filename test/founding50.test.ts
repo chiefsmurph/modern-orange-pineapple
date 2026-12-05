@@ -222,7 +222,7 @@ test("no 'was $X' pricing anywhere a price is shown: no strike-through, no regul
 test("Checkout takes promotion codes on a product page's Buy now (the shorts, a tee, an all-over); the bag is checked in bag.test.ts", () => {
   const picks: [string, Record<string, string>][] = [
     ["blue-sky-cotton-shorts", { size: "M" }],
-    ...["alpaca-tee", "sky-tee"].map((slug): [string, Record<string, string>] => [slug, { ...shopProducts.find((p) => p.slug === slug)!.variants[0].opts }]),
+    ...["pelican-tee", "sky-tee"].map((slug): [string, Record<string, string>] => [slug, { ...shopProducts.find((p) => p.slug === slug)!.variants[0].opts }]),
   ];
   for (const [slug, opts] of picks) {
     const params = checkoutSessionParams(buildItem(slug, opts, 1, {}));

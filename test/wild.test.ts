@@ -7,6 +7,7 @@ import sharp from "sharp";
 import { wildPhotos } from "../lib/wild.generated.ts";
 import { adjacentRepeats, mixWild, pickRandom, GRID_COLS, GRID_COUNT, STRIP_COUNT } from "../lib/wild.ts";
 import { getShopProduct } from "../lib/catalog/index.ts";
+import legacyProducts from "../public/products.ts";
 
 const config = JSON.parse(readFileSync("scripts/wild/photos.json", "utf8")).photos as { n: string; hidden?: boolean }[];
 
@@ -22,7 +23,8 @@ test("every photo but the hidden ones is on the site; hidden ones have no files 
 test("captions link to products that exist; alt text describes the shirt, with no names", () => {
   const names = /\b(Jack|Anthony|Em|Zayra|Katrina|Valeria|Becca|Cece|Anecita|Christoph|Eva|John)\b/;
   for (const p of wildPhotos) {
-    assert.ok(getShopProduct(p.href.slice(1)), `${p.n}: ${p.href}`);
+    const slug = p.href.slice(1);
+    assert.ok(getShopProduct(slug) || legacyProducts.products.some((l) => l.id === slug && !l.retired), `${p.n}: ${p.href}`);
     assert.doesNotMatch(p.alt, names, `${p.n} alt`);
     assert.doesNotMatch(p.design, names, `${p.n} caption`);
     assert.match(p.alt, /tee|top|tank|jersey|dress|crop/i, `${p.n}: alt names the garment`);

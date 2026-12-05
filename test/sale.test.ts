@@ -55,8 +55,8 @@ const first = (slug: string, size: string) => {
 // The brief's targets: [slug, size, normal, sale]
 const TARGETS: [string, string, number, number][] = [
   ["pelican-tee", "M", 34.73, 24.73],
-  ["alpaca-tee", "2XL", 36.73, 26.73],
-  ["rabbit-tee", "3XL", 38.73, 28.73],
+  ["pelican-tee", "2XL", 36.73, 26.73],
+  ["pelican-tee", "3XL", 38.73, 28.73],
   ["original-star-tee", "S", 34.73, 24.73],
   ["sky-tee", "M", 44.76, 34.76], // all-over
   ["day-all-over", "L", 44.76, 34.76],

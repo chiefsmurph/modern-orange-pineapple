@@ -14,6 +14,9 @@ export const retiredCatalog: Record<string, { redirectTo: string }> = {
   // rabbit-crop-top-classic (White/Black, AS Colour 4062) merged into
   // rabbit-crop-top (now White/Black/Washed Black) as a colour pick (2026-10-30).
   "rabbit-crop-top-classic": { redirectTo: "/rabbit-crop-top?color=White" },
+  // Too similar to the Classic tees (same character, same kind of tee): John 2026-12-05.
+  "alpaca-tee": { redirectTo: "/classic-big-alpaca-tee" },
+  "rabbit-tee": { redirectTo: "/classic-rabbit-tee" },
 };
 
 export const isRetiredCatalog = (slug: string) =>

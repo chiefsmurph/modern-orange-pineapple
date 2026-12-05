@@ -207,7 +207,7 @@ export const wildPhotos: WildPhoto[] = [
   {
     "n": "14",
     "design": "The Smoking Alpaca",
-    "href": "/alpaca-tee",
+    "href": "/classic-big-alpaca-tee",
     "alt": "Purple tee with the smoking alpaca",
     "people": [
       "p01"
@@ -222,7 +222,7 @@ export const wildPhotos: WildPhoto[] = [
   {
     "n": "15",
     "design": "The Smoking Alpaca",
-    "href": "/alpaca-tee",
+    "href": "/classic-big-alpaca-tee",
     "alt": "Purple tee with the smoking alpaca",
     "people": [
       "p02"
@@ -237,7 +237,7 @@ export const wildPhotos: WildPhoto[] = [
   {
     "n": "16",
     "design": "The Smoking Alpaca",
-    "href": "/alpaca-tee",
+    "href": "/classic-big-alpaca-tee",
     "alt": "Purple crop top with the smoking alpaca",
     "people": [
       "p08"
@@ -252,7 +252,7 @@ export const wildPhotos: WildPhoto[] = [
   {
     "n": "17",
     "design": "The Smoking Alpaca",
-    "href": "/alpaca-tee",
+    "href": "/classic-big-alpaca-tee",
     "alt": "White tank top with the smoking alpaca",
     "people": [
       "p09"
@@ -267,7 +267,7 @@ export const wildPhotos: WildPhoto[] = [
   {
     "n": "18",
     "design": "The Smoking Alpaca",
-    "href": "/alpaca-tee",
+    "href": "/classic-big-alpaca-tee",
     "alt": "White tee with the smoking alpaca",
     "people": [
       "p10"
@@ -282,7 +282,7 @@ export const wildPhotos: WildPhoto[] = [
   {
     "n": "19",
     "design": "The Smoking Alpaca",
-    "href": "/alpaca-tee",
+    "href": "/classic-big-alpaca-tee",
     "alt": "White tee with the smoking alpaca",
     "people": [
       "p11"
@@ -297,7 +297,7 @@ export const wildPhotos: WildPhoto[] = [
   {
     "n": "20",
     "design": "The Smoking Alpaca",
-    "href": "/alpaca-tee",
+    "href": "/classic-big-alpaca-tee",
     "alt": "Basketball jersey with the smoking alpaca",
     "people": [
       "p12"
@@ -312,7 +312,7 @@ export const wildPhotos: WildPhoto[] = [
   {
     "n": "21",
     "design": "The Classy Rabbit",
-    "href": "/rabbit-tee",
+    "href": "/classic-rabbit-tee",
     "alt": "Sky-print crop top with the classy rabbit",
     "people": [
       "p04"
@@ -327,7 +327,7 @@ export const wildPhotos: WildPhoto[] = [
   {
     "n": "22",
     "design": "The Classy Rabbit",
-    "href": "/rabbit-tee",
+    "href": "/classic-rabbit-tee",
     "alt": "Sky-print crop top with the classy rabbit",
     "people": [
       "p04"
@@ -342,7 +342,7 @@ export const wildPhotos: WildPhoto[] = [
   {
     "n": "23",
     "design": "The Classy Rabbit",
-    "href": "/rabbit-tee",
+    "href": "/classic-rabbit-tee",
     "alt": "Pale-sky crop top with the classy rabbit",
     "people": [
       "p03"
@@ -357,7 +357,7 @@ export const wildPhotos: WildPhoto[] = [
   {
     "n": "24",
     "design": "The Classy Rabbit",
-    "href": "/rabbit-tee",
+    "href": "/classic-rabbit-tee",
     "alt": "Black crop top with the classy rabbit",
     "people": [
       "p03"
@@ -372,7 +372,7 @@ export const wildPhotos: WildPhoto[] = [
   {
     "n": "25",
     "design": "The Classy Rabbit",
-    "href": "/rabbit-tee",
+    "href": "/classic-rabbit-tee",
     "alt": "Black crop top with the classy rabbit",
     "people": [
       "p01"
