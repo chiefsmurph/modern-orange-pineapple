@@ -4,9 +4,6 @@
 //   /feeds/meta.xml    Meta Commerce Manager (Instagram / Facebook Shop): the same
 //                      feed in Meta's spelling ("in stock") and with JPEG images
 //                      only (Meta's catalog takes JPG/PNG/GIF; our extra photos are WebP).
-import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { shopProducts, type ShopProduct } from "./catalog/index.ts";
 import { catalogProductIdFor, imageSetFor, imagesFor, optionNames, syncedQuery, variantPrice } from "./catalog/select.ts";
 import { SALE_FEED_DATES } from "./sale.ts";
@@ -69,23 +66,14 @@ const xml = (s: string) =>
     .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
 
 /**
- * Cache-buster for feed image URLs: ?v=<8 hex of the file's content>, so Meta/Google re-download
- * an image whose filename didn't change. Static serving ignores the query. Falls back to a fixed
- * date when the file can't be read (e.g. an unusual cwd), so the link still carries a version.
+ * Cache-buster for feed image URLs: ?v=<version> on every image link, so Meta/Google re-download
+ * an image whose filename didn't change (static serving ignores the query). The feed routes pass
+ * a version function from lib/feed-image-version.ts (8 hex of the file's content, server only:
+ * this file is also bundled for the browser via lib/bag.ts, so it can't touch node:fs).
+ * Without one (tests, any other caller) every link carries the fixed IMAGE_VERSION.
  */
-const IMAGE_VERSION_FALLBACK = "20261205";
-const versionCache = new Map<string, string>();
-const imageVersion = (p: string): string => {
-  let v = versionCache.get(p);
-  if (v) return v;
-  try {
-    v = createHash("sha256").update(readFileSync(path.join(process.cwd(), "public", p))).digest("hex").slice(0, 8);
-  } catch {
-    v = IMAGE_VERSION_FALLBACK;
-  }
-  versionCache.set(p, v);
-  return v;
-};
+export const IMAGE_VERSION = "20261205";
+let imageVersion: (p: string) => string = () => IMAGE_VERSION;
 const abs = (p: string) => `${SITE}${encodeURI(p)}?v=${imageVersion(p)}`;
 
 /** Google's product taxonomy, by Printful catalog product. */
@@ -136,7 +124,8 @@ export const FEED_UTM: Record<FeedFlavor, string> = {
   meta: "utm_source=meta&utm_medium=shop&utm_campaign=catalog",
 };
 
-export function googleFeedXml(products: ShopProduct[], now = new Date(), flavor: FeedFlavor = "google"): string {
+export function googleFeedXml(products: ShopProduct[], now = new Date(), flavor: FeedFlavor = "google", versionOf?: (p: string) => string): string {
+  imageVersion = versionOf ?? (() => IMAGE_VERSION);
   const items: string[] = [];
   // Inside the sale window: g:price stays the normal price, g:sale_price + effective date carry the sale.
   const nowMs = now.getTime();

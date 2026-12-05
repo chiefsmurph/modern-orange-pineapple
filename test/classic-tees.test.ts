@@ -8,6 +8,7 @@ import legacy, { getProductImages, getPriceLabel, getTotalPrice, getBaseTotalPri
 import { classicCards, homeCards, legacyCard } from "../lib/shop-cards.ts";
 import { stores, mapsHref } from "../lib/stores.ts";
 import { googleFeedXml } from "../lib/google-feed.ts";
+import { imageVersionOf } from "../lib/feed-image-version.ts";
 import { shopProducts } from "../lib/catalog/index.ts";
 
 const DESIGNS: [string, string, string][] = [
@@ -227,7 +228,7 @@ test("Clouds Skater Dress: John's real hanger photos (12/05) lead, front then ba
 });
 
 test("feed image links carry ?v=<content hash> (cache-buster) on image_link and additional_image_link", () => {
-  const xml = googleFeedXml(shopProducts, new Date(BEFORE));
+  const xml = googleFeedXml(shopProducts, new Date(BEFORE), "meta", imageVersionOf);
   const links = [...xml.matchAll(/<g:(?:additional_)?image_link>([^<]+)<\/g:(?:additional_)?image_link>/g)].map((m) => m[1]);
   assert.ok(links.length > 50);
   for (const l of links) assert.match(l, /\?v=[0-9a-f]{8}$/, l);
