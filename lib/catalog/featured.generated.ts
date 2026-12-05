@@ -5,5 +5,5 @@ export const featuredCardImages: Record<string, string> = {
   "sky-tee": "/images/catalog/sky-tee/orbital-sunset-flat.501d930c.webp",
   "pelican-tee": "/images/featured/pelican-tee.0c977ce2.webp",
   "dusk-all-over": "/images/catalog/dusk-all-over/flat.166d8f3a.webp",
-  "original-star-tee": "/images/catalog/original-star-tee/large-white-model-womens.e44c17f5-card.webp"
+  "original-star-tee": "/images/featured/original-star-tee.4cf6f6dd.webp"
 };

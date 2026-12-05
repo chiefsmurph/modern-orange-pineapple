@@ -25,7 +25,7 @@ const nextConfig: NextConfig = {
   // permanently to their replacement, so old links and QR codes still land
   // somewhere. Query strings (e.g. Stripe's ?status=success) are passed through.
   async redirects() {
-    return [
+    const plain = [
       ...products.products
         .filter((p) => p.retired)
         .map((p) => ({ slug: p.id, redirectTo: p.retired!.redirectTo })),
@@ -35,6 +35,17 @@ const nextConfig: NextConfig = {
       destination: redirectTo,
       statusCode: 301 as const,
     }));
+    return [
+      ...plain,
+      // The Star design is off the Bolt Tee (slug original-star-tee, John 12/05): a link that
+      // asks for it lands on the Star Classic. Other links to the page open the Bolt.
+      {
+        source: "/original-star-tee",
+        has: [{ type: "query" as const, key: "design", value: "star" }],
+        destination: "/classic-star-tee",
+        statusCode: 301 as const,
+      },
+    ];
   },
   // experimental: {
   //   serverActions: true

@@ -25,7 +25,7 @@ test("the short-name map: real products, really shorter, and the list John asked
   assert.equal(shortNames["dusk-all-over"], "Dusk All-Over");
   assert.equal(shortNames["night-all-over"], "Night All-Over");
   assert.equal(shortName("gold-stripes", "Gold Stripes"), "Gold Stripes"); // its full title is short now (10/18)
-  assert.equal(shortNames["original-star-tee"], "Original Star Tee");
+  assert.equal(shortName("original-star-tee", "Bolt Tee"), "Bolt Tee"); // title is short enough: not listed
   assert.equal(shortName("pelican-tee", "Pelican Tee"), "Pelican Tee"); // not listed: the full name
 });
 

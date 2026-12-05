@@ -40,6 +40,8 @@ export const retiredOptions: Record<string, Record<string, string[]>> = {
   // John hates the Blue Jean colour on the alpaca; True Navy is its default now (2026-10-26).
   // The Printful sync variants stay (harmless), so this only takes it off sale.
   "alpaca-tee": { color: ["Blue Jean"] },
+  // The Star design came off sale; the tee is the Bolt Tee now (John 2026-12-05).
+  "original-star-tee": { design: ["star"] },
   "sky-tee": {
     sky: ["sunset-glow", "mackerel-sky", "above-the-clouds", "cloud-study", "golden-hour", "roman-sunset", "midnight"],
   },

@@ -1,6 +1,6 @@
 // The generated Printful line-up plus its hand-written copy (copy.ts).
 import { catalogProducts } from "./products.generated.ts";
-import { catalogDescription, catalogFabricNote, catalogRank, catalogSizeNote, crossLinks } from "./copy.ts";
+import { catalogDescription, catalogFabricNote, catalogRank, catalogSizeNote, crossLinks, titleOverrides } from "./copy.ts";
 import { isRetiredCatalog, isRetiredOption, retiredOptions } from "./retired.ts";
 import { catalogProductIdsFor } from "./select.ts";
 import type { CatalogProduct, Selection } from "./types.ts";
@@ -23,6 +23,9 @@ export type ShopProduct = CatalogProduct & {
 export const allShopProducts: ShopProduct[] = catalogProducts
   .map((p) => ({
     ...p,
+    title: titleOverrides[p.slug] ?? p.title,
+    // the generated card photo is the Star; without it the card shows the first (Bolt) photo
+    ...(p.slug === "original-star-tee" ? { card: undefined } : {}),
     description: catalogDescription(p.slug, catalogProductIdsFor(p)),
     fabricNote: catalogFabricNote(p.printfulCatalogProductId),
     sizeNote: p.sizeNote ?? catalogSizeNote(p.printfulCatalogProductId),

@@ -8,7 +8,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { getShopProduct } from "../lib/catalog/index.ts";
+import { getShopProduct, getShopProductIncludingRetired } from "../lib/catalog/index.ts";
 import { catalogFulfilment } from "../lib/catalog/fulfilment.generated.ts";
 import {
   creditLinesFor,
@@ -34,7 +34,8 @@ import { makeSession, printfulItem } from "./helpers.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const SLUG = "original-star-tee";
-const star = getShopProduct(SLUG)!;
+const star = getShopProduct(SLUG)!; // on sale: Bolt only (Star retired 12/05)
+const all = getShopProductIncludingRetired(SLUG)!; // both designs, for orders already placed
 const fv = catalogFulfilment[SLUG].variants;
 // a few of the new Printful sync variants (products 483712974 / 483713041)
 const BOLT_SYNC = {
@@ -48,37 +49,40 @@ const BOLT_SYNC = {
 // the star's own, unchanged
 const STAR_SYNC = { "star|large|White|S": 5567829355, "star|large|White|M": 5567829356, "star|small|Black|L": 5567830182 };
 
-test("a Design picker on the same product: Star / Bolt, first, star by default", () => {
-  assert.deepEqual(star.options.design, ["star", "bolt"]);
-  assert.deepEqual(optionNames(star), ["design", "version", "color", "size"]);
+test("the Design picker on sale is Bolt only (Star retired 12/05, John); the star still maps for old orders", () => {
+  assert.deepEqual(star.options.design, ["bolt"]);
+  assert.deepEqual(all.options.design, ["star", "bolt"]);
+  assert.equal(star.title, "Bolt Tee");
+  assert.deepEqual(optionNames(all), ["design", "version", "color", "size"]);
   assert.equal(optionTitle("design"), "Design");
-  assert.equal(valueLabel("design", "star", star.optionLabels), "Star");
-  assert.equal(valueLabel("design", "bolt", star.optionLabels), "Bolt");
-  assert.equal(normalizeSelection(star).design, "star");
+  assert.equal(valueLabel("design", "star", all.optionLabels), "Star");
+  assert.equal(valueLabel("design", "bolt", all.optionLabels), "Bolt");
+  assert.equal(normalizeSelection(star).design, "bolt");
   assert.equal(normalizeSelection(star, { design: "BOLT" }).design, "bolt");
-  assert.equal(normalizeSelection(star, { design: "lightning" }).design, "star", "anything else falls back to the star");
-  assert.equal(addedDefault(SLUG, "design"), star.options.design[0], "the added option's old value is its first value");
+  assert.equal(normalizeSelection(star, { design: "star" }).design, "bolt", "a link asking for the star opens the bolt");
+  assert.equal(addedDefault(SLUG, "design"), all.options.design[0], "the added option's old value is its first value");
   // gen-catalog keeps its own copy of the picker order: it must be the same list
   const gen = /const OPTION_ORDER = (\[[^\]]*\])/.exec(readFileSync(path.join(ROOT, "scripts/gen-catalog.mjs"), "utf8"))![1];
   assert.deepEqual(JSON.parse(gen), [...OPTION_ORDER]);
 });
 
-test("the page, the home card and the featured card still show the star", () => {
+test("the page, the home card and the featured card show the bolt", () => {
   const first = imagesFor(star, normalizeSelection(star));
-  assert.ok(first.length && first.every((src) => !/\/bolt-/.test(src)), "default photos are the star");
+  assert.ok(first.length && first.every((src) => /\/bolt-/.test(src)), "default photos are the bolt");
   const card = shopCards().find((c) => c.href.split("?")[0] === `/${SLUG}`)!;
   assert.ok(card, "one card, the same slug");
-  assert.ok(!/bolt/.test(card.image), `card is the star: ${card.image}`);
+  assert.ok(/bolt/.test(card.image), `card is the bolt: ${card.image}`);
   assert.equal(shopCards().filter((c) => c.href.split("?")[0] === `/${SLUG}`).length, 1, "no second product card");
   const f = featuredCardImages[SLUG];
-  assert.ok(f && !/bolt/.test(f), `featured card is the star: ${f}`);
+  assert.ok(f, "featured card exists");
+  assert.ok(existsSync(path.join(ROOT, "public", f)), f);
 });
 
 test("every bolt colour and print has its own real photos; the star keeps its own", () => {
-  for (const version of star.options.version)
-    for (const color of star.options.color) {
-      const bolt = imagesFor(star, { design: "bolt", version, color });
-      const own = imagesFor(star, { design: "star", version, color });
+  for (const version of all.options.version)
+    for (const color of all.options.color) {
+      const bolt = imagesFor(all, { design: "bolt", version, color });
+      const own = imagesFor(all, { design: "star", version, color });
       const c = color.toLowerCase();
       assert.deepEqual(bolt.map((s) => s.replace(/\.[0-9a-f]{8}\.webp$/, "")),
         ["model-womens", "model-mens-2", "flat"].map((k) => `/images/catalog/${SLUG}/bolt-${version}-${c}-${k}`), `${version} ${color}`);
@@ -88,14 +92,14 @@ test("every bolt colour and print has its own real photos; the star keeps its ow
 });
 
 test("84 variants: the star's 42 as before plus 42 bolts at the star's prices, each with its own Printful variant", () => {
-  assert.equal(star.variants.length, 84);
+  assert.equal(all.variants.length, 84);
   const starIds = new Set<number>(), boltIds = new Set<number>();
-  for (const v of star.variants) {
+  for (const v of all.variants) {
     const id = fv[variantKey(v.opts)]?.syncVariantId;
     assert.ok(Number.isInteger(id), variantKey(v.opts));
     (v.opts.design === "star" ? starIds : boltIds).add(id!);
     if (v.opts.design === "bolt") {
-      const twin = findVariant(star, { ...v.opts, design: "star" })!;
+      const twin = findVariant(all, { ...v.opts, design: "star" })!;
       assert.equal(v.price, twin.price, `${variantKey(v.opts)} costs what the star costs`);
       assert.equal(fv[variantKey(v.opts)].catalogVariantId, fv[variantKey(twin.opts)].catalogVariantId, "same shirt");
     }
@@ -121,12 +125,12 @@ test("checkout: Bolt sells the bolt; a pick made before the Design picker existe
 });
 
 test("credits: Sunshine on the star only; the bolt shows no artist credit", () => {
-  const starLines = creditLinesFor(star, normalizeSelection(star));
+  const starLines = creditLinesFor(all, normalizeSelection(all));
   assert.deepEqual(starLines, ["Original star by Sunshine Austina", "Colour & design by MOP"]);
   assert.equal(designFromCreditLines(starLines)!.credits[0].artist, "sunshine-austina");
-  for (const version of star.options.version)
-    for (const color of star.options.color) {
-      const lines = creditLinesFor(star, { design: "bolt", version, color });
+  for (const version of all.options.version)
+    for (const color of all.options.color) {
+      const lines = creditLinesFor(all, { design: "bolt", version, color });
       assert.deepEqual(lines, [], `${version} ${color}`);
       assert.equal(designFromCreditLines(lines), undefined, "no credit block at all");
     }
@@ -145,27 +149,28 @@ test("royalties: Sunshine's $1.50 applies to bolt sales too (until John says oth
 });
 
 test("feeds, bags and Meta carts: every star id stays exactly as before; the bolts get their own", () => {
-  const ids = star.variants.map((v) => feedId(SLUG, v.opts));
+  const ids = all.variants.map((v) => feedId(SLUG, v.opts));
   assert.equal(new Set(ids).size, 84, "no two variants share an id");
   const was = (o: Record<string, string>) =>
     [SLUG, o.version, o.color, o.size].join("-").toLowerCase().replace(/[^a-z0-9]+/g, "-");
-  for (const v of star.variants) {
+  for (const v of all.variants) {
     const id = feedId(SLUG, v.opts);
     if (v.opts.design === "star") assert.equal(id, was(v.opts), "the id Google, Meta and old bags have");
     else assert.equal(id, was(v.opts).replace(`${SLUG}-`, `${SLUG}-bolt-`));
   }
   assert.equal(feedId(SLUG, { design: "star", version: "large", color: "White", size: "S" }), "original-star-tee-large-white-s");
   const xml = googleFeedXml([star]);
-  assert.equal((xml.match(/<item>/g) ?? []).length, 84);
+  assert.equal((xml.match(/<item>/g) ?? []).length, 42, "the feed lists the on-sale bolts only");
+  assert.doesNotMatch(xml, /original-star-tee-large-/);
   assert.match(xml, /<g:id>original-star-tee-bolt-large-black-m<\/g:id>/);
-  assert.match(xml, /<g:title>The Original Star Tee - Bolt, Big print, Black, size M<\/g:title>/);
+  assert.match(xml, /<g:title>Bolt Tee - Bolt, Big print, Black, size M<\/g:title>/);
   assert.match(xml, /original-star-tee\?design=bolt&amp;version=large&amp;color=Black&amp;size=M/);
   const { priced, skipped } = resolveMetaCart([
     { id: "original-star-tee-large-white-m", qty: 1 },
     { id: "original-star-tee-bolt-small-red-xl", qty: 1 },
   ], {});
-  assert.deepEqual(skipped, []);
-  assert.deepEqual(priced.map((p) => p.item.printful?.syncVariantId), [STAR_SYNC["star|large|White|M"], BOLT_SYNC["bolt|small|Red|XL"]]);
+  assert.deepEqual(skipped, [{ id: "original-star-tee-large-white-m", reason: "unknown id" }], "the star is off sale");
+  assert.deepEqual(priced.map((p) => p.item.printful?.syncVariantId), [BOLT_SYNC["bolt|small|Red|XL"]]);
 });
 
 test("likes: a like on the star from before the Bolt is the same like; the bolt is its own design", () => {

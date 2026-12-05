@@ -417,7 +417,7 @@ export const wildPhotos: WildPhoto[] = [
   {
     "n": "28",
     "design": "The Original Star",
-    "href": "/original-star-tee",
+    "href": "/classic-star-tee",
     "alt": "Tee with the original painted star",
     "people": [
       "p07"

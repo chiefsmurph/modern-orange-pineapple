@@ -181,11 +181,19 @@ export const catalogSizeNote = (printfulCatalogProductId?: number) =>
  * Only the phone cards use these: the product page, alt text, feeds, Stripe and
  * the share cards keep the full names.
  */
+/**
+ * Display titles that override the generated one (hand-kept so they survive
+ * gen-catalog). The Original Star Tee is the "Bolt Tee" since the Star design
+ * came off sale (John 12/05); the slug stays so links and orders don't break.
+ */
+export const titleOverrides: Record<string, string> = {
+  "original-star-tee": "Bolt Tee",
+};
+
 export const shortNames: Record<string, string> = {
   "day-all-over": "Day All-Over",
   "dusk-all-over": "Dusk All-Over",
   "night-all-over": "Night All-Over",
-  "original-star-tee": "Original Star Tee",
   "nolli-extra-fancy-tee": "Nolli Extra Fancy Tee",
   "pelican-polo": "Pelican Polo",
   "rabbit-polo": "Rabbit Polo",
@@ -206,7 +214,7 @@ export const shortName = (slug: string, title: string) => shortNames[slug] ?? ti
 /**
  * The first cards on the home grid, in this order (John, 11/08): the Supersize
  * Alpaca tee first, then Day, the Sky Tee, the Pelican tee, the Blue Sky Cotton
- * Shorts, Dusk and the Original Star tee (Alpaca and Rabbit tees retired 12/05).
+ * Shorts, Dusk and the Bolt Tee (original-star-tee) (Alpaca and Rabbit tees retired 12/05).
  * The alpaca products (Supersize Alpaca, Dusk) are kept non-adjacent on purpose.
  * Everything else follows (catalogRank order) without repeating these.
  * Reorder freely here. (Until 10/16 these were a separate "Featured" section
@@ -234,7 +242,7 @@ export const featured: { items: FeaturedItem[] } = {
     // so none of the three alpaca products (Supersize Alpaca, Alpaca, Dusk) are adjacent.
     { slug: "blue-sky-cotton-shorts" },
     { slug: "dusk-all-over" },
-    { slug: "original-star-tee" },
+    { slug: "original-star-tee", pick: { design: "bolt" } },
   ],
 };
 
