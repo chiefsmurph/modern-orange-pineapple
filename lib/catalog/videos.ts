@@ -10,7 +10,7 @@ export type CatalogVideo = { src: string; poster: string };
 type Entry = { slug: string; when: Record<string, string>; video: CatalogVideo };
 
 const entries: Entry[] = [
-  { slug: "pelican-tank", when: { color: "Pink" }, video: { src: "/videos/pelican-tank-pink-loop-web.mp4", poster: "/images/catalog/pelican-tank/loop-poster-pelican-tank-pink.8a60c396.webp" } },
+  { slug: "pelican-tank", when: { color: "Pink" }, video: { src: "/videos/pelican-tank-pink-loop-m-web.mp4", poster: "/images/catalog/pelican-tank/loop-poster-pelican-tank-pink.07398863.webp" } },
   { slug: "alpaca-tank", when: { color: "Pink" }, video: { src: "/videos/alpaca-tank-pink-loop-web.mp4", poster: "/images/catalog/alpaca-tank/loop-poster-alpaca-tank-pink.eff84a9d.webp" } },
   { slug: "pelican-crop-top", when: { style: "classic", color: "Pale Pink" }, video: { src: "/videos/pelican-crop-pale-pink-loop-web.mp4", poster: "/images/catalog/pelican-crop-top/loop-poster-pelican-crop-pale-pink.b95986e1.webp" } },
   { slug: "pelican-crop-top", when: { style: "classic", color: "White" }, video: { src: "/videos/pelican-crop-white-loop-web.mp4", poster: "/images/catalog/pelican-crop-top/loop-poster-pelican-crop-white.e5af5479.webp" } },

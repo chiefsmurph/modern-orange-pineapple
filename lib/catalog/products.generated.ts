@@ -10057,10 +10057,10 @@ export const catalogProducts: CatalogProduct[] = [
           "color": "Pink"
         },
         "images": [
-          "/images/catalog/pelican-tank/real-pelican-tank-pink.73c9ee49.webp",
+          "/images/catalog/pelican-tank/real-pelican-tank-pink.05a7c2c5.webp",
           "/images/catalog/pelican-tank/pink-flat.66dfad07.webp"
         ],
-        "checkout": "/images/catalog/pelican-tank/real-pelican-tank-pink.73c9ee49-checkout.jpg"
+        "checkout": "/images/catalog/pelican-tank/real-pelican-tank-pink.05a7c2c5-checkout.jpg"
       },
       {
         "when": {
