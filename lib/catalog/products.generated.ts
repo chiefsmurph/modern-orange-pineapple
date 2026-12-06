@@ -7949,8 +7949,8 @@ export const catalogProducts: CatalogProduct[] = [
         "when": {},
         "images": [
           "/images/catalog/dusk-all-over/flat.1269bb85.webp",
-          "/images/catalog/dusk-all-over/model2.4e8ef0c9.webp",
-          "/images/catalog/dusk-all-over/back.e99937a3.webp"
+          "/images/catalog/dusk-all-over/model2.e1390885.webp",
+          "/images/catalog/dusk-all-over/back.9e89bd41.webp"
         ],
         "checkout": "/images/catalog/dusk-all-over/flat.1269bb85-checkout.jpg"
       }
