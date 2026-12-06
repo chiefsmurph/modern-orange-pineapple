@@ -168,7 +168,7 @@ const ARTIST_SECTIONS: ArtistSection[] = [
     title: "Sunshine Austina",
     piece: "The star",
     sketch: [
-      step(STAR, "sketch", 640, 640, "The original star artwork", "The original star"),
+      step(STAR, "sketch", 640, 640, "The original star, hand-drawn in black marker", "The original star"),
       step(STAR, "coloured", 1094, 1200, "The star coloured in yellow with turquoise stars", "What it became"),
     ],
     shots: [
@@ -176,7 +176,7 @@ const ARTIST_SECTIONS: ArtistSection[] = [
       step(STAR, "snapback-navy", 1000, 1000, "Navy snapback with the embroidered star", "Embroidered snapback"),
     ],
     story:
-      "It started with a painted star, and Sunshine Austina painted it. I coloured it in and put it on shirts, and it is where the brand began.",
+      "It started with a star, and Sunshine Austina drew it. I coloured it in and put it on shirts, and it is where the brand began.",
     royalty: ROYALTY("Sunshine Austina"),
     products: [
       { name: "Star Classic Tee", href: "/classic-star-tee" },
@@ -236,7 +236,7 @@ export const previews: Preview[] = [
     headline: "Your star is back",
     line: "The star that started MOP, coloured in and back on shirts.",
     sketch: [
-      step(STAR, "sketch", 640, 640, "The original ink drawing of the star", "The original star"),
+      step(STAR, "sketch", 640, 640, "The original star, hand-drawn in black marker", "The original star"),
       step(STAR, "coloured", 1094, 1200, "The star coloured in yellow with turquoise stars", "Coloured by MOP"),
     ],
     gallery: [
