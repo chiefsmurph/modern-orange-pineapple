@@ -2,7 +2,7 @@
 // The slugs carry random hex so they can't be guessed; the pages are noindex,
 // in no sitemap, and linked from nowhere on the site. Images live in
 // public/preview/<slug>/ (WebP, ≤300 KB each).
-import type { DesignId } from "./artists";
+import type { ArtistId, DesignId } from "./artists";
 import shopPageData from "../shops/shop-pages.json" with { type: "json" };
 import { SHOP_DESIGNS, type ShopPageEntry } from "./shop-designs.ts";
 import type { SketchStep } from "@/components/SketchToShirt";
@@ -35,6 +35,28 @@ export type Preview = {
   credit?: string;
   /** Shop name for the small "private page made just for" line under the title. */
   privateFor?: string;
+  /** "The artists behind MOP" page: one section per artist, rendered instead of the gallery. */
+  artistSections?: ArtistSection[];
+};
+
+export type ArtistSection = {
+  /** Registry id (lib/artists.ts) for the name; omitted for the pelican, whose credit is undecided. */
+  artist?: ArtistId;
+  /** Section heading, e.g. "Austin Maxwell" or "The pelican". */
+  title: string;
+  /** What the piece is, e.g. "The alpaca". */
+  piece: string;
+  /** The original next to what it became (SketchToShirt). */
+  sketch?: SketchStep[];
+  /** Finished products, shown as plain photos. */
+  shots: SketchStep[];
+  /** John's first person story, 2 to 4 sentences. */
+  story: string;
+  /** Public art page, only when the repo has one for the artist. */
+  artPage?: { label: string; href: string };
+  /** Said once per section. Omitted when there is no artist to name yet. */
+  royalty?: string;
+  products: { name: string; href: string }[];
 };
 
 export type PreviewOption = {
@@ -96,7 +118,101 @@ const IMG = (name: string, alt: string, caption: string) => img(MORRO, name, 100
 const OCEANSIDE = "oceanside-9636b198";
 const CARLSBAD = "carlsbad-8d9b6e95";
 
+// The pelican's artist is still undecided (John, 12/06). While this is false the pelican section
+// renders nothing and no name for that artist exists anywhere.
+// TODO(John): once the credit is decided, flip this to true, add the artist's name and the royalty
+// line to PELICAN_SECTION below, and add a photo of the original drawing as its `sketch`
+// (public/preview/artists-4f1d6451/, WebP, <=300 KB).
+export const SHOW_PELICAN_SECTION = false;
+
+const ARTISTS = "artists-4f1d6451";
+const ROYALTY = (name: string) =>
+  `A royalty of $1.50 goes to ${name} on every item that carries their art.`;
+
+const PELICAN_SECTION: ArtistSection = {
+  title: "The pelican",
+  piece: "The pelican",
+  shots: [
+    step(BEANIE, "tee-on-model", 1000, 1000, "Classic tee with the pelican, worn", "The pelican on a classic tee"),
+  ],
+  story: "TODO: the pelican's story goes here once John has decided how to credit its artist.",
+  products: [{ name: "Pelican Tee", href: "/pelican-tee" }],
+};
+
+const ARTIST_SECTIONS: ArtistSection[] = [
+  {
+    artist: "austin-maxwell",
+    title: "Austin Maxwell",
+    piece: "The alpaca",
+    sketch: [
+      step(ALPACA, "sketch", 530, 830, "The original pen drawing of the alpaca in sunglasses", "The original drawing"),
+      step(ALPACA, "coloured", 585, 1200, "The alpaca coloured in, with an orange jacket", "What it became"),
+    ],
+    shots: [
+      step(ALPACA, "tee-on-model", 1000, 1000, "Classic tee with the alpaca, worn", "Classic tee"),
+      step(ALPACA, "navy-polo", 1000, 1000, "Navy polo with an embroidered alpaca on the chest", "Embroidered navy polo"),
+    ],
+    story:
+      "Austin Maxwell drew the alpaca as a blue ballpoint sketch and emailed it to me on January 28, 2023. I added the colour and the styling, and the alpaca became part of MOP.",
+    royalty: ROYALTY("Austin Maxwell"),
+    products: [
+      { name: "Big Alpaca Classic Tee", href: "/classic-big-alpaca-tee" },
+      { name: "Alpaca Emblem Polo", href: "/alpaca-polo" },
+      { name: "Dusk Alpaca All-Over", href: "/dusk-all-over" },
+      { name: "Alpaca Crop Top", href: "/alpaca-crop-top" },
+      { name: "Alpaca Tank", href: "/alpaca-tank" },
+    ],
+  },
+  {
+    artist: "sunshine-austina",
+    title: "Sunshine Austina",
+    piece: "The star",
+    sketch: [
+      step(STAR, "sketch", 640, 640, "The original star artwork", "The original star"),
+      step(STAR, "coloured", 1094, 1200, "The star coloured in yellow with turquoise stars", "What it became"),
+    ],
+    shots: [
+      step(STAR, "small-white-tee", 1000, 1000, "White tee with a smaller star on the chest", "Small print tee"),
+      step(STAR, "snapback-navy", 1000, 1000, "Navy snapback with the embroidered star", "Embroidered snapback"),
+    ],
+    story:
+      "It started with a painted star, and Sunshine Austina painted it. I coloured it in and put it on shirts, and it is where the brand began.",
+    royalty: ROYALTY("Sunshine Austina"),
+    products: [
+      { name: "Star Classic Tee", href: "/classic-star-tee" },
+      { name: "Star Emblem Polo", href: "/star-polo" },
+      { name: "Star Snapback", href: "/star-snapback" },
+      { name: "Star Crop Top", href: "/star-crop-top" },
+    ],
+  },
+  {
+    artist: "janette-garcia",
+    title: "Janette Garcia",
+    piece: "The beanie",
+    shots: [
+      step(BEANIE, "tee-on-model", 1000, 1000, "Classic tee with the beanie pelican, worn", "Classic tee"),
+      step(BEANIE, "tee-closeup", 560, 560, "Close-up of the pelican in the beanie", "Close-up"),
+    ],
+    story:
+      "Janette Garcia drew the beanie and the orange G mark on the pelican, together with The Grind Podcast.",
+    royalty: ROYALTY("Janette Garcia"),
+    products: [
+      { name: "Pelican Tee, Beanie style", href: "/pelican-tee?style=beanie" },
+      { name: "Pelican Crop Top, Beanie style", href: "/pelican-crop-top?style=beanie" },
+      { name: "Day Pelican All-Over", href: "/day-all-over" },
+    ],
+  },
+  ...(SHOW_PELICAN_SECTION ? [PELICAN_SECTION] : []),
+];
+
 export const previews: Preview[] = [
+  {
+    slug: ARTISTS,
+    headline: "The artists behind MOP",
+    line: "I design and art-direct the line. The drawings and paintings it starts from come from the artists below.",
+    gallery: [],
+    artistSections: ARTIST_SECTIONS,
+  },
   {
     slug: ALPACA,
     design: "smoking-alpaca",

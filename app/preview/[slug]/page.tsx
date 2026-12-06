@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import ArtistCredit from "@/components/ArtistCredit";
 import SketchToShirt from "@/components/SketchToShirt";
 import { creditText, getDesign } from "@/lib/artists";
-import { getPreview, previews } from "@/lib/previews";
+import { getPreview, previews, type ArtistSection } from "@/lib/previews";
 import styles from "./preview.module.css";
 
 // Private, link-only pages, built at deploy time. Any other slug renders
@@ -50,6 +50,7 @@ export default async function PreviewPage({ params }: Props) {
   if (!p) notFound();
 
   if (p.layout === "simple") return <SimplePreview p={p} />;
+  if (p.artistSections) return <ArtistsPreview p={p} sections={p.artistSections} />;
 
   return (
     <main className={styles.page}>
@@ -193,6 +194,60 @@ function SimplePreview({ p }: { p: NonNullable<ReturnType<typeof getPreview>> })
         Sizes S&ndash;2XL &middot; mopclothing.com
         {p.credit && <><br />{p.credit}</>}
       </p>
+    </main>
+  );
+}
+
+function ArtistsPreview({
+  p,
+  sections,
+}: {
+  p: NonNullable<ReturnType<typeof getPreview>>;
+  sections: ArtistSection[];
+}) {
+  return (
+    <main className={styles.page}>
+      <Link href="/" className={styles.brand}>
+        MOP Clothing
+        <i className={styles.brandSub}>mopclothing.com</i>
+      </Link>
+      <header className={styles.hero}>
+        <h1 className={styles.headline}>{p.headline}</h1>
+        <p className={styles.line}>{p.line}</p>
+      </header>
+      {sections.map((s) => (
+        <section key={s.title} className={styles.artistSection} aria-label={s.title}>
+          <p className={styles.tier}>{s.piece}</p>
+          <h2 className={styles.optionName}>{s.title}</h2>
+          {s.sketch && <SketchToShirt steps={s.sketch} title="The original and what it became" />}
+          <div className={styles.shots}>
+            {s.shots.map((g) => (
+              <figure key={g.src} className={styles.shot}>
+                <div className={styles.tile}>
+                  <Image src={g.src} alt={g.alt} width={g.width} height={g.height}
+                    sizes="(max-width: 600px) 45vw, 260px" />
+                </div>
+                <figcaption className={styles.caption}>{g.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className={styles.line}>{s.story}</p>
+          {s.artPage && (
+            <a className={styles.artLink} href={s.artPage.href} target="_blank" rel="noopener noreferrer">
+              {s.artPage.label}
+            </a>
+          )}
+          {s.royalty && <p className={styles.line}>{s.royalty}</p>}
+          <ul className={styles.productLinks}>
+            {s.products.map((pr) => (
+              <li key={pr.href}>
+                <Link href={pr.href}>{pr.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <p className={styles.foot}>Private preview · not final</p>
     </main>
   );
 }

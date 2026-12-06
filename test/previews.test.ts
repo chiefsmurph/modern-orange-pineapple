@@ -237,3 +237,13 @@ test("CSV -> shop entries: columns, line shorthand, stable slug on re-run, banne
   assert.equal(b.entries[0].slug, a.entries[0].slug);
   assert.throws(() => buildEntries([{ shop: "X", lines_to_pitch: "ufo", hook: "near the casino" }]));
 });
+
+test("artists preview: alpaca, star, beanie in order; pelican section is off and names no artist", async () => {
+  const { SHOW_PELICAN_SECTION } = await import("../lib/previews.ts");
+  const p = getPreview("artists-4f1d6451");
+  assert.ok(p?.artistSections);
+  assert.equal(SHOW_PELICAN_SECTION, false);
+  assert.deepEqual(p.artistSections.map((s) => s.title), ["Austin Maxwell", "Sunshine Austina", "Janette Garcia"]);
+  for (const s of p.artistSections) assert.match(s.royalty ?? "", /\$1\.50/);
+  assert.doesNotMatch(JSON.stringify(p), /—/);
+});
