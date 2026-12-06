@@ -194,7 +194,7 @@ const ARTIST_SECTIONS: ArtistSection[] = [
       step(BEANIE, "tee-closeup", 560, 560, "Close-up of the pelican in the beanie", "Close-up"),
     ],
     story:
-      "Janette Garcia drew the beanie and the orange G mark on the pelican, together with The Grind Podcast.",
+      "The beanie and the orange G mark on the pelican were Janette Garcia's idea, together with The Grind Podcast. I added them to the pelican.",
     royalty: ROYALTY("Janette Garcia"),
     products: [
       { name: "Pelican Tee, Beanie style", href: "/pelican-tee?style=beanie" },
