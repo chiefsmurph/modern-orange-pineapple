@@ -209,6 +209,20 @@ test("a discount: the line names the code (looked up from the session's promotio
 
 // --- the timeline -----------------------------------------------------------------
 
+test("delivery: US-printed Gildan Classics ~1–2 weeks (5–12 business days), shorts still 3–4 weeks; a Classic order's confirmation says so", async () => {
+  const classic = () => ({ ...buildItem("classic-nolli-tee", { color: "Sand", size: "M" }, 1, {}).item });
+  assert.equal(deliveryFor(classic()), vendorDelivery["yoycol-usa"]);
+  assert.equal(arrivalText(vendorDelivery["yoycol-usa"]), "about 1–2 weeks");
+  assert.deepEqual([vendorDelivery["yoycol-usa"].minBusinessDays, vendorDelivery["yoycol-usa"].maxBusinessDays], [5, 12]);
+  assert.equal(deliveryFor(shorts()), vendorDelivery.yoycol);
+  assert.equal(arrivalText(deliveryFor(shorts())), "about 3–4 weeks");
+  const record = await recordFor(makeSession([classic()]));
+  const steps = timeline(confirmationInput(record).items);
+  assert.deepEqual(steps.map((s) => s.title), ["Made just for you", "Printed & packed (about 2–5 days)", "Shipped, with a tracking email from us", "At your door in about 1–2 weeks"]);
+  const mixed = timeline(confirmationInput({ ...record, items: [classic(), shorts()], amount_subtotal: classic().unitAmount + shorts().unitAmount }).items);
+  assert.deepEqual(mixed[3].detail, ["Mr. Buckley's Nolli Classic Tee: about 1–2 weeks", "Blue Sky Cotton Shorts: about 3–4 weeks"]);
+});
+
 test("timeline: each item's own delivery estimate (Printful 1–2 weeks, Yoycol 3–4 weeks); a mixed order may ship separately", async () => {
   assert.equal(arrivalText(vendorDelivery.printful), "about 1–2 weeks");
   assert.equal(arrivalText(vendorDelivery.yoycol), "about 3–4 weeks");

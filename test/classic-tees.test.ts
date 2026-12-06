@@ -107,6 +107,28 @@ test("Google feed lists the Bolt Classic in White and Red, nothing for the retir
   assert.doesNotMatch(xml, /original-star-tee/);
 });
 
+test("Nolli Classic: White (default, QC8VP), Natural (QC8VT), Sand (QC8VU), own SKUs, same price; the Printful Nolli is retired to it", async () => {
+  const p = legacy.products.find((x) => x.id === "classic-nolli-tee")!;
+  assert.equal(p.title, "Mr. Buckley's Nolli Classic Tee");
+  assert.equal(p.collection, "classic-tees");
+  assert.deepEqual(p.options.color, ["White", "Natural", "Sand"]);
+  assert.deepEqual(p.options.size, SIZES);
+  for (const [color, code, hex] of [["White", "QC8VP", "FFFFFF"], ["Natural", "QC8VT", "E8E7E0"], ["Sand", "QC8VU", "C5B9AC"]])
+    for (const size of SIZES) {
+      const { item, shippingCents } = buildItem("classic-nolli-tee", { color, size }, 1, {}, { now: BEFORE });
+      assert.equal(item.supplier, "yoycol");
+      assert.deepEqual(item.yoycol, { designCode: code, skuCode: `ADS-2MTXMD79-${code}-${hex}-${size}` });
+      assert.equal(item.unitAmount + shippingCents, size === "2XL" ? 2573 : 2373);
+    }
+  assert.deepEqual(getProductImages(p, "Sand"), ["/images/classic-nolli-tee/sand-front.webp", "/images/classic-nolli-tee/sand-model-front.webp"]);
+  const { isRetiredCatalog, retiredCatalog } = await import("../lib/catalog/retired.ts");
+  assert.ok(isRetiredCatalog("nolli-extra-fancy-tee"));
+  assert.equal(retiredCatalog["nolli-extra-fancy-tee"].redirectTo, "/classic-nolli-tee");
+  const xml = googleFeedXml(shopProducts, new Date(BEFORE));
+  assert.ok(xml.includes("<g:id>classic-nolli-tee-sand-m</g:id>"));
+  assert.ok(!xml.includes("nolli-extra-fancy-tee"));
+});
+
 test("only S-2XL are sold", () => {
   for (const [slug] of DESIGNS) {
     assert.deepEqual(legacy.products.find((p) => p.id === slug)!.options.size, SIZES);
@@ -142,9 +164,9 @@ test("other products' prices are untouched", () => {
 
 test("cards: Classic Tees come first and are not repeated in the main grid", () => {
   const cards = classicCards();
-  // the Bolt Classic (John 12/05) sits after the Star in the row
+  // the Bolt Classic (John 12/05) sits after the Star in the row; the Nolli Classic follows the Bolt
   const row = DESIGNS.map(([s]) => `/${s}`);
-  row.splice(row.indexOf("/classic-star-tee") + 1, 0, "/classic-bolt-tee");
+  row.splice(row.indexOf("/classic-star-tee") + 1, 0, "/classic-bolt-tee", "/classic-nolli-tee");
   assert.deepEqual(cards.map((c) => c.href), row);
   const main = new Set(homeCards().map((c) => c.href));
   for (const c of cards) assert.ok(!main.has(c.href));

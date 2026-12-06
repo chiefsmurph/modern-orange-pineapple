@@ -33,7 +33,8 @@ export default function ShippingReturnsPage() {
       </p>
       <ul>
         <li>Most of the shop: {vendorDelivery.printful.text.replace(/^Made to order · /, "")}.</li>
-        <li>A few all-over pieces made by our other partner: {vendorDelivery.yoycol.text.replace(/^Made to order · /, "")}.</li>
+        <li>Classic Tees, printed in the USA by our other partner: {vendorDelivery["yoycol-usa"].text.replace(/^Made to order · /, "")}.</li>
+        <li>A few all-over pieces and the shorts, made overseas by that partner: {vendorDelivery.yoycol.text.replace(/^Made to order · /, "")}.</li>
       </ul>
 
       <h2 className={own.h2}>Shipping</h2>

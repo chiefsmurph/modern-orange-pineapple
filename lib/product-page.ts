@@ -7,7 +7,7 @@
 // before. It can't go in the bag yet (lib/bag.ts and the bag checkout only know
 // the line-up), so its page has "Buy now" and no "Add to bag".
 import type { ShopProduct } from "./catalog/index.ts";
-import { getBaseTotalPrice, legacyVariantCombos, type Product } from "../public/products.ts";
+import { deliveryKey, getBaseTotalPrice, legacyVariantCombos, type DeliveryKey, type Product } from "../public/products.ts";
 import { getArtist, getDesign } from "./artists.ts";
 
 export type PageProduct = Pick<
@@ -25,7 +25,7 @@ export type PageProduct = Pick<
   | "credits"
 > & {
   /** Key into vendorDelivery (public/products.ts). */
-  delivery: Product["vendor"]["platform"];
+  delivery: DeliveryKey;
   /** Not in the bag: the page offers "Buy now" (its own Stripe checkout) only. */
   buyNowOnly?: boolean;
   /** Public products.ts `pageBackground`; default on (CatalogProductView's Ghost). */
@@ -87,7 +87,7 @@ export function legacyPageProduct(p: Product): PageProduct | null {
           return sets;
         }),
     credits,
-    delivery: p.vendor.platform,
+    delivery: deliveryKey(p),
     buyNowOnly: true,
     pageBackground: p.pageBackground,
     // Products.ts, keyed by color: which colors are missing a plain-back photo

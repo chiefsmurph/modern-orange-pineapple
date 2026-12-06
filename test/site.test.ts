@@ -43,6 +43,7 @@ test("retired URLs redirect permanently: the old pelican to the beanie style, th
     { source: "/alpaca-tee", destination: "/classic-big-alpaca-tee", statusCode: 301 },
     { source: "/rabbit-tee", destination: "/classic-rabbit-tee", statusCode: 301 },
     { source: "/original-star-tee", destination: "/classic-bolt-tee", statusCode: 301 },
+    { source: "/nolli-extra-fancy-tee", destination: "/classic-nolli-tee", statusCode: 301 },
   ]);
   // the original shorts' own page is live again: nothing sends it away
   assert.ok(!redirects.some((r) => r.source === "/blue-sky-cotton-shorts"));

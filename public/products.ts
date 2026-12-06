@@ -41,6 +41,11 @@ export type Product = {
     | {
         platform: "yoycol";
         productId: string;
+        /**
+         * "usa": a blank Yoycol prints in the US (the Gildan 5000 Classics, SPU 2MTXMD79), so it
+         * arrives in about 1–2 weeks (vendorDelivery["yoycol-usa"]) instead of the overseas 3–4.
+         */
+        printedIn?: "usa";
       }
     | {
         platform: "printful";
@@ -114,13 +119,22 @@ export type Delivery = {
 };
 
 // Per supplier: Yoycol makes each piece to order (~10–12 days) before ~8–15 days of shipping;
-// Printful prints and ships from the US in about 1–2 weeks.
-export const vendorDelivery: Record<Product["vendor"]["platform"], Delivery> = {
+// Printful prints and ships from the US in about 1–2 weeks. Yoycol's US-printed blank (the Gildan
+// 5000 Classic Tees, "Men's T-Shirt Printed in USA") is quicker: "yoycol-usa" (John 2026-12-05).
+export type DeliveryKey = Product["vendor"]["platform"] | "yoycol-usa";
+
+export const vendorDelivery: Record<DeliveryKey, Delivery> = {
   yoycol: {
     text: "Made to order · arrives in about 3–4 weeks",
     minBusinessDays: 18,
     maxBusinessDays: 27,
     production: "about 10–12 days",
+  },
+  "yoycol-usa": {
+    text: "Made to order · arrives in about 1–2 weeks",
+    minBusinessDays: 5,
+    maxBusinessDays: 12,
+    production: "about 2–5 days",
   },
   printful: {
     text: "Made to order · arrives in about 1–2 weeks",
@@ -130,8 +144,11 @@ export const vendorDelivery: Record<Product["vendor"]["platform"], Delivery> = {
   },
 };
 
-export const getDelivery = (product: Product) =>
-  vendorDelivery[product.vendor.platform];
+/** Which vendorDelivery entry a legacy product uses. */
+export const deliveryKey = (product: Product): DeliveryKey =>
+  product.vendor.platform === "yoycol" && product.vendor.printedIn === "usa" ? "yoycol-usa" : product.vendor.platform;
+
+export const getDelivery = (product: Product) => vendorDelivery[deliveryKey(product)];
 
 export const getProductImages = (
   { images, options: { color: colorOptions = [] } }: Product,
@@ -498,11 +515,11 @@ const products: { products: Product[] } = {
       // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price).
       title: "Big Alpaca Classic Tee",
       description:
-        "The big alpaca, centered on the chest, shades on.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Natural\n- Made to order, ships in about 3-4 weeks",
+        "The big alpaca, centered on the chest, shades on.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Natural\n- Made to order, ships in about 1-2 weeks",
       price: 23.73,
       sizePrices: { "2XL": 25.73 },
       options: { size: ["S", "M", "L", "XL", "2XL"] },
-      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q9815" },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q9815", printedIn: "usa" },
       design: "smoking-alpaca",
       images: ["/images/classic-big-alpaca-tee/real-front.webp", "/images/classic-big-alpaca-tee/front.webp", "/images/classic-big-alpaca-tee/model-front.webp"],
       shipping: { name: "Free shipping", cost: 0 },
@@ -516,11 +533,11 @@ const products: { products: Product[] } = {
       // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price).
       title: "UFO Desert Visitors Alpaca Classic Tee",
       description:
-        "An alpaca in shades under a desert sunset, with a UFO on a visit. Out of this world.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Natural\n- Made to order, ships in about 3-4 weeks",
+        "An alpaca in shades under a desert sunset, with a UFO on a visit. Out of this world.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Natural\n- Made to order, ships in about 1-2 weeks",
       price: 23.73,
       sizePrices: { "2XL": 25.73 },
       options: { size: ["S", "M", "L", "XL", "2XL"] },
-      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q9824" },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q9824", printedIn: "usa" },
       design: "smoking-alpaca",
       images: ["/images/classic-ufo-desert-alpaca-tee/front.webp", "/images/classic-ufo-desert-alpaca-tee/model-front.webp"],
       shipping: { name: "Free shipping", cost: 0 },
@@ -534,11 +551,11 @@ const products: { products: Product[] } = {
       // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price).
       title: "UFO Floatie Abduction Alpaca Classic Tee",
       description:
-        "An alpaca floating in the ocean on a floatie, getting abducted by a UFO. Out of this world.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Natural\n- Made to order, ships in about 3-4 weeks",
+        "An alpaca floating in the ocean on a floatie, getting abducted by a UFO. Out of this world.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Natural\n- Made to order, ships in about 1-2 weeks",
       price: 23.73,
       sizePrices: { "2XL": 25.73 },
       options: { size: ["S", "M", "L", "XL", "2XL"] },
-      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q981F" },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q981F", printedIn: "usa" },
       design: "smoking-alpaca",
       images: ["/images/classic-ufo-floatie-alpaca-tee/front.webp", "/images/classic-ufo-floatie-alpaca-tee/model-front.webp"],
       shipping: { name: "Free shipping", cost: 0 },
@@ -552,11 +569,11 @@ const products: { products: Product[] } = {
       // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price).
       title: "Star Classic Tee",
       description:
-        "The original MOP star, painted bright yellow, front and center.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Colors: Natural, White\n- Made to order, ships in about 3-4 weeks",
+        "The original MOP star, painted bright yellow, front and center.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Colors: Natural, White\n- Made to order, ships in about 1-2 weeks",
       price: 23.73,
       sizePrices: { "2XL": 25.73 },
       options: { color: ["Natural", "White"], size: ["S", "M", "L", "XL", "2XL"] },
-      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q97Z7 (Natural), QC6AZ (White)" },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q97Z7 (Natural), QC6AZ (White)", printedIn: "usa" },
       design: "original-star",
       images: {
         Natural: ["/images/classic-star-tee/real-front.webp", "/images/classic-star-tee/front.webp", "/images/classic-star-tee/model-front.webp"],
@@ -573,14 +590,36 @@ const products: { products: Product[] } = {
       // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price). Replaces the Printful Bolt Tee (original-star-tee, retired 12/05).
       title: "Bolt Classic Tee",
       description:
-        "The MOP bolt, bright yellow, front and center.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Colors: White, Red\n- Made to order, ships in about 3-4 weeks",
+        "The MOP bolt, bright yellow, front and center.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Colors: White, Red\n- Made to order, ships in about 1-2 weeks",
       price: 23.73,
       sizePrices: { "2XL": 25.73 },
       options: { color: ["White", "Red"], size: ["S", "M", "L", "XL", "2XL"] },
-      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QC6B8 (White), QC6F6 (Red)" },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QC6B8 (White), QC6F6 (Red)", printedIn: "usa" },
       images: {
         White: ["/images/classic-bolt-tee/white-front.webp", "/images/classic-bolt-tee/white-model-front.webp"],
         Red: ["/images/classic-bolt-tee/red-front.webp", "/images/classic-bolt-tee/red-model-front.webp"],
+      },
+      shipping: { name: "Free shipping", cost: 0 },
+      freeShippingMode: true,
+      pageBackground: false,
+    },
+    {
+      id: "classic-nolli-tee",
+      collection: "classic-tees",
+      // Gildan 5000 via Yoycol (SPU 2MTXMD79; templates QC8VP White / QC8VT Natural / QC8VU Sand, lib/orders/yoycol-config.ts). $23.73, $25.73 in 2XL,
+      // free shipping: shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price). Replaces the Printful Comfort Colors
+      // Nolli Extra Fancy Tee (nolli-extra-fancy-tee, retired 12/05).
+      title: "Mr. Buckley's Nolli Classic Tee",
+      description:
+        "Mr. Buckley's Nolli, Extra Fancy.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Colors: White, Natural, Sand\n- Made to order, ships in about 1-2 weeks",
+      price: 23.73,
+      sizePrices: { "2XL": 25.73 },
+      options: { color: ["White", "Natural", "Sand"], size: ["S", "M", "L", "XL", "2XL"] },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QC8VP (White), QC8VT (Natural), QC8VU (Sand)", printedIn: "usa" },
+      images: {
+        White: ["/images/classic-nolli-tee/white-front.webp", "/images/classic-nolli-tee/white-model-front.webp"],
+        Natural: ["/images/classic-nolli-tee/natural-front.webp", "/images/classic-nolli-tee/natural-model-front.webp"],
+        Sand: ["/images/classic-nolli-tee/sand-front.webp", "/images/classic-nolli-tee/sand-model-front.webp"],
       },
       shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,
@@ -593,11 +632,11 @@ const products: { products: Product[] } = {
       // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price).
       title: "Pelican Classic Tee",
       description:
-        "The MOP pelican, perched on its post.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Natural\n- Made to order, ships in about 3-4 weeks",
+        "The MOP pelican, perched on its post.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Natural\n- Made to order, ships in about 1-2 weeks",
       price: 23.73,
       sizePrices: { "2XL": 25.73 },
       options: { size: ["S", "M", "L", "XL", "2XL"] },
-      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q97YQ" },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q97YQ", printedIn: "usa" },
       design: "pelican-classic",
       images: ["/images/classic-pelican-tee/front.webp", "/images/classic-pelican-tee/model-front.webp"],
       shipping: { name: "Free shipping", cost: 0 },
@@ -611,11 +650,11 @@ const products: { products: Product[] } = {
       // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price).
       title: "Rabbit Classic Tee",
       description:
-        "The classy rabbit in a monocle and orange bow tie, big print.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Sand\n- Made to order, ships in about 3-4 weeks",
+        "The classy rabbit in a monocle and orange bow tie, big print.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Sand\n- Made to order, ships in about 1-2 weeks",
       price: 23.73,
       sizePrices: { "2XL": 25.73 },
       options: { size: ["S", "M", "L", "XL", "2XL"] },
-      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q97BN" },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q97BN", printedIn: "usa" },
       design: "classy-rabbit",
       images: ["/images/classic-rabbit-tee/real-front.webp", "/images/classic-rabbit-tee/real-detail.webp", "/images/classic-rabbit-tee/front.webp", "/images/classic-rabbit-tee/model-front.webp"],
       shipping: { name: "Free shipping", cost: 0 },

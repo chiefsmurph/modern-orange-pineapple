@@ -21,7 +21,7 @@
 //   Yoycol    GET /api/2025/open/v4/orders/{id}/tracking   tracking events (fit email)
 //             GET /api/2025/open/v4/orders/{id}            paid / cancelled (being-made note)
 // (Not read: confirmations-emailed.jsonl. Neither email depends on the confirmation having
-// gone out; the being-made note restates the 3–4 weeks rather than "as we said".)
+// gone out; the being-made note restates the 3–4 weeks rather than "as we said", and only goes for overseas-made items, not US-printed Classics.)
 //
 // When "How's it fit?" is due (fitDecision):
 //   - every supplier in the order has shipped everything (shippingComplete), and the email
@@ -43,7 +43,7 @@
 import { promises as fs, readFileSync } from "node:fs";
 import path from "node:path";
 import { vendorDelivery } from "../../public/products.ts";
-import { arrivalText, domainOf } from "./confirmation.ts";
+import { arrivalText, deliveryFor, domainOf } from "./confirmation.ts";
 import { createEmailLedger, deliverOnce, type BaseLedgerRow } from "./email-once.ts";
 import { shortOrderNumber } from "./email-layout.ts";
 import { beingMadeEmail, fitEmail, type FollowupEmail } from "./followup-email.ts";
@@ -564,7 +564,9 @@ export async function runFollowups(deps: FollowupDeps): Promise<FollowupSummary>
     }
 
     // ---- "being made" (Yoycol) ----
-    const yItems = record.items.filter((i) => i.supplier === "yoycol");
+    // Only the overseas-made ones: a US-printed Classic (about 1–2 weeks) is delivered before a
+    // "still being made, about 3–4 weeks" note at day 12–14 would make sense.
+    const yItems = record.items.filter((i) => i.supplier === "yoycol" && deliveryFor(i) === vendorDelivery.yoycol);
     const y = order.entry?.suppliers?.yoycol;
     if (!yItems.length || !y?.ok || y.dryRun || !y.id || !/^\d{1,20}$/.test(y.id)) continue;
     if (done.has(followupKey("being_made", ref)) || beingMadeWindow(order.paidAt, now.getTime()) !== "due") continue;

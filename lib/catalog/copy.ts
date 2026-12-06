@@ -226,7 +226,6 @@ export const shortNames: Record<string, string> = {
   "day-all-over": "Day All-Over",
   "dusk-all-over": "Dusk All-Over",
   "night-all-over": "Night All-Over",
-  "nolli-extra-fancy-tee": "Nolli Extra Fancy Tee",
   "pelican-polo": "Pelican Polo",
   "rabbit-polo": "Rabbit Polo",
   "alpaca-polo": "Alpaca Polo",
@@ -237,6 +236,7 @@ export const shortNames: Record<string, string> = {
   "classic-ufo-floatie-alpaca-tee": "UFO Floatie Abduction Alpaca Classic",
   "classic-star-tee": "Star Classic",
   "classic-bolt-tee": "Bolt Classic",
+  "classic-nolli-tee": "Nolli Classic",
   "classic-pelican-tee": "Pelican Classic",
   "classic-rabbit-tee": "Rabbit Classic",
 };

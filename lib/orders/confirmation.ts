@@ -60,7 +60,11 @@ export const confirmationLedger = (dir: string) => {
 
 /** The delivery times of what was ordered: the product's own (vendorDelivery), by who makes it. */
 export function deliveryFor(item: Pick<OrderItem, "slug" | "supplier">): Delivery {
-  if (item.supplier === "yoycol") return vendorDelivery.yoycol;
+  if (item.supplier === "yoycol") {
+    // Gildan Classics are printed in the US (about 1–2 weeks); the shorts and all-overs are made overseas (3–4).
+    const legacy = legacyProducts.products.find((p) => p.id === item.slug);
+    return legacy ? getDelivery(legacy) : vendorDelivery.yoycol;
+  }
   if (item.supplier === "printful") {
     const product = getShopProductIncludingRetired(item.slug);
     return product ? vendorDelivery[product.delivery] : vendorDelivery.printful;

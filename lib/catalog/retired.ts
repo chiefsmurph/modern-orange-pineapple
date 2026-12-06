@@ -20,6 +20,8 @@ export const retiredCatalog: Record<string, { redirectTo: string }> = {
   // The Printful Bolt Tee became the Yoycol Bolt Classic (John 2026-12-05). The Star-design
   // link redirect in next.config.ts is listed first so ?design=star still lands on the Star Classic.
   "original-star-tee": { redirectTo: "/classic-bolt-tee" },
+  // Mr. Buckley's Nolli moved from Printful (Comfort Colors 1717) to a Yoycol Gildan Classic: John 2026-12-05.
+  "nolli-extra-fancy-tee": { redirectTo: "/classic-nolli-tee" },
 };
 
 export const isRetiredCatalog = (slug: string) =>

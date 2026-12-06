@@ -277,7 +277,8 @@ with the code's name, shipping "Free", total paid), the short order number, two 
 "Questions? Just reply to this email." + Shipping & returns.
 
 - **Times** come from `vendorDelivery` in `public/products.ts`: Printful printed & packed
-  `2–5 business days`, at the door `about 1–2 weeks`; Yoycol `about 10–12 days` / `about 3–4 weeks`
+  `2–5 business days`, at the door `about 1–2 weeks`; Yoycol overseas items (shorts, all-overs) `about 10–12 days` / `about 3–4 weeks`;
+  Yoycol US-printed Gildan Classics (`vendor.printedIn: "usa"`, key `yoycol-usa`) `about 2–5 days` / `about 1–2 weeks`
   (`production` is the made-and-packed part). An order with items from both lists each item's
   times and says they may arrive in separate packages.
 - **Amounts** are the Stripe session's own (`amount_subtotal`, `total_details`, `amount_total`, and
@@ -345,7 +346,7 @@ like the confirmation and shipped emails), decided once a day by `scripts/follow
     last shipped email. **Still in transit** per the carrier: up to 21 days after it. A package
     **returned / failed** (and not reshipped) is held and never sent automatically (logged `HELD`).
   - Orders with items John places by hand (`manual`) aren't tracked and get none.
-- **"Your Blue Sky Cotton Shorts are being made ☁️"** (orders with Yoycol items, once): "made to
+- **"Your Blue Sky Cotton Shorts are being made ☁️"** (orders with overseas Yoycol items, once; never for US-printed Classics): "made to
   order, just for you", about 3–4 weeks in total from order to door, the item, "We'll email
   tracking as soon as they ship".
   - **When**: 12–14 days after the order was paid (the `orders.jsonl` line), only if the Yoycol
