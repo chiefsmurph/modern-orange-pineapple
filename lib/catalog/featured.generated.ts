@@ -4,5 +4,5 @@ export const featuredCardImages: Record<string, string> = {
   "day-all-over": "/images/catalog/day-all-over/beanie-model.a3ecd116-card.webp",
   "sky-tee": "/images/catalog/sky-tee/orbital-sunset-flat.501d930c.webp",
   "pelican-tee": "/images/featured/pelican-tee.0c977ce2.webp",
-  "dusk-all-over": "/images/catalog/dusk-all-over/flat.166d8f3a.webp"
+  "dusk-all-over": "/images/catalog/dusk-all-over/flat.1269bb85.webp"
 };

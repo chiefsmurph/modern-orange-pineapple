@@ -7948,11 +7948,11 @@ export const catalogProducts: CatalogProduct[] = [
       {
         "when": {},
         "images": [
-          "/images/catalog/dusk-all-over/flat.166d8f3a.webp",
-          "/images/catalog/dusk-all-over/model2.d2aca510.webp",
-          "/images/catalog/dusk-all-over/back.5ff8db13.webp"
+          "/images/catalog/dusk-all-over/flat.1269bb85.webp",
+          "/images/catalog/dusk-all-over/model2.4e8ef0c9.webp",
+          "/images/catalog/dusk-all-over/back.e99937a3.webp"
         ],
-        "checkout": "/images/catalog/dusk-all-over/flat.166d8f3a-checkout.jpg"
+        "checkout": "/images/catalog/dusk-all-over/flat.1269bb85-checkout.jpg"
       }
     ],
     "credits": [
@@ -8039,12 +8039,12 @@ export const catalogProducts: CatalogProduct[] = [
       {
         "when": {},
         "images": [
-          "/images/catalog/night-all-over/flat.c04c1451.webp",
-          "/images/catalog/night-all-over/model-left-front.e69d9470.webp",
-          "/images/catalog/night-all-over/back.168b8f2a.webp",
-          "/images/catalog/night-all-over/model2.818772fa.webp"
+          "/images/catalog/night-all-over/flat.4597ec57.webp",
+          "/images/catalog/night-all-over/model-left-front.d68dba4c.webp",
+          "/images/catalog/night-all-over/back.1484ae37.webp",
+          "/images/catalog/night-all-over/model2.84b101da.webp"
         ],
-        "checkout": "/images/catalog/night-all-over/flat.c04c1451-checkout.jpg"
+        "checkout": "/images/catalog/night-all-over/flat.4597ec57-checkout.jpg"
       }
     ],
     "credits": [
