@@ -6392,12 +6392,13 @@ export const catalogProducts: CatalogProduct[] = [
           "color": "White"
         },
         "images": [
+          "/images/catalog/pelican-crop-top/real-pelican-crop-beach-white.e8861470.webp",
           "/images/catalog/pelican-crop-top/real-pelican-crop-white.d9f05760.webp",
           "/images/catalog/pelican-crop-top/classic-white-model-womens-3.d5e38adc.webp",
           "/images/catalog/pelican-crop-top/classic-white-model-womens-lifestyle-2.36eb4aaf.webp",
           "/images/catalog/pelican-crop-top/classic-white-flat.745677f0.webp"
         ],
-        "checkout": "/images/catalog/pelican-crop-top/real-pelican-crop-white.d9f05760-checkout.jpg"
+        "checkout": "/images/catalog/pelican-crop-top/real-pelican-crop-beach-white.e8861470-checkout.jpg"
       },
       {
         "when": {
