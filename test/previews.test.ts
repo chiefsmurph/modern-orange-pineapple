@@ -238,12 +238,27 @@ test("CSV -> shop entries: columns, line shorthand, stable slug on re-run, banne
   assert.throws(() => buildEntries([{ shop: "X", lines_to_pitch: "ufo", hook: "near the casino" }]));
 });
 
-test("artists preview: alpaca, star, beanie in order; pelican section is off and names no artist", async () => {
+test("artists preview: star, pelican (JCM), anonymous alpaca, beanie in order; the alpaca artist is never named", async () => {
   const { SHOW_PELICAN_SECTION } = await import("../lib/previews.ts");
+  const { artists, creditText, designs } = await import("../lib/artists.ts");
   const p = getPreview("artists-4f1d6451");
   assert.ok(p?.artistSections);
-  assert.equal(SHOW_PELICAN_SECTION, false);
-  assert.deepEqual(p.artistSections.map((s) => s.title), ["Austin Maxwell", "Sunshine Austina", "Janette Garcia"]);
-  for (const s of p.artistSections) assert.match(s.royalty ?? "", /\$1\.50/);
+  assert.equal(SHOW_PELICAN_SECTION, true);
+  assert.deepEqual(p.artistSections.map((s) => s.title), [
+    "Sunshine Austina",
+    "JCM",
+    "An artist who asked to stay anonymous",
+    "Janette Garcia",
+  ]);
+  for (const s of p.artistSections) {
+    if (s.title === "JCM") assert.equal(s.royalty, undefined); // nothing set aside yet
+    else assert.match(s.royalty ?? "", /\$1\.50/);
+  }
   assert.doesNotMatch(JSON.stringify(p), /—/);
+  // the alpaca artist asked to stay anonymous: no name in the page data, the registry display or the credit
+  assert.doesNotMatch(JSON.stringify(p), /\baustin\b|maxwell/i);
+  assert.doesNotMatch(artists["austin-maxwell"].name, /\baustin\b|maxwell/i);
+  assert.equal(creditText(designs["smoking-alpaca"]), "Original sketch by an artist who prefers to stay anonymous · Colour & design by MOP");
+  // JCM has no registry entry (it would start accruing royalties)
+  assert.equal(Object.keys(artists).some((k) => /jcm/i.test(k)), false);
 });

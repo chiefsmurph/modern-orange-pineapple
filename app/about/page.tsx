@@ -34,7 +34,7 @@ export default function AboutPage() {
 
       <h2 className={own.h2}>How it started</h2>
       <p>
-        It started with a painted star. Then came a smoking alpaca. Then a pelican, who later (sometimes) wears a
+        It started with a hand-drawn star. Then came a smoking alpaca. Then a pelican, who later (sometimes) wears a
         beanie. A rabbit in a monocle and bow tie became the logo.
       </p>
 

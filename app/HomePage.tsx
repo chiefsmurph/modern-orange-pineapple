@@ -245,7 +245,7 @@ export default function HomePage({ founding50 }: { founding50: Founding50Line | 
           aren't 100% cotton or organic, because we think that should be clear.
         </p>
         <p>
-          It started with a painted star. Then came a smoking alpaca. Then a
+          It started with a hand-drawn star. Then came a smoking alpaca. Then a
           pelican — who later (sometimes) wears a beanie. Each piece is a
           creative swing at making fashion feel artistic, cool, and quietly bold
           — without being childish or overdone.

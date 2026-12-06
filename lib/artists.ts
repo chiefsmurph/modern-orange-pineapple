@@ -26,10 +26,14 @@ export type Artist = {
   line?: string;
   /** MOP itself: credited in the text, never given an avatar. */
   house?: boolean;
+  /** Credited without a name: text only, no avatar or initials. */
+  anonymous?: boolean;
 };
 
 export const artists = {
-  "austin-maxwell": { name: "Austin Maxwell" },
+  // The alpaca's artist asked to stay anonymous (12/06): the id stays so royalties keep
+  // accruing to the same ledger key, but the public display name is generic.
+  "austin-maxwell": { name: "an artist who prefers to stay anonymous", anonymous: true },
   "sunshine-austina": { name: "Sunshine Austina" },
   "janette-garcia": { name: "Janette Garcia" },
   mop: { name: "MOP", house: true },
@@ -57,7 +61,7 @@ export const designs = {
   "smoking-alpaca": {
     title: "Smoking Alpaca",
     credits: [
-      { artist: "austin-maxwell", role: "Original drawing" },
+      { artist: "austin-maxwell", role: "Original sketch" },
       { artist: "mop", role: "Colour & design" },
     ],
   },
@@ -136,7 +140,7 @@ export const designFromCreditLines = (lines: string[]): Design | undefined => {
   return { title: "", credits, ...(notes.length ? { notes } : {}) };
 };
 
-/** "Original drawing by Austin Maxwell · Colour & design by MOP" */
+/** "Original sketch by an artist who prefers to stay anonymous · Colour & design by MOP" */
 export const creditText = (design: Design) =>
   [
     ...design.credits.map(({ artist, role }) =>
@@ -150,7 +154,7 @@ export const creditedArtists = (design: Design): Artist[] => {
   const ids = design.credits
     .map((c) => c.artist)
     .filter((id, i, all) => all.indexOf(id) === i);
-  return ids.map(getArtist).filter((a) => !a.house);
+  return ids.map(getArtist).filter((a) => !a.house && !a.anonymous);
 };
 
 export const initials = (name: string) =>

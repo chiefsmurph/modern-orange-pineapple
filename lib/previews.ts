@@ -2,7 +2,7 @@
 // The slugs carry random hex so they can't be guessed; the pages are noindex,
 // in no sitemap, and linked from nowhere on the site. Images live in
 // public/preview/<slug>/ (WebP, ≤300 KB each).
-import type { ArtistId, DesignId } from "./artists";
+import type { DesignId } from "./artists";
 import shopPageData from "../shops/shop-pages.json" with { type: "json" };
 import { SHOP_DESIGNS, type ShopPageEntry } from "./shop-designs.ts";
 import type { SketchStep } from "@/components/SketchToShirt";
@@ -40,9 +40,7 @@ export type Preview = {
 };
 
 export type ArtistSection = {
-  /** Registry id (lib/artists.ts) for the name; omitted for the pelican, whose credit is undecided. */
-  artist?: ArtistId;
-  /** Section heading, e.g. "Austin Maxwell" or "The pelican". */
+  /** Section heading: the artist's credit name, or a line like "An artist who asked to stay anonymous". */
   title: string;
   /** What the piece is, e.g. "The alpaca". */
   piece: string;
@@ -54,7 +52,7 @@ export type ArtistSection = {
   story: string;
   /** Public art page, only when the repo has one for the artist. */
   artPage?: { label: string; href: string };
-  /** Said once per section. Omitted when there is no artist to name yet. */
+  /** Optional: the pelican has none for now (nothing is set aside yet). */
   royalty?: string;
   products: { name: string; href: string }[];
 };
@@ -118,53 +116,38 @@ const IMG = (name: string, alt: string, caption: string) => img(MORRO, name, 100
 const OCEANSIDE = "oceanside-9636b198";
 const CARLSBAD = "carlsbad-8d9b6e95";
 
-// The pelican's artist is still undecided (John, 12/06). While this is false the pelican section
-// renders nothing and no name for that artist exists anywhere.
-// TODO(John): once the credit is decided, flip this to true, add the artist's name and the royalty
-// line to PELICAN_SECTION below, and add a photo of the original drawing as its `sketch`
-// (public/preview/artists-4f1d6451/, WebP, <=300 KB).
-export const SHOW_PELICAN_SECTION = false;
+// The pelican section (JCM, signed on the drawing) is on since 12/06. Set false to hide it again.
+// No royalty line and no registry entry for him yet: nothing is set aside until John decides.
+export const SHOW_PELICAN_SECTION = true;
 
 const ARTISTS = "artists-4f1d6451";
 const ROYALTY = (name: string) =>
   `A royalty of $1.50 goes to ${name} on every item that carries their art.`;
 
 const PELICAN_SECTION: ArtistSection = {
-  title: "The pelican",
+  title: "JCM",
   piece: "The pelican",
-  shots: [
-    step(BEANIE, "tee-on-model", 1000, 1000, "Classic tee with the pelican, worn", "The pelican on a classic tee"),
+  sketch: [
+    step(ARTISTS, "pelican-original", 968, 1200, "The original pelican drawing, signed JCM", "The original drawing"),
+    step(ARTISTS, "pelican-tee", 1000, 1000, "Classic tee with the pelican, no beanie", "What it became"),
   ],
-  story: "TODO: the pelican's story goes here once John has decided how to credit its artist.",
-  products: [{ name: "Pelican Tee", href: "/pelican-tee" }],
+  shots: [
+    step(ARTISTS, "pelican-tee-worn", 1000, 1000, "Classic tee with the pelican, worn", "Pelican Classic Tee"),
+  ],
+  story:
+    "The pelican is a drawing signed JCM. I bought the original from the artist in Oceanside in January 2023, and it became the bird on the brand.",
+  products: [
+    { name: "Pelican Classic Tee", href: "/classic-pelican-tee" },
+    { name: "Pelican Tee, Classic style", href: "/pelican-tee?style=classic" },
+    { name: "Pelican Emblem Polo", href: "/pelican-polo" },
+    { name: "Pelican Tank", href: "/pelican-tank" },
+    { name: "Pelican Crop Top, Classic style", href: "/pelican-crop-top?style=classic" },
+    { name: "Day Pelican All-Over, Classic style", href: "/day-all-over?style=classic" },
+  ],
 };
 
 const ARTIST_SECTIONS: ArtistSection[] = [
   {
-    artist: "austin-maxwell",
-    title: "Austin Maxwell",
-    piece: "The alpaca",
-    sketch: [
-      step(ALPACA, "sketch", 530, 830, "The original pen drawing of the alpaca in sunglasses", "The original drawing"),
-      step(ALPACA, "coloured", 585, 1200, "The alpaca coloured in, with an orange jacket", "What it became"),
-    ],
-    shots: [
-      step(ALPACA, "tee-on-model", 1000, 1000, "Classic tee with the alpaca, worn", "Classic tee"),
-      step(ALPACA, "navy-polo", 1000, 1000, "Navy polo with an embroidered alpaca on the chest", "Embroidered navy polo"),
-    ],
-    story:
-      "Austin Maxwell drew the alpaca as a blue ballpoint sketch and emailed it to me on January 28, 2023. I added the colour and the styling, and the alpaca became part of MOP.",
-    royalty: ROYALTY("Austin Maxwell"),
-    products: [
-      { name: "Big Alpaca Classic Tee", href: "/classic-big-alpaca-tee" },
-      { name: "Alpaca Emblem Polo", href: "/alpaca-polo" },
-      { name: "Dusk Alpaca All-Over", href: "/dusk-all-over" },
-      { name: "Alpaca Crop Top", href: "/alpaca-crop-top" },
-      { name: "Alpaca Tank", href: "/alpaca-tank" },
-    ],
-  },
-  {
-    artist: "sunshine-austina",
     title: "Sunshine Austina",
     piece: "The star",
     sketch: [
@@ -185,8 +168,30 @@ const ARTIST_SECTIONS: ArtistSection[] = [
       { name: "Star Crop Top", href: "/star-crop-top" },
     ],
   },
+  ...(SHOW_PELICAN_SECTION ? [PELICAN_SECTION] : []),
   {
-    artist: "janette-garcia",
+    title: "An artist who asked to stay anonymous",
+    piece: "The alpaca",
+    sketch: [
+      step(ALPACA, "sketch", 530, 830, "The original ballpoint sketch of the alpaca in sunglasses", "The original sketch"),
+      step(ALPACA, "coloured", 585, 1200, "The alpaca coloured in, with an orange jacket", "What it became"),
+    ],
+    shots: [
+      step(ALPACA, "tee-on-model", 1000, 1000, "Classic tee with the alpaca, worn", "Classic tee"),
+      step(ALPACA, "navy-polo", 1000, 1000, "Navy polo with an embroidered alpaca on the chest", "Embroidered navy polo"),
+    ],
+    story:
+      "The alpaca began as a ballpoint sketch by an artist who asked to stay anonymous. I added the colour and the styling, and the alpaca became part of MOP.",
+    royalty: "A royalty of $1.50 is set aside for the artist on every item that carries the alpaca.",
+    products: [
+      { name: "Big Alpaca Classic Tee", href: "/classic-big-alpaca-tee" },
+      { name: "Alpaca Emblem Polo", href: "/alpaca-polo" },
+      { name: "Dusk Alpaca All-Over", href: "/dusk-all-over" },
+      { name: "Alpaca Crop Top", href: "/alpaca-crop-top" },
+      { name: "Alpaca Tank", href: "/alpaca-tank" },
+    ],
+  },
+  {
     title: "Janette Garcia",
     piece: "The beanie",
     shots: [
@@ -202,7 +207,6 @@ const ARTIST_SECTIONS: ArtistSection[] = [
       { name: "Day Pelican All-Over", href: "/day-all-over" },
     ],
   },
-  ...(SHOW_PELICAN_SECTION ? [PELICAN_SECTION] : []),
 ];
 
 export const previews: Preview[] = [
@@ -219,7 +223,7 @@ export const previews: Preview[] = [
     headline: "Your alpaca is back",
     line: "Your drawing, coloured in and back on a shirt. Here's how it turned out.",
     sketch: [
-      step(ALPACA, "sketch", 530, 830, "The original pen drawing of the alpaca in sunglasses", "The original drawing"),
+      step(ALPACA, "sketch", 530, 830, "The original ballpoint sketch of the alpaca in sunglasses", "The original sketch"),
       step(ALPACA, "coloured", 585, 1200, "The alpaca coloured in, with an orange jacket", "Coloured by MOP"),
     ],
     gallery: [

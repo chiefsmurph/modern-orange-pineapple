@@ -129,7 +129,7 @@ const intros: { match: RegExp; text: (slug: string) => string; rank: number }[] 
   },
   {
     match: /^star-crop/,
-    text: () => "The painted star that started MOP, on a soft cotton crop top.",
+    text: () => "The hand-drawn star that started MOP, on a soft cotton crop top.",
     rank: 61,
   },
   {
@@ -170,7 +170,7 @@ const intros: { match: RegExp; text: (slug: string) => string; rank: number }[] 
   { match: /rabbit/, text: () => "The MOP rabbit, printed big or small.", rank: 30 },
   {
     match: /star/,
-    text: () => "The painted star that started MOP, back on a heavyweight tee.",
+    text: () => "The hand-drawn star that started MOP, back on a heavyweight tee.",
     rank: 40,
   },
   { match: /nolli/, text: () => "Mr. Buckley's Nolli, Extra Fancy.", rank: 50 },

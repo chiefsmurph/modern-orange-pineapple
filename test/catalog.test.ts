@@ -129,7 +129,7 @@ test("generated catalog follows the spec's credit rules", { skip: catalogProduct
   for (const p of catalogProducts) {
     const all = p.credits.flatMap((c) => c.lines).join(" | ");
     if (/nolli|rabbit/.test(p.slug)) assert.equal(all, "", `${p.slug} should have no credit`);
-    if (/alpaca/.test(p.slug)) assert.match(all, /Austin Maxwell/);
+    if (/alpaca/.test(p.slug)) assert.match(all, /Original sketch by an artist who prefers to stay anonymous/);
     if (/star/.test(p.slug)) assert.match(all, /Sunshine Austina/);
     for (const c of p.credits) {
       if (c.lines.some((l) => /Janette Garcia/.test(l))) {

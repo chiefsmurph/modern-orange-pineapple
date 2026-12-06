@@ -252,8 +252,8 @@ const products: { products: Product[] } = {
       // Big alpaca, collar to hem, front; rabbit logo + wordmark on the back
       // (lib/orders/yoycol-config.ts yoycolColorProducts). 3 colourways, one
       // all-over print design per colour, all on the same White AOP O-neck
-      // blank (3MTXVYM32). John art-directed; original alpaca drawing by
-      // Austin Maxwell (lib/artists.ts "smoking-alpaca").
+      // blank (3MTXVYM32). John art-directed; original alpaca sketch by
+      // an anonymous artist (lib/artists.ts "smoking-alpaca").
       title: "Supersize Alpaca Tee",
       description:
         "The big alpaca, collar to hem. Rabbit logo and MODERN ORANGE PINEAPPLE on the back.\n\n- All-over print, 100% cotton\n- Regular fit with classic O-neck\n- Fabric weight: 190 g/m²\n- Made to order, ships in about 3-4 weeks",
@@ -569,7 +569,7 @@ const products: { products: Product[] } = {
       // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price).
       title: "Star Classic Tee",
       description:
-        "The original MOP star, painted bright yellow, front and center.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Colors: Natural, White\n- Made to order, ships in about 1-2 weeks",
+        "The original MOP star, coloured bright yellow, front and center.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Colors: Natural, White\n- Made to order, ships in about 1-2 weeks",
       price: 23.73,
       sizePrices: { "2XL": 25.73 },
       options: { color: ["Natural", "White"], size: ["S", "M", "L", "XL", "2XL"] },

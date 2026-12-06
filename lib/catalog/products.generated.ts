@@ -3468,7 +3468,7 @@ export const catalogProducts: CatalogProduct[] = [
     "credits": [
       {
         "lines": [
-          "Original drawing by Austin Maxwell",
+          "Original sketch by an artist who prefers to stay anonymous",
           "Colour & design by MOP"
         ]
       }
@@ -7061,7 +7061,7 @@ export const catalogProducts: CatalogProduct[] = [
     "credits": [
       {
         "lines": [
-          "Original drawing by Austin Maxwell",
+          "Original sketch by an artist who prefers to stay anonymous",
           "Colour & design by MOP"
         ]
       }
@@ -7957,7 +7957,7 @@ export const catalogProducts: CatalogProduct[] = [
     "credits": [
       {
         "lines": [
-          "Original drawing by Austin Maxwell"
+          "Original sketch by an artist who prefers to stay anonymous"
         ]
       },
       {
@@ -9903,7 +9903,7 @@ export const catalogProducts: CatalogProduct[] = [
     "credits": [
       {
         "lines": [
-          "Original drawing by Austin Maxwell",
+          "Original sketch by an artist who prefers to stay anonymous",
           "Colour & design by MOP"
         ]
       }
@@ -10258,7 +10258,7 @@ export const catalogProducts: CatalogProduct[] = [
     "credits": [
       {
         "lines": [
-          "Original drawing by Austin Maxwell",
+          "Original sketch by an artist who prefers to stay anonymous",
           "Colour & design by MOP"
         ]
       }
