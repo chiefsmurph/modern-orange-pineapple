@@ -131,3 +131,40 @@
   outline: 3px solid #d96f00;
   outline-offset: -3px;
 }
+
+/* The loop plays over the photo, same square frame. */
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--photo-tile);
+}
+
+.thumb {
+  position: relative;
+}
+
+/* A small play triangle on the video's thumbnail. */
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.play::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  border-style: solid;
+  border-width: 5px 0 5px 8px;
+  border-color: transparent transparent transparent #fff;
+}

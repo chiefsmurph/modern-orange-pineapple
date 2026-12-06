@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { decodeImage, imageAttrs } from "@/lib/product-image";
 import { preloadKey } from "@/lib/catalog/preload-plan";
@@ -31,6 +31,7 @@ export default function CatalogGallery({
   onIndexChange,
   queue,
   onReady,
+  video,
 }: {
   images: string[];
   alt: string;
@@ -39,7 +40,12 @@ export default function CatalogGallery({
   queue?: PreloadQueue<HTMLImageElement> | null;
   /** The first photo is showing: background work may start. */
   onReady?: () => void;
+  /** A silent loop of the garment being worn: a thumbnail after the first photo; plays in the frame when picked. */
+  video?: { src: string; poster: string };
 }) {
+  const [playing, setPlaying] = useState(false);
+  // another colour/style: back to the photos (the loop belongs to one colour)
+  useEffect(() => setPlaying(false), [video?.src]);
   const target = images[index] ?? images[0];
   const [shown, setShown] = useState(target);
   // the thumbnails follow the photo that's showing, so they never run ahead of it
@@ -102,6 +108,20 @@ export default function CatalogGallery({
         data-main-photo-frame=""
         aria-busy={busy || !ready}
       >
+        {playing && video && (
+          <video
+            key={video.src}
+            className={styles.video}
+            src={video.src}
+            poster={video.poster}
+            muted
+            autoPlay
+            loop
+            playsInline
+            preload="metadata"
+            aria-label={`${alt}, short video`}
+          />
+        )}
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
         <img
           {...main}
@@ -116,24 +136,41 @@ export default function CatalogGallery({
         <button
           type="button"
           className={styles.enlarge}
+          style={playing && video ? { display: "none" } : undefined}
           onClick={() => setViewer(Math.max(0, shownSet.indexOf(shown)))}
           aria-label="Enlarge photo"
         />
       </div>
-      {shownSet.length > 1 && (
+      {(shownSet.length > 1 || video) && (
         <div className={styles.thumbs}>
           {shownSet.map((src, i) => (
-            <button
-              key={src}
-              type="button"
-              className={`${styles.thumb} ${i === index ? styles.active : ""}`}
-              onClick={() => onIndexChange(i)}
-              aria-label={`Photo ${i + 1} of ${shownSet.length}`}
-              aria-pressed={i === index}
-            >
-              {/* thumbnails wait for the big photo, so it gets the bandwidth first */}
-              {ready && <Image src={src} alt="" width={120} height={120} sizes="64px" fetchPriority="low" />}
-            </button>
+            <Fragment key={src}>
+              <button
+                type="button"
+                className={`${styles.thumb} ${i === index && !playing ? styles.active : ""}`}
+                onClick={() => {
+                  setPlaying(false);
+                  onIndexChange(i);
+                }}
+                aria-label={`Photo ${i + 1} of ${shownSet.length}`}
+                aria-pressed={i === index && !playing}
+              >
+                {/* thumbnails wait for the big photo, so it gets the bandwidth first */}
+                {ready && <Image src={src} alt="" width={120} height={120} sizes="64px" fetchPriority="low" />}
+              </button>
+              {i === 0 && video && (
+                <button
+                  type="button"
+                  className={`${styles.thumb} ${playing ? styles.active : ""}`}
+                  onClick={() => setPlaying(true)}
+                  aria-label="Play short video"
+                  aria-pressed={playing}
+                >
+                  {ready && <Image src={video.poster} alt="" width={120} height={120} sizes="64px" fetchPriority="low" />}
+                  <span className={styles.play} aria-hidden="true" />
+                </button>
+              )}
+            </Fragment>
           ))}
         </div>
       )}

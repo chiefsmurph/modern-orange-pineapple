@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import HomeLink from "@/components/HomeLink";
 import Image from "next/image";
+import { videoFor } from "@/lib/catalog/videos";
 import Link from "next/link";
 import type { PageProduct } from "@/lib/product-page";
 import type { Selection } from "@/lib/catalog/types";
@@ -178,6 +179,7 @@ export default function CatalogProductView({
               queue.current?.start();
             }}
             images={images}
+            video={videoFor(product.slug, sel)}
             alt={`${product.title}${summary ? `: ${summary}` : ""}`}
           />
         </div>

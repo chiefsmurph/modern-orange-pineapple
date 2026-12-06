@@ -33,7 +33,7 @@ test("the viewer shows the set that's on screen, from the photo that's on screen
   assert.match(read("app/layout.tsx"), /t\.parentNode\.setAttribute\('data-ready',''\)/);
   assert.match(src, /data-main-photo-frame=""[\s\S]*?<img[\s\S]*?data-main-photo=""[\s\S]*?\/>\s*<span className=\{styles\.spinner\}/);
   // thumbnails still switch the big photo
-  assert.match(src, /onClick=\{\(\) => onIndexChange\(i\)\}/);
+  assert.match(src, /onIndexChange\(i\)/);
 });
 
 test("pinch-zoom: allowed on product photos, Out in the wild and The MOP Crew unchanged", () => {

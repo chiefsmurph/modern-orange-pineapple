@@ -29,7 +29,7 @@ test("?style=classic still selects Classic (no beanie credit)", { skip: !present
     const p = getShopProduct(slug)!;
     const sel = normalizeSelection(p, fromQuery("style=classic"));
     assert.equal(sel.style, "classic", slug);
-    assert.match(imagesFor(p, sel)[0], /\/(large-)?classic-/, slug);
+    assert.match(imagesFor(p, sel)[0], /\/((large-)?classic-|real-pelican-crop-)/, slug);
     assert.deepEqual(creditLinesFor(p, sel), [], slug);
   }
 });

@@ -6392,11 +6392,12 @@ export const catalogProducts: CatalogProduct[] = [
           "color": "White"
         },
         "images": [
+          "/images/catalog/pelican-crop-top/real-pelican-crop-white.d9f05760.webp",
           "/images/catalog/pelican-crop-top/classic-white-model-womens-3.d5e38adc.webp",
           "/images/catalog/pelican-crop-top/classic-white-model-womens-lifestyle-2.36eb4aaf.webp",
           "/images/catalog/pelican-crop-top/classic-white-flat.745677f0.webp"
         ],
-        "checkout": "/images/catalog/pelican-crop-top/classic-white-model-womens-3.d5e38adc-checkout.jpg"
+        "checkout": "/images/catalog/pelican-crop-top/real-pelican-crop-white.d9f05760-checkout.jpg"
       },
       {
         "when": {
@@ -6440,11 +6441,12 @@ export const catalogProducts: CatalogProduct[] = [
           "color": "Pale Pink"
         },
         "images": [
+          "/images/catalog/pelican-crop-top/real-pelican-crop-pale-pink.fa3015ff.webp",
           "/images/catalog/pelican-crop-top/classic-pale-pink-model-womens-3.6b72bccc.webp",
           "/images/catalog/pelican-crop-top/classic-pale-pink-model-womens-lifestyle-2.a9cd7904.webp",
           "/images/catalog/pelican-crop-top/classic-pale-pink-flat.ac667d0a.webp"
         ],
-        "checkout": "/images/catalog/pelican-crop-top/classic-pale-pink-model-womens-3.6b72bccc-checkout.jpg"
+        "checkout": "/images/catalog/pelican-crop-top/real-pelican-crop-pale-pink.fa3015ff-checkout.jpg"
       },
       {
         "when": {
@@ -9552,11 +9554,12 @@ export const catalogProducts: CatalogProduct[] = [
           "color": "White"
         },
         "images": [
+          "/images/catalog/rabbit-crop-top/real-rabbit-crop-white.e38e0dcf.webp",
           "/images/catalog/rabbit-crop-top-classic/white-model-womens-lifestyle-2.fc532f34.webp",
           "/images/catalog/rabbit-crop-top-classic/white-model-womens-3.0437a8ee.webp",
           "/images/catalog/rabbit-crop-top-classic/white-flat.a1089bcd.webp"
         ],
-        "checkout": "/images/catalog/rabbit-crop-top-classic/white-model-womens-lifestyle-2.fc532f34-checkout.jpg"
+        "checkout": "/images/catalog/rabbit-crop-top/real-rabbit-crop-white.e38e0dcf-checkout.jpg"
       },
       {
         "when": {
@@ -10054,9 +10057,10 @@ export const catalogProducts: CatalogProduct[] = [
           "color": "Pink"
         },
         "images": [
+          "/images/catalog/pelican-tank/real-pelican-tank-pink.73c9ee49.webp",
           "/images/catalog/pelican-tank/pink-flat.66dfad07.webp"
         ],
-        "checkout": "/images/catalog/pelican-tank/pink-flat.66dfad07-checkout.jpg"
+        "checkout": "/images/catalog/pelican-tank/real-pelican-tank-pink.73c9ee49-checkout.jpg"
       },
       {
         "when": {
@@ -10227,9 +10231,10 @@ export const catalogProducts: CatalogProduct[] = [
           "color": "Pink"
         },
         "images": [
+          "/images/catalog/alpaca-tank/real-alpaca-tank-pink.fca90bc0.webp",
           "/images/catalog/alpaca-tank/pink-flat.ee5878fb.webp"
         ],
-        "checkout": "/images/catalog/alpaca-tank/pink-flat.ee5878fb-checkout.jpg"
+        "checkout": "/images/catalog/alpaca-tank/real-alpaca-tank-pink.fca90bc0-checkout.jpg"
       },
       {
         "when": {
