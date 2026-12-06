@@ -117,7 +117,7 @@ const OCEANSIDE = "oceanside-9636b198";
 const CARLSBAD = "carlsbad-8d9b6e95";
 
 // The pelican section (JCM, signed on the drawing) is on since 12/06. Set false to hide it again.
-// No royalty line and no registry entry for him yet: nothing is set aside until John decides.
+// No registry entry: the credit name is exactly "JCM" and no other name is shown anywhere.
 export const SHOW_PELICAN_SECTION = true;
 
 const ARTISTS = "artists-4f1d6451";
@@ -127,6 +127,7 @@ const ROYALTY = (name: string) =>
 const PELICAN_SECTION: ArtistSection = {
   title: "JCM",
   piece: "The pelican",
+  royalty: "A royalty of $1.50 is set aside for JCM on every item that carries the pelican.",
   sketch: [
     step(ARTISTS, "pelican-original", 968, 1200, "The original pelican drawing, signed JCM", "The original drawing"),
     step(ARTISTS, "pelican-tee", 1000, 1000, "Classic tee with the pelican, no beanie", "What it became"),

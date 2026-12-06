@@ -51,7 +51,7 @@ test("the old $27 pelican still lands on the beanie style", { skip: !present }, 
 
 test("royalties unchanged: only the beanie style pays Janette $1.50", { skip: !present }, () => {
   for (const slug of PELICANS)
-    assert.deepEqual(rulesFor(slug), [{ artist: "janette", perItem: 1.5, when: { style: "beanie" } }], slug);
+    assert.deepEqual(rulesFor(slug), [{ artist: "janette", perItem: 1.5, when: { style: "beanie" } }, { artist: "jcm", perItem: 1.5 }], slug);
   // the Day all-over was already beanie-first; the pelican polo has no style picker
   assert.deepEqual(getShopProduct("day-all-over")?.options.style, ["beanie", "classic"]);
   assert.equal(getShopProduct("pelican-polo")?.options.style, undefined);

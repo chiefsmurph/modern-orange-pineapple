@@ -105,7 +105,7 @@ test("a paid session: recorded, Printful draft + Yoycol order, royalties, one em
   assert.deepEqual(orders.map((o) => o.type), ["order", "fulfilment"]);
   assert.equal(orders[0].customer.phone, "+13105550100");
   const royalties = readJsonl(path.join(dir, "royalties.jsonl"));
-  assert.deepEqual(royalties.map((r) => [r.artist, r.amount, r.order_ref]), [["janette", 1.5, ref]]);
+  assert.deepEqual(royalties.map((r) => [r.artist, r.amount, r.order_ref]), [["janette", 1.5, ref], ["jcm", 1.5, ref]]);
 });
 
 test("the same event twice (or the async success after completed) creates nothing new", async () => {
@@ -121,7 +121,7 @@ test("the same event twice (or the async success after completed) creates nothin
   assert.equal(again.body.duplicate, true);
   assert.equal(async.body.duplicate, true);
   assert.equal(calls.length, n);
-  assert.equal(readJsonl(path.join(dir, "royalties.jsonl")).length, 1);
+  assert.equal(readJsonl(path.join(dir, "royalties.jsonl")).length, 2);
   assert.equal(readJsonl(path.join(dir, "orders.jsonl")).filter((o) => o.type === "order").length, 1);
 });
 

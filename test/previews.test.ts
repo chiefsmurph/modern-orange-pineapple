@@ -251,7 +251,7 @@ test("artists preview: star, pelican (JCM), anonymous alpaca, beanie in order; t
     "Janette Garcia",
   ]);
   for (const s of p.artistSections) {
-    if (s.title === "JCM") assert.equal(s.royalty, undefined); // nothing set aside yet
+    if (s.title === "JCM") assert.equal(s.royalty, "A royalty of $1.50 is set aside for JCM on every item that carries the pelican.");
     else assert.match(s.royalty ?? "", /\$1\.50/);
   }
   assert.doesNotMatch(JSON.stringify(p), /—/);

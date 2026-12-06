@@ -800,6 +800,10 @@ export const catalogFulfilment: Record<string, FulfilmentEntry> = {
         "when": {
           "style": "beanie"
         }
+      },
+      {
+        "artist": "jcm",
+        "perItem": 1.5
       }
     ]
   },
@@ -2275,6 +2279,10 @@ export const catalogFulfilment: Record<string, FulfilmentEntry> = {
         "when": {
           "style": "beanie"
         }
+      },
+      {
+        "artist": "jcm",
+        "perItem": 1.5
       }
     ]
   },
@@ -2345,7 +2353,12 @@ export const catalogFulfilment: Record<string, FulfilmentEntry> = {
         "catalogVariantId": 20662
       }
     },
-    "royalties": []
+    "royalties": [
+      {
+        "artist": "jcm",
+        "perItem": 1.5
+      }
+    ]
   },
   "rabbit-polo": {
     "variants": {
@@ -2787,6 +2800,10 @@ export const catalogFulfilment: Record<string, FulfilmentEntry> = {
         "when": {
           "style": "beanie"
         }
+      },
+      {
+        "artist": "jcm",
+        "perItem": 1.5
       }
     ]
   },
@@ -3559,7 +3576,12 @@ export const catalogFulfilment: Record<string, FulfilmentEntry> = {
         "catalogVariantId": 51639
       }
     },
-    "royalties": []
+    "royalties": [
+      {
+        "artist": "jcm",
+        "perItem": 1.5
+      }
+    ]
   },
   "alpaca-tank": {
     "variants": {

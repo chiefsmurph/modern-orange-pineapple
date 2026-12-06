@@ -12,11 +12,16 @@ import type { RoyaltyRule } from "../catalog/types.ts";
 import { matchesWhen } from "../catalog/select.ts";
 import type { OrderRecord, RoyaltyRow } from "./types.ts";
 
+/** $1.50 set aside for the pelican's original artist (credited only as "JCM"). */
+const JCM: RoyaltyRule = { artist: "jcm", perItem: 1.5 };
+
 /** Older (public/products.ts) products that carry a royalty. */
 export const legacyRoyalties: Record<string, RoyaltyRule[]> = {
   // The $27 "Pelican With Beanie" tee is the Grind Beanie pelican (credited to
   // Janette in lib/artists.ts), so it pays the same as the new Beanie style.
-  "pelican-beanie-t-shirt": [{ artist: "janette", perItem: 1.5 }],
+  // The pelican itself is JCM's drawing: $1.50 on every pelican item (ledger key "jcm", 12/06).
+  "pelican-beanie-t-shirt": [{ artist: "janette", perItem: 1.5 }, JCM],
+  "classic-pelican-tee": [JCM],
 };
 
 export const parseRates = (raw: string | undefined): Record<string, number> => {

@@ -56,8 +56,8 @@ test("royalties: Janette on the Day Grind Beanie only, Austin on Dusk, nobody on
   const day = getShopProduct("day-all-over")!;
   const beanie = await recordFor("day-all-over", { ...normalizeSelection(day), style: "beanie", size: "M" } as Record<string, string>);
   const classic = await recordFor("day-all-over", { ...normalizeSelection(day), style: "classic", size: "M" } as Record<string, string>);
-  assert.deepEqual(royaltyRows(beanie, "t", {}).map((r) => [r.artist, r.amount]), [["janette", 1.5]]);
-  assert.deepEqual(royaltyRows(classic, "t", {}), []);
+  assert.deepEqual(royaltyRows(beanie, "t", {}).map((r) => [r.artist, r.amount]), [["janette", 1.5], ["jcm", 1.5]]);
+  assert.deepEqual(royaltyRows(classic, "t", {}).map((r) => [r.artist, r.amount]), [["jcm", 1.5]]);
   const dusk = await recordFor("dusk-all-over", { ...normalizeSelection(getShopProduct("dusk-all-over")!), size: "L" } as Record<string, string>);
   assert.deepEqual(royaltyRows(dusk, "t", {}).map((r) => [r.artist, r.amount]), [["austin", 1.5]]);
   const night = await recordFor("night-all-over", { ...normalizeSelection(getShopProduct("night-all-over")!), size: "S" } as Record<string, string>);

@@ -65,7 +65,7 @@ test("old checkouts for the retired tee still map to a supplier note and Janette
   assert.equal(item.slug, "pelican-beanie-t-shirt");
   assert.match(item.manual ?? "", /85446338/);
   assert.equal(buildItem("pelican-beanie-t-shirt", { color: "White", size: "M" }, 1, {}).item.unitAmount, 2700);
-  assert.deepEqual(rulesFor("pelican-beanie-t-shirt").map((r) => r.artist), ["janette"]);
+  assert.deepEqual(rulesFor("pelican-beanie-t-shirt").map((r) => r.artist), ["janette", "jcm"]);
 });
 
 test('"Print: Big / Small" is a label only: the option keys stay large/small', () => {

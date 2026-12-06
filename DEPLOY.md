@@ -485,7 +485,11 @@ sudo -u mopclothing env MOP_DATA_DIR=/var/lib/mopclothing node /srv/mopclothing/
 The Printful line-up is generated from the Printful agent's `catalog.json`:
 `npm run catalog -- /path/to/catalog.json` (Node >= 22.18) rewrites
 `lib/catalog/{products,fulfilment}.generated.ts` and `public/images/catalog/`. Commit the
-result. Image names carry a content hash, so refreshed mockups (e.g. the skater dress's
+result. **Royalty rule `jcm` ($1.50, no `when`) must also be in catalog.json** for every pelican
+product (pelican-tee, pelican-crop-top, pelican-polo, pelican-tank, day-all-over), next to the
+beanie `janette` rule: the generated file carries it (added by hand 12/06) and a regeneration
+from a catalog.json without it would silently drop it. (`classic-pelican-tee` and the retired
+`pelican-beanie-t-shirt` get it from `legacyRoyalties` in `lib/orders/royalties.ts`.) Image names carry a content hash, so refreshed mockups (e.g. the skater dress's
 new colour grade) get new URLs on the next run and no cache serves the old ones. Full-body
 hero shots get a head-to-hips crop for the home-grid card (`scripts/card-crop.mjs`).
 Descriptions, option labels and fabric notes live in `lib/catalog/copy.ts`.

@@ -21,11 +21,10 @@ test("the website's royalty rules: alpaca → austin, star → sunshine, beanie 
   const a = sale({ product: "alpaca", size: "M" }).rows;
   assert.deepEqual(a.map((r) => [r.artist, r.per_item, r.amount]), [["austin", 1.5, 1.5]]);
   assert.deepEqual(sale({ product: "star", size: "L", qty: "2" }).rows.map((r) => [r.artist, r.qty, r.amount]), [["sunshine", 2, 3]]);
-  assert.deepEqual(sale({ product: "pelican", style: "beanie", size: "XL" }).rows.map((r) => [r.artist, r.amount]), [["janette", 1.5]]);
-  // the classic pelican and the rabbit carry no royalty, but the sale is still logged
+  assert.deepEqual(sale({ product: "pelican", style: "beanie", size: "XL" }).rows.map((r) => [r.artist, r.amount]), [["janette", 1.5], ["jcm", 1.5]]);
+  // the classic pelican pays JCM only; the rabbit carries no royalty, but the sale is still logged
   const classic = sale({ product: "pelican", style: "classic", size: "M" });
-  assert.deepEqual(classic.rows, []);
-  assert.deepEqual(classic.sale.royalties, []);
+  assert.deepEqual(classic.rows.map((r) => [r.artist, r.amount]), [["jcm", 1.5]]);
   assert.deepEqual(sale({ product: "rabbit", size: "M" }).rows, []);
   // full slugs work as well as the short names; same rules as rulesFor
   assert.deepEqual(sale({ product: "alpaca-tee", size: "M" }).rows.map((r) => r.artist), rulesFor("alpaca-tee").map((r) => r.artist));
@@ -42,6 +41,7 @@ test("a street row has the webhook's royalty-row format, plus source street and 
     {}
   )[0];
   assert.deepEqual(Object.keys(rows[0]).filter((k) => k !== "source" && k !== "place").sort(), Object.keys(web).sort());
+  assert.deepEqual(rows.map((r) => r.artist), ["janette", "jcm"]);
   assert.deepEqual(rows[0], {
     at: NOW.toISOString(),
     session_id: "street-20261017-abc123",
@@ -72,7 +72,7 @@ test("a street row has the webhook's royalty-row format, plus source street and 
       total: 25,
       place: "Pacific Beach",
       paid: "venmo",
-      royalties: [{ artist: "janette", amount: 1.5 }],
+      royalties: [{ artist: "janette", amount: 1.5 }, { artist: "jcm", amount: 1.5 }],
       recorded_at: undefined,
     }
   );
@@ -119,15 +119,16 @@ test("the monthly email counts street sales with the website's and shows them ap
   assert.deepEqual(s.map((a) => [a.artist, a.items, a.street, a.amount]), [
     ["austin", 3, 2, 4.5],
     ["janette", 1, 1, 1.5],
+    ["jcm", 1, 1, 1.5],
   ]);
   const email = summaryEmail("2026-10", s);
-  assert.equal(email.subject, "MOP royalties for October 2026: austin $4.50, janette $1.50");
+  assert.equal(email.subject, "MOP royalties for October 2026: austin $4.50, janette $1.50, jcm $1.50");
   assert.match(email.body, /austin: \$4\.50 for 3 items \(street sales: 2 items\)/);
   assert.match(email.body, /janette: \$1\.50 for 1 item \(street sales: 1 item\)/);
   assert.match(email.body, /2026-10-17  2 x Alpaca Tee \(L\)  \$3\.00  street-20261017-abc123  street sale, Pacific Beach/);
   assert.match(email.body, /2026-10-05  1 x Alpaca Tee \(M\)  \$1\.50  mop-a\n/, "website lines unchanged");
-  assert.match(email.body, /Of which street sales: 3 items, \$4\.50/);
-  assert.match(email.body, /Total for October 2026: \$6\.00/);
+  assert.match(email.body, /Of which street sales: 4 items, \$6\.00/);
+  assert.match(email.body, /Total for October 2026: \$7\.50/);
   // a month with only website orders says nothing about street sales
   assert.doesNotMatch(summaryEmail("2026-10", summarize([web], "2026-10")).body, /street sales:/i);
   // balances include them; a street sale logged by mistake comes off with --refund-order

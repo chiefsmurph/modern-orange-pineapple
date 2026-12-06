@@ -45,7 +45,7 @@ test("Sunshine's rate is configurable (MOP_ROYALTY_RATES)", async () => {
 
 test("the old $27 Pelican With Beanie tee pays Janette too", async () => {
   const r = await record([printfulItem({ slug: "pelican-beanie-t-shirt", supplier: "manual", printful: undefined, opts: { size: "M", color: "White" } })]);
-  assert.deepEqual(royaltyRows(r, "t", {}).map((x) => [x.artist, x.amount]), [["janette", 1.5]]);
+  assert.deepEqual(royaltyRows(r, "t", {}).map((x) => [x.artist, x.amount]), [["janette", 1.5], ["jcm", 1.5]]);
 });
 
 test("generated catalog royalties follow the spec", { skip: Object.keys(catalogFulfilment).length === 0 }, () => {
@@ -60,4 +60,18 @@ test("generated catalog royalties follow the spec", { skip: Object.keys(catalogF
         assert.ok(r.when && /beanie/i.test(Object.values(r.when).join()), `${slug}: Janette only on the beanie style`);
     assert.deepEqual(rulesFor(slug), f.royalties);
   }
+});
+
+test("pelican items accrue JCM $1.50 from the real catalog (classic tee, beanie style, legacy classic tee)", async () => {
+  const classic = await record([printfulItem({ slug: "pelican-tee", opts: { version: "large", style: "classic", color: "Ivory", size: "M" } })]);
+  assert.deepEqual(royaltyRows(classic, "t", {}).map((x) => [x.artist, x.amount]), [["jcm", 1.5]]);
+  const beanie = await record([printfulItem({ slug: "pelican-tee" })]);
+  assert.deepEqual(royaltyRows(beanie, "t", {}).map((x) => [x.artist, x.amount]), [["janette", 1.5], ["jcm", 1.5]]);
+  const yoy = await record([printfulItem({ slug: "classic-pelican-tee", supplier: "manual", printful: undefined, opts: { color: "Natural", size: "M" } })]);
+  assert.deepEqual(royaltyRows(yoy, "t", {}).map((x) => [x.artist, x.amount]), [["jcm", 1.5]]);
+  for (const slug of ["pelican-polo", "pelican-tank", "pelican-crop-top", "day-all-over"]) {
+    const r = await record([printfulItem({ slug, opts: { style: "classic" } })]);
+    assert.ok(royaltyRows(r, "t", {}).some((x) => x.artist === "jcm" && x.amount === 1.5), slug);
+  }
+  assert.equal(rulesFor("rabbit-tee").some((r) => r.artist === "jcm"), false);
 });
