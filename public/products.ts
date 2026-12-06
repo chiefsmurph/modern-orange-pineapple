@@ -606,7 +606,7 @@ const products: { products: Product[] } = {
     {
       id: "classic-nolli-tee",
       collection: "classic-tees",
-      // Gildan 5000 via Yoycol (SPU 2MTXMD79; templates QC8VP White / QC8VT Natural / QC8VU Sand, lib/orders/yoycol-config.ts). $23.73, $25.73 in 2XL,
+      // Gildan 5000 via Yoycol (SPU 2MTXMD79; template QCFET for all colours since 12/06 (was QC8VP/QC8VT/QC8VU), lib/orders/yoycol-config.ts). $23.73, $25.73 in 2XL,
       // free shipping: shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price). Replaces the Printful Comfort Colors
       // Nolli Extra Fancy Tee (nolli-extra-fancy-tee, retired 12/05).
       title: "Mr. Buckley's Nolli Classic Tee",
@@ -615,7 +615,7 @@ const products: { products: Product[] } = {
       price: 23.73,
       sizePrices: { "2XL": 25.73 },
       options: { color: ["White", "Natural", "Sand"], size: ["S", "M", "L", "XL", "2XL"] },
-      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QC8VP (White), QC8VT (Natural), QC8VU (Sand)", printedIn: "usa" },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QCFET (all colours)", printedIn: "usa" },
       images: {
         White: ["/images/classic-nolli-tee/white-front.webp", "/images/classic-nolli-tee/white-model-front.webp"],
         Natural: ["/images/classic-nolli-tee/natural-front.webp", "/images/classic-nolli-tee/natural-model-front.webp"],

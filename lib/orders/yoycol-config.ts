@@ -55,7 +55,7 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
   // Bolt Classic (John 12/05): White is the default colour; Red is in classicColorways.
   "classic-bolt-tee": classic("QC6B8", "FFFFFF", "Bolt Classic - White"),
   // Nolli Classic (John 12/05): White is the default colour; Natural and Sand are in classicColorways.
-  "classic-nolli-tee": classic("QC8VP", "FFFFFF", "Nolli Classic - White"),
+  "classic-nolli-tee": classic("QCFET", "FFFFFF", "Nolli Classic v2 (bigger print)"),
   "classic-pelican-tee": classic("Q97YQ", CLASSIC_NATURAL, "Pelican - Natural"),
   "classic-rabbit-tee": classic("Q97BN", CLASSIC_SAND, "Rabbit Big Print - Sand"),
   // Template 13560173 "Clouds Cotton Shorts", shorts 3MPXZT40.
@@ -93,11 +93,12 @@ export const classicColorways: Record<string, Record<string, YoycolProduct>> = {
     White: classic("QC6B8", "FFFFFF", "Bolt Classic - White"),
     Red: classic("QC6F6", "FF0000", "Bolt Classic - Red"),
   },
-  // Templates QC8VP / QC8VT / QC8VU "Nolli Classic - White / Natural / Sand".
+  // Template QCFET (12/06/2026, print 12% bigger) for every colour: one template covers all colours/sizes of SPU 2MTXMD79.
+  // Old templates QC8VP / QC8VT / QC8VU (White / Natural / Sand) are kept on Yoycol for rollback.
   "classic-nolli-tee": {
-    White: classic("QC8VP", "FFFFFF", "Nolli Classic - White"),
-    Natural: classic("QC8VT", CLASSIC_NATURAL, "Nolli Classic - Natural"),
-    Sand: classic("QC8VU", CLASSIC_SAND, "Nolli Classic - Sand"),
+    White: classic("QCFET", "FFFFFF", "Nolli Classic v2 - White"),
+    Natural: classic("QCFET", CLASSIC_NATURAL, "Nolli Classic v2 - Natural"),
+    Sand: classic("QCFET", CLASSIC_SAND, "Nolli Classic v2 - Sand"),
   },
 };
 

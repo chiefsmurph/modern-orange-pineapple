@@ -107,13 +107,13 @@ test("Google feed lists the Bolt Classic in White and Red, nothing for the retir
   assert.doesNotMatch(xml, /original-star-tee/);
 });
 
-test("Nolli Classic: White (default, QC8VP), Natural (QC8VT), Sand (QC8VU), own SKUs, same price; the Printful Nolli is retired to it", async () => {
+test("Nolli Classic: White (default), Natural, Sand all on template QCFET (12/06 bigger print), own SKUs, same price; the Printful Nolli is retired to it", async () => {
   const p = legacy.products.find((x) => x.id === "classic-nolli-tee")!;
   assert.equal(p.title, "Mr. Buckley's Nolli Classic Tee");
   assert.equal(p.collection, "classic-tees");
   assert.deepEqual(p.options.color, ["White", "Natural", "Sand"]);
   assert.deepEqual(p.options.size, SIZES);
-  for (const [color, code, hex] of [["White", "QC8VP", "FFFFFF"], ["Natural", "QC8VT", "E8E7E0"], ["Sand", "QC8VU", "C5B9AC"]])
+  for (const [color, code, hex] of [["White", "QCFET", "FFFFFF"], ["Natural", "QCFET", "E8E7E0"], ["Sand", "QCFET", "C5B9AC"]])
     for (const size of SIZES) {
       const { item, shippingCents } = buildItem("classic-nolli-tee", { color, size }, 1, {}, { now: BEFORE });
       assert.equal(item.supplier, "yoycol");
