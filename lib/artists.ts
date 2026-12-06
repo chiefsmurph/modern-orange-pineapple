@@ -33,7 +33,7 @@ export type Artist = {
 export const artists = {
   // The alpaca's artist asked to stay anonymous (12/06): the id stays so royalties keep
   // accruing to the same ledger key, but the public display name is generic.
-  "austin-maxwell": { name: "an artist who prefers to stay anonymous", anonymous: true },
+  "alpaca-artist": { name: "an artist who prefers to stay anonymous", anonymous: true },
   "sunshine-austina": { name: "Sunshine Austina" },
   "janette-garcia": { name: "Janette Garcia" },
   mop: { name: "MOP", house: true },
@@ -61,7 +61,7 @@ export const designs = {
   "smoking-alpaca": {
     title: "Smoking Alpaca",
     credits: [
-      { artist: "austin-maxwell", role: "Original sketch" },
+      { artist: "alpaca-artist", role: "Original sketch" },
       { artist: "mop", role: "Colour & design" },
     ],
   },

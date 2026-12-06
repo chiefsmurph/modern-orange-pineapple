@@ -255,10 +255,19 @@ test("artists preview: star, pelican (JCM), anonymous alpaca, beanie in order; t
     else assert.match(s.royalty ?? "", /\$1\.50/);
   }
   assert.doesNotMatch(JSON.stringify(p), /—/);
-  // the alpaca artist asked to stay anonymous: no name in the page data, the registry display or the credit
-  assert.doesNotMatch(JSON.stringify(p), /\baustin\b|maxwell/i);
-  assert.doesNotMatch(artists["austin-maxwell"].name, /\baustin\b|maxwell/i);
+  // the alpaca artist asked to stay anonymous: the registry holds only allow-listed keys (a neutral id, no name)
+  assert.deepEqual(Object.keys(artists).sort(), ["alpaca-artist", "janette-garcia", "mop", "sunshine-austina"]);
+  assert.equal(artists["alpaca-artist"].name, "an artist who prefers to stay anonymous");
   assert.equal(creditText(designs["smoking-alpaca"]), "Original sketch by an artist who prefers to stay anonymous · Colour & design by MOP");
+  assert.equal(p.artistSections.find((s) => s.piece === "The alpaca")?.royalty, "A royalty of $1.50 is set aside for the artist on every item that carries the alpaca.");
   // JCM has no registry entry (it would start accruing royalties)
   assert.equal(Object.keys(artists).some((k) => /jcm/i.test(k)), false);
+});
+
+test("royalty accrual does not depend on the artists registry: an alpaca item still accrues $1.50 to the same ledger key", async () => {
+  const { royaltyRows, rulesFor } = await import("../lib/orders/royalties.ts");
+  const rules = rulesFor("alpaca-tank");
+  assert.deepEqual(rules.map((r) => [r.artist, r.perItem]), [["austin", 1.5]]);
+  const rec = { session_id: "s", order_ref: "mop-x", items: [{ slug: "alpaca-tank", qty: 2, opts: {} }] } as never;
+  assert.deepEqual(royaltyRows(rec, "2026-12-06T00:00:00Z", {}).map((r) => [r.artist, r.amount]), [["austin", 3]]);
 });
