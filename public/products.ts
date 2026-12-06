@@ -617,9 +617,9 @@ const products: { products: Product[] } = {
       options: { color: ["White", "Natural", "Sand"], size: ["S", "M", "L", "XL", "2XL"] },
       vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QCFET (all colours)", printedIn: "usa" },
       images: {
-        White: ["/images/classic-nolli-tee/white-front.webp", "/images/classic-nolli-tee/white-model-front.webp"],
-        Natural: ["/images/classic-nolli-tee/natural-front.webp", "/images/classic-nolli-tee/natural-model-front.webp"],
-        Sand: ["/images/classic-nolli-tee/sand-front.webp", "/images/classic-nolli-tee/sand-model-front.webp"],
+        White: ["/images/classic-nolli-tee/white-front.9404c9aa.webp", "/images/classic-nolli-tee/white-model-front.4f7f7b31.webp"],
+        Natural: ["/images/classic-nolli-tee/natural-front.55b98920.webp"],
+        Sand: ["/images/classic-nolli-tee/sand-front.4a7f4009.webp"],
       },
       shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,

@@ -31,7 +31,7 @@ const LEGACY_CHECKOUT_JPEG: Record<string, string> = {
   "classic-ufo-floatie-alpaca-tee": "/images/classic-ufo-floatie-alpaca-tee/checkout.jpg",
   "classic-star-tee": "/images/classic-star-tee/real-checkout.jpg",
   "classic-bolt-tee": "/images/classic-bolt-tee/white-checkout.jpg",
-  "classic-nolli-tee": "/images/classic-nolli-tee/white-checkout.jpg",
+  "classic-nolli-tee": "/images/classic-nolli-tee/white-checkout.b1cf818f.jpg",
   "classic-pelican-tee": "/images/classic-pelican-tee/checkout.jpg",
   "classic-rabbit-tee": "/images/classic-rabbit-tee/real-checkout.jpg",
 };
@@ -43,9 +43,9 @@ const LEGACY_CHECKOUT_JPEG_BY_COLOR: Record<string, Record<string, string>> = {
     Red: "/images/classic-bolt-tee/red-checkout.jpg",
   },
   "classic-nolli-tee": {
-    White: "/images/classic-nolli-tee/white-checkout.jpg",
-    Natural: "/images/classic-nolli-tee/natural-checkout.jpg",
-    Sand: "/images/classic-nolli-tee/sand-checkout.jpg",
+    White: "/images/classic-nolli-tee/white-checkout.b1cf818f.jpg",
+    Natural: "/images/classic-nolli-tee/natural-checkout.1def8785.jpg",
+    Sand: "/images/classic-nolli-tee/sand-checkout.8b73ae1c.jpg",
   },
   "classic-star-tee": {
     Natural: "/images/classic-star-tee/real-checkout.jpg",

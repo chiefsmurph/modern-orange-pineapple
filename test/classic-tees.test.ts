@@ -120,7 +120,7 @@ test("Nolli Classic: White (default), Natural, Sand all on template QCFET (12/06
       assert.deepEqual(item.yoycol, { designCode: code, skuCode: `ADS-2MTXMD79-${code}-${hex}-${size}` });
       assert.equal(item.unitAmount + shippingCents, size === "2XL" ? 2573 : 2373);
     }
-  assert.deepEqual(getProductImages(p, "Sand"), ["/images/classic-nolli-tee/sand-front.webp", "/images/classic-nolli-tee/sand-model-front.webp"]);
+  assert.deepEqual(getProductImages(p, "Sand"), ["/images/classic-nolli-tee/sand-front.4a7f4009.webp"]);
   const { isRetiredCatalog, retiredCatalog } = await import("../lib/catalog/retired.ts");
   assert.ok(isRetiredCatalog("nolli-extra-fancy-tee"));
   assert.equal(retiredCatalog["nolli-extra-fancy-tee"].redirectTo, "/classic-nolli-tee");
