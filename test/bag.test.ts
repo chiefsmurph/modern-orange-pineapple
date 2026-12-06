@@ -44,7 +44,7 @@ function fakeStripe() {
 }
 
 test("bag lines: add (same variant adds up), quantities 1-20, remove, count", () => {
-  let lines = addLine([], id("pelican-tee", PELICAN), "Pelican Tee").lines;
+  let lines = addLine([], id("pelican-tee", PELICAN), "Premium Pelican Tee").lines;
   lines = addLine(lines, id("pelican-tee", PELICAN)).lines;
   lines = addLine(lines, id("dusk-all-over", DUSK), "Dusk · Alpaca All-Over").lines;
   assert.deepEqual(lines.map((l) => [l.id, l.qty]), [
@@ -64,7 +64,7 @@ test("bag lines: add (same variant adds up), quantities 1-20, remove, count", ()
 
 test("what's shown comes from the catalog: name, picks, price, photo, link", () => {
   const v = lineView({ id: id("pelican-tee", PELICAN), qty: 2 })!;
-  assert.equal(v.title, "Pelican Tee");
+  assert.equal(v.title, "Premium Pelican Tee");
   assert.equal(v.summary, "Big · Classic · Lagoon Blue · M");
   assert.equal(v.unitPrice, 34.73);
   assert.match(v.image, /^\/images\/catalog\/pelican-tee\/.+-checkout\.jpg$/);
@@ -78,7 +78,7 @@ test("a stored bag is checked on load: unknown or off-sale items dropped with th
   const { lines, dropped } = validateBag({
     v: 1,
     lines: [
-      { id: id("pelican-tee", PELICAN), qty: 2, t: "Pelican Tee" },
+      { id: id("pelican-tee", PELICAN), qty: 2, t: "Premium Pelican Tee" },
       { id: id("pelican-tee", PELICAN), qty: 30 },
       { id: "old-shirt-xl", qty: 1, t: "Old Shirt" },
       { id: id("dusk-all-over", DUSK), qty: "abc" },
@@ -86,7 +86,7 @@ test("a stored bag is checked on load: unknown or off-sale items dropped with th
       null,
     ],
   });
-  assert.deepEqual(lines, [{ id: id("pelican-tee", PELICAN), qty: 20, t: "Pelican Tee" }]);
+  assert.deepEqual(lines, [{ id: id("pelican-tee", PELICAN), qty: 20, t: "Premium Pelican Tee" }]);
   assert.deepEqual(dropped, ["Old Shirt"]);
   assert.deepEqual(validateBag(null), { lines: [], dropped: [] });
   assert.deepEqual(validateBag("garbage"), { lines: [], dropped: [] });

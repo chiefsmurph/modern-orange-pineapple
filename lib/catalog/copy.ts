@@ -220,6 +220,8 @@ export const catalogSizeNote = (printfulCatalogProductId?: number) =>
  */
 export const titleOverrides: Record<string, string> = {
   "original-star-tee": "Bolt Tee",
+  // 12/06: told apart from the Yoycol "Pelican Classic Tee" (slug and URL unchanged)
+  "pelican-tee": "Premium Pelican Tee",
 };
 
 export const shortNames: Record<string, string> = {
@@ -282,12 +284,21 @@ export const featured: { items: FeaturedItem[] } = {
  * "Also as an all-over" links between a character tee and its all-over. `carry`
  * passes the visitor's pick across when both have that option (the pelican's style).
  */
-export const crossLinks: Record<string, { to: string; text: string; carry?: string[] }> = {
-  "pelican-tee": { to: "day-all-over", text: "Also as an all-over: Day", carry: ["style"] },
+export type CrossLink = { to: string; text: string; carry?: string[] };
+/** `{from}` in a link's text becomes the target's lowest current price (sale price while a sale runs). */
+export const crossLinks: Record<string, CrossLink[]> = {
+  "pelican-tee": [
+    { to: "classic-pelican-tee", text: "Want it lighter and cheaper? Pelican Classic Tee, from {from}" },
+    { to: "day-all-over", text: "Also as an all-over: Day", carry: ["style"] },
+  ],
+  "classic-pelican-tee": [{ to: "pelican-tee", text: "Want it heavier? Premium Pelican Tee: Comfort Colors, 7 colours" }],
   // alpaca-tee and rabbit-tee are retired (12/05); their cross-links stay for the allover test
-  "alpaca-tee": { to: "dusk-all-over", text: "Also as an all-over: Dusk" },
-  "rabbit-tee": { to: "night-all-over", text: "Also as an all-over: Night" },
+  "alpaca-tee": [{ to: "dusk-all-over", text: "Also as an all-over: Dusk" }],
+  "rabbit-tee": [{ to: "night-all-over", text: "Also as an all-over: Night" }],
 };
+
+/** Products left off the home page cards (the Classic Tees row and the grid); still on sale, reachable by URL, in feeds and checkout. */
+export const hiddenFromHome: string[] = ["classic-pelican-tee"];
 
 /**
  * Home-page order: lower first. Generated products come before the older ones

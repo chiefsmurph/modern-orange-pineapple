@@ -12,7 +12,7 @@ import legacy, {
 } from "../public/products.ts";
 import { shopProducts, type ShopProduct } from "./catalog/index.ts";
 import { imageSetFor, imagesFor, normalizeSelection, optionNames, priceLabel, syncedQuery, wasPriceLabel } from "./catalog/select.ts";
-import { featured, shortName, valueLabel } from "./catalog/copy.ts";
+import { featured, hiddenFromHome, shortName, valueLabel } from "./catalog/copy.ts";
 import { featuredCardImages } from "./catalog/featured.generated.ts";
 import { getShopProduct } from "./catalog/index.ts";
 
@@ -97,7 +97,7 @@ export const shopCards = (): ShopCard[] =>
 
 /** The Classic Tees collection (public/products.ts `collection`), shown first on the home page, above the grid. */
 export const classicCards = (): ShopCard[] =>
-  legacy.products.filter((p) => p.collection === "classic-tees" && onSaleLegacy(p)).map(legacyCard);
+  legacy.products.filter((p) => p.collection === "classic-tees" && onSaleLegacy(p) && !hiddenFromHome.includes(p.id)).map(legacyCard);
 
 /**
  * The first cards on the home grid, in lib/catalog/copy.ts `featured` order: each

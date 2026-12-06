@@ -32,7 +32,7 @@ import { fakeFetch, happyResponder, makeDeps, makeEvent, makeSession, readJsonl,
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-// Real catalog products: a Printful Pelican Tee and the Yoycol Blue Sky Cotton Shorts.
+// Real catalog products: a Printful Premium Pelican Tee and the Yoycol Blue Sky Cotton Shorts.
 const tee = (over: Partial<OrderItem> = {}): OrderItem => ({ ...buildItem("pelican-tee", { version: "large", style: "beanie", color: "Ivory", size: "M" }, 1, {}).item, ...over });
 const shorts = (over: Partial<OrderItem> = {}): OrderItem => ({ ...buildItem("blue-sky-cotton-shorts", { size: "L" }, 1, {}).item, ...over });
 
@@ -117,7 +117,7 @@ test("the email: greeting, thanks, timeline, items (thumbnail, name, options, qt
 
   assert.match(text, /^Hi Ana,\n\nThanks for your order! We've got it\. Here's what happens next\.\n\nWhat happens next:\n1\. Made just for you\n/);
   assert.match(text, /2\. Printed & packed \(2–5 business days\)\n3\. Shipped, with a tracking email from us\n4\. At your door in about 1–2 weeks/);
-  assert.match(text, /Your order:\n- Pelican Tee \(Big · Grind Beanie · Ivory · M\): \$34\.73\n- 2 x Pelican Tee \(Big · Grind Beanie · Ivory · L\): \$69\.46/);
+  assert.match(text, /Your order:\n- Premium Pelican Tee \(Big · Grind Beanie · Ivory · M\): \$34\.73\n- 2 x Premium Pelican Tee \(Big · Grind Beanie · Ivory · L\): \$69\.46/);
   assert.match(text, /Subtotal: \$104\.19\nShipping: Free\nTotal paid: \$104\.19/);
   assert.match(text, /Caring for it:\n- Wash cold, inside out\. Hang dry or tumble dry low\.\n- Don't iron directly on the print\./);
   assert.match(text, /Questions\? Just reply to this email\.\nHow delivery and replacements work: https:\/\/mopclothing\.com\/shipping-returns/);
@@ -164,7 +164,7 @@ test("totals are the session's own: subtotal, discount, shipping, tax and the to
   assert.equal(input.linePricesShown, false);
   const e = confirmationEmail(input);
   assert.doesNotMatch(e.html, />\$34\.73<\/td>|>\$44\.43<\/td>/);
-  assert.match(e.text, /- Pelican Tee \(Big · Grind Beanie · Ivory · M\)\n- Blue Sky Cotton Shorts \(L\)\n/);
+  assert.match(e.text, /- Premium Pelican Tee \(Big · Grind Beanie · Ivory · M\)\n- Blue Sky Cotton Shorts \(L\)\n/);
   assert.match(e.text, /Subtotal: \$65\.00\nShipping: Free\nTotal paid: \$65\.00/);
 });
 
@@ -239,8 +239,8 @@ test("timeline: each item's own delivery estimate (Printful 1–2 weeks, Yoycol 
 
   const mixed = steps([tee(), shorts()]);
   assert.deepEqual(mixed.map((s) => s.title), ["Made just for you", "Printed & packed", "Shipped, with a tracking email from us", "At your door"]);
-  assert.deepEqual(mixed[1].detail, ["Pelican Tee: 2–5 business days", "Blue Sky Cotton Shorts: about 10–12 days"]);
-  assert.deepEqual(mixed[3].detail, ["Pelican Tee: about 1–2 weeks", "Blue Sky Cotton Shorts: about 3–4 weeks"]);
+  assert.deepEqual(mixed[1].detail, ["Premium Pelican Tee: 2–5 business days", "Blue Sky Cotton Shorts: about 10–12 days"]);
+  assert.deepEqual(mixed[3].detail, ["Premium Pelican Tee: about 1–2 weeks", "Blue Sky Cotton Shorts: about 3–4 weeks"]);
   assert.match(mixed[2].detail.join(" "), /may arrive in separate packages, each with its own tracking email/);
 
   // Same times from two supplier orders (a by-hand Printful item): may ship separately, one estimate.
@@ -249,8 +249,8 @@ test("timeline: each item's own delivery estimate (Printful 1–2 weeks, Yoycol 
   assert.match(twoOrders[2].detail.join(" "), /separate packages/);
 
   const e = confirmationEmail(confirmationInput(await recordFor(mixedSession())));
-  assert.match(e.text, /2\. Printed & packed\n   Pelican Tee: 2–5 business days\n   Blue Sky Cotton Shorts: about 10–12 days\n3\. Shipped, with a tracking email from us\n   Your pieces are made by different print partners/);
-  assert.match(e.text, /4\. At your door\n   Pelican Tee: about 1–2 weeks\n   Blue Sky Cotton Shorts: about 3–4 weeks/);
+  assert.match(e.text, /2\. Printed & packed\n   Premium Pelican Tee: 2–5 business days\n   Blue Sky Cotton Shorts: about 10–12 days\n3\. Shipped, with a tracking email from us\n   Your pieces are made by different print partners/);
+  assert.match(e.text, /4\. At your door\n   Premium Pelican Tee: about 1–2 weeks\n   Blue Sky Cotton Shorts: about 3–4 weeks/);
   assert.match(e.html, /Blue Sky Cotton Shorts: <span style="white-space:nowrap;">about 3–4 weeks<\/span>/); // never split on a phone
   assert.match(e.html, /src="https:\/\/mopclothing\.com\/images\/blue-sky-cotton-shorts\/worn-front-shorts-crop-v2\.webp"/);
   assert.match(e.preheader, /your pieces may ship separately/);
@@ -492,7 +492,7 @@ test("the confirmation and the shipped email share the same head, header band an
   // The same order number and item rows (thumbnail tile, name, options) in both.
   assert.match(conf.html, /Order <b[^>]*>MOP-[0-9A-F]{8}<\/b>/);
   assert.equal(conf.html.match(/Order <b[^>]*>(MOP-[0-9A-F]{8})/)![1], ship.html.match(/Order <b[^>]*>(MOP-[0-9A-F]{8})/)![1]);
-  const teeImg = /<img src="https:\/\/mopclothing\.com\/images\/catalog\/pelican-tee\/[^"]+" width="72" height="72" alt="Pelican Tee" style="[^"]+" class="mop-tile">/;
+  const teeImg = /<img src="https:\/\/mopclothing\.com\/images\/catalog\/pelican-tee\/[^"]+" width="72" height="72" alt="Premium Pelican Tee" style="[^"]+" class="mop-tile">/;
   assert.equal(conf.html.match(teeImg)![0], ship.html.match(teeImg)![0]);
 });
 

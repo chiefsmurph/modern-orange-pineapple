@@ -2,7 +2,7 @@
 // metadata and royalties (John said yes, 2026-10-12).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getShopProduct, crossLinkFor } from "../lib/catalog/index.ts";
+import { getShopProduct, crossLinkFor, crossLinksFor } from "../lib/catalog/index.ts";
 import { catalogFulfilment } from "../lib/catalog/fulfilment.generated.ts";
 import { creditLinesFor, findVariant, normalizeSelection, variantKey } from "../lib/catalog/select.ts";
 import { shopCards, skySwatches } from "../lib/shop-cards.ts";
@@ -93,7 +93,7 @@ test("Sky picker values show their labels (catalog option_labels) on the page, i
 });
 
 test("cross-links: pelican → Day (style carried), alpaca → Dusk, rabbit → Night", { skip: !present }, () => {
-  assert.deepEqual(crossLinkFor("pelican-tee", { version: "large", style: "beanie", color: "Ivory" }), {
+  assert.deepEqual(crossLinksFor("pelican-tee", { version: "large", style: "beanie", color: "Ivory" })[1], {
     text: "Also as an all-over: Day",
     href: "/day-all-over?style=beanie",
   });
@@ -120,4 +120,15 @@ test("$44.76 all the way through: feeds, Meta checkout and the Stripe line item"
     assert.equal(checkoutSessionParams(buildItem(slug, v.opts, 1, {})).line_items![0].price_data!.unit_amount, 4476, slug);
     assert.equal(resolveMetaCart([{ id: feedId(slug, v.opts), qty: 1 }], {}).priced[0].item.unitAmount, 4476, slug);
   }
+});
+
+test("pelican pages cross-link to each other (premium <-> classic), Day link kept", { skip: !present }, () => {
+  const links = crossLinksFor("pelican-tee", { version: "large", style: "beanie" });
+  assert.equal(links.length, 2);
+  assert.match(links[0].text, /^Want it lighter and cheaper\? Pelican Classic Tee, from \$\d+\.\d\d$/);
+  assert.equal(links[0].href, "/classic-pelican-tee");
+  assert.equal(links[1].href, "/day-all-over?style=beanie");
+  const back = crossLinksFor("classic-pelican-tee", {});
+  assert.deepEqual(back, [{ text: "Want it heavier? Premium Pelican Tee: Comfort Colors, 7 colours", href: "/pelican-tee" }]);
+  assert.equal(getShopProduct("pelican-tee")!.title, "Premium Pelican Tee");
 });

@@ -1,8 +1,9 @@
 // The generated Printful line-up plus its hand-written copy (copy.ts).
 import { catalogProducts } from "./products.generated.ts";
 import { catalogDescription, catalogFabricNote, catalogRank, catalogSizeNote, crossLinks, titleOverrides } from "./copy.ts";
+import legacy, { getTotalPrice } from "../../public/products.ts";
 import { isRetiredCatalog, isRetiredOption, retiredOptions } from "./retired.ts";
-import { catalogProductIdsFor } from "./select.ts";
+import { catalogProductIdsFor, formatPrice, priceRange } from "./select.ts";
 import type { CatalogProduct, Selection } from "./types.ts";
 
 export type ShopProduct = CatalogProduct & {
@@ -54,19 +55,28 @@ export const getShopProductIncludingRetired = (slug: string) =>
   allShopProducts.find((p) => p.slug === slug);
 
 /**
- * The "Also as an all-over: Day" link for a product page, carrying the picks the
- * other product shares (the pelican's style), or null when there's none or the
- * other product isn't on sale.
+ * The cross-links for a product page ("Also as an all-over: Day", "Want it
+ * lighter and cheaper? ..."), carrying the picks the other product shares (the
+ * pelican's style). Links to products not on sale are left out.
  */
-export function crossLinkFor(slug: string, sel: Selection): { text: string; href: string } | null {
-  const link = crossLinks[slug];
-  const target = link && getShopProduct(link.to);
-  if (!target) return null;
-  const qs = new URLSearchParams();
-  for (const k of link.carry ?? []) {
-    const v = sel[k];
-    if (v && target.options[k]?.includes(v)) qs.set(k, v);
-  }
-  const q = qs.toString();
-  return { text: link.text, href: `/${target.slug}${q ? `?${q}` : ""}` };
+export function crossLinksFor(slug: string, sel: Selection): { text: string; href: string }[] {
+  return (crossLinks[slug] ?? []).flatMap((link) => {
+    const target = getShopProduct(link.to);
+    // the target may be an older hand-written product (the Yoycol Classic tees, public/products.ts)
+    const old = target ? undefined : legacy.products.find((p) => p.id === link.to && !p.retired && !p.comingSoon && !p.superseded);
+    if (!target && !old) return [];
+    const options: Record<string, string[] | undefined> = target ? target.options : old!.options;
+    const qs = new URLSearchParams();
+    for (const k of link.carry ?? []) {
+      const v = sel[k];
+      if (v && options[k]?.includes(v)) qs.set(k, v);
+    }
+    const q = qs.toString();
+    const from = target ? priceRange(target)?.min : Math.min(...(old!.options.size ?? [undefined]).map((s) => getTotalPrice(old!, s)));
+    const text = link.text.replace("{from}", from === undefined ? "" : formatPrice(from));
+    return [{ text, href: `/${link.to}${q ? `?${q}` : ""}` }];
+  });
 }
+
+/** The first cross-link, or null. */
+export const crossLinkFor = (slug: string, sel: Selection) => crossLinksFor(slug, sel)[0] ?? null;

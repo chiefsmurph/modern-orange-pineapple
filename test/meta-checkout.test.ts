@@ -137,7 +137,7 @@ test("several items with quantities: one session, metadata the webhook reads bac
     assert.equal(md[`mop_item_${i}`], (single.metadata as Record<string, string>).mop_item_0);
     assert.deepEqual(params.line_items![i], single.line_items![0]);
   }
-  assert.match(md.mop_summary, /^2 x Pelican Tee .*; 3 x Sky Tee /);
+  assert.match(md.mop_summary, /^2 x Premium Pelican Tee .*; 3 x Sky Tee /);
   // still US only, phone, free shipping, back to the first product
   assert.deepEqual(params.shipping_address_collection?.allowed_countries, ["US"]);
   assert.equal(params.phone_number_collection?.enabled, true);

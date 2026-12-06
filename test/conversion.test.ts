@@ -99,7 +99,7 @@ test("Google feed: one item per variant, every required field, valid XML", () =>
     item,
     /<g:link>https:\/\/mopclothing\.com\/pelican-tee\?version=large&amp;style=beanie&amp;color=Ivory&amp;size=M&amp;utm_source=google&amp;utm_medium=shopping&amp;utm_campaign=free_listings<\/g:link>/
   );
-  assert.match(item, /<g:title>Pelican Tee - Big print, Grind Beanie, Ivory, size M<\/g:title>/);
+  assert.match(item, /<g:title>Premium Pelican Tee - Big print, Grind Beanie, Ivory, size M<\/g:title>/);
   assert.match(item, /<g:color>Ivory<\/g:color>/);
   assert.equal(genderFor(getShopProduct("pelican-crop-top")!), "female");
   assert.equal(categoryFor(getShopProduct("star-snapback")!), "Apparel & Accessories > Clothing Accessories > Hats");

@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { buildItem } from "../lib/orders/build-items.ts";
 import legacy, { getProductImages, getPriceLabel, getTotalPrice, getBaseTotalPrice } from "../public/products.ts";
-import { classicCards, homeCards, legacyCard } from "../lib/shop-cards.ts";
+import { classicCards, homeCards, legacyCard, onSaleLegacy } from "../lib/shop-cards.ts";
 import { stores, mapsHref } from "../lib/stores.ts";
 import { googleFeedXml } from "../lib/google-feed.ts";
 import { imageVersionOf } from "../lib/feed-image-version.ts";
@@ -167,6 +167,7 @@ test("cards: Classic Tees come first and are not repeated in the main grid", () 
   // the Bolt Classic (John 12/05) sits after the Star in the row; the Nolli Classic follows the Bolt
   const row = DESIGNS.map(([s]) => `/${s}`);
   row.splice(row.indexOf("/classic-star-tee") + 1, 0, "/classic-bolt-tee", "/classic-nolli-tee");
+  row.splice(row.indexOf("/classic-pelican-tee"), 1); // hidden from the home page (John 12/06, copy.ts hiddenFromHome)
   assert.deepEqual(cards.map((c) => c.href), row);
   const main = new Set(homeCards().map((c) => c.href));
   for (const c of cards) assert.ok(!main.has(c.href));
@@ -258,4 +259,10 @@ test("feed image links carry ?v=<content hash> (cache-buster) on image_link and 
   assert.ok(rabbit, "rabbit hero present");
   const want = createHash("sha256").update(readFileSync(new URL("../public/images/classic-rabbit-tee/real-checkout.jpg", import.meta.url))).digest("hex").slice(0, 8);
   assert.ok(rabbit.endsWith(`?v=${want}`), "hash follows the file's bytes");
+});
+
+test("classic-pelican-tee is off the home page cards but still on sale", () => {
+  assert.ok(!homeCards().some((c) => c.href === "/classic-pelican-tee"));
+  assert.ok(!classicCards().some((c) => c.href === "/classic-pelican-tee"));
+  assert.ok(onSaleLegacy(legacy.products.find((p) => p.id === "classic-pelican-tee")!));
 });

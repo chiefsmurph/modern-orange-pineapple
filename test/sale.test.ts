@@ -120,7 +120,7 @@ test("labels, was-price, bag, card, link preview", () => {
   assert.equal(wasPriceLabel(pelican, {}, START), "From $34.73");
   assert.equal(wasPriceLabel(pelican, {}, BEFORE), undefined);
   assert.equal(wasPriceLabel(pelican, {}, AFTER), undefined);
-  assert.equal(productShareTitle(pelican), `Pelican Tee · from $34.73`); // real clock: before the sale
+  assert.equal(productShareTitle(pelican), `Premium Pelican Tee · from $34.73`); // real clock: before the sale
   // the bag line
   const v = first("pelican-tee", "M");
   const id = feedId("pelican-tee", v.opts);

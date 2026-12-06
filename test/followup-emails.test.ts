@@ -305,7 +305,7 @@ test("several packages: waits for the last box (and the last delivery), then one
   assert.deepEqual(outcomes(s), [["fit", REF, "sent"]]);
   const [send] = sends(w.calls);
   assert.equal(send.body.subject, "How's everything fit? 📸");
-  assert.match(send.body.text, /- Pelican Tee \(Big · Grind Beanie · Ivory · M\)\n- Alpaca Tee \(Big · Blue Jean · L\)/);
+  assert.match(send.body.text, /- Premium Pelican Tee \(Big · Grind Beanie · Ivory · M\)\n- Alpaca Tee \(Big · Blue Jean · L\)/);
   assert.match(send.body.text, /Send us a photo of you wearing them\./);
   await runFollowups(deps(dir, w.fetch, "2026-11-02T18:00:00Z"));
   await runFollowups(deps(dir, w.fetch, "2026-11-09T18:00:00Z"));
@@ -338,7 +338,7 @@ test("a mixed order (Printful + Yoycol shorts) waits for the shorts; the shorts'
   assert.equal(s.results[0].dueAt, "2026-11-13T19:30:00.000Z");
   s = await runFollowups(deps(dir, w.fetch, "2026-11-13T19:30:00Z"));
   assert.deepEqual(outcomes(s), [["fit", REF, "sent"]]);
-  assert.match(sends(w.calls)[0].body.text, /- Pelican Tee [^\n]+\n- Blue Sky Cotton Shorts \(L\)/);
+  assert.match(sends(w.calls)[0].body.text, /- Premium Pelican Tee [^\n]+\n- Blue Sky Cotton Shorts \(L\)/);
 });
 
 test("a returned or failed package holds the email (no fallback); a delivered reshipment releases it", async () => {
@@ -615,7 +615,7 @@ test("the fit email: greeting, warm line, items with thumbnails, the photo butto
   assert.match(e.html, /We hope it fits just right and that you love it\./);
   assert.match(e.html, /Send us a photo of you wearing it\./);
   assert.match(e.html, /We feature real customers in <a href="https:\/\/mopclothing\.com\/#out-in-the-wild"[^>]*>“Out in the wild”<\/a> on mopclothing\.com\./);
-  assert.match(e.html, /<img src="https:\/\/mopclothing\.com\/images\/catalog\/pelican-tee\/[^"]+" width="72" height="72" alt="Pelican Tee"/);
+  assert.match(e.html, /<img src="https:\/\/mopclothing\.com\/images\/catalog\/pelican-tee\/[^"]+" width="72" height="72" alt="Premium Pelican Tee"/);
   assert.match(e.html, /Big · Grind Beanie · Ivory · M/);
   assert.match(e.html, /Something not right\? Reply and we&#39;ll make it right\./);
   assert.match(e.html, /href="https:\/\/mopclothing\.com\/shipping-returns"[^>]*>Shipping &amp; returns</);
@@ -671,7 +671,7 @@ test("all four customer emails share the same head, header band and footer (conf
     assert.match(e.html, /Order <b[^>]*>MOP-5E1F0C2A<\/b>/, name);
   }
   // The same item row (thumbnail tile, name) everywhere it appears.
-  const teeImg = /<img src="https:\/\/mopclothing\.com\/images\/catalog\/pelican-tee\/[^"]+" width="72" height="72" alt="Pelican Tee" style="[^"]+" class="mop-tile">/;
+  const teeImg = /<img src="https:\/\/mopclothing\.com\/images\/catalog\/pelican-tee\/[^"]+" width="72" height="72" alt="Premium Pelican Tee" style="[^"]+" class="mop-tile">/;
   assert.equal(emails.fit.html.match(teeImg)![0], emails.shipped.html.match(teeImg)![0]);
   // The shipped email's button and the fit email's are the same button.
   const button = (h: string) => /<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;">\n<tr><td[^>]+>/.exec(h)![0];

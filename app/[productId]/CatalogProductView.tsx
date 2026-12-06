@@ -24,7 +24,7 @@ import {
   wasPriceLabel,
 } from "@/lib/catalog/select";
 import { catalogFabricNote, catalogSizeNote, optionTitle, valueLabel } from "@/lib/catalog/copy";
-import { crossLinkFor } from "@/lib/catalog";
+import { crossLinksFor } from "@/lib/catalog";
 import { swatchFor } from "@/lib/catalog/colors";
 import { designFromCreditLines } from "@/lib/artists";
 import { INSTAGRAM_URL } from "@/lib/structured-data";
@@ -100,7 +100,7 @@ export default function CatalogProductView({
   // the sale price while the sale runs (lib/sale.ts); the buy buttons and analytics get this one
   const variant = baseVariant && { ...baseVariant, price: variantPrice(product, baseVariant) };
   // "Also as an all-over: Day" (lib/catalog/copy.ts), only when that product is on sale.
-  const crossLink = crossLinkFor(product.slug, sel);
+  const crossLinks = crossLinksFor(product.slug, sel);
   const images = imagesFor(product, sel);
   // Which photo is showing (model, model2, flat...). A size change keeps the same
   // photo set; another colour/print/style keeps the same position if it has one.
@@ -277,8 +277,8 @@ export default function CatalogProductView({
 
           <ArtistCredit design={credit} className={styles.credit} />
 
-          {crossLink && (
-            <p className={own.crossLink}>
+          {crossLinks.map((crossLink) => (
+            <p className={own.crossLink} key={crossLink.href}>
               <Link
                 href={crossLink.href}
                 onClick={() => track("crosslink-allover", { from: product.slug, to: crossLink.href.split("?")[0].slice(1) })}
@@ -286,7 +286,7 @@ export default function CatalogProductView({
                 {crossLink.text} →
               </Link>
             </p>
-          )}
+          ))}
 
           <p
             className={styles.desc}
