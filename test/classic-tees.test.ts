@@ -40,7 +40,7 @@ test("Star Classic White: its own Yoycol template QC6AZ, white garment hex FFFFF
     assert.equal(item.supplier, "yoycol");
     assert.equal(item.manual, undefined);
     assert.deepEqual(item.yoycol, { designCode: "QC6AZ", skuCode: `ADS-2MTXMD79-QC6AZ-FFFFFF-${size}` });
-    assert.equal(item.unitAmount + shippingCents, size === "2XL" ? 2573 : 2373);
+    assert.equal(item.unitAmount + shippingCents, size === "2XL" ? 2973 : 2773);
     assert.match(description, /White/);
     assert.equal(item.opts.color, "White");
   }
@@ -86,8 +86,8 @@ test("Bolt Classic: White (default, QC6B8, FFFFFF) and Red (QC6F6, FF0000), own 
       assert.equal(item.supplier, "yoycol");
       assert.equal(item.manual, undefined);
       assert.deepEqual(item.yoycol, { designCode: code, skuCode: `ADS-2MTXMD79-${code}-${hex}-${size}` });
-      assert.equal(item.unitAmount + shippingCents, size === "2XL" ? 2573 : 2373);
-      assert.equal(buildItem("classic-bolt-tee", { color, size }, 1, {}, { now: DURING }).item.unitAmount, size === "2XL" ? 2173 : 1973);
+      assert.equal(item.unitAmount + shippingCents, size === "2XL" ? 2973 : 2773);
+      assert.equal(buildItem("classic-bolt-tee", { color, size }, 1, {}, { now: DURING }).item.unitAmount, size === "2XL" ? 2573 : 2373);
     }
   assert.throws(() => buildItem("classic-bolt-tee", { color: "Black", size: "M" }, 1, {}), /invalid color/);
   assert.match(p.description, /Classic Tee: Gildan heavyweight cotton, printed in the USA/);
@@ -95,8 +95,8 @@ test("Bolt Classic: White (default, QC6B8, FFFFFF) and Red (QC6F6, FF0000), own 
   assert.deepEqual(getProductImages(p), ["/images/classic-bolt-tee/white-front.webp", "/images/classic-bolt-tee/white-model-front.webp"]);
   for (const src of [...getProductImages(p, "White"), ...getProductImages(p, "Red"), "/images/classic-bolt-tee/white-checkout.jpg", "/images/classic-bolt-tee/red-checkout.jpg"])
     assert.ok(existsSync(new URL(`../public${src}`, import.meta.url)), src);
-  assert.equal(getBaseTotalPrice(p, "M"), 23.73);
-  assert.equal(getBaseTotalPrice(p, "2XL"), 25.73);
+  assert.equal(getBaseTotalPrice(p, "M"), 27.73);
+  assert.equal(getBaseTotalPrice(p, "2XL"), 29.73);
 });
 
 test("Google feed lists the Bolt Classic in White and Red, nothing for the retired Bolt Tee", () => {
@@ -118,7 +118,7 @@ test("Nolli Classic: White (default), Natural, Sand all on template QCFET (12/06
       const { item, shippingCents } = buildItem("classic-nolli-tee", { color, size }, 1, {}, { now: BEFORE });
       assert.equal(item.supplier, "yoycol");
       assert.deepEqual(item.yoycol, { designCode: code, skuCode: `ADS-2MTXMD79-${code}-${hex}-${size}` });
-      assert.equal(item.unitAmount + shippingCents, size === "2XL" ? 2573 : 2373);
+      assert.equal(item.unitAmount + shippingCents, size === "2XL" ? 2973 : 2773);
     }
   assert.deepEqual(getProductImages(p, "Sand"), ["/images/classic-nolli-tee/sand-front.4a7f4009.webp"]);
   const { isRetiredCatalog, retiredCatalog } = await import("../lib/catalog/retired.ts");
@@ -136,12 +136,12 @@ test("only S-2XL are sold", () => {
   }
 });
 
-test("prices: 23.73 (S-XL) / 25.73 (2XL), 19.73 / 21.73 in the sale window, back to normal after", () => {
+test("prices: 27.73 (S-XL) / 29.73 (2XL), 23.73 / 25.73 in the sale window, back to normal after", () => {
   for (const [slug] of DESIGNS) {
     const p = legacy.products.find((x) => x.id === slug)!;
     for (const size of SIZES) {
-      const normal = size === "2XL" ? 25.73 : 23.73;
-      const sale = size === "2XL" ? 21.73 : 19.73;
+      const normal = size === "2XL" ? 29.73 : 27.73;
+      const sale = size === "2XL" ? 25.73 : 23.73;
       assert.equal(getBaseTotalPrice(p, size), normal);
       assert.equal(getTotalPrice(p, size, BEFORE), normal);
       assert.equal(getTotalPrice(p, size, DURING), sale);
@@ -172,16 +172,16 @@ test("cards: Classic Tees come first and are not repeated in the main grid", () 
   const main = new Set(homeCards().map((c) => c.href));
   for (const c of cards) assert.ok(!main.has(c.href));
   assert.match(legacyCard(legacy.products.find((p) => p.id === "classic-star-tee")!).price, /^From \$/);
-  assert.equal(getPriceLabel(legacy.products.find((p) => p.id === "classic-star-tee")!, "M", BEFORE), "$23.73");
+  assert.equal(getPriceLabel(legacy.products.find((p) => p.id === "classic-star-tee")!, "M", BEFORE), "$27.73");
 });
 
 test("Google feed: sale_price inside the window only", () => {
   const during = googleFeedXml(shopProducts, new Date(DURING));
   const before = googleFeedXml(shopProducts, new Date(BEFORE));
-  assert.match(during, /23\.73 USD/);
-  assert.match(during, /19\.73 USD/);
-  assert.match(during, /21\.73 USD/);
-  assert.doesNotMatch(before, /19\.73 USD/);
+  assert.match(during, /27.73 USD/);
+  assert.match(during, /23.73 USD/);
+  assert.match(during, /25.73 USD/);
+  assert.doesNotMatch(before, /23.73 USD/);
 });
 
 test("copy never claims Comfort Colors", () => {

@@ -308,10 +308,10 @@ test("Star Classic White from Stripe line items (no session metadata) still maps
   const { fetch, calls } = fakeFetch(happyResponder);
   const deps = makeDeps(tmpDir(), fetch, {}, {
     listLineItems: async () => [
-      { quantity: 1, price: { unit_amount: 2573, product: { name: "Star Classic Tee", metadata: { productId: "classic-star-tee", color: "White", size: "2XL" } } } },
+      { quantity: 1, price: { unit_amount: 2973, product: { name: "Star Classic Tee", metadata: { productId: "classic-star-tee", color: "White", size: "2XL" } } } },
     ],
   });
-  const res = await handleStripeEvent(makeEvent(makeSession([], { metadata: {}, amount_total: 2573 })), deps);
+  const res = await handleStripeEvent(makeEvent(makeSession([], { metadata: {}, amount_total: 2973 })), deps);
   assert.equal(res.body.status, "done");
   const yc = calls.find((c) => c.url.startsWith("https://www.yoycol.com"))!;
   assert.equal(yc.body.items[0].skuCode, "ADS-2MTXMD79-QC6AZ-FFFFFF-2XL");

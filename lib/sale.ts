@@ -27,8 +27,8 @@ type Rule = { base: number; sale: number; sizes?: Record<string, number> };
  * price with the same cents that keeps $3 (cost table: see the sale report / commit).
  * Prices never end in round numbers.
  */
-// Classic Tees: $23.73 -> $19.73 (S-XL), $25.73 -> $21.73 (2XL). Cost $5.07 (S-XL) / $7.00 (2XL) + ~$6.19 shipping.
-const CLASSIC_RULES: Rule[] = [{ base: 2373, sale: 1973 }, { base: 2573, sale: 2173 }];
+// Classic Tees: $27.73 -> $23.73 (S-XL), $29.73 -> $25.73 (2XL) (base raised 12/7). Cost $5.07 (S-XL) / $7.00 (2XL) + ~$6.19 shipping.
+const CLASSIC_RULES: Rule[] = [{ base: 2773, sale: 2373 }, { base: 2973, sale: 2573 }];
 
 export const SALE_RULES: Record<string, Rule[]> = {
   "day-all-over": [{ base: 4476, sale: 3476, sizes: { "2XL": 3676 } }],
