@@ -86,7 +86,7 @@ test("on sale, free US shipping, $44.76 displayed total (matches the other all-o
   assert.equal(p.freeShippingMode, true);
   assert.equal(p.price, 37.24);
   assert.equal(getTotalPrice(p), 44.76, "displayed total matches the other all-overs");
-  assert.deepEqual(p.options.color, ["White", "Sky", "Black"]);
+  assert.deepEqual(p.options.color, ["White", "Sky", "Black", "Space"]);
   assert.deepEqual(p.options.back, ["Logo", "Plain"], "Logo first: preselected default");
   assert.deepEqual(p.options.size, ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL"]);
   // Back doesn't change price: same $44.76 whichever back is picked.

@@ -55,6 +55,7 @@ const LEGACY_CHECKOUT_JPEG_BY_COLOR: Record<string, Record<string, string>> = {
     White: "/images/supersize-alpaca-tee/white-checkout.jpg",
     Sky: "/images/supersize-alpaca-tee/sky-checkout.jpg",
     Black: "/images/supersize-alpaca-tee/black-real-checkout.jpg",
+    Space: "/images/supersize-alpaca-tee/space-checkout.jpg",
   },
 };
 

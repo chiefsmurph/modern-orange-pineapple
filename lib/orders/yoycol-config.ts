@@ -154,6 +154,8 @@ export const yoycolColorProducts: Record<string, YoycolColorProduct> = {
       White: { colorHex: "FFFFFF", backs: { Logo: "PY8DV", Plain: "PYBUK" } },
       Sky: { colorHex: "FFFFFF", backs: { Logo: "PY7X7", Plain: "PYBUN" } },
       Black: { colorHex: "FFFFFF", backs: { Logo: "PY8EN", Plain: "PYBUF" } },
+      // Space (John 12/08): template Q56B1, same blank. Logo back only (no plain-back template yet).
+      Space: { colorHex: "FFFFFF", backs: { Logo: "Q56B1" } },
     },
   },
 };

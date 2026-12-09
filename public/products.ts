@@ -262,7 +262,7 @@ const products: { products: Product[] } = {
       // other all-overs (John, approved launch 11/08).
       price: 37.24,
       options: {
-        color: ["White", "Sky", "Black"],
+        color: ["White", "Sky", "Black", "Space"],
         // Back print (John, approved 11/08): "Logo" (rabbit + wordmark, the
         // design pictured) or "Plain" (no back print), same price. Yoycol
         // design codes per (color, back) in lib/orders/yoycol-config.ts.
@@ -301,6 +301,11 @@ const products: { products: Product[] } = {
           "/images/supersize-alpaca-tee/black-front.webp",
           "/images/supersize-alpaca-tee/black-back.webp",
         ],
+        Space: [
+          "/images/supersize-alpaca-tee/space-real-1.webp",
+          "/images/supersize-alpaca-tee/space-real-2.webp",
+          "/images/supersize-alpaca-tee/space-design.webp",
+        ],
       },
       // Same 4 photos per color, but the model-back photo is the plain-back
       // mockup (Yoycol, pulled 11/08 via the website template endpoint - see
@@ -322,6 +327,11 @@ const products: { products: Product[] } = {
           "/images/supersize-alpaca-tee/black-model-front.webp",
           "/images/supersize-alpaca-tee/black-model-back-plain.webp",
           "/images/supersize-alpaca-tee/black-front.webp",
+        ],
+        Space: [
+          "/images/supersize-alpaca-tee/space-real-1.webp",
+          "/images/supersize-alpaca-tee/space-real-2.webp",
+          "/images/supersize-alpaca-tee/space-design.webp",
         ],
       },
       shipping: {
