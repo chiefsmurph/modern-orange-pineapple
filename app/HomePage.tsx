@@ -15,6 +15,7 @@ import WildLightbox from "@/components/WildLightbox";
 import MopCrew from "@/components/MopCrew";
 import { wildPhotos, type WildPhoto } from "@/lib/wild.generated";
 import { mixWild } from "@/lib/wild";
+import SplitFlap from "@/components/SplitFlap";
 import StoreSection from "@/components/StoreSection";
 import { Fragment, useEffect, useState } from "react";
 import { takeHomeRestore } from "@/lib/home-scroll";
@@ -89,6 +90,7 @@ export default function HomePage({ founding50 }: { founding50: Founding50Line | 
           </span>
         </h1>
         <p className={styles.heroLine}>{HERO_LINE}</p>
+        <SplitFlap />
         <p className={styles.tagline}>
           Escape the Ordinary — Own a Collectible Piece of Paradise.
         </p>

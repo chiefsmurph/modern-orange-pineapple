@@ -1,0 +1,66 @@
+/* Split-flap board. Dark tiles match the tagline pill (#14232b); orange hairline matches the logo stripe. */
+.board {
+  --w: min(26px, calc((100vw - 48px) / 12.6));
+  --h: calc(var(--w) * 1.45);
+  margin: 0.7rem auto 0;
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px 8px;
+  box-sizing: border-box;
+  background: rgba(20, 35, 43, 0.78);
+  border-bottom: 3px solid #f28c28;
+  border-radius: 8px;
+}
+.row {
+  display: flex;
+  gap: 2px;
+  height: var(--h);
+}
+.tile {
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  perspective: calc(var(--h) * 4);
+  font-family: var(--font-orbitron), sans-serif;
+  font-weight: 700;
+  font-size: calc(var(--w) * 0.95);
+  color: #fff6e4;
+}
+.blank { opacity: 0.45; }
+.half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  background: #1c313b;
+  backface-visibility: hidden;
+}
+.half i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--h);
+  line-height: var(--h);
+  text-align: center;
+  font-style: normal;
+}
+.top { top: 0; border-radius: 3px 3px 0 0; border-bottom: 1px solid #0c171c; transform-origin: bottom; }
+.top i { top: 0; }
+.bottom { bottom: 0; border-radius: 0 0 3px 3px; background: #172830; transform-origin: top; }
+.bottom i { bottom: 0; }
+.flapTop { z-index: 2; animation: flapTop 75ms ease-in forwards; }
+.flapBottom { z-index: 2; transform: rotateX(90deg); animation: flapBottom 75ms 75ms ease-out forwards; }
+@keyframes flapTop { to { transform: rotateX(-90deg); } }
+@keyframes flapBottom { to { transform: rotateX(0deg); } }
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flapTop, .flapBottom { animation: none; display: none; }
+}
