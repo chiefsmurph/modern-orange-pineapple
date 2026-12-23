@@ -139,5 +139,21 @@
       "pelican-allover",
       "milky-way-allover"
     ]
+  },
+  {
+    "slug": "l-oasis-1fe3be27",
+    "shop": "L3 Oasis",
+    "intro": "Three concept tees in your colors to start, then the rest of what we make: classic tees and all-over prints.",
+    "designs": [
+      "l3-alpaca",
+      "l3-pelican",
+      "l3-emblem",
+      "rabbit",
+      "pelican",
+      "star",
+      "pelican-allover",
+      "milky-way-allover",
+      "orbital-sunset-allover"
+    ]
   }
 ]

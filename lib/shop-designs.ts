@@ -3,7 +3,7 @@
 // by scripts/gen-shop-pages.mjs. Never put a casino, hotel or "Area 51" in a name, alt or caption.
 export type ShopDesign = {
   name: string;
-  kind: "tee" | "allover" | "concept";
+  kind: "tee" | "allover" | "concept" | "custom";
   width: number;
   height: number;
   alt: string;
@@ -24,6 +24,9 @@ export const SHOP_DESIGNS = {
   "crooner-rabbit": { name: "Crooner Rabbit", kind: "concept", width: 1000, height: 991, alt: "Concept all-over tee: the monocle bow-tie rabbit at a vintage microphone inside a glowing neon ring on deep violet" },
   "red-rock-alpaca": { name: "Red Rock Alpaca", kind: "concept", width: 1000, height: 991, alt: "Concept all-over tee: the sunglasses alpaca rising behind a desert canyon ridge under a glowing sunset sky" },
   "night-city-ufo": { name: "Night City UFO", kind: "concept", width: 1000, height: 991, alt: "Concept all-over tee: a UFO beaming the MOP pelican up over a neon-lit night skyline" },
+  "l3-alpaca": { name: "Alpaca at the Pool", kind: "custom", width: 1000, height: 1000, alt: "Concept tee: the MOP sunglasses alpaca sipping a tropical drink through a straw from a pool float, with L3 OASIS and PALM SPRINGS lettering" },
+  "l3-pelican": { name: "Pelican Poolside", kind: "custom", width: 1000, height: 1000, alt: "Concept tee: the MOP pelican on a piling beside a pool under palms and mountains, with L3 OASIS and PALM SPRINGS lettering" },
+  "l3-emblem": { name: "Sunrise Arch Emblem", kind: "custom", width: 1000, height: 1000, alt: "Concept tee: a sunburst arch with two palms, pool waves and a serif L3, with OASIS, PALM SPRINGS and Live Laugh Love lettering" },
 } as const satisfies Record<string, ShopDesign>;
 export type ShopDesignKey = keyof typeof SHOP_DESIGNS;
 

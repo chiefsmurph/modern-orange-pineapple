@@ -536,7 +536,9 @@ previews.push({
 const SHOP_TEE_SECTION = { title: "Simple Tees: $12 wholesale \u00b7 $15 consignment", sub: "Suggested retail $24\u2013$31", featured: true };
 const SHOP_ALLOVER_SECTION = { title: "All-Overs: $24 wholesale", sub: "Suggested retail $45\u2013$54 \u00b7 printed edge to edge", featured: true };
 const SHOP_CONCEPT_SECTION = { title: "Exclusive concepts: $24 wholesale", sub: "Suggested retail $45\u2013$54 \u00b7 printed once a shop says yes", featured: true };
+const SHOP_CUSTOM_SECTION = { title: "Concepts for L3 Oasis", sub: "Custom chest-print tees in your colors \u00b7 $12 wholesale \u00b7 suggested retail $24\u2013$31 \u00b7 art and lettering can change", featured: true };
 const SHOP_KIND = {
+  custom: { section: SHOP_CUSTOM_SECTION, tier: "Classic tee \u00b7 custom concept \u00b7 $12 wholesale", wholesale: "$12", retail: "$24\u2013$31", ships: "Printed to order once approved", word: "Custom concept on a Gildan 5000 classic tee" },
   tee: { section: SHOP_TEE_SECTION, tier: "Classic tee \u00b7 $12 wholesale", wholesale: "$12", retail: "$24\u2013$31", ships: "Printed to order", word: "Gildan 5000 classic tee" },
   allover: { section: SHOP_ALLOVER_SECTION, tier: "All-over \u00b7 $24 wholesale", wholesale: "$24", retail: "$45\u2013$54", ships: "Printed to order", word: "All-over tee, printed edge to edge" },
   concept: { section: SHOP_CONCEPT_SECTION, tier: "Concept \u00b7 $24 wholesale", wholesale: "$24", retail: "$45\u2013$54", ships: "Printed once a shop says yes", word: "Concept all-over tee" },
