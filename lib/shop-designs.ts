@@ -19,6 +19,8 @@ export const SHOP_DESIGNS = {
   star: { name: "Star", kind: "tee", width: 1000, height: 1000, alt: "Star tee mockup" },
   "alpaca-allover": { name: "Alpaca All-Over", kind: "allover", width: 1200, height: 1129, alt: "All-over tee: the alpaca in sunglasses and an orange jacket on a dusk sky" },
   "pelican-allover": { name: "Pelican All-Over", kind: "allover", width: 1200, height: 1100, alt: "All-over tee: the MOP pelican on a blue sky" },
+  "milky-way-allover": { name: "Milky Way All-Over", kind: "allover", width: 1200, height: 1200, alt: "All-over tee: the Milky Way across a deep-space sky" },
+  "orbital-sunset-allover": { name: "Orbital Sunset All-Over", kind: "allover", width: 1200, height: 1200, alt: "All-over tee: a photo gradient from daytime blue through a white horizon to an orange sunset" },
   "crooner-rabbit": { name: "Crooner Rabbit", kind: "concept", width: 1000, height: 991, alt: "Concept all-over tee: the monocle bow-tie rabbit at a vintage microphone inside a glowing neon ring on deep violet" },
   "red-rock-alpaca": { name: "Red Rock Alpaca", kind: "concept", width: 1000, height: 991, alt: "Concept all-over tee: the sunglasses alpaca rising behind a desert canyon ridge under a glowing sunset sky" },
   "night-city-ufo": { name: "Night City UFO", kind: "concept", width: 1000, height: 991, alt: "Concept all-over tee: a UFO beaming the MOP pelican up over a neon-lit night skyline" },
