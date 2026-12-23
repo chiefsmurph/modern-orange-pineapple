@@ -53,5 +53,78 @@
       "night-city-ufo"
     ],
     "edition": "Outpost 51"
+  },
+  {
+    "slug": "boss-dog-art-and-friends-02794233",
+    "shop": "Boss Dog Art & Friends",
+    "intro": "Roots in Twentynine Palms, and quirky illustrated tees are right up your alley.",
+    "designs": [
+      "rabbit",
+      "big-alpaca",
+      "pelican",
+      "desert-visitors",
+      "floatie-abduction",
+      "jt-ufo-tortoise"
+    ]
+  },
+  {
+    "slug": "jt-trading-post-71a9a8a8",
+    "shop": "JT Trading Post",
+    "intro": "With 16+ local makers on your shelves, we would love to be one more.",
+    "designs": [
+      "desert-visitors",
+      "floatie-abduction",
+      "jt-ufo-tortoise",
+      "alpaca-allover",
+      "rabbit"
+    ]
+  },
+  {
+    "slug": "hey-there-projects-eed2c7f9",
+    "shop": "Hey There Projects",
+    "intro": "A gallery shop for illustrated, odd pieces: our hand-drawn characters and UFOs fit right in.",
+    "designs": [
+      "desert-visitors",
+      "floatie-abduction",
+      "jt-ufo-tortoise",
+      "alpaca-allover",
+      "rabbit"
+    ]
+  },
+  {
+    "slug": "mojave-flea-trading-post-af4c6ea0",
+    "shop": "Mojave Flea Trading Post",
+    "intro": "A makers collective deserves original designs from a small independent maker line.",
+    "designs": [
+      "desert-visitors",
+      "floatie-abduction",
+      "jt-ufo-tortoise",
+      "alpaca-allover",
+      "rabbit"
+    ]
+  },
+  {
+    "slug": "coyote-corner-5c4ed7e9",
+    "shop": "Coyote Corner",
+    "intro": "A souvenir stop near the park entrance: Joshua Tree UFO tees made for exactly that shelf.",
+    "designs": [
+      "desert-visitors",
+      "floatie-abduction",
+      "jt-ufo-tortoise",
+      "alpaca-allover",
+      "rabbit"
+    ]
+  },
+  {
+    "slug": "soul-connection-19795493",
+    "shop": "Soul Connection",
+    "intro": "You carry local artists, and this is original desert art on tees.",
+    "designs": [
+      "desert-visitors",
+      "floatie-abduction",
+      "jt-ufo-tortoise",
+      "alpaca-allover",
+      "rabbit"
+    ]
   }
 ]
