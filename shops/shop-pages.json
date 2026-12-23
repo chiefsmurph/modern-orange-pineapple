@@ -125,5 +125,17 @@
       "alpaca-allover",
       "rabbit"
     ]
+  },
+  {
+    "slug": "desert-nest-co-2436af0a",
+    "shop": "Desert Nest Co.",
+    "intro": "Joshua Tree corner + boutique clothing",
+    "designs": [
+      "jt-ufo-tortoise",
+      "desert-visitors",
+      "rabbit",
+      "pelican-allover",
+      "alpaca-allover"
+    ]
   }
 ]
