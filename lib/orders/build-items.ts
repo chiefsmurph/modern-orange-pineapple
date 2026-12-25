@@ -26,10 +26,8 @@ import {
 import { optionTitle, valueLabel } from "../catalog/copy.ts";
 import { addedDefault } from "../catalog/added.ts";
 import { saleClockNow } from "../sale.ts";
-import { yoycolFor, yoycolForColor, yoycolSku, yoycolSizeShiftUp } from "./yoycol-config.ts";
+import { yoycolFor, yoycolForColor, yoycolSku, yoycolSizeShiftUp, YOYCOL_RUNS_SMALL_SPUS } from "./yoycol-config.ts";
 
-/** Slugs that ship one size up at Yoycol (yoycol-config.ts, John 2026-11-07). */
-const SUPERSIZE_ALPACA_SLUGS = new Set(["supersize-alpaca-tee"]);
 import type { OrderItem } from "./types.ts";
 
 export class CheckoutError extends Error {
@@ -130,10 +128,10 @@ export function buildItem(
         item.manual = `Yoycol product ${legacy.vendor.productId}: no design code configured`;
       } else {
         item.supplier = "yoycol";
-        // Ship one size up for this template (yoycol-config.ts, John 2026-11-07). The
+        // Ship one size up for every shirt on this blank (yoycol-config.ts, John 2026-11-07). The
         // customer's picked size (opts.size) is unchanged everywhere else - emails,
         // metadata, the confirmation page - only the Yoycol order's SKU shifts.
-        const shift = SUPERSIZE_ALPACA_SLUGS.has(legacy.id) ? yoycolSizeShiftUp(opts.size) : undefined;
+        const shift = YOYCOL_RUNS_SMALL_SPUS.has(y.spu) ? yoycolSizeShiftUp(opts.size) : undefined;
         const orderedSize = shift?.size ?? opts.size;
         item.yoycol = { designCode: y.designCode, skuCode: yoycolSku(y, orderedSize) };
         if (shift?.shifted) {

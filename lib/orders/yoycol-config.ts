@@ -184,6 +184,10 @@ export const yoycolForColor = (
 // 4XL). There's no size above 4XL to shift 4XL into, so a 4XL order is NOT
 // shifted and is flagged for John to confirm by hand (see the order email's
 // neck-label TODO note - same unresolved "no server-side extra step" spot).
+//
+// Keyed on the BLANK, not the product, so any new design on it gets the shift
+// too (the Curious Otter was added 11/19 without it; fixed 12/25).
+export const YOYCOL_RUNS_SMALL_SPUS: ReadonlySet<string> = new Set(["3MTXVYM32"]);
 export const SUPERSIZE_ALPACA_SIZE_ORDER = ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL"];
 
 export const yoycolSizeShiftUp = (

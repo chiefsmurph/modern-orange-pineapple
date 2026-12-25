@@ -516,6 +516,7 @@ const products: { products: Product[] } = {
         cost: 752,
       },
       freeShippingMode: true,
+      sizeNote: "Runs small: we ship one size up from what you pick (so order your normal size).",
       pageBackground: false,
     },
     {

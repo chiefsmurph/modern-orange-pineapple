@@ -60,7 +60,7 @@ test("line-item metadata is flat strings with the fulfilment ids", () => {
 test("legacy Yoycol products map to designCode + SKU; codes can be overridden by env", () => {
   const { item } = buildItem("clouds-in-sky-shirt", { size: "XL" }, 1, {});
   assert.equal(item.supplier, "yoycol");
-  assert.deepEqual(item.yoycol, { designCode: "LRVV1", skuCode: "ADS-3MTXVYM32-00000-FFFFFF-XL" });
+  assert.deepEqual(item.yoycol, { designCode: "LRVV1", skuCode: "ADS-3MTXVYM32-00000-FFFFFF-2XL" });
   assert.equal(item.unitAmount, 3600); // free shipping: price + shipping = $36
 
   const env = { YOYCOL_DESIGN_CODES: "clouds-in-sky-shirt=NEW01, blue-sky-cotton-shorts = NEW02" };
@@ -106,7 +106,7 @@ test("old sessions (no mop_* metadata) are rebuilt from Stripe line items", () =
     {}
   );
   assert.equal(items[0].supplier, "yoycol");
-  assert.equal(items[0].yoycol?.skuCode, "ADS-3MTXVYM32-00000-FFFFFF-M");
+  assert.equal(items[0].yoycol?.skuCode, "ADS-3MTXVYM32-00000-FFFFFF-L");
   assert.equal(items[1].supplier, "manual");
   assert.equal(items[1].title, "Mystery");
 });

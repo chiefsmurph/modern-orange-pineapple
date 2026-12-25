@@ -329,7 +329,7 @@ test("sessions from before this code: items come from Stripe line items", async 
   const res = await handleStripeEvent(makeEvent(session), deps);
   assert.equal(res.body.status, "done");
   const yc = calls.find((c) => c.url.startsWith("https://www.yoycol.com"))!;
-  assert.equal(yc.body.items[0].skuCode, "ADS-3MTXVYM32-00000-FFFFFF-M");
+  assert.equal(yc.body.items[0].skuCode, "ADS-3MTXVYM32-00000-FFFFFF-L");
   assert.equal(readJsonl(path.join(dir, "orders.jsonl"))[0].items_source, "line_items");
 });
 
