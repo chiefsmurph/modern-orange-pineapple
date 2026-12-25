@@ -256,7 +256,7 @@ export const sizeGuides: Record<number, SizeGuide> = {
         }
       }
     ],
-    "fit": "Runs slim — size up."
+    "fit": "True to size."
   },
   "1474": {
     "sizes": [

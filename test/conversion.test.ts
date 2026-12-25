@@ -57,7 +57,7 @@ test("every garment in the shop has a size guide covering its sizes, with a fit 
     }
   }
   assert.equal(sizeGuides[586].fit, "Relaxed, heavyweight; true to size.");
-  assert.equal(sizeGuides[1414].fit, "Runs slim — size up.");
+  assert.equal(sizeGuides[1414].fit, "True to size.");
   assert.deepEqual(sizeGuides[586].rows.map((r) => r.label), ["Length", "Chest width (laid flat)", "Sleeve length"]);
   assert.equal(sizeGuides[586].rows[1].values.M, "20¼");
 });

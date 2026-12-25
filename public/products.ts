@@ -339,7 +339,7 @@ const products: { products: Product[] } = {
         cost: 752,
       },
       freeShippingMode: true,
-      sizeNote: "Runs small: we ship one size up from what you pick (so order your normal size).",
+      sizeNote: "True to size: order your normal size.",
       // Back on (John, 11/08), per color: a transparent cut-out of the model
       // shot's FRONT photo (rembg/bria-rmbg, background removed locally; same
       // erasebg-transformed*.png convention as the rest of the site), since
@@ -516,7 +516,7 @@ const products: { products: Product[] } = {
         cost: 752,
       },
       freeShippingMode: true,
-      sizeNote: "Runs small: we ship one size up from what you pick (so order your normal size).",
+      sizeNote: "True to size: order your normal size.",
       pageBackground: false,
     },
     {

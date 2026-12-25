@@ -19,7 +19,7 @@ const ids = [...new Set([...src.matchAll(/"printfulCatalogProductId": (\d+)/g)].
 // One line per garment family (John, 2026-10-12).
 const FIT = {
   586: "Relaxed, heavyweight; true to size.",
-  1414: "Runs slim — size up.",
+  1414: "True to size.",
   636: "Cropped, boxy.",
   810: "Regular fit.",
   315: "Fitted top, flared skirt; between sizes, size up.",
