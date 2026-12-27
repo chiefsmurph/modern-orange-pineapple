@@ -16,6 +16,11 @@ const rules = (slug: string) => specRules[slug] ?? [];
 
 const record = async (items) => buildOrderRecord(makeSession(items));
 
+test("Oceanside Pelican Classic Tee pays JCM $1.50 and nobody else", async () => {
+  const rows = royaltyRows(await record([printfulItem({ slug: "classic-oceanside-pelican-tee", supplier: "manual", printful: undefined, opts: { size: "M" } })]), "t", {}).map((x) => [x.artist, x.amount]);
+  assert.deepEqual(rows, [["jcm", 1.5]]);
+});
+
 test("Grind Beanie items pay Janette; Classic pays nobody", async () => {
   const beanie = await record([printfulItem({ slug: "pelican-tee" })]);
   const classic = await record([printfulItem({ slug: "pelican-tee", opts: { version: "large", style: "classic", color: "Ivory", size: "M" } })]);

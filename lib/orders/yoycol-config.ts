@@ -59,6 +59,7 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
   // Nolli Classic (John 12/05): White is the default colour; Natural and Sand are in classicColorways.
   "classic-nolli-tee": classic("QCFET", "FFFFFF", "Nolli Classic v2 (bigger print)"),
   "classic-pelican-tee": classic("Q97YQ", CLASSIC_NATURAL, "Pelican - Natural"),
+  "classic-oceanside-pelican-tee": classic("QKMWX", CLASSIC_NATURAL, "Oceanside Pelican - Natural"),
   "classic-rabbit-tee": classic("Q97BN", CLASSIC_SAND, "Rabbit Big Print - Sand"),
   // Template 13560173 "Clouds Cotton Shorts", shorts 3MPXZT40.
   "blue-sky-cotton-shorts": {

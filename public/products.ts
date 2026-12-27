@@ -658,6 +658,25 @@ const products: { products: Product[] } = {
       pageBackground: false,
     },
     {
+      id: "classic-oceanside-pelican-tee",
+      collection: "classic-tees",
+      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template QKMWX Natural, lib/orders/yoycol-config.ts). Same price and sizes as the
+      // other Classic Tees: $27.73, $29.73 in 2XL, free shipping (shipping cost 0). Natural only. The pelican is JCM's: $1.50 royalty.
+      title: "Oceanside Pelican Classic Tee",
+      description:
+        "The MOP pelican on a piling with Oceanside in script.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Natural\n- Made to order, ships in about 1-2 weeks",
+      price: 27.73,
+      sizePrices: { "2XL": 29.73 },
+      options: { size: ["S", "M", "L", "XL", "2XL"] },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QKMWX", printedIn: "usa" },
+      design: "pelican-classic",
+      images: ["/images/classic-oceanside-pelican-tee/front.webp", "/images/classic-oceanside-pelican-tee/model-front.webp"],
+      sizeNote: "True to size: order your normal size.",
+      shipping: { name: "Free shipping", cost: 0 },
+      freeShippingMode: true,
+      pageBackground: false,
+    },
+    {
       id: "classic-rabbit-tee",
       collection: "classic-tees",
       // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template Q97BN, lib/orders/yoycol-config.ts). $27.73, $29.73 in 2XL, free shipping:

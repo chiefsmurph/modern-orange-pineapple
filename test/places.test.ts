@@ -78,3 +78,24 @@ test("sitemap: sold products, places and info pages in; retired, coming-soon, pr
   for (const d of r.rules.disallow) assert.ok(!paths.some((p) => p.startsWith(d)), d);
   assert.equal(r.sitemap, "https://mopclothing.com/sitemap.xml");
 });
+
+test("places: Oceanside tee is on sale with its price; the all-over says just 'Coming soon'; Palm Springs keeps 'available in shops'", async () => {
+  const { itemPrice, soonLabel } = await import("../lib/places.ts");
+  const o = getPlace("oceanside")!;
+  const tee = o.items.find((i) => i.kind === "classic")!;
+  assert.equal(tee.href, "/classic-oceanside-pelican-tee");
+  assert.equal(itemPrice(tee), "$27.73");
+  assert.equal(soonLabel(o), "Coming soon");
+  assert.equal(soonLabel(getPlace("palm-springs")!), "Coming soon / available in shops");
+});
+
+test("places: Morro Bay holds the Curious Otter All-Over at its real price", async () => {
+  const { itemPrice, placeLabel, placePath } = await import("../lib/places.ts");
+  const m = getPlace("morro-bay")!;
+  assert.equal(placeLabel(m), "Morro Bay, CA");
+  assert.equal(placePath(m), "/places/morro-bay");
+  assert.equal(m.items[0].href, "/curious-otter-allover-tee");
+  assert.equal(itemPrice(m.items[0]), "$44.76");
+  const { sitemapPaths } = await import("../lib/sitemap.ts");
+  assert.ok(sitemapPaths().includes("/places/morro-bay"));
+});

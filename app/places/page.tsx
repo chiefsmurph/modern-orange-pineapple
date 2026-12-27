@@ -7,7 +7,7 @@ import HomeLink from "@/components/HomeLink";
 import styles from "../[productId]/ProductClientView.module.css";
 import own from "./places.module.css";
 
-const DESCRIPTION = "MOP tees and all-overs by place: Oceanside, Palm Springs, La Jolla, Joshua Tree and the Florida Gulf Coast. Find each one online or in person.";
+const DESCRIPTION = "MOP tees and all-overs by place: Oceanside, Palm Springs, La Jolla, Joshua Tree, Morro Bay and the Florida Gulf Coast. Find each one online or in person.";
 
 export const metadata: Metadata = {
   title: "Places | Modern Orange Pineapple",

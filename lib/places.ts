@@ -1,10 +1,11 @@
 // Places: one page per place (/places/<slug>) with that place's classic tees and all-overs,
 // and an index (/places). Data-driven: add a place or an item here and the pages, the index
 // and the tests pick it up. Images live in public/images/places (scripts/gen-place-images.mjs).
-// Items not on the site yet say so ("Coming soon / in shops"); an item with `href` links to its
+// Items not on the site yet say so ("Coming soon", plus "available in shops" only where the place has stockists); an item with `href` links to its
 // product page (an existing catalog product). Nothing here touches prices or the order pipeline.
 import { mapsHref } from "./stores.ts";
 import { getShopProduct } from "./catalog/index.ts";
+import legacyProducts, { getBaseTotalPrice } from "../public/products.ts";
 
 export type PlaceImage = { src: string; width: number; height: number; alt: string };
 
@@ -53,6 +54,8 @@ export const places: Place[] = [
         name: "Oceanside Pelican Classic Tee",
         kind: "classic",
         line: "The pelican on a piling with Oceanside in script, on a soft natural tee.",
+        href: "/classic-oceanside-pelican-tee",
+        priceSlug: "classic-oceanside-pelican-tee",
         images: [
           img("oceanside-classic-model", 497, 498, "A model wearing a natural tee with the MOP pelican on a piling and Oceanside in script"),
           img("oceanside-classic-flat", 497, 498, "Natural tee, flat: the MOP pelican on a piling with Oceanside in script"),
@@ -81,21 +84,30 @@ export const places: Place[] = [
         name: "Desert Visitors Classic Tee",
         kind: "classic",
         line: "The sunglasses alpaca at sunset with a UFO overhead: Palm Springs, out of this world.",
-        images: [img("ps-desert-visitors", 398, 398, "A natural tee, flat: the MOP alpaca in a sunset circle, wind turbines, a UFO and PALM SPRINGS out of this world")],
+        images: [
+          img("ps-desert-visitors", 398, 398, "A natural tee, flat: the MOP alpaca in a sunset circle, wind turbines, a UFO and PALM SPRINGS out of this world"),
+          img("ps-desert-visitors-model", 298, 299, "A model wearing the natural tee with the MOP alpaca in a sunset circle, a UFO and PALM SPRINGS out of this world"),
+        ],
       },
       {
         id: "ps-midmod",
         name: "Mid-Mod Postcard Classic Tee",
         kind: "classic",
         line: "A mid-century postcard: the alpaca on a pool float, palms behind, a pineapple floating by.",
-        images: [img("ps-midmod", 800, 800, "A natural tee on a hanger with a mid-century pool postcard print: the MOP alpaca on a float, palms and a pineapple, Palm Springs California")],
+        images: [
+          img("ps-midmod", 800, 800, "A natural tee, flat, with a mid-century pool postcard print: the MOP alpaca on a float, palms and a pineapple, Palm Springs California"),
+          img("ps-midmod-model", 800, 800, "A model wearing the natural tee with the mid-century pool postcard print, Palm Springs California"),
+        ],
       },
       {
         id: "ps-poolday",
         name: "Pool Day Classic Tee",
         kind: "classic",
         line: "The alpaca floating in a sunset circle, palms and mountains behind.",
-        images: [img("ps-poolday", 800, 800, "A natural tee with a round print of the MOP alpaca on a pool float under palms and mountains, Palm Springs California")],
+        images: [
+          img("ps-poolday", 800, 800, "A natural tee, flat, with a round print of the MOP alpaca on a pool float under palms and mountains, Palm Springs California"),
+          img("ps-poolday-model", 800, 800, "A model wearing the natural tee with the round pool day print, Palm Springs California"),
+        ],
       },
       {
         id: "ps-ufo-floatie",
@@ -151,7 +163,27 @@ export const places: Place[] = [
         name: "Joshua Tree UFO Tortoise Classic Tee",
         kind: "classic",
         line: "A UFO over Joshua trees and boulders, a tortoise crossing below.",
-        images: [img("jt-ufo-tortoise", 526, 664, "A natural tee on a hanger with a Joshua Tree California print: a UFO over Joshua trees, boulders, mountains and a tortoise")],
+        images: [img("jt-ufo-tortoise", 398, 398, "A natural tee, flat, with a Joshua Tree California print: a UFO over Joshua trees, boulders and a tortoise")],
+      },
+    ],
+  },
+  {
+    slug: "morro-bay",
+    name: "Morro Bay",
+    state: "CA",
+    blurb: "Sea otters float in the bay under Morro Rock, and the Curious Otter shirt is printed with one.",
+    items: [
+      {
+        id: "morro-bay-otter",
+        name: "Curious Otter All-Over",
+        kind: "allover",
+        line: "A sea otter floating in calm blue water under a soft foggy sky, with a small Morro Rock badge on the back.",
+        href: "/curious-otter-allover-tee",
+        priceSlug: "curious-otter-allover-tee",
+        images: [
+          img("morro-bay-otter-front", 1000, 1000, "A model wearing the Curious Otter All-Over tee, a sea otter floating in blue water printed across the front"),
+          img("morro-bay-otter-back", 1000, 1000, "Back of the Curious Otter All-Over tee with the MOP bunny and a small Morro Rock badge"),
+        ],
       },
     ],
   },
@@ -182,10 +214,17 @@ export const placeLabel = (c: Pick<Place, "name" | "state">) => (c.state ? `${c.
 /** Lowest variant price of a linked catalog product, as "$44.76"; null if not priced. */
 export function itemPrice(it: PlaceItem): string | null {
   const p = it.priceSlug ? getShopProduct(it.priceSlug) : undefined;
-  const prices = p?.variants.map((v) => v.price).filter((n): n is number => typeof n === "number") ?? [];
+  let prices = p?.variants.map((v) => v.price).filter((n): n is number => typeof n === "number") ?? [];
+  if (!p && it.priceSlug) {
+    // an older product (public/products.ts): the shown total per size, lowest first
+    const old = legacyProducts.products.find((x) => x.id === it.priceSlug);
+    if (old) prices = (old.options.size ?? [undefined]).map((s) => getBaseTotalPrice(old, s));
+  }
   return prices.length ? `$${Math.min(...prices).toFixed(2)}` : null;
 }
 export const getPlace = (slug: string) => places.find((c) => c.slug === slug);
 export const placePath = (c: Place) => `/places/${c.slug}`;
 export const stockistMapsHref = (s: PlaceStockist) => mapsHref(s.mapsQuery);
+/** What an item without a product page says: "Coming soon", plus "available in shops" only where the place lists shops that carry its designs. */
+export const soonLabel = (c: Pick<Place, "stockists">) => (c.stockists?.length ? "Coming soon / available in shops" : "Coming soon");
 export const kindLabel = (k: PlaceItem["kind"]) => (k === "classic" ? "Classic tee" : "All-over");

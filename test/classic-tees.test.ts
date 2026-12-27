@@ -17,6 +17,7 @@ const DESIGNS: [string, string, string][] = [
   ["classic-ufo-floatie-alpaca-tee", "Q981F", "E8E7E0"],
   ["classic-star-tee", "Q97Z7", "E8E7E0"],
   ["classic-pelican-tee", "Q97YQ", "E8E7E0"],
+  ["classic-oceanside-pelican-tee", "QKMWX", "E8E7E0"],
   ["classic-rabbit-tee", "Q97BN", "C5B9AC"],
 ];
 const SIZES = ["S", "M", "L", "XL", "2XL"];
@@ -168,6 +169,7 @@ test("cards: Classic Tees come first and are not repeated in the main grid", () 
   const row = DESIGNS.map(([s]) => `/${s}`);
   row.splice(row.indexOf("/classic-star-tee") + 1, 0, "/classic-bolt-tee", "/classic-nolli-tee");
   row.splice(row.indexOf("/classic-pelican-tee"), 1); // hidden from the home page (John 12/06, copy.ts hiddenFromHome)
+  row.splice(row.indexOf("/classic-oceanside-pelican-tee"), 1); // same for the Oceanside Pelican Classic (12/27)
   assert.deepEqual(cards.map((c) => c.href), row);
   const main = new Set(homeCards().map((c) => c.href));
   for (const c of cards) assert.ok(!main.has(c.href));
@@ -283,4 +285,23 @@ test("Pelican Classic Military Green = the beanie pelican: template QKLXA (read 
   const p = legacy.products.find((x) => x.id === "classic-pelican-tee")!;
   assert.deepEqual(p.options.color, ["Natural", "Military Green"]);
   for (const c of p.options.color!) for (const f of getProductImages(p, c)) assert.ok(existsSync(new URL(`../public${f}`, import.meta.url)), f);
+});
+
+test("Oceanside Pelican Classic Tee: SKU, Natural only, title, true to size, off the home grid, in the feed and sitemap", async () => {
+  const p = legacy.products.find((x) => x.id === "classic-oceanside-pelican-tee")!;
+  assert.equal(p.title, "Oceanside Pelican Classic Tee");
+  assert.equal(p.options.color, undefined);
+  assert.match(p.sizeNote ?? "", /True to size/);
+  for (const size of SIZES) {
+    const { item } = buildItem("classic-oceanside-pelican-tee", { size }, 1, {}, { now: BEFORE });
+    assert.equal(item.yoycol?.skuCode, `ADS-2MTXMD79-QKMWX-E8E7E0-${size}`);
+  }
+  for (const src of [...getProductImages(p), "/images/classic-oceanside-pelican-tee/checkout.jpg"]) assert.ok(existsSync(new URL(`../public${src}`, import.meta.url)), src);
+  assert.ok(!homeCards().some((c) => c.href === "/classic-oceanside-pelican-tee"));
+  assert.ok(!classicCards().some((c) => c.href === "/classic-oceanside-pelican-tee"));
+  const xml = googleFeedXml(shopProducts, new Date(BEFORE));
+  assert.ok(xml.includes("<g:id>classic-oceanside-pelican-tee-m</g:id>"));
+  assert.ok(xml.includes("/images/classic-oceanside-pelican-tee/checkout.jpg"));
+  const { sitemapPaths } = await import("../lib/sitemap.ts");
+  assert.ok(sitemapPaths().includes("/classic-oceanside-pelican-tee"));
 });

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { shareMeta } from "@/lib/share-meta";
-import { places, placePath, getPlace, placeLabel, itemPrice, kindLabel, stockistMapsHref } from "@/lib/places";
+import { places, placePath, getPlace, placeLabel, itemPrice, soonLabel, kindLabel, stockistMapsHref } from "@/lib/places";
 import HomeLink from "@/components/HomeLink";
 import styles from "../../[productId]/ProductClientView.module.css";
 import own from "../places.module.css";
@@ -57,7 +57,7 @@ export default async function PlacePage({ params }: Props) {
                       <Link href={it.href} className={own.shop}>Shop it</Link>
                     </>
                   ) : (
-                    <p className={own.soon}>Coming soon / available in shops</p>
+                    <p className={own.soon}>{soonLabel(c)}</p>
                   )}
                 </div>
               </li>
