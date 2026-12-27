@@ -105,8 +105,8 @@ test("Stripe unreachable: the line still shows, without the count", () => {
   assert.deepEqual(founding50Line({ kind: "unreachable", why: "HTTP 500" }, NOW), { left: null });
 });
 
-test("the words: 'Founding 50 · 30% off your first order · code FOUNDING50 · N left'", () => {
-  assert.equal(founding50Parts({ left: 38 }).join(" · "), "Founding 50 · 30% off your first order · code FOUNDING50 · 38 left");
+test("the words: 'Founding 50 · 30% off your first order · code FOUNDING50' (no count shown)", () => {
+  assert.equal(founding50Parts({ left: 38 }).join(" · "), "Founding 50 · 30% off your first order · code FOUNDING50");
   assert.equal(founding50Parts({ left: null }).join(" · "), "Founding 50 · 30% off your first order · code FOUNDING50");
   // nothing like "was $X": no prices in the line at all
   for (const t of founding50Parts({ left: 1 })) assert.doesNotMatch(t, /\$|was|regular/i, t);

@@ -64,13 +64,12 @@ export function founding50Line(lookup: Founding50Lookup, nowSec: number = Math.f
   return left > 0 ? { left } : null;
 }
 
-/** The line's pieces, shown with a dot between them: "Founding 50 · 30% off your first order · code FOUNDING50 · 12 left". */
+/** The line's pieces, shown with a dot between them: "Founding 50 · 30% off your first order · code FOUNDING50" (the remaining count is tracked but never shown, John 12/27). */
 export function founding50Parts(line: Founding50Line): string[] {
   return [
     FOUNDING50.name,
     `${FOUNDING50.percentOff}% off your first order`,
     `code ${FOUNDING50.code}`,
-    ...(line.left != null ? [`${line.left} left`] : []),
   ];
 }
 
