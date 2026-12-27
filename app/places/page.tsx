@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { shareMeta } from "@/lib/share-meta";
-import { places, placePath } from "@/lib/places";
+import { places, placePath, placeLabel } from "@/lib/places";
 import HomeLink from "@/components/HomeLink";
 import styles from "../[productId]/ProductClientView.module.css";
 import own from "./places.module.css";
 
-const DESCRIPTION = "MOP tees and all-overs by place: Oceanside, Palm Springs, La Jolla and Joshua Tree. Find each one online or in person.";
+const DESCRIPTION = "MOP tees and all-overs by place: Oceanside, Palm Springs, La Jolla, Joshua Tree and the Florida Gulf Coast. Find each one online or in person.";
 
 export const metadata: Metadata = {
   title: "Places | Modern Orange Pineapple",
@@ -29,8 +29,8 @@ export default function PlacesPage() {
               <Link href={placePath(c)} className={own.card}>
                 <Image src={cover.src} width={cover.width} height={cover.height} alt={cover.alt} className={own.cardImg} sizes="(max-width: 640px) 90vw, 300px" />
                 <span className={own.cardBody}>
-                  <span className={own.cardName} style={{ display: "block" }}>{c.name}, {c.state}</span>
-                  <span className={own.cardMeta} style={{ display: "block" }}>
+                  <span className={own.cardName}>{placeLabel(c)}</span>
+                  <span className={own.cardMeta}>
                     {c.items.length} {c.items.length === 1 ? "design" : "designs"}
                   </span>
                 </span>

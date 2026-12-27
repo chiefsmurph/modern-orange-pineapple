@@ -46,14 +46,17 @@
   background: var(--photo-tile);
 }
 .cardBody {
-  padding: 0.7rem 0.9rem 0.9rem;
+  display: block;
+  padding: 0.8rem 1rem 1rem;
 }
 .cardName {
+  display: block;
   font-size: 1.1rem;
   font-weight: 700;
   margin: 0;
 }
 .cardMeta {
+  display: block;
   margin: 0.2rem 0 0;
   font-size: 0.8rem;
   color: #333;
@@ -103,6 +106,10 @@
 }
 .itemLine {
   margin: 0 0 0.6rem;
+}
+.price {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
 }
 .soon {
   display: inline-block;

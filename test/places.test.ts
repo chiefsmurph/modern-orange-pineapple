@@ -36,3 +36,45 @@ test("places: every old /cities URL redirects permanently to /places", async () 
   assert.deepEqual([find("/cities/:slug").destination, find("/cities/:slug").statusCode], ["/places/:slug", 301]);
   for (const p of places) assert.equal(p.slug.length > 0 && !p.slug.includes("/"), true);
 });
+
+test("places: Florida Gulf Coast holds the Gulf Coast Tee with its real price and no ', CA'", async () => {
+  const { placeLabel, itemPrice, placePath } = await import("../lib/places.ts");
+  const { getShopProduct } = await import("../lib/catalog/index.ts");
+  const fl = getPlace("florida-gulf-coast")!;
+  assert.equal(fl.name, "Florida Gulf Coast");
+  assert.equal(placeLabel(fl), "Florida Gulf Coast");
+  assert.equal(placeLabel(getPlace("oceanside")!), "Oceanside, CA");
+  assert.equal(placePath(fl), "/places/florida-gulf-coast");
+  assert.match(fl.blurb, /Pensacola Beach and Perdido Key/);
+  const tee = fl.items[0];
+  assert.equal(tee.href, "/coast-tee");
+  assert.ok(getShopProduct("coast-tee"));
+  assert.equal(itemPrice(tee), "$44.76");
+  for (const c of places) for (const s of [c.blurb, ...c.items.map((i) => i.line + i.name)]) assert.ok(!s.includes("—"), s);
+  assert.ok(!/, CA/.test(fl.blurb + fl.items[0].line));
+});
+
+test("places: Oceanside all-over uses the v5C front and the seagull back", () => {
+  const ao = getPlace("oceanside")!.items.find((i) => i.kind === "allover")!;
+  assert.match(ao.images[1].alt, /seagull/);
+  assert.equal(ao.href, undefined);
+});
+
+test("sitemap: sold products, places and info pages in; retired, coming-soon, preview, checkout out", async () => {
+  const { sitemapPaths } = await import("../lib/sitemap.ts");
+  const { default: robots } = await import("../app/robots.ts");
+  const { default: config } = await import("../next.config.ts");
+  const paths = sitemapPaths();
+  assert.equal(new Set(paths).size, paths.length);
+  for (const p of ["/", "/coast-tee", "/places", "/places/florida-gulf-coast", "/places/oceanside", "/about", "/shipping-returns"]) assert.ok(paths.includes(p), p);
+  for (const p of paths) {
+    assert.ok(!/^\/(preview|bag|register|redeem|meta-checkout|moderate|api|cities)(\/|$)/.test(p), p);
+  }
+  const redirects = (await config.redirects!()).map((r) => r.source);
+  for (const p of paths) assert.ok(!redirects.includes(p), `${p} redirects`);
+  const { default: products } = await import("../public/products.ts");
+  for (const p of products.products.filter((x) => x.retired || x.comingSoon)) assert.ok(!paths.includes(`/${p.id}`), p.id);
+  const r = robots() as { rules: { disallow: string[] }; sitemap: string };
+  for (const d of r.rules.disallow) assert.ok(!paths.some((p) => p.startsWith(d)), d);
+  assert.equal(r.sitemap, "https://mopclothing.com/sitemap.xml");
+});

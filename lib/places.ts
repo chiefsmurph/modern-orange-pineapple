@@ -4,6 +4,7 @@
 // Items not on the site yet say so ("Coming soon / in shops"); an item with `href` links to its
 // product page (an existing catalog product). Nothing here touches prices or the order pipeline.
 import { mapsHref } from "./stores.ts";
+import { getShopProduct } from "./catalog/index.ts";
 
 export type PlaceImage = { src: string; width: number; height: number; alt: string };
 
@@ -16,6 +17,8 @@ export type PlaceItem = {
   images: PlaceImage[];
   /** An existing product page on the site; absent = not purchasable online yet. */
   href?: string;
+  /** Catalog slug whose price is shown next to "Shop it" (read from the catalog, never copied here). */
+  priceSlug?: string;
 };
 
 export type PlaceStockist = { name: string; street?: string; cityLine?: string; mapsQuery: string };
@@ -23,6 +26,7 @@ export type PlaceStockist = { name: string; street?: string; cityLine?: string; 
 export type Place = {
   slug: string;
   name: string;
+  /** Two-letter state for towns ("CA"); empty for a coastline like Florida Gulf Coast. */
   state: string;
   blurb: string;
   items: PlaceItem[];
@@ -60,8 +64,8 @@ export const places: Place[] = [
         kind: "allover",
         line: "The pelican in the clouds, printed edge to edge on blue, with a blue collar.",
         images: [
-          img("oceanside-allover-front", 596, 597, "Front of a blue all-over tee covered in clouds, with the MOP pelican and Oceanside in script on the chest"),
-          img("oceanside-allover-back", 398, 398, "Back of the blue cloud all-over tee, with the small MOP bunny at the neck"),
+          img("oceanside-allover-front", 800, 800, "Front of a blue all-over tee covered in clouds, with the MOP pelican on a piling and Oceanside in script on the chest"),
+          img("oceanside-allover-back", 800, 800, "Back of the blue cloud all-over tee: a seagull soaring across the sky and the small MOP bunny near the hem"),
         ],
       },
     ],
@@ -77,7 +81,7 @@ export const places: Place[] = [
         name: "Desert Visitors Classic Tee",
         kind: "classic",
         line: "The sunglasses alpaca at sunset with a UFO overhead: Palm Springs, out of this world.",
-        images: [img("ps-desert-visitors", 603, 800, "A natural tee with the MOP alpaca in a sunset circle, wind turbines, a UFO and PALM SPRINGS out of this world")],
+        images: [img("ps-desert-visitors", 398, 398, "A natural tee, flat: the MOP alpaca in a sunset circle, wind turbines, a UFO and PALM SPRINGS out of this world")],
       },
       {
         id: "ps-midmod",
@@ -151,8 +155,36 @@ export const places: Place[] = [
       },
     ],
   },
+  {
+    slug: "florida-gulf-coast",
+    name: "Florida Gulf Coast",
+    state: "",
+    blurb: "White sand and green water: photos from Pensacola Beach and Perdido Key.",
+    items: [
+      {
+        id: "fl-gulf-coast-tee",
+        name: "Gulf Coast Tee",
+        kind: "allover",
+        line: "An all-over print of the Gulf shore, from photos taken at Pensacola Beach and Perdido Key.",
+        href: "/coast-tee",
+        priceSlug: "coast-tee",
+        images: [
+          { src: "/images/catalog/coast-tee/flat.78c7c689.webp", width: 1600, height: 1600, alt: "Flat view of the Gulf Coast Tee, an all-over print of white sand beach and Gulf water" },
+          { src: "/images/catalog/coast-tee/model-left-front.844ff4d5.webp", width: 1600, height: 1600, alt: "A model wearing the Gulf Coast Tee, printed edge to edge with a Gulf beach scene" },
+        ],
+      },
+    ],
+  },
 ];
 
+/** "Oceanside, CA" for a town; just the name when there is no state ("Florida Gulf Coast"). */
+export const placeLabel = (c: Pick<Place, "name" | "state">) => (c.state ? `${c.name}, ${c.state}` : c.name);
+/** Lowest variant price of a linked catalog product, as "$44.76"; null if not priced. */
+export function itemPrice(it: PlaceItem): string | null {
+  const p = it.priceSlug ? getShopProduct(it.priceSlug) : undefined;
+  const prices = p?.variants.map((v) => v.price).filter((n): n is number => typeof n === "number") ?? [];
+  return prices.length ? `$${Math.min(...prices).toFixed(2)}` : null;
+}
 export const getPlace = (slug: string) => places.find((c) => c.slug === slug);
 export const placePath = (c: Place) => `/places/${c.slug}`;
 export const stockistMapsHref = (s: PlaceStockist) => mapsHref(s.mapsQuery);

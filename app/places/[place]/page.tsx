@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { shareMeta } from "@/lib/share-meta";
-import { places, placePath, getPlace, kindLabel, stockistMapsHref } from "@/lib/places";
+import { places, placePath, getPlace, placeLabel, itemPrice, kindLabel, stockistMapsHref } from "@/lib/places";
 import HomeLink from "@/components/HomeLink";
 import styles from "../../[productId]/ProductClientView.module.css";
 import own from "../places.module.css";
@@ -17,7 +17,7 @@ type Props = { params: Promise<{ place: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getPlace((await params).place);
   if (!c) return {};
-  const description = `${c.blurb} MOP tees and all-overs for ${c.name}, ${c.state}.`;
+  const description = `${c.blurb} MOP tees and all-overs for ${placeLabel(c)}.`;
   return {
     title: `${c.name} | Modern Orange Pineapple`,
     description,
@@ -35,7 +35,7 @@ export default async function PlacePage({ params }: Props) {
   return (
     <div className={`${styles.container} ${own.page}`}>
       <HomeLink className={styles.home} />
-      <h1 className={own.title}>{c.name}, {c.state}</h1>
+      <h1 className={own.title}>{placeLabel(c)}</h1>
       <p className={own.lead}>{c.blurb}</p>
       {groups.map((g) => (
         <section key={g.kind} aria-labelledby={`h-${g.kind}`}>
@@ -52,7 +52,10 @@ export default async function PlacePage({ params }: Props) {
                   <h3 className={own.itemName}>{it.name}</h3>
                   <p className={own.itemLine}>{it.line}</p>
                   {it.href ? (
-                    <Link href={it.href} className={own.shop}>Shop it</Link>
+                    <>
+                      {itemPrice(it) ? <p className={own.price}>{itemPrice(it)}</p> : null}
+                      <Link href={it.href} className={own.shop}>Shop it</Link>
+                    </>
                   ) : (
                     <p className={own.soon}>Coming soon / available in shops</p>
                   )}
