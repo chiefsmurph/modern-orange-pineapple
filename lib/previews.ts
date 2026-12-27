@@ -35,6 +35,10 @@ export type Preview = {
   credit?: string;
   /** Shop name for the small "private page made just for" line under the title. */
   privateFor?: string;
+  /** Shop pages: a custom mock for this shop, shown first and largest. */
+  hero?: PreviewImage;
+  /** Shop pages: a second custom mock below the designs (an idea in progress). */
+  inWorks?: PreviewImage;
   /** "The artists behind MOP" page: one section per artist, rendered instead of the gallery. */
   artistSections?: ArtistSection[];
 };
@@ -543,6 +547,8 @@ const SHOP_KIND = {
   allover: { section: SHOP_ALLOVER_SECTION, tier: "All-over \u00b7 $24 wholesale", wholesale: "$24", retail: "$45\u2013$54", ships: "Printed to order", word: "All-over tee, printed edge to edge" },
   concept: { section: SHOP_CONCEPT_SECTION, tier: "Concept \u00b7 $24 wholesale", wholesale: "$24", retail: "$45\u2013$54", ships: "Printed once a shop says yes", word: "Concept all-over tee" },
 } as const;
+const SHOP_HERO_TEE_SECTION = { title: "More MOP designs", sub: "$12 each wholesale \u00b7 most shops sell them for $25", featured: true };
+const SHOP_HERO_TERMS = "$12 each wholesale, and most shops sell them for $25. A dozen is enough to start, and nothing is printed until you like the design. Write john@mopclothing.com.";
 export const shopPageFromEntry = (e: ShopPageEntry): Preview => {
   const kinds: (keyof typeof SHOP_KIND)[] = [];
   for (const k of e.designs) if (!kinds.includes(SHOP_DESIGNS[k].kind)) kinds.push(SHOP_DESIGNS[k].kind);
@@ -551,7 +557,7 @@ export const shopPageFromEntry = (e: ShopPageEntry): Preview => {
       const d = SHOP_DESIGNS[k], c = SHOP_KIND[kind];
       return {
         name: d.name,
-        ...(i === 0 ? { section: c.section } : {}),
+        ...(i === 0 ? { section: e.hero && kind === "tee" ? SHOP_HERO_TEE_SECTION : c.section } : {}),
         featured: true,
         tier: c.tier,
         line: `${c.word}. ${d.name}.`,
@@ -572,7 +578,9 @@ export const shopPageFromEntry = (e: ShopPageEntry): Preview => {
     credit: kinds.includes("concept") && e.designs.includes("red-rock-alpaca") ? `${SHOP_CREDIT} \u00b7 Red Rock sky photo: BLM Nevada (CC BY 2.0)` : SHOP_CREDIT,
     ...(e.edition
       ? { terms: `Your own ${e.edition} edition: a tee made just for ${e.shop}, designed with you and sold only there. Write john@mopclothing.com to start.` }
-      : {}),
+      : e.hero ? { terms: SHOP_HERO_TERMS } : {}),
+    ...(e.hero ? { hero: img(e.slug, "hero", 1000, 1000, `A shirt idea for ${e.shop}: the MOP character with ${e.shop} in script lettering`, `An idea for ${e.shop}`) } : {}),
+    ...(e.extra ? { inWorks: img(e.slug, "extra", 1000, 1000, `${e.extra.name}: flower fields design on a natural tee`, e.extra.name) } : {}),
     options,
   };
 };

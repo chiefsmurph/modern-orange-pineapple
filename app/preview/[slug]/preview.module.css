@@ -261,6 +261,10 @@
 .simpleImgs { display: flex; gap: 4px; }
 .simpleImgs img { width: 100%; height: auto; flex: 1 1 0; min-width: 0; border-radius: 8px; }
 .simpleName { margin-top: 8px; font-size: 1.05rem; text-align: center; }
+.heroMock { margin: 24px auto 0; max-width: 560px; }
+.heroMock img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.heroMock .simpleName { font-size: 1.3rem; }
+.heroTerms { margin: 8px 0 0; text-align: center; line-height: 1.5; }
 .simpleFoot { margin: 32px 0 8px; font-size: 0.75rem; opacity: 0.65; text-align: center; line-height: 1.6; }
 @media (min-width: 600px) { .simpleGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; } }
 @media (min-width: 900px) { .simpleGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

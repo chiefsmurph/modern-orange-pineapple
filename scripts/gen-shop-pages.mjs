@@ -1,10 +1,12 @@
 // CSV -> shops/shop-pages.json (+ images copied into public/preview/<slug>/). One command adds many shops.
 //   npm run shop-pages -- shops.csv [--edition-col edition]
-// Columns: shop, city, state, email, lines_to_pitch, hook   (optional: edition)
+// Columns: shop, city, state, email, lines_to_pitch, hook   (optional: edition, hero, extra, extra_name)
 //   lines_to_pitch = words split on ; , | or space, order kept. Words: ufo, characters, concepts, allovers,
 //                    or any design key (see lib/shop-designs.ts). e.g. "characters;ufo"
 //   hook           = the one personal intro line shown under the headline (a generic line if empty)
 //   edition        = optional, e.g. "Outpost 51" -> "your own Outpost 51 edition" line
+//   hero           = optional file name in shops/shop-heroes/ (1000x1000 WebP): a custom mock shown first and largest
+//   extra, extra_name = optional second custom mock (file in shops/shop-heroes/) and its label
 // Re-running with the same shop name keeps its slug (links already sent stay valid) and updates the entry.
 // Emails/cities are NOT stored in the repo; stdout prints shop,email,url so you can paste it into your mail merge.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync } from "node:fs";
@@ -15,6 +17,7 @@ import { SHOP_DESIGNS, SHOP_LINES } from "../lib/shop-designs.ts";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const DATA = path.join(ROOT, "shops", "shop-pages.json");
 const LIB = path.join(ROOT, "shops", "shop-design-library");
+const HEROES = path.join(ROOT, "shops", "shop-heroes");
 const BASE = "https://mopclothing.com/preview/";
 const BANNED = /area\s*51|casino|hotel/i;
 
@@ -55,7 +58,7 @@ export function buildEntries(rows, existing = []) {
     const intro = r.hook || `A few of our designs we think would fit ${r.shop}.`;
     if (BANNED.test(intro) || BANNED.test(r.shop)) throw new Error(`${r.shop}: intro/shop name contains casino/hotel/Area 51 wording`);
     const old = entries.find((e) => e.shop.toLowerCase() === r.shop.toLowerCase());
-    const entry = { slug: old?.slug ?? `${kebab(r.shop)}-${randomBytes(4).toString("hex")}`, shop: r.shop, intro, designs, ...(r.edition ? { edition: r.edition } : {}) };
+    const entry = { slug: old?.slug ?? `${kebab(r.shop)}-${randomBytes(4).toString("hex")}`, shop: r.shop, intro, designs, ...(r.edition ? { edition: r.edition } : {}), ...(r.hero ? { hero: r.hero } : {}), ...(r.extra ? { extra: { file: r.extra, name: r.extra_name || "In the works" } } : {}) };
     if (old) entries[entries.indexOf(old)] = entry; else entries.push(entry);
     report.push({ ...r, slug: entry.slug });
   }
@@ -69,6 +72,12 @@ export function copyImages(entries) {
       const src = path.join(LIB, `${k}.webp`);
       if (!existsSync(src)) throw new Error(`missing library image ${src}`);
       copyFileSync(src, path.join(dir, `${k}.webp`));
+    }
+    for (const [file, out] of [[e.hero, "hero"], [e.extra?.file, "extra"]]) {
+      if (!file) continue;
+      const src = path.join(HEROES, file);
+      if (!existsSync(src)) throw new Error(`missing hero image ${src}`);
+      copyFileSync(src, path.join(dir, `${out}.webp`));
     }
   }
 }

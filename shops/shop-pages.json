@@ -140,5 +140,261 @@
       "milky-way-allover",
       "orbital-sunset-allover"
     ]
+  },
+  {
+    "slug": "rabbit-rabbit-1a039f28",
+    "shop": "rabbit RABBIT",
+    "intro": "We drew a shirt idea for rabbit RABBIT: our rabbit with your name on it. A few more MOP designs are below.",
+    "designs": [
+      "rabbit",
+      "star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "rabbit-rabbit.webp"
+  },
+  {
+    "slug": "bunny-haven-cafe-25b48cd5",
+    "shop": "Bunny Haven Cafe",
+    "intro": "We drew a shirt idea for Bunny Haven Cafe: our rabbit with your name on it. A few more MOP designs are below.",
+    "designs": [
+      "rabbit",
+      "star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "bunny-haven-cafe.webp"
+  },
+  {
+    "slug": "rabbit-ears-motel-a7e9e65c",
+    "shop": "Rabbit Ears Motel",
+    "intro": "We drew a shirt idea for Rabbit Ears Motel: our rabbit with your name on it. A few more MOP designs are below.",
+    "designs": [
+      "rabbit",
+      "star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "rabbit-ears-motel.webp"
+  },
+  {
+    "slug": "pelican-motel-5aa5d9e2",
+    "shop": "Pelican Motel",
+    "intro": "We drew a shirt idea for Pelican Motel: our pelican with your name on it. A few more MOP designs are below.",
+    "designs": [
+      "pelican",
+      "rabbit",
+      "star",
+      "floatie-abduction"
+    ],
+    "hero": "pelican-motel.webp"
+  },
+  {
+    "slug": "blue-pelican-inn-c8c11260",
+    "shop": "Blue Pelican Inn",
+    "intro": "We drew a shirt idea for Blue Pelican Inn: our pelican with your name on it. A few more MOP designs are below.",
+    "designs": [
+      "pelican",
+      "rabbit",
+      "star",
+      "floatie-abduction"
+    ],
+    "hero": "blue-pelican-inn.webp"
+  },
+  {
+    "slug": "the-rabbit-hole-bookshop-and-cafe-dc7f9107",
+    "shop": "The Rabbit Hole Bookshop & Cafe",
+    "intro": "We drew a shirt idea for The Rabbit Hole Bookshop & Cafe: our rabbit with your name on it. A few more MOP designs are below.",
+    "designs": [
+      "rabbit",
+      "star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "the-rabbit-hole-bookshop-and-cafe.webp"
+  },
+  {
+    "slug": "bunny-s-cafe-gift-shop-dd493745",
+    "shop": "Bunny's Cafe Gift Shop",
+    "intro": "We drew a shirt idea for Bunny's Cafe Gift Shop: our rabbit with your name on it. A few more MOP designs are below.",
+    "designs": [
+      "rabbit",
+      "star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "bunnys-cafe-gift-shop.webp"
+  },
+  {
+    "slug": "fluffy-bunny-91f81bd6",
+    "shop": "Fluffy Bunny",
+    "intro": "We drew a shirt idea for Fluffy Bunny: our rabbit with your name on it. A few more MOP designs are below.",
+    "designs": [
+      "rabbit",
+      "star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "fluffy-bunny.webp"
+  },
+  {
+    "slug": "the-peaceful-pelican-bed-and-breakfast-b52ccdd1",
+    "shop": "The Peaceful Pelican Bed & Breakfast",
+    "intro": "We drew a shirt idea for The Peaceful Pelican Bed & Breakfast: our pelican with your name on it. A few more MOP designs are below.",
+    "designs": [
+      "pelican",
+      "rabbit",
+      "star",
+      "floatie-abduction"
+    ],
+    "hero": "the-peaceful-pelican-bed-and-breakfast.webp"
+  },
+  {
+    "slug": "rabbit-coffee-roasting-company-b898927d",
+    "shop": "Rabbit Coffee Roasting Company",
+    "intro": "We drew a shirt idea for Rabbit Coffee Roasting Company: our rabbit with your name on it. A few more MOP designs are below.",
+    "designs": [
+      "rabbit",
+      "star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "rabbit-coffee-roasting-company.webp"
+  },
+  {
+    "slug": "swamp-rabbit-inn-b7f5ac6f",
+    "shop": "Swamp Rabbit Inn",
+    "intro": "We drew a shirt idea for Swamp Rabbit Inn: our rabbit with your name on it. A few more MOP designs are below.",
+    "designs": [
+      "rabbit",
+      "star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "swamp-rabbit-inn.webp"
+  },
+  {
+    "slug": "the-white-rabbit-3862e07c",
+    "shop": "The White Rabbit",
+    "intro": "We drew a shirt idea for The White Rabbit: our rabbit with your name on it. A few more MOP designs are below.",
+    "designs": [
+      "rabbit",
+      "star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "the-white-rabbit.webp"
+  },
+  {
+    "slug": "d-and-r-pelican-bay-resort-54c11104",
+    "shop": "D&R Pelican Bay Resort",
+    "intro": "We drew a shirt idea for D&R Pelican Bay Resort: our pelican with your name on it. A few more MOP designs are below.",
+    "designs": [
+      "pelican",
+      "rabbit",
+      "star",
+      "floatie-abduction"
+    ],
+    "hero": "d-and-r-pelican-bay-resort.webp"
+  },
+  {
+    "slug": "mad-llama-coffee-1e9446c1",
+    "shop": "Mad Llama Coffee",
+    "intro": "We drew a shirt idea for Mad Llama Coffee: our alpaca with your name on it. A few more MOP designs are below.",
+    "designs": [
+      "star",
+      "pelican",
+      "rabbit",
+      "floatie-abduction"
+    ],
+    "hero": "mad-llama-coffee.webp"
+  },
+  {
+    "slug": "white-rabbit-dessert-experience-78b6b1da",
+    "shop": "White Rabbit Dessert Experience",
+    "intro": "We drew a shirt idea for White Rabbit Dessert Experience: our rabbit with your name on it. A few more MOP designs are below.",
+    "designs": [
+      "rabbit",
+      "star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "white-rabbit-dessert-experience.webp"
+  },
+  {
+    "slug": "rabbit-hill-inn-c9983926",
+    "shop": "Rabbit Hill Inn",
+    "intro": "We drew a shirt idea for Rabbit Hill Inn: our rabbit with your name on it. A few more MOP designs are below.",
+    "designs": [
+      "rabbit",
+      "star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "rabbit-hill-inn.webp"
+  },
+  {
+    "slug": "lonely-jackrabbit-a350d908",
+    "shop": "Lonely JackRabbit",
+    "intro": "We drew a shirt idea for Lonely JackRabbit: our rabbit with your name on it. A few more MOP designs are below.",
+    "designs": [
+      "rabbit",
+      "star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "lonely-jackrabbit.webp"
+  },
+  {
+    "slug": "cup-and-saucer-diner-cf0732ee",
+    "shop": "Cup & Saucer Diner",
+    "intro": "We drew a shirt idea for Cup & Saucer Diner: our alpaca with your name on it. A few more MOP designs are below.",
+    "designs": [
+      "floatie-abduction",
+      "desert-visitors",
+      "jt-ufo-tortoise",
+      "star"
+    ],
+    "hero": "cup-and-saucer-diner.webp"
+  },
+  {
+    "slug": "pelican-cottages-96d0bb77",
+    "shop": "Pelican Cottages",
+    "intro": "We drew a shirt idea for Pelican Cottages: our pelican with your name on it. A few more MOP designs are below.",
+    "designs": [
+      "pelican",
+      "rabbit",
+      "star",
+      "floatie-abduction"
+    ],
+    "hero": "pelican-cottages.webp"
+  },
+  {
+    "slug": "rabbit-hole-coffee-co-1dc9c695",
+    "shop": "Rabbit Hole Coffee Co.",
+    "intro": "We drew a shirt idea for Rabbit Hole Coffee Co.: our rabbit with your name on it. A few more MOP designs are below.",
+    "designs": [
+      "rabbit",
+      "star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "rabbit-hole-coffee-co.webp"
+  },
+  {
+    "slug": "pelican-cove-inn-13bf7da1",
+    "shop": "Pelican Cove Inn",
+    "intro": "We drew a shirt idea for Pelican Cove Inn: our pelican with your name on it. A few more MOP designs are below.",
+    "designs": [
+      "pelican",
+      "rabbit",
+      "star",
+      "floatie-abduction"
+    ],
+    "hero": "pelican-cove-inn.webp",
+    "extra": {
+      "file": "carlsbad-flower-fields.webp",
+      "name": "Carlsbad, in the works"
+    }
   }
 ]

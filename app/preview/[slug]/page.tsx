@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getPreview(slug);
   if (!p) return { robots: { index: false, follow: false } };
   const design = getDesign(p.design);
-  const cover = p.gallery[0] ?? p.options?.[0]?.images[0] ?? p.sketch?.[p.sketch.length - 1];
+  const cover = p.hero ?? p.gallery[0] ?? p.options?.[0]?.images[0] ?? p.sketch?.[p.sketch.length - 1];
   const title = `${p.headline} | MOP Clothing`;
   return {
     title,
@@ -167,6 +167,14 @@ function SimplePreview({ p }: { p: NonNullable<ReturnType<typeof getPreview>> })
           </p>
         )}
       </header>
+      {p.hero && (
+        <section className={styles.heroMock} aria-label={p.hero.caption}>
+          <Image src={p.hero.src} alt={p.hero.alt} width={p.hero.width} height={p.hero.height}
+            sizes="(max-width: 600px) 92vw, 560px" priority />
+          <h2 className={styles.simpleName}>{p.hero.caption}</h2>
+          {p.terms && <p className={styles.heroTerms}>{p.terms}</p>}
+        </section>
+      )}
       {sections.map((s) => (
         <section key={s.title} className={styles.simpleSection} aria-label={s.title}>
           <h2 className={styles.simpleTitle}>{s.title}</h2>
@@ -189,7 +197,14 @@ function SimplePreview({ p }: { p: NonNullable<ReturnType<typeof getPreview>> })
           </div>
         </section>
       ))}
-      {p.terms && <p className={styles.line}>{p.terms}</p>}
+      {p.inWorks && (
+        <section className={styles.heroMock} aria-label={p.inWorks.caption}>
+          <Image src={p.inWorks.src} alt={p.inWorks.alt} width={p.inWorks.width} height={p.inWorks.height}
+            sizes="(max-width: 600px) 92vw, 420px" />
+          <h2 className={styles.simpleName}>{p.inWorks.caption}</h2>
+        </section>
+      )}
+      {p.terms && !p.hero && <p className={styles.line}>{p.terms}</p>}
       <p className={styles.simpleFoot}>
         Sizes S&ndash;2XL &middot; mopclothing.com
         {p.credit && <><br />{p.credit}</>}

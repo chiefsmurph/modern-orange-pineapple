@@ -271,3 +271,23 @@ test("royalty accrual does not depend on the artists registry: an alpaca item st
   const rec = { session_id: "s", order_ref: "mop-x", items: [{ slug: "alpaca-tank", qty: 2, opts: {} }] } as never;
   assert.deepEqual(royaltyRows(rec, "2026-12-06T00:00:00Z", {}).map((r) => [r.artist, r.amount]), [["austin", 3]]);
 });
+
+test("custom-hero shop pages: own mock first, price line, 3-4 tee designs, unlisted, older pages unchanged", async () => {
+  const { existsSync } = await import("node:fs");
+  const { sitemapPaths } = await import("../lib/sitemap.ts");
+  const heroes = shopEntries.filter((e: { hero?: string }) => e.hero);
+  assert.equal(heroes.length, 21);
+  for (const e of heroes as { slug: string; shop: string; hero: string; designs: string[]; extra?: { name: string } }[]) {
+    const p = getPreview(e.slug)!;
+    assert.equal(p.hero!.caption, `An idea for ${e.shop}`);
+    assert.ok(existsSync(path.join(ROOT, "public/preview", e.slug, "hero.webp")));
+    assert.ok(e.designs.length >= 3 && e.designs.length <= 4, e.shop);
+    assert.match(p.terms!, /\$12 each wholesale.*\$25.*dozen.*nothing is printed until you like the design.*john@mopclothing\.com/);
+    assert.doesNotMatch([p.line, p.terms, p.hero!.alt].join(" "), /—|–|already carry/);
+    for (const o of p.options!) assert.equal(o.wholesale, "$12");
+    assert.ok(!sitemapPaths().some((x) => x.includes(e.slug)));
+  }
+  const cove = heroes.find((e: { shop: string }) => e.shop === "Pelican Cove Inn") as { slug: string };
+  assert.equal(getPreview(cove.slug)!.inWorks!.caption, "Carlsbad, in the works");
+  for (const e of shopEntries.filter((x: { hero?: string }) => !x.hero)) assert.equal(getPreview((e as { slug: string }).slug)!.hero, undefined);
+});
