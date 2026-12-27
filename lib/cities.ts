@@ -1,0 +1,159 @@
+// Cities: one page per city (/cities/<slug>) with that city's classic tees and all-overs,
+// and an index (/cities). Data-driven: add a city or an item here and the pages, the index
+// and the tests pick it up. Images live in public/images/cities (scripts/gen-city-images.mjs).
+// Items not on the site yet say so ("Coming soon / in shops"); an item with `href` links to its
+// product page (an existing catalog product). Nothing here touches prices or the order pipeline.
+import { mapsHref } from "./stores.ts";
+
+export type CityImage = { src: string; width: number; height: number; alt: string };
+
+export type CityItem = {
+  id: string;
+  name: string;
+  kind: "classic" | "allover";
+  line: string;
+  /** Alternate views (e.g. the back of an all-over). */
+  images: CityImage[];
+  /** An existing product page on the site; absent = not purchasable online yet. */
+  href?: string;
+};
+
+export type CityStockist = { name: string; street?: string; cityLine?: string; mapsQuery: string };
+
+export type City = {
+  slug: string;
+  name: string;
+  state: string;
+  blurb: string;
+  items: CityItem[];
+  /** "Find it in person at…"; empty/absent = the line is left out. */
+  stockists?: CityStockist[];
+};
+
+const img = (file: string, width: number, height: number, alt: string): CityImage => ({
+  src: `/images/cities/${file}.webp`,
+  width,
+  height,
+  alt,
+});
+
+export const cities: City[] = [
+  {
+    slug: "oceanside",
+    name: "Oceanside",
+    state: "CA",
+    blurb: "The MOP pelican, drawn by JCM and found in Oceanside, on a piling with Oceanside in script.",
+    items: [
+      {
+        id: "oceanside-classic",
+        name: "Oceanside Pelican Classic Tee",
+        kind: "classic",
+        line: "The pelican on a piling with Oceanside in script, on a soft natural tee.",
+        images: [
+          img("oceanside-classic-model", 497, 498, "A model wearing a natural tee with the MOP pelican on a piling and Oceanside in script"),
+          img("oceanside-classic-flat", 497, 498, "Natural tee, flat: the MOP pelican on a piling with Oceanside in script"),
+        ],
+      },
+      {
+        id: "oceanside-allover",
+        name: "Oceanside Pelican All-Over",
+        kind: "allover",
+        line: "The pelican in the clouds, printed edge to edge on blue, with a blue collar.",
+        images: [
+          img("oceanside-allover-front", 596, 597, "Front of a blue all-over tee covered in clouds, with the MOP pelican and Oceanside in script on the chest"),
+          img("oceanside-allover-back", 398, 398, "Back of the blue cloud all-over tee, with the small MOP bunny at the neck"),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "palm-springs",
+    name: "Palm Springs",
+    state: "CA",
+    blurb: "Pools, mid-century postcards and the odd UFO over the desert.",
+    items: [
+      {
+        id: "ps-desert-visitors",
+        name: "Desert Visitors Classic Tee",
+        kind: "classic",
+        line: "The sunglasses alpaca at sunset with a UFO overhead: Palm Springs, out of this world.",
+        images: [img("ps-desert-visitors", 603, 800, "A natural tee with the MOP alpaca in a sunset circle, wind turbines, a UFO and PALM SPRINGS out of this world")],
+      },
+      {
+        id: "ps-midmod",
+        name: "Mid-Mod Postcard Classic Tee",
+        kind: "classic",
+        line: "A mid-century postcard: the alpaca on a pool float, palms behind, a pineapple floating by.",
+        images: [img("ps-midmod", 800, 800, "A natural tee on a hanger with a mid-century pool postcard print: the MOP alpaca on a float, palms and a pineapple, Palm Springs California")],
+      },
+      {
+        id: "ps-poolday",
+        name: "Pool Day Classic Tee",
+        kind: "classic",
+        line: "The alpaca floating in a sunset circle, palms and mountains behind.",
+        images: [img("ps-poolday", 800, 800, "A natural tee with a round print of the MOP alpaca on a pool float under palms and mountains, Palm Springs California")],
+      },
+      {
+        id: "ps-ufo-floatie",
+        name: "UFO Floatie Abduction Alpaca Classic",
+        kind: "classic",
+        line: "A UFO beams up the alpaca on his pool float.",
+        href: "/classic-ufo-floatie-alpaca-tee",
+        images: [{ src: "/images/classic-ufo-floatie-alpaca-tee/front.webp", width: 800, height: 800, alt: "A natural tee with a UFO beaming up the MOP alpaca on a pool float, out of this world" }],
+      },
+      {
+        id: "ps-pool-sunset",
+        name: "Pool Sunset Classic Tee",
+        kind: "classic",
+        line: "A round pool sunset with palms: Palm Springs, California.",
+        images: [img("ps-pool-sunset", 398, 398, "A natural tee with a round print of a pool at sunset between palm trees, PALM SPRINGS California")],
+      },
+      {
+        id: "ps-music-heals",
+        name: "Music Heals Edition",
+        kind: "classic",
+        line: "The Music Heals alpaca in orange, on black. Made for the shop.",
+        images: [img("ps-music-heals", 398, 398, "A black tee with MUSIC HEALS in script over the MOP alpaca in sunglasses and an orange jacket, Palm Springs")],
+      },
+    ],
+    stockists: [
+      { name: "Music Heals Inc.", street: "280 N Palm Canyon Dr", cityLine: "Palm Springs, CA 92262", mapsQuery: "Music Heals Inc., 280 N Palm Canyon Dr, Palm Springs, CA 92262" },
+      { name: "Desert Mischief", cityLine: "Palm Springs, CA", mapsQuery: "Desert Mischief, Palm Springs, CA" },
+    ],
+  },
+  {
+    slug: "la-jolla",
+    name: "La Jolla",
+    state: "CA",
+    blurb: "A sea lion on the rocks, La Jolla in script.",
+    items: [
+      {
+        id: "la-jolla-sea-lion",
+        name: "La Jolla Sea Lion Classic Tee",
+        kind: "classic",
+        line: "A sea lion basking on the rocks with La Jolla in script.",
+        images: [img("la-jolla-sea-lion", 800, 800, "A natural tee with a sea lion on rocks by the water and La Jolla in script")],
+      },
+    ],
+  },
+  {
+    slug: "joshua-tree",
+    name: "Joshua Tree",
+    state: "CA",
+    blurb: "Joshua trees, boulders, a tortoise and a UFO.",
+    items: [
+      {
+        id: "jt-ufo-tortoise",
+        name: "Joshua Tree UFO Tortoise Classic Tee",
+        kind: "classic",
+        line: "A UFO over Joshua trees and boulders, a tortoise crossing below.",
+        images: [img("jt-ufo-tortoise", 526, 664, "A natural tee on a hanger with a Joshua Tree California print: a UFO over Joshua trees, boulders, mountains and a tortoise")],
+      },
+    ],
+  },
+];
+
+export const getCity = (slug: string) => cities.find((c) => c.slug === slug);
+export const cityPath = (c: City) => `/cities/${c.slug}`;
+export const stockistMapsHref = (s: CityStockist) => mapsHref(s.mapsQuery);
+export const kindLabel = (k: CityItem["kind"]) => (k === "classic" ? "Classic tee" : "All-over");

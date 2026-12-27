@@ -31,6 +31,9 @@ export default function SiteFooter() {
         <InstagramIcon />
         <span>@mopclothingco</span>
       </a>
+      <a href="/cities" className={styles.etsy}>
+        Cities
+      </a>
       <a href={ETSY_URL} target="_blank" rel="noopener noreferrer" className={styles.etsy}>
         Shop on Etsy
       </a>

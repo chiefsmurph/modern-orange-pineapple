@@ -1,0 +1,152 @@
+/* Cities pages. Page frame = the shared product container (see page.tsx); these are the extras. */
+.page {
+  min-width: 0;
+  padding-bottom: 3rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.title {
+  margin: 0.75rem 0 0.6rem;
+  font-size: 1.5rem;
+}
+.lead {
+  margin: 0 0 1.2rem;
+}
+.page a {
+  color: #8a4200; /* 6:1 on the page's light panel (the site orange #d96f00 is ~3:1) */
+}
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.card {
+  display: block;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #000 !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+.card:hover,
+.card:focus-visible {
+  outline: 3px solid #8a4200;
+  outline-offset: 2px;
+}
+.cardImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: var(--photo-tile);
+}
+.cardBody {
+  padding: 0.7rem 0.9rem 0.9rem;
+}
+.cardName {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+}
+.cardMeta {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  color: #333;
+}
+.h2 {
+  margin: 1.6rem 0 0.6rem;
+  font-size: 1.1rem;
+}
+.item {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+.photos {
+  display: grid;
+  gap: 2px;
+  background: var(--photo-tile);
+}
+.photos.two {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.photo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: var(--photo-tile);
+}
+.itemBody {
+  padding: 0.8rem 0.9rem 1rem;
+}
+.itemName {
+  margin: 0;
+  font-size: 1rem;
+}
+.kind {
+  display: inline-block;
+  margin: 0.35rem 0 0.4rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: #e6eef0;
+  color: #1d3a44;
+  font-size: 0.72rem;
+}
+.itemLine {
+  margin: 0 0 0.6rem;
+}
+.soon {
+  display: inline-block;
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid #555;
+  border-radius: 6px;
+  color: #222;
+  font-size: 0.8rem;
+}
+.shop {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  background: #8a4200;
+  color: #fff !important;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+.shop:hover,
+.shop:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 2px;
+}
+.stock {
+  margin-top: 1.6rem;
+  padding: 0.9rem;
+  background: #fff;
+  border-radius: 12px;
+}
+.stock h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+.stock ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+.back {
+  display: inline-block;
+  margin-top: 1.4rem;
+}
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
