@@ -35,6 +35,9 @@ test("the old $27 pelican is off the home grid but still in the product data", (
 test("retired URLs redirect permanently: the old pelican to the beanie style, the Printful Sky Shorts to the original shorts, the classic rabbit crop top to White on the merged page", async () => {
   const redirects = await nextConfig.redirects!();
   assert.deepEqual(redirects, [
+    // Cities became Places (12/27)
+    { source: "/cities", destination: "/places", statusCode: 301 },
+    { source: "/cities/:slug", destination: "/places/:slug", statusCode: 301 },
     // first: the first match wins, so ?design=star must come before the plain /original-star-tee
     { source: "/original-star-tee", has: [{ type: "query", key: "design", value: "star" }], destination: "/classic-star-tee", statusCode: 301 },
     // the retired Printful Pelican Tee's beanie links land on the beanie pelican (12/27)

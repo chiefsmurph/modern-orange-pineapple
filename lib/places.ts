@@ -1,43 +1,43 @@
-// Cities: one page per city (/cities/<slug>) with that city's classic tees and all-overs,
-// and an index (/cities). Data-driven: add a city or an item here and the pages, the index
-// and the tests pick it up. Images live in public/images/cities (scripts/gen-city-images.mjs).
+// Places: one page per place (/places/<slug>) with that place's classic tees and all-overs,
+// and an index (/places). Data-driven: add a place or an item here and the pages, the index
+// and the tests pick it up. Images live in public/images/places (scripts/gen-place-images.mjs).
 // Items not on the site yet say so ("Coming soon / in shops"); an item with `href` links to its
 // product page (an existing catalog product). Nothing here touches prices or the order pipeline.
 import { mapsHref } from "./stores.ts";
 
-export type CityImage = { src: string; width: number; height: number; alt: string };
+export type PlaceImage = { src: string; width: number; height: number; alt: string };
 
-export type CityItem = {
+export type PlaceItem = {
   id: string;
   name: string;
   kind: "classic" | "allover";
   line: string;
   /** Alternate views (e.g. the back of an all-over). */
-  images: CityImage[];
+  images: PlaceImage[];
   /** An existing product page on the site; absent = not purchasable online yet. */
   href?: string;
 };
 
-export type CityStockist = { name: string; street?: string; cityLine?: string; mapsQuery: string };
+export type PlaceStockist = { name: string; street?: string; cityLine?: string; mapsQuery: string };
 
-export type City = {
+export type Place = {
   slug: string;
   name: string;
   state: string;
   blurb: string;
-  items: CityItem[];
+  items: PlaceItem[];
   /** "Find it in person at…"; empty/absent = the line is left out. */
-  stockists?: CityStockist[];
+  stockists?: PlaceStockist[];
 };
 
-const img = (file: string, width: number, height: number, alt: string): CityImage => ({
-  src: `/images/cities/${file}.webp`,
+const img = (file: string, width: number, height: number, alt: string): PlaceImage => ({
+  src: `/images/places/${file}.webp`,
   width,
   height,
   alt,
 });
 
-export const cities: City[] = [
+export const places: Place[] = [
   {
     slug: "oceanside",
     name: "Oceanside",
@@ -153,7 +153,7 @@ export const cities: City[] = [
   },
 ];
 
-export const getCity = (slug: string) => cities.find((c) => c.slug === slug);
-export const cityPath = (c: City) => `/cities/${c.slug}`;
-export const stockistMapsHref = (s: CityStockist) => mapsHref(s.mapsQuery);
-export const kindLabel = (k: CityItem["kind"]) => (k === "classic" ? "Classic tee" : "All-over");
+export const getPlace = (slug: string) => places.find((c) => c.slug === slug);
+export const placePath = (c: Place) => `/places/${c.slug}`;
+export const stockistMapsHref = (s: PlaceStockist) => mapsHref(s.mapsQuery);
+export const kindLabel = (k: PlaceItem["kind"]) => (k === "classic" ? "Classic tee" : "All-over");

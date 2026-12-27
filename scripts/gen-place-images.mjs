@@ -1,9 +1,9 @@
-// One-off/optional: builds public/images/cities/*.webp from John's source photos and Yoycol previews
+// One-off/optional: builds public/images/places/*.webp from John's source photos and Yoycol previews
 // (the originals live outside the repo, in ~/Documents/MOP). Re-run only if a source changes.
 import sharp from "sharp";
 import os from "node:os";
 const H = os.homedir() + "/Documents/MOP/";
-const out = "public/images/cities/";
+const out = "public/images/places/";
 const jobs = [
   ["oceanside-classic-flat", "designs/oceanside-pelican-2026-12-24/yoycol/YOYCOL-classic-oceanside-flat.png"],
   ["oceanside-classic-model", "designs/oceanside-pelican-2026-12-24/yoycol/YOYCOL-classic-oceanside-model.png"],

@@ -36,6 +36,10 @@ const nextConfig: NextConfig = {
       statusCode: 301 as const,
     }));
     return [
+      // The Cities section became Places (12/27): every old /cities URL moves permanently.
+      // Next keeps the query string on redirects.
+      { source: "/cities", destination: "/places", statusCode: 301 as const },
+      { source: "/cities/:slug", destination: "/places/:slug", statusCode: 301 as const },
       // The Star design is off the Bolt Tee (slug original-star-tee, John 12/05): a link that
       // asks for it lands on the Star Classic. Listed BEFORE the plain redirects: the first
       // match wins, and the plain /original-star-tee -> /classic-bolt-tee would shadow it.

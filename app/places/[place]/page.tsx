@@ -3,30 +3,30 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { shareMeta } from "@/lib/share-meta";
-import { cities, cityPath, getCity, kindLabel, stockistMapsHref } from "@/lib/cities";
+import { places, placePath, getPlace, kindLabel, stockistMapsHref } from "@/lib/places";
 import HomeLink from "@/components/HomeLink";
 import styles from "../../[productId]/ProductClientView.module.css";
-import own from "../cities.module.css";
+import own from "../places.module.css";
 
 export function generateStaticParams() {
-  return cities.map((c) => ({ city: c.slug }));
+  return places.map((c) => ({ place: c.slug }));
 }
 
-type Props = { params: Promise<{ city: string }> };
+type Props = { params: Promise<{ place: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const c = getCity((await params).city);
+  const c = getPlace((await params).place);
   if (!c) return {};
   const description = `${c.blurb} MOP tees and all-overs for ${c.name}, ${c.state}.`;
   return {
     title: `${c.name} | Modern Orange Pineapple`,
     description,
-    ...shareMeta({ title: `${c.name} | Modern Orange Pineapple`, description, path: cityPath(c) }),
+    ...shareMeta({ title: `${c.name} | Modern Orange Pineapple`, description, path: placePath(c) }),
   };
 }
 
-export default async function CityPage({ params }: Props) {
-  const c = getCity((await params).city);
+export default async function PlacePage({ params }: Props) {
+  const c = getPlace((await params).place);
   if (!c) notFound();
   const groups = [
     { kind: "classic" as const, title: "Classic tees" },
@@ -75,7 +75,7 @@ export default async function CityPage({ params }: Props) {
           </ul>
         </section>
       ) : null}
-      <Link href="/cities" className={own.back}>All cities</Link>
+      <Link href="/places" className={own.back}>All places</Link>
     </div>
   );
 }
