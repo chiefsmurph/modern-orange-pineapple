@@ -22,7 +22,7 @@ import robots from "../app/robots.ts";
 import { handleStripeEvent } from "../lib/orders/process.ts";
 import { fakeFetch, happyResponder, makeDeps, makeEvent, makeSession, tmpDir } from "./helpers.ts";
 
-const PELICAN = "pelican-tee-large-classic-lagoon-blue-m";
+const PELICAN = "pelican-crop-top-classic-white-m";
 const SKY = "sky-tee-daydream-m";
 
 /** A Stripe that records calls. promos: code (any case) -> promotion code id. */
@@ -101,9 +101,9 @@ test("one item: the same session as the product page's checkout, plus where it c
   assert.equal(s.creates.length, 1);
   assert.equal(s.lists.length, 0); // no coupon, no lookup
   const params = s.creates[0];
-  const pel = getShopProduct("pelican-tee")!;
+  const pel = getShopProduct("pelican-crop-top")!;
   const v = pel.variants.find((x) => feedId(pel.slug, x.opts) === PELICAN)!;
-  const normal = checkoutSessionParams(buildItem("pelican-tee", v.opts, 1, {}));
+  const normal = checkoutSessionParams(buildItem("pelican-crop-top", v.opts, 1, {}));
   const { mop_source, ...md } = params.metadata as Record<string, string>;
   assert.deepEqual({ ...params, metadata: md }, normal);
   assert.deepEqual(JSON.parse(mop_source), { via: "meta", origin: "instagram", utm_source: "ig", utm_campaign: "drop1" });
@@ -122,13 +122,13 @@ test("several items with quantities: one session, metadata the webhook reads bac
   const params = s.creates[0];
   assert.equal(params.line_items!.length, 2);
   assert.deepEqual(params.line_items!.map((l) => l.quantity), [2, 3]);
-  assert.deepEqual(params.line_items!.map((l) => l.price_data!.product_data!.metadata!.productId), ["pelican-tee", "sky-tee"]);
+  assert.deepEqual(params.line_items!.map((l) => l.price_data!.product_data!.metadata!.productId), ["pelican-crop-top", "sky-tee"]);
   assert.deepEqual(params.line_items!.map((l) => l.price_data!.product_data!.metadata!.qty), ["2", "3"]);
   const md = params.metadata as Record<string, string>;
   assert.equal(md.mop_n, "2");
   const items = itemsFromSessionMetadata(md)!;
   assert.deepEqual(items.map((i) => [i.slug, i.qty, i.supplier]), [
-    ["pelican-tee", 2, "printful"],
+    ["pelican-crop-top", 2, "printful"],
     ["sky-tee", 3, "printful"],
   ]);
   // each item's metadata is exactly what the product page's checkout makes for it
@@ -137,12 +137,12 @@ test("several items with quantities: one session, metadata the webhook reads bac
     assert.equal(md[`mop_item_${i}`], (single.metadata as Record<string, string>).mop_item_0);
     assert.deepEqual(params.line_items![i], single.line_items![0]);
   }
-  assert.match(md.mop_summary, /^2 x Premium Pelican Tee .*; 3 x Sky Tee /);
+  assert.match(md.mop_summary, /^2 x Pelican Crop Top .*; 3 x Sky Tee /);
   // still US only, phone, free shipping, back to the first product
   assert.deepEqual(params.shipping_address_collection?.allowed_countries, ["US"]);
   assert.equal(params.phone_number_collection?.enabled, true);
   assert.equal(params.shipping_options![0].shipping_rate_data!.fixed_amount!.amount, 0);
-  assert.equal(params.success_url, "https://mopclothing.com/pelican-tee?status=success");
+  assert.equal(params.success_url, "https://mopclothing.com/pelican-crop-top?status=success");
   const total = items.reduce((n, i) => n + i.unitAmount * i.qty, 0);
   assert.equal(r.event.data.items, 5);
   assert.equal(r.event.data.lines, 2);
@@ -212,7 +212,7 @@ test("off-sale products are skipped, with their product kept for the links", () 
     {},
     { block: (slug) => (slug === "sky-tee" ? { status: 409, error: "coming back soon with a new sky" } : null) }
   );
-  assert.deepEqual(priced.map((p) => p.item.slug), ["pelican-tee"]);
+  assert.deepEqual(priced.map((p) => p.item.slug), ["pelican-crop-top"]);
   assert.deepEqual(skipped, [{ id: SKY, slug: "sky-tee", reason: "coming back soon with a new sky" }]);
 });
 

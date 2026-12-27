@@ -17,6 +17,9 @@ export const retiredCatalog: Record<string, { redirectTo: string }> = {
   // Too similar to the Classic tees (same character, same kind of tee): John 2026-12-05.
   "alpaca-tee": { redirectTo: "/classic-big-alpaca-tee" },
   "rabbit-tee": { redirectTo: "/classic-rabbit-tee" },
+  // The Printful Pelican Tee moved to Yoycol the same way: /classic-pelican-tee (John 2026-12-27). Beanie links
+  // (?style=beanie) land on its Military Green beanie pelican; listed first, the first match wins (next.config.ts).
+  "pelican-tee": { redirectTo: "/classic-pelican-tee" },
   // The Printful Bolt Tee became the Yoycol Bolt Classic (John 2026-12-05). The Star-design
   // link redirect in next.config.ts is listed first so ?design=star still lands on the Star Classic.
   "original-star-tee": { redirectTo: "/classic-bolt-tee" },

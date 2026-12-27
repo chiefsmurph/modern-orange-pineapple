@@ -20,7 +20,7 @@ const opts = (slug: string, pick: Record<string, string>) => {
   assert.ok(v, `${slug} ${JSON.stringify(pick)}`);
   return v.opts;
 };
-const PELICAN = opts("pelican-tee", { version: "large", style: "classic", color: "Lagoon Blue", size: "M" });
+const PELICAN = opts("pelican-crop-top", { style: "classic", color: "White", size: "M" });
 const DAY = opts("day-all-over", { style: "beanie", size: "M" });
 const DUSK = opts("dusk-all-over", { size: "L" });
 const NIGHT = opts("night-all-over", { size: "S" });
@@ -44,11 +44,11 @@ function fakeStripe() {
 }
 
 test("bag lines: add (same variant adds up), quantities 1-20, remove, count", () => {
-  let lines = addLine([], id("pelican-tee", PELICAN), "Premium Pelican Tee").lines;
-  lines = addLine(lines, id("pelican-tee", PELICAN)).lines;
+  let lines = addLine([], id("pelican-crop-top", PELICAN), "Pelican Crop Top").lines;
+  lines = addLine(lines, id("pelican-crop-top", PELICAN)).lines;
   lines = addLine(lines, id("dusk-all-over", DUSK), "Dusk · Alpaca All-Over").lines;
   assert.deepEqual(lines.map((l) => [l.id, l.qty]), [
-    ["pelican-tee-large-classic-lagoon-blue-m", 2],
+    ["pelican-crop-top-classic-white-m", 2],
     [id("dusk-all-over", DUSK), 1],
   ]);
   assert.equal(bagCount(lines), 3);
@@ -63,12 +63,12 @@ test("bag lines: add (same variant adds up), quantities 1-20, remove, count", ()
 });
 
 test("what's shown comes from the catalog: name, picks, price, photo, link", () => {
-  const v = lineView({ id: id("pelican-tee", PELICAN), qty: 2 })!;
-  assert.equal(v.title, "Premium Pelican Tee");
-  assert.equal(v.summary, "Big · Classic · Lagoon Blue · M");
-  assert.equal(v.unitPrice, 34.73);
-  assert.match(v.image, /^\/images\/catalog\/pelican-tee\/.+-checkout\.jpg$/);
-  assert.equal(v.href, "/pelican-tee?version=large&style=classic&color=Lagoon+Blue&size=M");
+  const v = lineView({ id: id("pelican-crop-top", PELICAN), qty: 2 })!;
+  assert.equal(v.title, "Pelican Crop Top");
+  assert.equal(v.summary, "Classic · White · M");
+  assert.equal(v.unitPrice, 33.46);
+  assert.match(v.image, /^\/images\/catalog\/pelican-crop-top\/.+-checkout\.jpg$/);
+  assert.equal(v.href, "/pelican-crop-top?style=classic&color=White&size=M");
   assert.equal(lineView({ id: id("sky-tee", opts("sky-tee", { sky: "aurora", size: "M" })), qty: 1 })!.unitPrice, 44.76);
   assert.equal(variantSummary(getShopProduct("star-snapback")!, getShopProduct("star-snapback")!.variants[0].opts).includes("One size"), false);
   assert.equal(lineView({ id: "no-such-shirt-m", qty: 1 }), null);
@@ -78,15 +78,15 @@ test("a stored bag is checked on load: unknown or off-sale items dropped with th
   const { lines, dropped } = validateBag({
     v: 1,
     lines: [
-      { id: id("pelican-tee", PELICAN), qty: 2, t: "Premium Pelican Tee" },
-      { id: id("pelican-tee", PELICAN), qty: 30 },
+      { id: id("pelican-crop-top", PELICAN), qty: 2, t: "Pelican Crop Top" },
+      { id: id("pelican-crop-top", PELICAN), qty: 30 },
       { id: "old-shirt-xl", qty: 1, t: "Old Shirt" },
       { id: id("dusk-all-over", DUSK), qty: "abc" },
       { id: 5, qty: 1 },
       null,
     ],
   });
-  assert.deepEqual(lines, [{ id: id("pelican-tee", PELICAN), qty: 20, t: "Premium Pelican Tee" }]);
+  assert.deepEqual(lines, [{ id: id("pelican-crop-top", PELICAN), qty: 20, t: "Pelican Crop Top" }]);
   assert.deepEqual(dropped, ["Old Shirt"]);
   assert.deepEqual(validateBag(null), { lines: [], dropped: [] });
   assert.deepEqual(validateBag("garbage"), { lines: [], dropped: [] });
@@ -106,7 +106,7 @@ test("checkout: one Stripe session for every line, priced by the catalog, same m
   const s = fakeStripe();
   const body = {
     lines: [
-      { id: id("pelican-tee", PELICAN), qty: 2, price: 1 }, // a price from the browser is ignored
+      { id: id("pelican-crop-top", PELICAN), qty: 2, price: 1 }, // a price from the browser is ignored
       { id: id("day-all-over", DAY), qty: 1 },
       { id: id("night-all-over", NIGHT), qty: 3 },
     ],
@@ -117,7 +117,7 @@ test("checkout: one Stripe session for every line, priced by the catalog, same m
   const p = s.creates[0];
   assert.equal(p.line_items!.length, 3);
   assert.deepEqual(p.line_items!.map((l) => [l.price_data!.product_data!.metadata!.productId, l.quantity, l.price_data!.unit_amount]), [
-    ["pelican-tee", 2, 3473],
+    ["pelican-crop-top", 2, 3346],
     ["day-all-over", 1, 4476],
     ["night-all-over", 3, 4476],
   ]);
@@ -138,12 +138,12 @@ test("checkout: one Stripe session for every line, priced by the catalog, same m
     assert.equal(md[`mop_item_${i}`], (single.metadata as Record<string, string>).mop_item_0);
     assert.deepEqual(p.line_items![i], single.line_items![0]);
   }
-  assert.equal(r.status === 200 && r.value, 2 * 34.73 + 44.76 + 3 * 44.76);
+  assert.equal(r.status === 200 && r.value, 2 * 33.46 + 44.76 + 3 * 44.76);
 });
 
 test("checkout: anything no longer sold is named back (nothing charged); bad requests are refused", async () => {
   const s = fakeStripe();
-  const r = await bagCheckout({ lines: [{ id: id("pelican-tee", PELICAN), qty: 1 }, { id: "old-shirt-xl", qty: 1 }] }, { stripe: s.stripe, env: {} });
+  const r = await bagCheckout({ lines: [{ id: id("pelican-crop-top", PELICAN), qty: 1 }, { id: "old-shirt-xl", qty: 1 }] }, { stripe: s.stripe, env: {} });
   assert.equal(r.status, 409);
   assert.deepEqual(r.body, { error: "Some items in your bag are no longer available.", unavailable: ["old-shirt-xl"] });
   assert.equal(s.creates.length, 0);

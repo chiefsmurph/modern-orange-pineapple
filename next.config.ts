@@ -45,6 +45,13 @@ const nextConfig: NextConfig = {
         destination: "/classic-star-tee",
         statusCode: 301 as const,
       },
+      // Beanie links to the retired Printful Pelican Tee land on the beanie pelican (Military Green).
+      {
+        source: "/pelican-tee",
+        has: [{ type: "query" as const, key: "style", value: "beanie" }],
+        destination: "/classic-pelican-tee?color=Military%20Green",
+        statusCode: 301 as const,
+      },
       ...plain,
     ];
   },

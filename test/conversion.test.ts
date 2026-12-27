@@ -92,15 +92,15 @@ test("Google feed: one item per variant, every required field, valid XML", () =>
   for (const p of legacy.products.filter((x) => x.retired || x.comingSoon))
     assert.doesNotMatch(xml, new RegExp(`<g:item_group_id>${p.id}</g:item_group_id>`), p.id);
   // a pelican variant links with its picks preselected
-  const pel = getShopProduct("pelican-tee")!;
-  const v = pel.variants.find((x) => x.opts.style === "beanie" && x.opts.color === "Ivory" && x.opts.size === "M" && x.opts.version === "large")!;
-  const item = items.find((i) => i.includes(`<g:id>${feedId("pelican-tee", v.opts)}</g:id>`))!;
+  const pel = getShopProduct("pelican-crop-top")!;
+  const v = pel.variants.find((x) => x.opts.style === "beanie" && x.opts.color === "White" && x.opts.size === "M")!;
+  const item = items.find((i) => i.includes(`<g:id>${feedId("pelican-crop-top", v.opts)}</g:id>`))!;
   assert.match(
     item,
-    /<g:link>https:\/\/mopclothing\.com\/pelican-tee\?version=large&amp;style=beanie&amp;color=Ivory&amp;size=M&amp;utm_source=google&amp;utm_medium=shopping&amp;utm_campaign=free_listings<\/g:link>/
+    /<g:link>https:\/\/mopclothing\.com\/pelican-crop-top\?style=beanie&amp;color=White&amp;size=M&amp;utm_source=google&amp;utm_medium=shopping&amp;utm_campaign=free_listings<\/g:link>/
   );
-  assert.match(item, /<g:title>Premium Pelican Tee - Big print, Grind Beanie, Ivory, size M<\/g:title>/);
-  assert.match(item, /<g:color>Ivory<\/g:color>/);
+  assert.match(item, /<g:title>Pelican Crop Top - Grind Beanie, White, size M<\/g:title>/);
+  assert.match(item, /<g:color>White<\/g:color>/);
   assert.equal(genderFor(getShopProduct("pelican-crop-top")!), "female");
   assert.equal(categoryFor(getShopProduct("star-snapback")!), "Apparel & Accessories > Clothing Accessories > Hats");
   // well-formed XML (xmllint where it exists)
@@ -132,6 +132,6 @@ test("Meta feed: same items, Meta's 'in stock' spelling, JPEG images only", () =
     assert.equal(u.searchParams.get("utm_campaign"), "catalog", l);
     assert.match(u.search, /^\?([a-z]+=[^&]+&)*utm_source=meta&utm_medium=shop&utm_campaign=catalog$/, l);
   }
-  assert.ok(links.includes("https://mopclothing.com/pelican-tee?version=large&style=beanie&color=Ivory&size=M&utm_source=meta&utm_medium=shop&utm_campaign=catalog"));
+  assert.ok(links.includes("https://mopclothing.com/pelican-crop-top?style=beanie&color=White&size=M&utm_source=meta&utm_medium=shop&utm_campaign=catalog"));
   assert.doesNotMatch(meta, /utm_medium=shopping|free_listings/);
 });

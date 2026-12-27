@@ -271,7 +271,6 @@ export const featured: { items: FeaturedItem[] } = {
     { slug: "supersize-alpaca-tee" },
     { slug: "day-all-over", pick: { style: "beanie" } },
     { slug: "sky-tee", pick: { sky: "orbital-sunset" }, photo: "flat" },
-    { slug: "pelican-tee", pick: { version: "large", style: "beanie" }, photo: "womens" },
     // second row: the shorts moved out of the top row, then the rest in their
     // prior relative order. The shorts also keeps Dusk away from Alpaca above,
     // so none of the three alpaca products (Supersize Alpaca, Alpaca, Dusk) are adjacent.
@@ -287,11 +286,12 @@ export const featured: { items: FeaturedItem[] } = {
 export type CrossLink = { to: string; text: string; carry?: string[] };
 /** `{from}` in a link's text becomes the target's lowest current price (sale price while a sale runs). */
 export const crossLinks: Record<string, CrossLink[]> = {
+  // pelican-tee is retired (12/27, now the Pelican Classic); its cross-links stay for the allover test
   "pelican-tee": [
     { to: "classic-pelican-tee", text: "Want it lighter and cheaper? Pelican Classic Tee, from {from}" },
     { to: "day-all-over", text: "Also as an all-over: Day", carry: ["style"] },
   ],
-  "classic-pelican-tee": [{ to: "pelican-tee", text: "Want it heavier? Premium Pelican Tee: Comfort Colors, 7 colours" }],
+  "classic-pelican-tee": [{ to: "day-all-over", text: "Also as an all-over: Day" }],
   // alpaca-tee and rabbit-tee are retired (12/05); their cross-links stay for the allover test
   "alpaca-tee": [{ to: "dusk-all-over", text: "Also as an all-over: Dusk" }],
   "rabbit-tee": [{ to: "night-all-over", text: "Also as an all-over: Night" }],

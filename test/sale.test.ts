@@ -54,9 +54,7 @@ const first = (slug: string, size: string) => {
 
 // The brief's targets: [slug, size, normal, sale]
 const TARGETS: [string, string, number, number][] = [
-  ["pelican-tee", "M", 34.73, 24.73],
-  ["pelican-tee", "2XL", 36.73, 26.73],
-  ["pelican-tee", "3XL", 38.73, 28.73],
+  ["pelican-crop-top", "M", 33.46, 28.46],
   ["sky-tee", "M", 44.76, 34.76], // all-over
   ["day-all-over", "L", 44.76, 34.76],
   ["pelican-polo", "M", 41.42, 31.42],
@@ -77,7 +75,7 @@ test("catalog prices: sale inside the window, byte-identical outside", () => {
 });
 
 test("cost floor: sizes where the target would leave under ~$3 get a higher price with the same cents", () => {
-  assert.equal(variantPrice(getShopProduct("pelican-tee")!, first("pelican-tee", "4XL"), START), 31.73);
+  assert.equal(variantPrice(getShopProduct("pelican-polo")!, first("pelican-polo", "3XL"), START), 33.42);
   assert.equal(variantPrice(getShopProduct("pelican-polo")!, first("pelican-polo", "5XL"), START), 37.42);
   assert.equal(variantPrice(getShopProduct("day-all-over")!, first("day-all-over", "2XL"), START), 36.76);
   assert.equal(variantPrice(getShopProduct("clouds-skater-dress")!, first("clouds-skater-dress", "3XL"), START), 48.27);
@@ -114,18 +112,18 @@ test("every product with a sale rule: every variant is either on sale or unchang
 });
 
 test("labels, was-price, bag, card, link preview", () => {
-  const pelican = getShopProduct("pelican-tee")!;
-  assert.equal(priceLabel(pelican, {}, BEFORE), "From $34.73");
-  assert.equal(priceLabel(pelican, {}, START), "From $24.73");
-  assert.equal(wasPriceLabel(pelican, {}, START), "From $34.73");
+  const pelican = getShopProduct("pelican-crop-top")!;
+  assert.equal(priceLabel(pelican, {}, BEFORE), "$33.46");
+  assert.equal(priceLabel(pelican, {}, START), "$28.46");
+  assert.equal(wasPriceLabel(pelican, {}, START), "$33.46");
   assert.equal(wasPriceLabel(pelican, {}, BEFORE), undefined);
   assert.equal(wasPriceLabel(pelican, {}, AFTER), undefined);
-  assert.equal(productShareTitle(pelican), `Premium Pelican Tee · from $34.73`); // real clock: before the sale
+  assert.equal(productShareTitle(pelican), `Pelican Crop Top · $33.46`); // real clock: before the sale
   // the bag line
-  const v = first("pelican-tee", "M");
-  const id = feedId("pelican-tee", v.opts);
+  const v = first("pelican-crop-top", "M");
+  const id = feedId("pelican-crop-top", v.opts);
   const line = lineView({ id, qty: 1 })!;
-  assert.equal(line.unitPrice, 34.73); // clock is before the sale (MOP_SALE_NOW pinned by npm test)
+  assert.equal(line.unitPrice, 33.46); // clock is before the sale (MOP_SALE_NOW pinned by npm test)
   assert.equal(line.wasPrice, undefined);
   assert.equal(catalogCard(pelican).wasPrice, undefined);
 });
@@ -156,7 +154,7 @@ test("checkout charges exactly the shown sale price inside the window, the norma
     assert.equal(charged(slug, opts, AFTER), cents(normal), `${slug} after`);
   }
   // 2 sizes with a cost-floor price are charged that price
-  assert.equal(charged("pelican-tee", first("pelican-tee", "4XL").opts, START), 3173);
+  assert.equal(charged("pelican-polo", first("pelican-polo", "3XL").opts, START), 3342);
   // a legacy Yoycol product
   assert.equal(charged("blue-sky-cotton-shorts", { size: "M" }, START), 3443);
   assert.equal(charged("blue-sky-cotton-shorts", { size: "M" }, AFTER), 4443);
@@ -174,7 +172,7 @@ test("feeds: g:price never changes; g:sale_price + effective date only inside th
     const during = googleFeedXml(shopProducts, new Date(TUE), flavor);
     assert.ok(!before.includes("sale_price"));
     assert.ok(!after.includes("sale_price"));
-    assert.ok(during.includes("<g:sale_price>24.73 USD</g:sale_price>"));
+    assert.ok(during.includes("<g:sale_price>28.46 USD</g:sale_price>"));
     assert.ok(during.includes("<g:sale_price_effective_date>2026-11-29T21:00-0800/2026-12-06T23:59-0800</g:sale_price_effective_date>"));
     // stripping the sale lines and the build date gives exactly the normal feed
     const strip = (x: string) =>

@@ -124,12 +124,15 @@ test("the logo sits on the sky with no card (John 10/17): dark Orbitron with a s
   assert.match(phone, /\.bunny \{[^}]*height: min\(76px, 19\.5vw\);/);
 });
 
-test('"Tees from $27.73" is true: the cheapest tee on sale costs exactly $34.73 (John 10/17; $35 from 10/20, $34.73 since 10/24)', () => {
+test('"Tees from $27.73" is true: the cheapest tee on sale costs exactly $27.73 (the Yoycol Classic Tees; the Printful Pelican Tee that was $34.73 retired 12/27)', () => {
   const tees = shopProducts.filter((p) => /-tee$/.test(p.slug));
   assert.ok(tees.length > 0);
-  const prices = tees.flatMap((p) => p.variants.map((v) => Number(v.price)));
+  const prices = [
+    ...tees.flatMap((p) => p.variants.map((v) => Number(v.price))),
+    ...legacy.products.filter((p) => /^classic-.*-tee$/.test(p.id) && !p.retired).map((p) => p.price),
+  ];
   assert.ok(prices.every(Number.isFinite), "every tee variant has a price");
-  assert.equal(Math.min(...prices), 34.73);
+  assert.equal(Math.min(...prices), 27.73);
   assert.ok(BENEFITS.includes("Tees from $27.73"));
 });
 

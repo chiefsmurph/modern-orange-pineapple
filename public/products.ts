@@ -413,7 +413,7 @@ const products: { products: Product[] } = {
       // Every colour of this tee is the beanie pelican.
       design: "pelican-beanie",
       // Replaced by the Pelican Tee's Grind Beanie style (John, 2026-10-12).
-      retired: { redirectTo: "/pelican-tee?style=beanie" },
+      retired: { redirectTo: "/classic-pelican-tee?color=Military%20Green" },
       images: {
         Yellow: [
           "/images/pelican-beanie-t-shirt/erasebg-transformed(11).png",
@@ -639,17 +639,20 @@ const products: { products: Product[] } = {
     {
       id: "classic-pelican-tee",
       collection: "classic-tees",
-      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template Q97YQ, lib/orders/yoycol-config.ts). $27.73, $29.73 in 2XL, free shipping:
+      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template Q97YQ Natural / QKLXA Military Green with the beanie, lib/orders/yoycol-config.ts). $27.73, $29.73 in 2XL, free shipping:
       // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price).
       title: "Pelican Classic Tee",
       description:
-        "The MOP pelican, perched on its post.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Natural\n- Made to order, ships in about 1-2 weeks",
+        "The MOP pelican, perched on its post.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Colors: Natural, Military Green (the beanie pelican)\n- Made to order, ships in about 1-2 weeks",
       price: 27.73,
       sizePrices: { "2XL": 29.73 },
-      options: { size: ["S", "M", "L", "XL", "2XL"] },
-      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q97YQ", printedIn: "usa" },
+      options: { color: ["Natural", "Military Green"], size: ["S", "M", "L", "XL", "2XL"] },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q97YQ (Natural), QKLXA (Military Green, beanie)", printedIn: "usa" },
       design: "pelican-classic",
-      images: ["/images/classic-pelican-tee/front.webp", "/images/classic-pelican-tee/model-front.webp"],
+      images: {
+        Natural: ["/images/classic-pelican-tee/front.webp", "/images/classic-pelican-tee/model-front.webp"],
+        "Military Green": ["/images/classic-pelican-tee/military-green-front.jpg", "/images/classic-pelican-tee/military-green-model-front.jpg"],
+      },
       shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,
       pageBackground: false,

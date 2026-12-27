@@ -13,14 +13,14 @@ import { featuredCards, homeCards, restCards, shopCards } from "../lib/shop-card
 const ROOT = path.resolve(import.meta.dirname, "..");
 const slugOf = (href: string) => href.split("?")[0].slice(1);
 
-test("the home grid opens with Supersize Alpaca, then Day, Sky, Pelican, then the shorts, Dusk (John 11/08; Alpaca and Rabbit retired 12/05)", () => {
+test("the home grid opens with Supersize Alpaca, then Day, Sky, then the shorts, Dusk, Night (John 11/08; Alpaca and Rabbit retired 12/05, Pelican 12/27)", () => {
   assert.deepEqual(homeCards().slice(0, 6).map((c) => slugOf(c.href)), [
     "supersize-alpaca-tee",
     "day-all-over",
     "sky-tee",
-    "pelican-tee",
     "blue-sky-cotton-shorts",
     "dusk-all-over",
+    "night-all-over",
   ]);
   // the picks John chose on 10/13 travel with each card, at the 10/20 prices ($35 tees, $45 all-overs, $45 shorts),
   // Supersize Alpaca at the same displayed $44.76 as the other all-overs (John, approved launch 11/08)
@@ -30,7 +30,6 @@ test("the home grid opens with Supersize Alpaca, then Day, Sky, Pelican, then th
       ["/supersize-alpaca-tee", "$44.76"],
       ["/day-all-over?style=beanie", "$44.76"],
       ["/sky-tee?sky=orbital-sunset", "$44.76"],
-      ["/pelican-tee?version=large&style=beanie", "From $34.73"],
       ["/blue-sky-cotton-shorts", "From $44.43"],
       ["/dusk-all-over", "$44.76"],
     ]
@@ -59,19 +58,17 @@ test("the shorts are the usual Yoycol card: their own photo, free shipping, the 
   assert.deepEqual(shorts, shopCards().find((c) => c.href === "/blue-sky-cotton-shorts"));
 });
 
-test("Featured photos: no model twice in a row — pelican on the women's model, Sky Tee flat", async () => {
+test("Featured photos: no model twice in a row — Sky Tee flat", async () => {
   const cards = featuredCards();
-  const pel = cards.find((c) => c.href.startsWith("/pelican-tee"))!;
-  assert.match(pel.image, /^\/images\/featured\/pelican-tee\.[0-9a-f]{8}\.webp$/);
+  assert.equal(cards.find((c) => c.href.startsWith("/pelican-tee")), undefined);
   assert.match(cards.find((c) => c.href.startsWith("/sky-tee"))!.image, /\/sky-tee\/orbital-sunset-flat\.[0-9a-f]{8}\.webp$/);
   assert.match(cards.find((c) => c.href.startsWith("/day-all-over"))!.image, /\/day-all-over\/beanie-model\..*-card\.webp$/);
   for (const c of cards) {
     const file = path.join(ROOT, "public", c.image);
     assert.ok(existsSync(file), c.image);
   }
-  const m = await sharp(path.join(ROOT, "public", pel.image)).metadata();
-  assert.equal(m.width, 900);
-  assert.equal(m.height, 900);
+  const m = await sharp(path.join(ROOT, "public", cards[0].image)).metadata();
+  assert.ok(m.width && m.height);
   // the generated list covers exactly the featured products made from the catalog (not the older shorts)
   assert.deepEqual(Object.keys(featuredCardImages), featured.items.map((f) => f.slug).filter((s) => getShopProduct(s)));
 });

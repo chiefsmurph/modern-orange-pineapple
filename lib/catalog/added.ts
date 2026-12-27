@@ -15,6 +15,8 @@ export const addedOptions: Record<string, Record<string, string>> = {
   "original-star-tee": { design: "star" },
   // 2026-12-05: the Star Classic Tee gets White next to Natural (Natural = before the option existed).
   "classic-star-tee": { color: "Natural" },
+  // 2026-12-27: the Pelican Classic gets Military Green (the beanie pelican) next to Natural.
+  "classic-pelican-tee": { color: "Natural" },
 };
 
 /** The value a selection without `name` means, for an option added later (else undefined). */

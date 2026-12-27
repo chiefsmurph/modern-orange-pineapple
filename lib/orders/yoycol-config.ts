@@ -29,6 +29,8 @@ const classic = (designCode: string, colorHex: string, templateName: string): Yo
 });
 export const CLASSIC_NATURAL = "E8E7E0";
 export const CLASSIC_SAND = "C5B9AC";
+/** Gildan 5000 Military Green, from Yoycol's variant list (valueRgb #63655A, e.g. SKU ADS-2MTXMD79-QCFET-63655A-L). */
+export const CLASSIC_MILITARY_GREEN = "63655A";
 
 export const yoycolProducts: Record<string, YoycolProduct> = {
   // Template 13559492 "Clouds In Sky Shirt", tee 3MTXVYM32 (Yoycol API, read 2026-10-11).
@@ -84,6 +86,10 @@ export const parseDesignCodes = (raw: string | undefined) =>
  *   YOYCOL_DESIGN_CODES="classic-star-tee:White=ABCDE"
  */
 export const classicColorways: Record<string, Record<string, YoycolProduct>> = {
+  // Template QKLXA "beanie-pelican" Military Green (saved 12/26/2026, read from John's Yoycol dashboard). Military Green only.
+  "classic-pelican-tee": {
+    "Military Green": classic("QKLXA", CLASSIC_MILITARY_GREEN, "Beanie Pelican - Military Green"),
+  },
   // Template QC6AZ "Star Classic - White" (copy of Q97Z7, White = hex FFFFFF).
   "classic-star-tee": {
     White: classic("QC6AZ", "FFFFFF", "Star Classic - White"),

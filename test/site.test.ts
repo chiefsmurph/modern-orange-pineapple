@@ -37,11 +37,14 @@ test("retired URLs redirect permanently: the old pelican to the beanie style, th
   assert.deepEqual(redirects, [
     // first: the first match wins, so ?design=star must come before the plain /original-star-tee
     { source: "/original-star-tee", has: [{ type: "query", key: "design", value: "star" }], destination: "/classic-star-tee", statusCode: 301 },
-    { source: "/pelican-beanie-t-shirt", destination: "/pelican-tee?style=beanie", statusCode: 301 },
+    // the retired Printful Pelican Tee's beanie links land on the beanie pelican (12/27)
+    { source: "/pelican-tee", has: [{ type: "query", key: "style", value: "beanie" }], destination: "/classic-pelican-tee?color=Military%20Green", statusCode: 301 },
+    { source: "/pelican-beanie-t-shirt", destination: "/classic-pelican-tee?color=Military%20Green", statusCode: 301 },
     { source: "/sky-shorts", destination: "/blue-sky-cotton-shorts", statusCode: 301 },
     { source: "/rabbit-crop-top-classic", destination: "/rabbit-crop-top?color=White", statusCode: 301 },
     { source: "/alpaca-tee", destination: "/classic-big-alpaca-tee", statusCode: 301 },
     { source: "/rabbit-tee", destination: "/classic-rabbit-tee", statusCode: 301 },
+    { source: "/pelican-tee", destination: "/classic-pelican-tee", statusCode: 301 },
     { source: "/original-star-tee", destination: "/classic-bolt-tee", statusCode: 301 },
     { source: "/nolli-extra-fancy-tee", destination: "/classic-nolli-tee", statusCode: 301 },
   ]);
@@ -118,7 +121,8 @@ test("the old-sky Yoycol shirt is 'coming back soon': off the grid, no new check
   const { item } = buildItem(id, { size: "M" }, 1, {});
   assert.equal(item.supplier, "yoycol");
   assert.deepEqual(checkoutBlock("pelican-beanie-t-shirt"), { status: 410, error: "no longer available" });
-  assert.equal(checkoutBlock("pelican-tee"), null);
+  assert.deepEqual(checkoutBlock("pelican-tee"), { status: 410, error: "no longer available" }); // retired 12/27
+  assert.equal(checkoutBlock("classic-pelican-tee"), null);
   assert.equal(checkoutBlock("clouds-skater-dress"), null);
 });
 
@@ -225,9 +229,9 @@ test("the Blue Sky Cotton Shorts (the one older product with no generated catalo
   }
 });
 
-test("the shorts are 5th on the home grid (John 11/08, out of the top row); their rank keeps them near the top of the full list", () => {
+test("the shorts are 4th on the home grid (5th until the Pelican Tee retired 12/27) (John 11/08, out of the top row); their rank keeps them near the top of the full list", () => {
   const home = homeCards().map((c) => c.href.split("?")[0].slice(1));
-  assert.equal(home.indexOf("blue-sky-cotton-shorts"), 4, home.join(", "));
+  assert.equal(home.indexOf("blue-sky-cotton-shorts"), 3, home.join(", "));
   // shopCards (every card on sale, also the Meta "unavailable" page): where the Printful Sky Shorts sat
   const all = shopCards().map((c) => c.href.split("?")[0].slice(1));
   const at = all.indexOf("blue-sky-cotton-shorts");

@@ -21,7 +21,8 @@ export const legacyRoyalties: Record<string, RoyaltyRule[]> = {
   // Janette in lib/artists.ts), so it pays the same as the new Beanie style.
   // The pelican itself is JCM's drawing: $1.50 on every pelican item (ledger key "jcm", 12/06).
   "pelican-beanie-t-shirt": [{ artist: "janette", perItem: 1.5 }, JCM],
-  "classic-pelican-tee": [JCM],
+  // Military Green is the beanie pelican (Janette's beanie + JCM's pelican); Natural is the plain pelican.
+  "classic-pelican-tee": [{ artist: "janette", perItem: 1.5, when: { color: "Military Green" } }, JCM],
 };
 
 export const parseRates = (raw: string | undefined): Record<string, number> => {

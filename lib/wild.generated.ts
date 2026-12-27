@@ -26,7 +26,7 @@ export const wildPhotos: WildPhoto[] = [
   {
     "n": "01",
     "design": "The Pelican",
-    "href": "/pelican-tee",
+    "href": "/classic-pelican-tee",
     "alt": "Pink tank top with the MOP pelican print",
     "people": [
       "p01"
@@ -41,7 +41,7 @@ export const wildPhotos: WildPhoto[] = [
   {
     "n": "02",
     "design": "The Pelican",
-    "href": "/pelican-tee",
+    "href": "/classic-pelican-tee",
     "alt": "Pink tank top with the MOP pelican print",
     "people": [
       "p01"
@@ -56,7 +56,7 @@ export const wildPhotos: WildPhoto[] = [
   {
     "n": "03",
     "design": "The Pelican",
-    "href": "/pelican-tee",
+    "href": "/classic-pelican-tee",
     "alt": "Pink tank top with the MOP pelican print",
     "people": [
       "p01"
@@ -71,7 +71,7 @@ export const wildPhotos: WildPhoto[] = [
   {
     "n": "04",
     "design": "The Pelican",
-    "href": "/pelican-tee",
+    "href": "/classic-pelican-tee",
     "alt": "Pink tank top with the MOP pelican print",
     "people": [
       "p02"
@@ -131,7 +131,7 @@ export const wildPhotos: WildPhoto[] = [
   {
     "n": "08",
     "design": "The Pelican",
-    "href": "/pelican-tee",
+    "href": "/classic-pelican-tee",
     "alt": "Pink tank top with the MOP pelican print",
     "people": [
       "p04"

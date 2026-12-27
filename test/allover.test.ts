@@ -122,13 +122,8 @@ test("$44.76 all the way through: feeds, Meta checkout and the Stripe line item"
   }
 });
 
-test("pelican pages cross-link to each other (premium <-> classic), Day link kept", { skip: !present }, () => {
-  const links = crossLinksFor("pelican-tee", { version: "large", style: "beanie" });
-  assert.equal(links.length, 2);
-  assert.match(links[0].text, /^Want it lighter and cheaper\? Pelican Classic Tee, from \$\d+\.\d\d$/);
-  assert.equal(links[0].href, "/classic-pelican-tee");
-  assert.equal(links[1].href, "/day-all-over?style=beanie");
+test("the Pelican Classic links to the Day all-over; the Printful Pelican Tee is retired to it (12/27)", { skip: !present }, () => {
   const back = crossLinksFor("classic-pelican-tee", {});
-  assert.deepEqual(back, [{ text: "Want it heavier? Premium Pelican Tee: Comfort Colors, 7 colours", href: "/pelican-tee" }]);
-  assert.equal(getShopProduct("pelican-tee")!.title, "Premium Pelican Tee");
+  assert.deepEqual(back, [{ text: "Also as an all-over: Day", href: "/day-all-over" }]);
+  assert.equal(getShopProduct("pelican-tee"), undefined);
 });

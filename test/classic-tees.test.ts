@@ -266,3 +266,21 @@ test("classic-pelican-tee is off the home page cards but still on sale", () => {
   assert.ok(!classicCards().some((c) => c.href === "/classic-pelican-tee"));
   assert.ok(onSaleLegacy(legacy.products.find((p) => p.id === "classic-pelican-tee")!));
 });
+
+test("Pelican Classic Military Green = the beanie pelican: template QKLXA (read from John's Yoycol dashboard 12/27), hex 63655A, same price; Natural stays Q97YQ", () => {
+  for (const size of SIZES) {
+    const { item, shippingCents } = buildItem("classic-pelican-tee", { color: "Military Green", size }, 1, {}, { now: BEFORE });
+    assert.equal(item.supplier, "yoycol");
+    assert.equal(item.manual, undefined);
+    assert.deepEqual(item.yoycol, { designCode: "QKLXA", skuCode: `ADS-2MTXMD79-QKLXA-63655A-${size}` });
+    assert.equal(item.unitAmount + shippingCents, size === "2XL" ? 2973 : 2773);
+  }
+  for (const opts of [{ color: "Natural", size: "M" }, { size: "M" }]) {
+    const { item } = buildItem("classic-pelican-tee", opts, 1, {}, { now: BEFORE });
+    assert.deepEqual(item.yoycol, { designCode: "Q97YQ", skuCode: "ADS-2MTXMD79-Q97YQ-E8E7E0-M" });
+  }
+  assert.throws(() => buildItem("classic-pelican-tee", { color: "Black", size: "M" }, 1, {}), /invalid color/);
+  const p = legacy.products.find((x) => x.id === "classic-pelican-tee")!;
+  assert.deepEqual(p.options.color, ["Natural", "Military Green"]);
+  for (const c of p.options.color!) for (const f of getProductImages(p, c)) assert.ok(existsSync(new URL(`../public${f}`, import.meta.url)), f);
+});

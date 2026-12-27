@@ -75,3 +75,10 @@ test("pelican items accrue JCM $1.50 from the real catalog (classic tee, beanie 
   }
   assert.equal(rulesFor("rabbit-tee").some((r) => r.artist === "jcm"), false);
 });
+
+test("Pelican Classic: Military Green (beanie) pays janette + jcm, Natural pays jcm only", async () => {
+  const rows = async (color: string) =>
+    royaltyRows(await record([printfulItem({ slug: "classic-pelican-tee", supplier: "manual", printful: undefined, opts: { color, size: "M" } })]), "t", {}).map((x) => [x.artist, x.amount]);
+  assert.deepEqual((await rows("Military Green")).sort(), [["janette", 1.5], ["jcm", 1.5]]);
+  assert.deepEqual(await rows("Natural"), [["jcm", 1.5]]);
+});
