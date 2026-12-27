@@ -4,12 +4,13 @@
 //   /feeds/meta.xml    Meta Commerce Manager (Instagram / Facebook Shop): the same
 //                      feed in Meta's spelling ("in stock") and with JPEG images
 //                      only (Meta's catalog takes JPG/PNG/GIF; our extra photos are WebP).
+import { PHONE_MODEL_SKU_SIZE } from "./orders/yoycol-config.ts";
 import { shopProducts, type ShopProduct } from "./catalog/index.ts";
 import { catalogProductIdFor, imageSetFor, imagesFor, optionNames, syncedQuery, variantPrice } from "./catalog/select.ts";
 import { SALE_FEED_DATES } from "./sale.ts";
 import { valueLabel } from "./catalog/copy.ts";
 import { withoutAddedDefaults } from "./catalog/added.ts";
-import legacy, { getBaseTotalPrice, getTotalPrice, getProductImages, legacyVariantCombos } from "../public/products.ts";
+import legacy, { getBaseTotalPrice, getTotalPrice, getProductImages, legacyVariantCombos, type Product } from "../public/products.ts";
 import { onSaleLegacy } from "./shop-cards.ts";
 
 /**
@@ -34,6 +35,9 @@ const LEGACY_CHECKOUT_JPEG: Record<string, string> = {
   "classic-nolli-tee": "/images/classic-nolli-tee/white-checkout.b1cf818f.jpg",
   "classic-pelican-tee": "/images/classic-pelican-tee/checkout.jpg",
   "classic-rabbit-tee": "/images/classic-rabbit-tee/real-checkout.jpg",
+  "sea-lion-phone-case": "/images/sea-lion-phone-case/checkout.jpg",
+  "pelican-clouds-phone-case": "/images/pelican-clouds-phone-case/checkout.jpg",
+  "rabbit-phone-case": "/images/rabbit-phone-case/checkout.jpg",
 };
 
 /** Same idea as LEGACY_CHECKOUT_JPEG, for an older product with a color option: one JPEG per color. */
@@ -102,6 +106,15 @@ export const genderFor = (p: Pick<ShopProduct, "printfulCatalogProductId" | "slu
  * product later (lib/catalog/added.ts) is left out at its old value, so the ids
  * that existed before it (bags, Meta carts, the listings) stay the same.
  */
+/**
+ * The feed (and Meta cart) listings of an older product: one per color (a "back" option isn't its own
+ * listing), and no phone model whose Yoycol SKU label isn't confirmed yet (it can't be ordered).
+ */
+export const legacyFeedCombos = (p: Product) =>
+  legacyVariantCombos(p).filter(
+    (o) => (!p.options.back || o.back === p.options.back[0]) && (!o.model || PHONE_MODEL_SKU_SIZE[o.model])
+  );
+
 export const feedId = (slug: string, opts: Record<string, string>) => {
   const id = [slug, ...Object.values(withoutAddedDefaults(slug, opts))].join("-").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   if (id.length <= 50) return id;
@@ -201,12 +214,13 @@ export function googleFeedXml(products: ShopProduct[], now = new Date(), flavor:
     // One item per color (Logo back, the default): a "back" option (the
     // Supersize Alpaca Tee) doesn't change the garment enough to warrant its
     // own listing, so pin it instead of exploding every combo (John, 11/08).
-    const combos = legacyVariantCombos(p).filter(
-      (o) => !p.options.back || o.back === p.options.back[0]
-    );
+    const combos = legacyFeedCombos(p);
     const heroByColor = LEGACY_CHECKOUT_JPEG_BY_COLOR[p.id];
     const heroPath = LEGACY_CHECKOUT_JPEG[p.id];
-    const category = /dress/.test(p.id)
+    const isCase = /phone-case/.test(p.id);
+    const category = isCase
+      ? "Electronics > Electronics Accessories > Mobile Phone Accessories > Mobile Phone Cases"
+      : /dress/.test(p.id)
       ? "Apparel & Accessories > Clothing > Dresses"
       : /shorts/.test(p.id)
         ? "Apparel & Accessories > Clothing > Shorts"
@@ -223,7 +237,7 @@ export function googleFeedXml(products: ShopProduct[], now = new Date(), flavor:
       // getTotalPrice is the same all-in total for an older product.
       const price = getBaseTotalPrice(p, opts.size);
       const salePrice = getTotalPrice(p, opts.size, nowMs);
-      const summary = opts.color ? opts.color : "";
+      const summary = opts.color ?? opts.model ?? "";
       const title = `${p.title}${summary ? ` - ${summary}` : ""}${opts.size ? `, size ${opts.size}` : ""}`.slice(0, 150);
       const query = Object.entries(opts)
         .map(([k, v]) => `${k}=${encodeURIComponent(v)}`)
@@ -248,8 +262,8 @@ export function googleFeedXml(products: ShopProduct[], now = new Date(), flavor:
           `<g:google_product_category>${xml(category)}</g:google_product_category>`,
           color ? `<g:color>${xml(color)}</g:color>` : "",
           opts.size ? `<g:size>${xml(opts.size)}</g:size>` : "",
-          `<g:gender>${gender}</g:gender>`,
-          "<g:age_group>adult</g:age_group>",
+          isCase ? "" : `<g:gender>${gender}</g:gender>`,
+          isCase ? "" : "<g:age_group>adult</g:age_group>",
           "<g:shipping><g:country>US</g:country><g:service>Standard</g:service><g:price>0.00 USD</g:price></g:shipping>",
           "</item>",
         ]

@@ -23,6 +23,8 @@ export const legacyRoyalties: Record<string, RoyaltyRule[]> = {
   "pelican-beanie-t-shirt": [{ artist: "janette", perItem: 1.5 }, JCM],
   // Military Green is the beanie pelican (Janette's beanie + JCM's pelican); Natural is the plain pelican.
   "classic-pelican-tee": [{ artist: "janette", perItem: 1.5, when: { color: "Military Green" } }, JCM],
+  // The pelican is JCM's drawing: $1.50 on the pelican case too (12/27). Sea lion and rabbit cases: none.
+  "pelican-clouds-phone-case": [JCM],
 };
 
 export const parseRates = (raw: string | undefined): Record<string, number> => {

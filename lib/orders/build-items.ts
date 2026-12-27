@@ -26,7 +26,7 @@ import {
 import { optionTitle, valueLabel } from "../catalog/copy.ts";
 import { addedDefault } from "../catalog/added.ts";
 import { saleClockNow } from "../sale.ts";
-import { yoycolFor, yoycolForColor, yoycolSku, yoycolSizeShiftUp, YOYCOL_RUNS_SMALL_SPUS } from "./yoycol-config.ts";
+import { isPhoneCase, phoneCaseYoycol, yoycolFor, yoycolForColor, yoycolSku, yoycolSizeShiftUp, YOYCOL_RUNS_SMALL_SPUS } from "./yoycol-config.ts";
 
 import type { OrderItem } from "./types.ts";
 
@@ -122,7 +122,13 @@ export function buildItem(
       // size when it has its own price (sizePrices: the shorts' 4XL/5XL).
       unitAmount: cents(legacy.freeShippingMode ? getTotalPrice(legacy, opts.size, now) : getItemPrice(legacy, opts.size)),
     };
-    if (legacy.vendor.platform === "yoycol") {
+    if (legacy.vendor.platform === "yoycol" && isPhoneCase(legacy.id)) {
+      // Never sell a case we can't send: a model whose Yoycol SKU label isn't confirmed yet (yoycol-config.ts).
+      const line = phoneCaseYoycol(legacy.id, opts.model, env);
+      if (!line) throw new CheckoutError("not available right now", 500);
+      item.supplier = "yoycol";
+      item.yoycol = line;
+    } else if (legacy.vendor.platform === "yoycol") {
       const y = yoycolFor(legacy.id, env, opts.color) ?? yoycolForColor(legacy.id, opts.color, opts.back, env);
       if (!y || !opts.size) {
         item.manual = `Yoycol product ${legacy.vendor.productId}: no design code configured`;

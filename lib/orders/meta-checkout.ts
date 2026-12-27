@@ -12,8 +12,8 @@ import type Stripe from "stripe";
 import { buildItem, checkoutBlock, CheckoutError, type PricedItem } from "./build-items.ts";
 import { cartSessionParams, SITE_ORIGIN } from "./checkout.ts";
 import { shopProducts, type ShopProduct } from "../catalog/index.ts";
-import { feedId } from "../google-feed.ts";
-import legacy, { legacyVariantCombos } from "../../public/products.ts";
+import { feedId, legacyFeedCombos } from "../google-feed.ts";
+import legacy from "../../public/products.ts";
 import { onSaleLegacy } from "../shop-cards.ts";
 
 /** Distinct lines per cart (Stripe metadata allows 50 keys; each line takes one). */
@@ -66,7 +66,7 @@ export function feedIndex(products: ShopProduct[] = shopProducts): Map<string, I
     // Same "one per color" pin as the feed itself (lib/google-feed.ts): a
     // "back" option (the Supersize Alpaca Tee) isn't its own feed listing, so
     // its id never reaches a Meta cart either.
-    for (const opts of legacyVariantCombos(p).filter((o) => !p.options.back || o.back === p.options.back[0]))
+    for (const opts of legacyFeedCombos(p))
       map.set(feedId(p.id, opts), { slug: p.id, opts });
   if (products === shopProducts) index = map;
   return map;

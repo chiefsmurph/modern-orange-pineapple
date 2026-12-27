@@ -11,7 +11,7 @@ import { createSubscriberStore, handleSubscribe } from "../lib/subscribers.ts";
 import { shopProducts, getShopProduct } from "../lib/catalog/index.ts";
 import { catalogProductIdFor } from "../lib/catalog/select.ts";
 import { sizeGuides } from "../lib/catalog/sizes.generated.ts";
-import { googleFeedXml, feedId, categoryFor, genderFor } from "../lib/google-feed.ts";
+import { googleFeedXml, feedId, categoryFor, genderFor, legacyFeedCombos } from "../lib/google-feed.ts";
 import legacy, { legacyVariantCombos } from "../public/products.ts";
 import { onSaleLegacy } from "../lib/shop-cards.ts";
 import { tmpDir } from "./helpers.ts";
@@ -72,18 +72,20 @@ test("Google feed: one item per variant, every required field, valid XML", () =>
   // Supersize Alpaca Tee) isn't its own feed listing (John, 11/08).
   const legacyCount = legacy.products
     .filter(onSaleLegacy)
-    .reduce((n, p) => n + legacyVariantCombos(p).filter((o) => !p.options.back || o.back === p.options.back[0]).length, 0);
+    .reduce((n, p) => n + legacyFeedCombos(p).length, 0);
   assert.equal(items.length, shopProducts.reduce((n, p) => n + p.variants.length, 0) + legacyCount);
   const ids = new Set<string>();
   for (const it of items) {
-    for (const tag of ["id", "item_group_id", "title", "description", "link", "image_link", "price", "availability", "condition", "brand", "identifier_exists", "google_product_category", "size", "gender", "age_group", "shipping"])
+    // phone cases are not apparel: no size, gender or age group (they have a model in the title)
+    const isCase = /<g:item_group_id>[a-z-]*phone-case</.test(it);
+    for (const tag of ["id", "item_group_id", "title", "description", "link", "image_link", "price", "availability", "condition", "brand", "identifier_exists", "google_product_category", ...(isCase ? [] : ["size", "gender", "age_group"]), "shipping"])
       assert.match(it, new RegExp(`<g:${tag}>`), `missing g:${tag}`);
     const id = /<g:id>([^<]+)<\/g:id>/.exec(it)![1];
     assert.ok(id.length <= 50, id);
     assert.ok(!ids.has(id), `duplicate ${id}`);
     ids.add(id);
     assert.match(it, /<g:link>https:\/\/mopclothing\.com\/[a-z0-9-]+\?[^<]*utm_source=google&amp;utm_medium=shopping&amp;utm_campaign=free_listings<\/g:link>/);
-    assert.match(it, /<g:image_link>https:\/\/mopclothing\.com\/images\/(catalog\/.+-checkout\.jpg|blue-sky-cotton-shorts\/worn-front-shorts-crop-v2-checkout\.jpg|supersize-alpaca-tee\/(white|sky|black|space)-(real-)?checkout\.jpg|curious-otter-allover-tee\/checkout\.jpg|classic-[a-z-]+-tee\/((white|red|natural|sand)-|real-)?checkout(\.[0-9a-f]{8})?\.jpg)(\?v=[0-9a-f]{8})?<\/g:image_link>/);
+    assert.match(it, /<g:image_link>https:\/\/mopclothing\.com\/images\/(catalog\/.+-checkout\.jpg|blue-sky-cotton-shorts\/worn-front-shorts-crop-v2-checkout\.jpg|supersize-alpaca-tee\/(white|sky|black|space)-(real-)?checkout\.jpg|curious-otter-allover-tee\/checkout\.jpg|(sea-lion|pelican-clouds|rabbit)-phone-case\/checkout\.jpg|classic-[a-z-]+-tee\/((white|red|natural|sand)-|real-)?checkout(\.[0-9a-f]{8})?\.jpg)(\?v=[0-9a-f]{8})?<\/g:image_link>/);
     assert.match(it, /<g:availability>in_stock<\/g:availability>/);
     assert.match(it, /<g:brand>Modern Orange Pineapple<\/g:brand>/);
     assert.match(it, /<g:shipping><g:country>US<\/g:country><g:service>Standard<\/g:service><g:price>0.00 USD<\/g:price><\/g:shipping>/);

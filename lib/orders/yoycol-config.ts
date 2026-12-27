@@ -207,3 +207,92 @@ export const yoycolSizeShiftUp = (
   }
   return { size: order[idx + 1], shifted: true, atTop: false };
 };
+
+// --- iPhone cases (John 12/27): Yoycol "Case TPU" products, back print on clear TPU ---
+//
+// One site product per design, with a `model` option. Yoycol sells one SPU per series, and each
+// design needs one saved template per series, so model -> series -> (spu, designCode).
+// The case SKU has no design and no colour: ADS-<spu>-00000-FFFFFF-<model label>
+// (confirmed from the live iPhone 16 template: "ADS-2ACPPG37-00000-FFFFFF-iPhone 16").
+
+export type PhoneSeries = "14-15" | "16" | "17";
+
+export const PHONE_SERIES_SPU: Record<PhoneSeries, string> = {
+  "14-15": "2ACPPG23",
+  "16": "2ACPPG37",
+  "17": "2ACPPG35",
+};
+
+/** Site model option value -> the series (SPU) that covers it. Order = the picker's order. */
+export const PHONE_MODELS: Record<string, PhoneSeries> = {
+  "iPhone 14": "14-15",
+  "iPhone 14 Plus": "14-15",
+  "iPhone 14 Pro": "14-15",
+  "iPhone 14 Pro Max": "14-15",
+  "iPhone 15": "14-15",
+  "iPhone 15 Plus": "14-15",
+  "iPhone 15 Pro": "14-15",
+  "iPhone 15 Pro Max": "14-15",
+  "iPhone 16": "16",
+  "iPhone 16 Plus": "16",
+  "iPhone 16 Pro": "16",
+  "iPhone 16 Pro Max": "16",
+  "iPhone 17": "17",
+  "iPhone 17 Air": "17",
+  "iPhone 17 Pro": "17",
+  "iPhone 17 Pro Max": "17",
+};
+
+/**
+ * TODO(John / Yoycol): the exact size label in the SKU for each model. Only "iPhone 16" is confirmed
+ * (read from the live template, see above). Fill the null ones from the Yoycol variant list (Open API
+ * product detail for the SPU, or a real template's SKU). Until then buildItem refuses a checkout for
+ * a null model ("not available right now") and test/phone-cases-skus.test.ts fails on purpose.
+ */
+export const PHONE_MODEL_SKU_SIZE: Record<string, string | null> = {
+  "iPhone 14": null,
+  "iPhone 14 Plus": null,
+  "iPhone 14 Pro": null,
+  "iPhone 14 Pro Max": null,
+  "iPhone 15": null,
+  "iPhone 15 Plus": null,
+  "iPhone 15 Pro": null,
+  "iPhone 15 Pro Max": null,
+  "iPhone 16": "iPhone 16",
+  "iPhone 16 Plus": null,
+  "iPhone 16 Pro": null,
+  "iPhone 16 Pro Max": null,
+  "iPhone 17": null,
+  "iPhone 17 Air": null,
+  "iPhone 17 Pro": null,
+  "iPhone 17 Pro Max": null,
+};
+
+/**
+ * SWAP IDS HERE. Saved template (designCode) per design and series.
+ * Pelican Clouds: FINAL (John 12/27). Sea Lion and Rabbit: PLACEHOLDERS, those designs are being
+ * reworked and their templates will change.
+ * Override without a code change: YOYCOL_DESIGN_CODES="sea-lion-phone-case:16=NEWCODE"
+ */
+export const PHONE_CASE_TEMPLATES: Record<string, Record<PhoneSeries, string>> = {
+  "sea-lion-phone-case": { "14-15": "QKS3P", "16": "QKS4M", "17": "QKS4B" }, // placeholder
+  "pelican-clouds-phone-case": { "14-15": "QKS49", "16": "QKS4K", "17": "QKS4C" }, // final
+  "rabbit-phone-case": { "14-15": "QKS43", "16": "QKS4P", "17": "QKS4E" }, // placeholder
+};
+
+export const isPhoneCase = (slug: string) => slug in PHONE_CASE_TEMPLATES;
+
+/** The Yoycol line for a case and model, or undefined when the model's SKU label isn't known yet. */
+export const phoneCaseYoycol = (
+  slug: string,
+  model: string,
+  env: Record<string, string | undefined> = process.env
+): { designCode: string; skuCode: string } | undefined => {
+  const series = PHONE_MODELS[model];
+  const label = PHONE_MODEL_SKU_SIZE[model];
+  const saved = series ? PHONE_CASE_TEMPLATES[slug]?.[series] : undefined;
+  if (!series || !label || !saved) return undefined;
+  const codes = parseDesignCodes(env.YOYCOL_DESIGN_CODES);
+  const designCode = codes[`${slug}:${series}`] ?? codes[slug] ?? saved;
+  return { designCode, skuCode: `ADS-${PHONE_SERIES_SPU[series]}-00000-FFFFFF-${label}` };
+};

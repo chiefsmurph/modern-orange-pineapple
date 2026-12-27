@@ -241,6 +241,9 @@ export const shortNames: Record<string, string> = {
   "classic-nolli-tee": "Nolli Classic",
   "classic-pelican-tee": "Pelican Classic",
   "classic-rabbit-tee": "Rabbit Classic",
+  "sea-lion-phone-case": "Sea Lion Case",
+  "pelican-clouds-phone-case": "Pelican Clouds Case",
+  "rabbit-phone-case": "Rabbit Case",
 };
 
 /** The phone card's name for a product: its short name, else the full one. */
@@ -315,6 +318,7 @@ export const optionTitles: Record<string, string> = {
   sky: "Sky",
   color: "Color",
   size: "Size",
+  model: "iPhone model",
 };
 
 /** Display labels for coded option values (colours and sizes show as they are). */
@@ -335,4 +339,4 @@ export const valueLabel = (
 ) =>
   labels?.[name]?.[value] ??
   valueLabels[name]?.[value.toLowerCase()] ??
-  (name === "color" || name === "size" ? value : capitalize(value));
+  (name === "color" || name === "size" || name === "model" ? value : capitalize(value));

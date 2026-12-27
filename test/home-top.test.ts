@@ -31,9 +31,9 @@ test("'Free US shipping' is true: every card is free shipping, checkout ships to
   assert.ok(onSale.length > 0);
   for (const p of onSale) {
     assert.ok(p.freeShippingMode, `${p.id} is free shipping`);
-    // Every option the product declares (color, back, size, ...), its first value.
+    // Every option the product declares (color, back, size, ...), its first value (a phone case: iPhone 16, the model with a confirmed Yoycol SKU).
     const opts = Object.fromEntries(
-      Object.entries(p.options).map(([name, values]) => [name, name === "size" ? values?.[0] ?? "M" : values?.[0]])
+      Object.entries(p.options).map(([name, values]) => [name, name === "size" ? values?.[0] ?? "M" : name === "model" ? "iPhone 16" : values?.[0]])
     );
     assert.equal(buildItem(p.id, opts, 1, {}).shippingCents, 0, p.id);
   }
