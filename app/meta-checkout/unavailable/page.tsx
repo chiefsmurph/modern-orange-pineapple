@@ -1,5 +1,6 @@
 // Where /meta-checkout sends a Meta Shops cart with nothing left to buy (every
 // item retired, off sale or unknown), or when Checkout couldn't be started.
+import { displayTitle } from "@/lib/display-title";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -39,14 +40,14 @@ export default async function MetaCheckoutUnavailable({
           <li key={c.href}>
             <Link href={c.href} className={own.item}>
               <Image src={c.image} alt="" width={64} height={64} sizes="64px" className={own.thumb} />
-              <span className={own.name}>{c.title}</span>
+              <span className={own.name}>{displayTitle(c.title)}</span>
               <span className={own.price}>{c.price}</span>
             </Link>
           </li>
         ))}
       </ul>
       <p>
-        <Link href="/">Shop everything →</Link>
+        <Link href="/">Shop everything</Link>
       </p>
     </div>
   );

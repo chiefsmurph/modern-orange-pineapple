@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Register your shirt | Modern Orange Pineapple",
   description: "Register your MOP piece with the code on your packing slip, and show us how you wear it.",
   ...shareMeta({
-    title: "Register your shirt · Modern Orange Pineapple",
+    title: "Register your shirt | Modern Orange Pineapple",
     description: "Register your MOP piece with the code on your packing slip, and show us how you wear it.",
     path: "/register",
   }),

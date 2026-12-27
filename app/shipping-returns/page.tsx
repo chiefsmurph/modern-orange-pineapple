@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Shipping & returns | Modern Orange Pineapple",
   description: "Made to order, free US shipping, and free replacements for misprints, damage or defects.",
   ...shareMeta({
-    title: "Shipping & returns · Modern Orange Pineapple",
+    title: "Shipping & returns | Modern Orange Pineapple",
     description: "Made to order, free US shipping, and free replacements for misprints, damage or defects.",
     path: "/shipping-returns",
   }),
@@ -32,9 +32,9 @@ export default function ShippingReturnsPage() {
         page shows its delivery time (production + shipping):
       </p>
       <ul>
-        <li>Most of the shop: {vendorDelivery.printful.text.replace(/^Made to order · /, "")}.</li>
-        <li>Classic Tees, printed in the USA by our other partner: {vendorDelivery["yoycol-usa"].text.replace(/^Made to order · /, "")}.</li>
-        <li>A few all-over pieces and the shorts, made overseas by that partner: {vendorDelivery.yoycol.text.replace(/^Made to order · /, "")}.</li>
+        <li>Most of the shop: {vendorDelivery.printful.text.replace(/^Made to order, /, "")}.</li>
+        <li>Classic Tees, printed in the USA by our other partner: {vendorDelivery["yoycol-usa"].text.replace(/^Made to order, /, "")}.</li>
+        <li>A few all-over pieces and the shorts, made overseas by that partner: {vendorDelivery.yoycol.text.replace(/^Made to order, /, "")}.</li>
       </ul>
 
       <h2 className={own.h2}>Shipping</h2>

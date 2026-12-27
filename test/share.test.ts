@@ -25,13 +25,13 @@ test("a 1200×630 JPEG for the home page and every product, content-hashed", asy
   }
 });
 
-test("product previews: '<name> · $<price>', the copy's first sentence, its own photo, absolute URLs", () => {
-  assert.equal(productShareTitle(getShopProduct("sky-tee")!), "Sky Tee · $44.76");
-  assert.equal(productShareTitle(getShopProduct("pelican-crop-top")!), "Pelican Crop Top · $33.46");
-  assert.equal(productShareTitle(getShopProduct("clouds-skater-dress")!), "Clouds Skater Dress · $54.27");
+test("product previews: '<name>, $<price>', the copy's first sentence, its own photo, absolute URLs", () => {
+  assert.equal(productShareTitle(getShopProduct("sky-tee")!), "Sky Tee, $44.76");
+  assert.equal(productShareTitle(getShopProduct("pelican-crop-top")!), "Pelican Crop Top, $33.46");
+  assert.equal(productShareTitle(getShopProduct("clouds-skater-dress")!), "Clouds Skater Dress, $54.27");
   const m = productShareMeta(getShopProduct("pelican-crop-top")!);
   const og = m.openGraph as Record<string, any>;
-  assert.equal(og.title, "Pelican Crop Top · $33.46");
+  assert.equal(og.title, "Pelican Crop Top, $33.46");
   assert.equal(og.description, "The pelican on a soft cotton crop top. Pick the Classic, or the one in the Grind Beanie.");
   assert.equal(og.url, "https://mopclothing.com/pelican-crop-top");
   assert.equal(og.siteName, "MOP Clothing");
@@ -60,7 +60,7 @@ test("home and the other pages: the home image, the new description, a large car
   const m = shareMeta({ title: "Modern Orange Pineapple", description: SITE_DESCRIPTION });
   const og = m.openGraph as Record<string, any>;
   assert.equal(og.title, "Modern Orange Pineapple");
-  assert.equal(og.description, "Escape the ordinary, own a collectible piece of paradise. Art-inspired designs on real cotton, even the all-overs. Made to order · Morro Bay, CA");
+  assert.equal(og.description, "Escape the ordinary, own a collectible piece of paradise. Art-inspired designs on real cotton, even the all-overs. Made to order, Morro Bay, CA");
   assert.equal(og.url, undefined); // the shared URL itself
   assert.equal(og.images[0].url, `https://mopclothing.com${shareImages.home}`);
   assert.equal((m.twitter as Record<string, any>).card, "summary_large_image");
@@ -82,7 +82,7 @@ test("a ?color= link previews that colour's own photo and keeps the colour in og
   const og = black.openGraph as { url?: string; title?: string; images?: { url: string }[] };
   assert.match(og.images![0].url, /\/images\/share\/pelican-crop-top--bone\.[0-9a-f]{8}\.jpg$/);
   assert.equal(og.url, `${SITE_URL}/pelican-crop-top?color=Bone`);
-  assert.match(String(og.title), /^Pelican Crop Top in Bone · /);
+  assert.match(String(og.title), /^Pelican Crop Top in Bone, /);
   // no colour, an unknown colour, or a colour that shares the default photo → the product's image
   for (const color of [undefined, "Plaid", ""]) {
     const m = productShareMeta(pelican, { color }).openGraph as { url?: string; images?: { url: string }[] };

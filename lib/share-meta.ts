@@ -10,7 +10,7 @@ export const SITE_URL = "https://mopclothing.com";
 export const SITE_NAME = "MOP Clothing";
 /** The site's description: the slogan + the descriptor, as in the Instagram bio (John 10/13). No country-of-printing claim: Printful picks the print facility. */
 export const SITE_DESCRIPTION =
-  "Escape the ordinary, own a collectible piece of paradise. Art-inspired designs on real cotton, even the all-overs. Made to order · Morro Bay, CA";
+  "Escape the ordinary, own a collectible piece of paradise. Art-inspired designs on real cotton, even the all-overs. Made to order, Morro Bay, CA";
 
 const abs = (p: string) => (p.startsWith("http") ? p : `${SITE_URL}${encodeURI(p)}`);
 
@@ -61,7 +61,7 @@ export function firstSentence(copy: string, min = 40): string {
 export function productShareTitle(p: Pick<ShopProduct, "title" | "variants">): string {
   const r = priceRange(p);
   if (!r) return p.title;
-  return `${p.title} · ${r.min === r.max ? formatPrice(r.min) : `from ${formatPrice(r.min)}`}`;
+  return `${p.title}, ${r.min === r.max ? formatPrice(r.min) : `from ${formatPrice(r.min)}`}`;
 }
 
 /** The product's colour named in a link (?color=black → "Black"), or undefined. */

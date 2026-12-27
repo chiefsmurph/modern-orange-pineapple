@@ -300,7 +300,7 @@ test("product page: stars, title, text, first name, 'Verified buyer', and the FT
   assert.match(html, /★★★★★[\s\S]*Love it[\s\S]*So soft\.[\s\S]*Ana[\s\S]*Verified buyer[\s\S]*Friend of MOP/);
   assert.equal(html.match(/Friend of MOP/g)!.length, 1); // only Ana said she knows John
   assert.equal(html.match(/Verified buyer/g)!.length, 2);
-  assert.match(html, /4\.5 · 2 reviews/);
+  assert.match(html, /4\.5 \(2 reviews\)/);
   assert.equal(renderToStaticMarkup(createElement(RatingSummary, { data: { average: 0, count: 0, reviews: [] } })), "");
   assert.equal(renderToStaticMarkup(createElement(ProductReviews, { data: null })), "");
 });

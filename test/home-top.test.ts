@@ -53,9 +53,9 @@ test("the home page renders them at the top: logo, sentence, slogan, benefits ro
   order.forEach((s, i) => assert.ok(at[i] >= 0, `${s} is on the page`));
   assert.deepEqual([...at].sort((a, b) => a - b), at, "in this order");
   assert.match(page, /className=\{styles\.benefits\}/);
-  // the row breaks only between benefits (each one is nowrap), with a dot between them
+  // the row breaks only between benefits (each one is nowrap), with a gap between them, no separator glyph
   assert.match(css, /\.benefit \{\s*white-space: nowrap;/);
-  assert.match(page, /<span aria-hidden="true">·<\/span>/);
+  assert.match(css, /\.benefit \+ \.benefit \{\s*margin-left/);
   // the old descriptor line (its cotton words are the sentence's now) and the Featured heading are gone
   assert.doesNotMatch(page, /real cotton, even the all-overs|materialNote|phoneNote/);
 });

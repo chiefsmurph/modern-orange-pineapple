@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${c.name} | Modern Orange Pineapple`,
     description,
-    ...shareMeta({ title: `${c.name} · Modern Orange Pineapple`, description, path: cityPath(c) }),
+    ...shareMeta({ title: `${c.name} | Modern Orange Pineapple`, description, path: cityPath(c) }),
   };
 }
 
@@ -50,7 +50,6 @@ export default async function CityPage({ params }: Props) {
                 </div>
                 <div className={own.itemBody}>
                   <h3 className={own.itemName}>{it.name}</h3>
-                  <span className={own.kind}>{kindLabel(it.kind)}</span>
                   <p className={own.itemLine}>{it.line}</p>
                   {it.href ? (
                     <Link href={it.href} className={own.shop}>Shop it</Link>

@@ -1,5 +1,6 @@
 "use client";
 
+import { displayTitle } from "@/lib/display-title";
 import { useEffect, useMemo, useRef, useState } from "react";
 import HomeLink from "@/components/HomeLink";
 import Image from "next/image";
@@ -153,7 +154,7 @@ export default function CatalogProductView({
     <div className={styles.container}>
       <HomeLink className={styles.home} />
 
-      <h1 className={styles.title}>{product.title}</h1>
+      <h1 className={styles.title}>{displayTitle(product.title)}</h1>
       <RatingSummary data={reviews} styles={reviewStyles} />
       <p className={styles.price}>
         {was && <s className={own.was} aria-label={`was ${was}`}>{was}</s>}
@@ -180,7 +181,7 @@ export default function CatalogProductView({
             }}
             images={images}
             video={videoFor(product.slug, sel)}
-            alt={`${product.title}${summary ? `: ${summary}` : ""}`}
+            alt={`${displayTitle(product.title)}${summary ? `: ${summary}` : ""}`}
           />
         </div>
         <div className={`${styles.textSide} ${own.text}`}>
@@ -266,7 +267,7 @@ export default function CatalogProductView({
                 {name === "size" && sizeGuides[activeCatalogId ?? -1] && (
                   <SizeGuide
                     guide={sizeGuides[activeCatalogId!]}
-                    title={product.title}
+                    title={displayTitle(product.title)}
                     sizes={product.options.size}
                     selected={sel.size}
                   />
@@ -283,7 +284,7 @@ export default function CatalogProductView({
                 href={crossLink.href}
                 onClick={() => track("crosslink-allover", { from: product.slug, to: crossLink.href.split("?")[0].slice(1) })}
               >
-                {crossLink.text} →
+                {crossLink.text}
               </Link>
             </p>
           ))}
@@ -300,7 +301,7 @@ export default function CatalogProductView({
           />
 
           <p className={own.customLine}>
-            Want this for your team? <Link href="/custom">Custom orders →</Link>
+            Want this for your team? <Link href="/custom">Custom orders</Link>
           </p>
 
           <ProductReviews data={reviews} styles={reviewStyles} />
@@ -321,7 +322,7 @@ export default function CatalogProductView({
       <div className={own.buyBar}>
         <p className={own.buySummary}>
           {was && <s className={own.was}>{was}</s>} <b>{price}</b>
-          {summary && <span> · {summary}</span>}
+          {summary && <span>, {summary.replaceAll(" · ", ", ")}</span>}
         </p>
         <AddToBag
           product={product}
@@ -332,12 +333,12 @@ export default function CatalogProductView({
           }
         />
         <Link href="/shipping-returns" className={own.buyPolicy}>
-          Free US shipping · Shipping &amp; returns
+          Free US shipping. Shipping &amp; returns
         </Link>
       </div>
 
       <p className={own.instagramNote}>
-        See it in the wild →{" "}
+        See it in the wild:{" "}
         <a
           href={INSTAGRAM_URL}
           target="_blank"

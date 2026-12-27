@@ -1,4 +1,5 @@
 "use client";
+import { displayTitle } from "@/lib/display-title";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import HomeLink from "@/components/HomeLink";
@@ -61,7 +62,7 @@ export default function BagView() {
           </p>
           <p>Stripe is emailing your receipt. Everything is made to order; we&apos;ll let you know when it ships.</p>
           <p>
-            <Link href="/">Back to the shop →</Link>
+            <Link href="/">Back to the shop</Link>
           </p>
         </div>
       ) : (
@@ -71,7 +72,7 @@ export default function BagView() {
             <div className={own.empty}>
               <p>Your bag is empty.</p>
               <p>
-                <Link href="/">Shop everything →</Link>
+                <Link href="/">Shop everything</Link>
               </p>
             </div>
           ) : (
@@ -85,14 +86,14 @@ export default function BagView() {
                     </Link>
                     <div className={own.info}>
                       <Link href={v.href} className={own.name}>
-                        {v.title}
+                        {displayTitle(v.title)}
                       </Link>
-                      {v.summary && <span className={own.variant}>{v.summary}</span>}
+                      {v.summary && <span className={own.variant}>{v.summary.replaceAll(" · ", ", ")}</span>}
                       <span className={own.unit}>
                         {v.wasPrice !== undefined && <s className={own.was}>{money(v.wasPrice)}</s>} {money(v.unitPrice)} each
                       </span>
                       <div className={own.controls}>
-                        <div className={own.stepper} role="group" aria-label={`Quantity of ${v.title}`}>
+                        <div className={own.stepper} role="group" aria-label={`Quantity of ${displayTitle(v.title)}`}>
                           <button
                             type="button"
                             aria-label="One fewer"
@@ -139,8 +140,8 @@ export default function BagView() {
                   </p>
                 )}
                 <p className={own.keep}>
-                  <Link href="/">Keep shopping</Link> ·{" "}
-                  <Link href="/shipping-returns">Shipping &amp; returns</Link>
+                  <Link href="/">Keep shopping</Link> or see{" "}
+                  <Link href="/shipping-returns">shipping &amp; returns</Link>
                 </p>
               </div>
             </>

@@ -62,14 +62,14 @@ export default function ArtistCredit({
         <p className={styles.text}>
           {design.credits.map(({ artist, role }, i) => (
             <span key={`${artist}-${role}`}>
-              {i > 0 && <span className={styles.sep}> · </span>}
+              {i > 0 && <span className={styles.sep}>, </span>}
               {role && `${role} by `}
               <b className={styles.name}>{getArtist(artist).name}</b>
             </span>
           ))}
           {notes.map((note, i) => (
             <span key={note}>
-              {(i > 0 || design.credits.length > 0) && <span className={styles.sep}> · </span>}
+              {(i > 0 || design.credits.length > 0) && <span className={styles.sep}>, </span>}
               {note}
             </span>
           ))}

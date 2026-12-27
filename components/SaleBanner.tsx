@@ -47,7 +47,7 @@ export default function SaleBanner() {
         {headline} <span className={styles.dash}>—</span> <span className={styles.detail}>{detail}</span>
       </p>
       <p className={styles.countdown}>
-        Ends Sunday 11:59 PM PT · <b>{countdownText(SALE_END_MS - now)}</b> left
+        Ends Sunday 11:59 PM PT, <b>{countdownText(SALE_END_MS - now)}</b> left
       </p>
     </div>
   );

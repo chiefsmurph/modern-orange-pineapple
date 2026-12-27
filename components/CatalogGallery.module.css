@@ -18,12 +18,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: opacity 0.25s ease;
-}
-
-/* First load: hidden until it has loaded (data-ready), then it fades in. */
-.frame:not([data-ready]) .main {
-  opacity: 0;
+  transition: opacity 0.15s ease;
 }
 
 /* Waiting for a pick that isn't loaded yet: the old photo dims under the spinner. */
@@ -47,7 +42,6 @@
   transition: opacity 0.15s ease;
 }
 
-.frame:not([data-ready]) .spinner,
 .busy .spinner {
   opacity: 1;
 }

@@ -12,6 +12,7 @@ import legacy, {
 } from "../public/products.ts";
 import { shopProducts, type ShopProduct } from "./catalog/index.ts";
 import { imageSetFor, imagesFor, normalizeSelection, optionNames, priceLabel, syncedQuery, wasPriceLabel } from "./catalog/select.ts";
+import { displayTitle } from "./display-title.ts";
 import { featured, hiddenFromHome, shortName, valueLabel } from "./catalog/copy.ts";
 import { featuredCardImages } from "./catalog/featured.generated.ts";
 import { getShopProduct } from "./catalog/index.ts";
@@ -43,7 +44,7 @@ const legacyWas = (product: Product): { wasPrice?: string } => {
 
 export const legacyCard = (product: Product): ShopCard => ({
   href: `/${product.id}`,
-  title: product.title,
+  title: displayTitle(product.title),
   shortTitle: shortName(product.id, product.title),
   image: getProductImages(product)[0],
   price: getPriceLabel(product),
@@ -55,7 +56,7 @@ export const legacyCard = (product: Product): ShopCard => ({
 
 export const catalogCard = (product: ShopProduct): ShopCard => ({
   href: `/${product.slug}`,
-  title: product.title,
+  title: displayTitle(product.title),
   shortTitle: shortName(product.slug, product.title),
   image: product.card ?? imagesFor(product, normalizeSelection(product))[0],
   price: priceLabel(product),

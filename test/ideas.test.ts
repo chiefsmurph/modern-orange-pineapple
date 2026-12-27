@@ -437,7 +437,7 @@ test("hideAddresses: any address in a log line is hidden", () => {
 test("/ideas: linked from the home page as 'Submit an idea'; the form has idea, name, email, terms and a honeypot, no payout field", () => {
   const home = readFileSync(path.join(ROOT, "app/HomePage.tsx"), "utf8");
   assert.match(home, /<Link href="\/ideas" className=\{styles\.customCard\}>/);
-  assert.match(home, /Submit an idea →/);
+  assert.match(home, /Submit an idea</);
   const page = readFileSync(path.join(ROOT, "app/ideas/page.tsx"), "utf8");
   assert.match(page, /Got a shirt idea\? Send it\./);
   assert.match(page, /path: "\/ideas"/);

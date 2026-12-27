@@ -277,7 +277,7 @@ export default function RegisterForm() {
           <select className={styles.input} value={reviewOn} onChange={(e) => setReviewOn(e.target.value)} aria-label="Which piece">
             {items.map((it) => (
               <option key={it.code} value={it.code}>
-                {it.title} · {it.summary}
+                {it.title}, {it.summary.replaceAll(" · ", ", ")}
               </option>
             ))}
           </select>

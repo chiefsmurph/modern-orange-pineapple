@@ -57,7 +57,7 @@ export default function SizeGuide({
           <div className={styles.sheet} role="dialog" aria-modal="true" aria-labelledby="size-guide-title">
             <div className={styles.head}>
               <h2 id="size-guide-title" className={styles.title}>
-                Size guide · {title}
+                Size guide: {title}
               </h2>
               <button ref={close} type="button" className={styles.close} onClick={() => setOpen(false)} aria-label="Close">
                 ✕

@@ -125,19 +125,19 @@ export type DeliveryKey = Product["vendor"]["platform"] | "yoycol-usa";
 
 export const vendorDelivery: Record<DeliveryKey, Delivery> = {
   yoycol: {
-    text: "Made to order · arrives in about 3–4 weeks",
+    text: "Made to order, arrives in about 3–4 weeks",
     minBusinessDays: 18,
     maxBusinessDays: 27,
     production: "about 10–12 days",
   },
   "yoycol-usa": {
-    text: "Made to order · arrives in about 1–2 weeks",
+    text: "Made to order, arrives in about 1–2 weeks",
     minBusinessDays: 5,
     maxBusinessDays: 12,
     production: "about 2–5 days",
   },
   printful: {
-    text: "Made to order · arrives in about 1–2 weeks",
+    text: "Made to order, arrives in about 1–2 weeks",
     minBusinessDays: 5,
     maxBusinessDays: 13,
     production: "2–5 business days",
@@ -446,7 +446,7 @@ const products: { products: Product[] } = {
       description:
         "The blue sky, on soft cotton shorts.\n\n- Fabric: 100% cotton\n- Regular fit\n- Side pocket, back pocket, elastic waist\n- Fabric weight: 245 g/m²",
       // No measurements from Yoycol yet, so no Size guide: fabric and fit only.
-      sizeNote: "100% cotton · true to size, size up for a longer, below-the-knee fit",
+      sizeNote: "100% cotton. True to size, size up for a longer, below-the-knee fit",
       options: {
         size: ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"],
       },

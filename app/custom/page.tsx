@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Custom orders | Modern Orange Pineapple",
   description: "Your own custom shirt, or custom clothing for your company. From one shirt to a whole team.",
   ...shareMeta({
-    title: "Custom orders · Modern Orange Pineapple",
+    title: "Custom orders | Modern Orange Pineapple",
     description: "Your own custom shirt, or custom clothing for your company. From one shirt to a whole team.",
     path: "/custom",
   }),

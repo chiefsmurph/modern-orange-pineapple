@@ -134,7 +134,7 @@ export default function AddToBag({
             </p>
           )}
           <p className={bag.sheetBag}>
-            {count} item{count === 1 ? "" : "s"} in your bag · <Link href="/bag">View bag</Link>
+            {count} item{count === 1 ? "" : "s"} in your bag. <Link href="/bag">View bag</Link>
           </p>
         </div>
       )}

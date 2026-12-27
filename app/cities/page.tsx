@@ -12,7 +12,7 @@ const DESCRIPTION = "MOP tees and all-overs by city: Oceanside, Palm Springs, La
 export const metadata: Metadata = {
   title: "Cities | Modern Orange Pineapple",
   description: DESCRIPTION,
-  ...shareMeta({ title: "Cities · Modern Orange Pineapple", description: DESCRIPTION, path: "/cities" }),
+  ...shareMeta({ title: "Cities | Modern Orange Pineapple", description: DESCRIPTION, path: "/cities" }),
 };
 
 export default function CitiesPage() {

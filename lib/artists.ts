@@ -140,14 +140,14 @@ export const designFromCreditLines = (lines: string[]): Design | undefined => {
   return { title: "", credits, ...(notes.length ? { notes } : {}) };
 };
 
-/** "Original sketch by an artist who prefers to stay anonymous · Colour & design by MOP" */
+/** "Original sketch by an artist who prefers to stay anonymous, Colour & design by MOP" */
 export const creditText = (design: Design) =>
   [
     ...design.credits.map(({ artist, role }) =>
       role ? `${role} by ${getArtist(artist).name}` : getArtist(artist).name
     ),
     ...(design.notes ?? []),
-  ].join(" · ");
+  ].join(", ");
 
 /** The people to show avatars (and links) for: every credited non-house artist, once. */
 export const creditedArtists = (design: Design): Artist[] => {

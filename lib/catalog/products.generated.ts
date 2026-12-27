@@ -7726,7 +7726,7 @@ export const catalogProducts: CatalogProduct[] = [
         "classic": "Classic"
       }
     },
-    "sizeNote": "True to size · 96% cotton, 4% elastane",
+    "sizeNote": "True to size. 96% cotton, 4% elastane",
     "options": {
       "style": [
         "beanie",
@@ -7889,7 +7889,7 @@ export const catalogProducts: CatalogProduct[] = [
     "delivery": "printful",
     "printfulCatalogProductId": 1414,
     "group": "allover",
-    "sizeNote": "True to size · 96% cotton, 4% elastane",
+    "sizeNote": "True to size. 96% cotton, 4% elastane",
     "options": {
       "size": [
         "XS",
@@ -7980,7 +7980,7 @@ export const catalogProducts: CatalogProduct[] = [
     "delivery": "printful",
     "printfulCatalogProductId": 1414,
     "group": "allover",
-    "sizeNote": "True to size · 96% cotton, 4% elastane",
+    "sizeNote": "True to size. 96% cotton, 4% elastane",
     "options": {
       "size": [
         "XS",
@@ -8079,7 +8079,7 @@ export const catalogProducts: CatalogProduct[] = [
         "last-light": "Last Light"
       }
     },
-    "sizeNote": "True to size · 96% cotton, 4% elastane",
+    "sizeNote": "True to size. 96% cotton, 4% elastane",
     "options": {
       "sky": [
         "golden-hour",
@@ -9012,7 +9012,7 @@ export const catalogProducts: CatalogProduct[] = [
     "delivery": "printful",
     "printfulCatalogProductId": 1414,
     "group": "allover",
-    "sizeNote": "True to size · 96% cotton, 4% elastane",
+    "sizeNote": "True to size. 96% cotton, 4% elastane",
     "options": {
       "size": [
         "XS",
@@ -9096,7 +9096,7 @@ export const catalogProducts: CatalogProduct[] = [
     "delivery": "printful",
     "printfulCatalogProductId": 1414,
     "group": "allover",
-    "sizeNote": "True to size · 96% cotton, 4% elastane",
+    "sizeNote": "True to size. 96% cotton, 4% elastane",
     "options": {
       "size": [
         "XS",
@@ -9177,7 +9177,7 @@ export const catalogProducts: CatalogProduct[] = [
     "supplier": "printful",
     "delivery": "printful",
     "printfulCatalogProductId": 1481,
-    "sizeNote": "95% cotton, 5% elastane · short 2⅝″ inseam",
+    "sizeNote": "95% cotton, 5% elastane. Short 2⅝″ inseam",
     "options": {
       "size": [
         "XS",

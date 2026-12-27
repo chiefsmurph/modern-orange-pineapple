@@ -129,7 +129,7 @@ export default async function PreviewPage({ params }: Props) {
               </figure>
             ))}
           </div>
-          {o.images.length > 1 && <p className={styles.hint}>swipe for more →</p>}
+          {o.images.length > 1 && <p className={styles.hint}>swipe for more</p>}
           <p className={styles.line}>{o.line}</p>
           <p className={styles.price}>
             Wholesale <b>{o.wholesale}</b> each · suggested retail <b>{o.retail}</b>

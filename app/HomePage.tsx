@@ -101,7 +101,6 @@ export default function HomePage({ founding50 }: { founding50: Founding50Line | 
               {i > 0 && (
                 <>
                   {" "}
-                  <span aria-hidden="true">·</span>{" "}
                 </>
               )}
               <span className={b === BENEFIT_HIGHLIGHT ? `${styles.benefit} ${styles.benefitHot}` : styles.benefit}>{b}</span>
@@ -116,8 +115,7 @@ export default function HomePage({ founding50 }: { founding50: Founding50Line | 
               <Fragment key={t}>
                 {i > 0 && (
                   <>
-                    {" "}
-                    <span aria-hidden="true">·</span>{" "}
+                    ,{" "}
                   </>
                 )}
                 {t === `code ${FOUNDING50.code}` ? (
@@ -174,12 +172,12 @@ export default function HomePage({ founding50 }: { founding50: Founding50Line | 
 
       <Link href="/custom" className={styles.customCard}>
         <span>Want your own design, or shirts for your team?</span>
-        <b>Custom orders →</b>
+        <b>Custom orders</b>
       </Link>
 
       <Link href="/ideas" className={styles.customCard}>
         <span>Got a shirt idea? If we make it, you get {ROYALTY} for every one sold.</span>
-        <b>Submit an idea →</b>
+        <b>Submit an idea</b>
       </Link>
 
       <nav className={`button-container ${styles.links}`} aria-label="More">
@@ -259,7 +257,7 @@ export default function HomePage({ founding50 }: { founding50: Founding50Line | 
         </p>
         <p>
           <Link href="/about" className={styles.storyMore}>
-            More about MOP →
+            More about MOP
           </Link>
         </p>
       </section>

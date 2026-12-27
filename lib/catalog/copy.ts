@@ -33,13 +33,13 @@ const garments: Record<number, Garment> = {
     details:
       "- Bella+Canvas 1019 micro rib racer tank\n- Fabric: 52% Airlume combed and ring-spun cotton, 48% polyester\n- Fabric weight: 5.4 oz/yd² (185 g/m²)\n- Fitted stretch fit, mid-length cut\n- 1×1 micro-ribbed fabric, racer front, high neckline\n- Pre-shrunk",
     fabricNote: "Not cotton: 52% cotton / 48% polyester",
-    sizeNote: "Fitted: order one size up for a looser fit · 52% cotton, 48% polyester",
+    sizeNote: "Fitted: order one size up for a looser fit. 52% cotton, 48% polyester",
   },
   // All-Over Print Cotton Crop Top (the Sky Rabbit Crop Top, 2026-12-05)
   1474: {
     details:
       "- Printed edge to edge, front and back\n- Fabric: 95% cotton, 5% elastane\n- Heavyweight: 8.85 oz/yd² (300 g/m²), medium-soft with a little stretch\n- Form-fitting, cropped",
-    sizeNote: "95% cotton, 5% elastane · form-fitting, cropped",
+    sizeNote: "95% cotton, 5% elastane. Form-fitting, cropped",
   },
   // SOL'S 11362 Premium Piqué
   810: {
@@ -50,13 +50,13 @@ const garments: Record<number, Garment> = {
   1414: {
     details:
       "- Printed edge to edge: front, back and both sleeves\n- Fabric: 96% cotton, 4% elastane\n- Midweight: 5.6 oz/yd² (189 g/m²)\n- Slight stretch, keeps its shape",
-    sizeNote: "True to size · 96% cotton, 4% elastane",
+    sizeNote: "True to size. 96% cotton, 4% elastane",
   },
   // All-Over Print Unisex Cotton Shorts (the Sky Shorts)
   1481: {
     details:
       "- Printed edge to edge, front and back\n- Fabric: 95% cotton, 5% elastane\n- Heavyweight: 8.85 oz/yd² (300 g/m²), medium-soft with a little stretch\n- Elastic waistband, side pockets\n- Short 2⅝″ inseam, unisex fit",
-    sizeNote: "95% cotton, 5% elastane · short 2⅝″ inseam",
+    sizeNote: "95% cotton, 5% elastane. Short 2⅝″ inseam",
   },
   // All-Over Print Skater Dress (US fulfilment)
   315: {

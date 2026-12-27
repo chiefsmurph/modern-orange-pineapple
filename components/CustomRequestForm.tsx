@@ -194,7 +194,7 @@ export default function CustomRequestForm() {
           </label>
           {file && (
             <span className={styles.fileName}>
-              {file.name} · {(file.size / 1024 / 1024).toFixed(1)} MB{" "}
+              {file.name}, {(file.size / 1024 / 1024).toFixed(1)} MB{" "}
               <button
                 type="button"
                 className={styles.linkButton}

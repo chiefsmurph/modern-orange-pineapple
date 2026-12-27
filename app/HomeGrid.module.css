@@ -105,6 +105,11 @@ main.main {
   white-space: nowrap;
 }
 
+/* the benefits sit side by side with a gap, no separator glyph */
+.benefit + .benefit {
+  margin-left: 0.9em;
+}
+
 /* "Free US shipping": white on an MOP-orange pill (John 10/19: the glow was hard to read) */
 .benefitHot {
   font-size: 1.12em;
@@ -227,7 +232,7 @@ main.main {
 }
 
 .fadeIn {
-  animation: fadeIn 0.3s ease-out both;
+  animation: fadeIn 0.18s ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -60,7 +60,7 @@ export default function MopCrew() {
     src: p.src,
     width: p.width,
     height: p.height,
-    credit: `${p.first_name} · Verified owner`,
+    credit: `${p.first_name}, verified owner`,
   }));
   const openAt = (p: CrewPhoto | null) => {
     setOpen(p ? Math.max(0, photos.indexOf(p)) : 0);
@@ -82,7 +82,7 @@ export default function MopCrew() {
               <span className={styles.badge}>✓ Verified owner</span>
             </button>
             <p className={styles.caption}>
-              <b>{p.first_name}</b> ·{" "}
+              <b>{p.first_name}</b>,{" "}
               <Link href={`/${p.slug}`} className={styles.link}>
                 {p.product}
               </Link>

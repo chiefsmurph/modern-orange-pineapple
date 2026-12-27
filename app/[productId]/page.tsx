@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { displayTitle } from "@/lib/display-title";
 import type { Metadata } from "next";
 import products, { getProductImages } from "@/public/products";
 import { getShopProduct } from "@/lib/catalog";
@@ -39,7 +40,7 @@ export async function generateMetadata({
   const color = (await searchParams).color;
   const share = productShareMeta(product, { color: Array.isArray(color) ? color[0] : color });
   return {
-    title: `${product.title} | Modern Orange Pineapple`,
+    title: `${displayTitle(product.title)} | Modern Orange Pineapple`,
     description: share.openGraph?.description,
     ...share,
   };

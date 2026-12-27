@@ -258,7 +258,7 @@ test("artists preview: star, pelican (JCM), anonymous alpaca, beanie in order; t
   // the alpaca artist asked to stay anonymous: the registry holds only allow-listed keys (a neutral id, no name)
   assert.deepEqual(Object.keys(artists).sort(), ["alpaca-artist", "janette-garcia", "mop", "sunshine-austina"]);
   assert.equal(artists["alpaca-artist"].name, "an artist who prefers to stay anonymous");
-  assert.equal(creditText(designs["smoking-alpaca"]), "Original sketch by an artist who prefers to stay anonymous · Colour & design by MOP");
+  assert.equal(creditText(designs["smoking-alpaca"]), "Original sketch by an artist who prefers to stay anonymous, Colour & design by MOP");
   assert.equal(p.artistSections.find((s) => s.piece === "The alpaca")?.royalty, "A royalty of $1.50 is set aside for the artist on every item that carries the alpaca.");
   // JCM has no registry entry (it would start accruing royalties)
   assert.equal(Object.keys(artists).some((k) => /jcm/i.test(k)), false);

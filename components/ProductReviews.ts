@@ -16,7 +16,7 @@ export function RatingSummary({ data, styles = {} }: { data: Data | null | undef
     "a",
     { href: "#reviews", className: styles.summary, "aria-label": `Rated ${data.average} out of 5 from ${data.count} review${data.count === 1 ? "" : "s"}` },
     h("span", { className: styles.stars, "aria-hidden": true }, starText(data.average)),
-    ` ${data.average.toFixed(1)} · ${data.count} review${data.count === 1 ? "" : "s"}`
+    ` ${data.average.toFixed(1)} (${data.count} review${data.count === 1 ? "" : "s"})`
   );
 }
 
@@ -38,7 +38,7 @@ export function ProductReviews({ data, styles = {} }: { data: Data | null | unde
           "p",
           { className: styles.by },
           h("b", null, r.first_name),
-          " · ",
+          ", ",
           h("span", { className: styles.verified }, "✓ Verified buyer"),
           // FTC: say so when the reviewer knows the maker
           r.connection ? h("span", { className: styles.friend, title: "The reviewer knows John or the MOP family" }, "Friend of MOP") : null

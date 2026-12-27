@@ -11,7 +11,7 @@ const DESCRIPTION = `${PITCH} You send the idea in words; we make the art.`;
 export const metadata: Metadata = {
   title: "Submit an idea | Modern Orange Pineapple",
   description: DESCRIPTION,
-  ...shareMeta({ title: "Submit a shirt idea · Modern Orange Pineapple", description: DESCRIPTION, path: "/ideas" }),
+  ...shareMeta({ title: "Submit a shirt idea | Modern Orange Pineapple", description: DESCRIPTION, path: "/ideas" }),
 };
 
 // /ideas: anyone sends a T-shirt idea as words (lib/ideas.ts, lib/ideas-server.ts).

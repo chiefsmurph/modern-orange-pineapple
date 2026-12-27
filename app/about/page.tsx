@@ -18,7 +18,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: "About | Modern Orange Pineapple",
   description: DESCRIPTION,
-  ...shareMeta({ title: "About · Modern Orange Pineapple", description: DESCRIPTION, path: "/about" }),
+  ...shareMeta({ title: "About | Modern Orange Pineapple", description: DESCRIPTION, path: "/about" }),
 };
 
 export default function AboutPage() {

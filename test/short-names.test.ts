@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { displayTitle } from "../lib/display-title.ts";
 import { shortName, shortNames, featured } from "../lib/catalog/copy.ts";
 import { getShopProduct, shopProducts } from "../lib/catalog/index.ts";
 import { featuredCards, restCards, shopCards } from "../lib/shop-cards.ts";
@@ -35,8 +36,8 @@ test("every Featured and home-grid card has a phone name of at most 22 character
   for (const c of cards) {
     const slug = c.href.split("?")[0].slice(1);
     const p = getShopProduct(slug);
-    assert.equal(c.title, p?.title ?? c.title, `${slug} keeps its full title (alt text uses it)`);
-    assert.equal(c.shortTitle, shortName(slug, c.title), slug);
+    assert.equal(c.title, displayTitle(p?.title ?? c.title), `${slug} keeps its full title (alt text uses it)`);
+    assert.equal(c.shortTitle, shortName(slug, p?.title ?? c.title), slug);
     assert.ok(c.shortTitle.length <= 22, `${slug}: "${c.shortTitle}" fits two lines on a phone card`);
   }
   for (const f of featured.items) assert.ok(featuredCards().some((c) => c.href.startsWith(`/${f.slug}`)), f.slug);
