@@ -69,8 +69,8 @@ export default function ProductClientView({
 
       <p className={styles.shipping}>
         Shipping: $
-        {product.freeShippingMode ? "0.00 (free)" : product.shipping.cost / 100}{" "}
-        — {getDelivery(product).text}
+        {product.freeShippingMode ? "0.00 (free)" : product.shipping.cost / 100}{". "}
+        {getDelivery(product).text}
       </p>
 
       <PurchaseForm

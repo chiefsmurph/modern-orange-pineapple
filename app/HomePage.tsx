@@ -92,7 +92,7 @@ export default function HomePage({ founding50 }: { founding50: Founding50Line | 
         <p className={styles.heroLine}>{HERO_LINE}</p>
         <SplitFlap />
         <p className={styles.tagline}>
-          Escape the Ordinary — Own a Collectible Piece of Paradise.
+          Escape the Ordinary. Own a Collectible Piece of Paradise.
         </p>
         {/* one row; on a very narrow phone it breaks between items, never inside one */}
         <p className={styles.benefits}>
@@ -239,20 +239,20 @@ export default function HomePage({ founding50 }: { founding50: Founding50Line | 
           Our story
         </h2>
         <p>
-          Modern Orange Pineapple is an apparel brand born from a love of art —
+          Modern Orange Pineapple is an apparel brand born from a love of art
           and a frustration with how hard it is to find clothing that’s both
           interesting and made from natural materials. We highlight when items
           aren't 100% cotton or organic, because we think that should be clear.
         </p>
         <p>
           It started with a hand-drawn star. Then came a smoking alpaca. Then a
-          pelican — who later (sometimes) wears a beanie. Each piece is a
-          creative swing at making fashion feel artistic, cool, and quietly bold
-          — without being childish or overdone.
+          pelican, who later (sometimes) wears a beanie. Each piece is a
+          creative swing at making fashion feel artistic, cool, and quietly bold,
+          without being childish or overdone.
         </p>
         <p>
           Who knows what’s next? One thing’s for sure: it’s going to put a smile
-          on your face — and very possibly have strangers stopping to say “I
+          on your face, and very possibly have strangers stopping to say “I
           love your shirt” or giving you a thumbs up as they pass.
         </p>
         <p>

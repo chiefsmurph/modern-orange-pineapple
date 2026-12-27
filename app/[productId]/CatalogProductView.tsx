@@ -312,7 +312,7 @@ export default function CatalogProductView({
 
       <p className={styles.shipping}>
         <span>
-          Free US shipping — {delivery.text}.{" "}
+          Free US shipping. {delivery.text}.{" "}
           <Link href="/shipping-returns" className={own.policyLink}>
             Shipping &amp; returns
           </Link>

@@ -74,7 +74,7 @@ test("one code per unit (qty 3 -> 3), idempotent per order, unique across orders
 
 test("packing slip text: one code, several, and the order-code fallback; always ≤200 characters", () => {
   const one = packingSlipMessage([{ name: "Pelican Tee", code: "COW-76-K3P9" }], null)!;
-  assert.equal(one, "Thanks for supporting Modern Orange Pineapple! Register your shirt + leave a review: mopclothing.com/register — Code: COW-76-K3P9");
+  assert.equal(one, "Thanks for supporting Modern Orange Pineapple! Register your shirt + leave a review: mopclothing.com/register. Code: COW-76-K3P9");
   const two = packingSlipMessage([{ name: "Pelican Tee", code: "COW-76-K3P9" }, { name: "Star Polo", code: "HEN-23-X7QZ" }], null)!;
   assert.match(two, /Pelican Tee: COW-76-K3P9 · Star Polo: HEN-23-X7QZ/);
   const many = Array.from({ length: 12 }, (_, i) => ({ name: "Alpaca Tee", code: `FOX-2${i % 8}-ABC${i % 9}` }));

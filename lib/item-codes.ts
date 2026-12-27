@@ -209,15 +209,15 @@ export function packingSlipMessage(
   if (entries.length === 0) return null;
   const head = "Thanks for supporting Modern Orange Pineapple! Register your shirt + leave a review: mopclothing.com/register";
   if (entries.length === 1) {
-    const one = `${head} — Code: ${entries[0].code}`;
-    return one.length <= limit ? one : `Register + review at mopclothing.com/register — Code: ${entries[0].code}`;
+    const one = `${head}. Code: ${entries[0].code}`;
+    return one.length <= limit ? one : `Register + review at mopclothing.com/register. Code: ${entries[0].code}`;
   }
-  const listed = `Thanks for supporting MOP! Register + review at mopclothing.com/register — ${entries.map((e) => `${e.name}: ${e.code}`).join(" · ")}`;
+  const listed = `Thanks for supporting MOP! Register + review at mopclothing.com/register. ${entries.map((e) => `${e.name}: ${e.code}`).join(" · ")}`;
   if (listed.length <= limit) return listed;
-  const codesOnly = `Thanks for supporting MOP! Register + review at mopclothing.com/register — Codes: ${entries.map((e) => e.code).join(", ")}`;
+  const codesOnly = `Thanks for supporting MOP! Register + review at mopclothing.com/register. Codes: ${entries.map((e) => e.code).join(", ")}`;
   if (codesOnly.length <= limit) return codesOnly;
   if (!orderCode) return null;
-  return `Thanks for supporting MOP! Register your ${entries.length} items + leave a review at mopclothing.com/register — Code: ${orderCode}`;
+  return `Thanks for supporting MOP! Register your ${entries.length} items + leave a review at mopclothing.com/register. Code: ${orderCode}`;
 }
 
 /** Short item name for the slip: the product title without the " · …" tail. */

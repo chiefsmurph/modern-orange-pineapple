@@ -356,7 +356,7 @@ const products: { products: Product[] } = {
       id: "clouds-skater-dress",
       title: "All‑Over Clouds Skater Dress",
       description:
-        "Dress to impress with this all‑over cloud print skater dress!\n\n- 78% polyester / 22% elastane\n- Fabric weight: 6.78 oz/yd² (230 g/m²) — may vary ±5%\n- Smooth, elastic fabric\n- Mid‑thigh flared skirt with elastic waistline\n- Overlock seams & cover‑stitch hem",
+        "Dress to impress with this all‑over cloud print skater dress!\n\n- 78% polyester / 22% elastane\n- Fabric weight: 6.78 oz/yd² (230 g/m²), may vary ±5%\n- Smooth, elastic fabric\n- Mid‑thigh flared skirt with elastic waistline\n- Overlock seams & cover‑stitch hem",
       options: {
         size: ["XS", "S", "M", "L", "XL", "2XL", "3XL"],
       },

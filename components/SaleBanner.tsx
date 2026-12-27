@@ -44,7 +44,7 @@ export default function SaleBanner() {
   return (
     <div className={styles.banner} role="region" aria-label="Sale">
       <p className={styles.headline}>
-        {headline} <span className={styles.dash}>—</span> <span className={styles.detail}>{detail}</span>
+        {headline}<span className={styles.dash}>:</span> <span className={styles.detail}>{detail}</span>
       </p>
       <p className={styles.countdown}>
         Ends Sunday 11:59 PM PT, <b>{countdownText(SALE_END_MS - now)}</b> left
