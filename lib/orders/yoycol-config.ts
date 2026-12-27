@@ -40,32 +40,32 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
     colorHex: "FFFFFF",
     templateName: "Clouds In Sky Shirt",
   },
-  // Template 17172772 "Curious Otter – Big, No Text (Morro Bay)", same tee blank
+  // Template 17172772 "Curious Otter All-Over", same tee blank
   // 3MTXVYM32 (Yoycol Open API, read 2026-11-19). Fulfilled by Yoycol: the Stripe
   // webhook creates an UNPAID Yoycol order (John pays it) and never calls Printful.
   "curious-otter-allover-tee": {
     spu: "3MTXVYM32",
     designCode: "Q46Q2",
     colorHex: "FFFFFF",
-    templateName: "Curious Otter – Big, No Text (Morro Bay)",
+    templateName: "Curious Otter All-Over",
   },
   // Classic Tees (John 11/29): template ids confirmed from a real Yoycol order.
-  "classic-big-alpaca-tee": classic("Q9815", CLASSIC_NATURAL, "Big Alpaca Centered - Natural"),
-  "classic-ufo-desert-alpaca-tee": classic("Q9824", CLASSIC_NATURAL, "UFO Desert Visitors Alpaca No City - Natural"),
-  "classic-ufo-floatie-alpaca-tee": classic("Q981F", CLASSIC_NATURAL, "UFO Floatie Abduction Alpaca No City - Natural"),
-  "classic-star-tee": classic("Q97Z7", CLASSIC_NATURAL, "Star - Natural"),
+  "classic-big-alpaca-tee": classic("Q9815", CLASSIC_NATURAL, "Big Alpaca Classic - Natural"),
+  "classic-ufo-desert-alpaca-tee": classic("Q9824", CLASSIC_NATURAL, "UFO Desert Visitors Alpaca Classic - Natural"),
+  "classic-ufo-floatie-alpaca-tee": classic("Q981F", CLASSIC_NATURAL, "UFO Floatie Abduction Alpaca Classic - Natural"),
+  "classic-star-tee": classic("Q97Z7", CLASSIC_NATURAL, "Star Classic - Natural"),
   // Bolt Classic (John 12/05): White is the default colour; Red is in classicColorways.
   "classic-bolt-tee": classic("QC6B8", "FFFFFF", "Bolt Classic - White"),
   // Nolli Classic (John 12/05): White is the default colour; Natural and Sand are in classicColorways.
-  "classic-nolli-tee": classic("QCFET", "FFFFFF", "Nolli Classic v2 (bigger print)"),
-  "classic-pelican-tee": classic("Q97YQ", CLASSIC_NATURAL, "Pelican - Natural"),
-  "classic-rabbit-tee": classic("Q97BN", CLASSIC_SAND, "Rabbit Big Print - Sand"),
-  // Template 13560173 "Clouds Cotton Shorts", shorts 3MPXZT40.
+  "classic-nolli-tee": classic("QCFET", "FFFFFF", "Nolli Classic v2 - All Colours"),
+  "classic-pelican-tee": classic("Q97YQ", CLASSIC_NATURAL, "Pelican Classic - Natural"),
+  "classic-rabbit-tee": classic("Q97BN", CLASSIC_SAND, "Rabbit Classic - Sand"),
+  // Template 13560173 "Blue Sky Cotton Shorts", shorts 3MPXZT40.
   "blue-sky-cotton-shorts": {
     spu: "3MPXZT40",
     designCode: "LRWGN",
     colorHex: "FFFFFF",
-    templateName: "Clouds Cotton Shorts",
+    templateName: "Blue Sky Cotton Shorts",
   },
 };
 
@@ -86,9 +86,9 @@ export const parseDesignCodes = (raw: string | undefined) =>
  *   YOYCOL_DESIGN_CODES="classic-star-tee:White=ABCDE"
  */
 export const classicColorways: Record<string, Record<string, YoycolProduct>> = {
-  // Template QKLXA "beanie-pelican" Military Green (saved 12/26/2026, read from John's Yoycol dashboard). Military Green only.
+  // Template QKLXA "Beanie Pelican Classic - Military Green" (saved 12/26/2026, read from John's Yoycol dashboard). Military Green only.
   "classic-pelican-tee": {
-    "Military Green": classic("QKLXA", CLASSIC_MILITARY_GREEN, "Beanie Pelican - Military Green"),
+    "Military Green": classic("QKLXA", CLASSIC_MILITARY_GREEN, "Beanie Pelican Classic - Military Green"),
   },
   // Template QC6AZ "Star Classic - White" (copy of Q97Z7, White = hex FFFFFF).
   "classic-star-tee": {
@@ -99,8 +99,8 @@ export const classicColorways: Record<string, Record<string, YoycolProduct>> = {
     White: classic("QC6B8", "FFFFFF", "Bolt Classic - White"),
     Red: classic("QC6F6", "FF0000", "Bolt Classic - Red"),
   },
-  // Template QCFET (12/06/2026, print 12% bigger) for every colour: one template covers all colours/sizes of SPU 2MTXMD79.
-  // Old templates QC8VP / QC8VT / QC8VU (White / Natural / Sand) are kept on Yoycol for rollback.
+  // Template QCFET "Nolli Classic v2 - All Colours" (12/06/2026, print 12% bigger) for every colour: one template covers all colours/sizes of SPU 2MTXMD79.
+  // Old templates QC8VP / QC8VT / QC8VU (now "ZZ old - Nolli Classic v1 - White / Natural / Sand") are kept on Yoycol for rollback.
   "classic-nolli-tee": {
     White: classic("QCFET", "FFFFFF", "Nolli Classic v2 - White"),
     Natural: classic("QCFET", CLASSIC_NATURAL, "Nolli Classic v2 - Natural"),
@@ -145,7 +145,7 @@ export type YoycolColorProduct = {
 };
 
 export const yoycolColorProducts: Record<string, YoycolColorProduct> = {
-  // Templates 17055006 (White/PY8DV), 17054489 (Sky/PY7X7), 17055032
+  // Yoycol names (12/27): "Supersize Alpaca - <Colour>" and "... (Plain Back)". Templates 17055006 (White/PY8DV), 17054489 (Sky/PY7X7), 17055032
   // (Black/PY8EN), tee 3MTXVYM32 (Yoycol Open API, read 2026-11-07). All
   // three are the same blank (White AOP O-neck tee); the colourway is the
   // print design, so colorHex is FFFFFF for every one.

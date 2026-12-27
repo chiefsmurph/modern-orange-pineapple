@@ -150,7 +150,7 @@ test("the original Blue Sky Cotton Shorts are on sale again through Yoycol: S–
   assert.match(cards[0].delivery, /3–4 weeks/);
   // new checkouts are allowed and go to Yoycol's saved template (spu 3MPXZT40, design LRWGN)
   assert.equal(checkoutBlock(id), null);
-  assert.deepEqual(yoycolFor(id, {}), { spu: "3MPXZT40", designCode: "LRWGN", colorHex: "FFFFFF", templateName: "Clouds Cotton Shorts" });
+  assert.deepEqual(yoycolFor(id, {}), { spu: "3MPXZT40", designCode: "LRWGN", colorHex: "FFFFFF", templateName: "Blue Sky Cotton Shorts" });
   for (const size of SHORTS_SIZES) {
     const priced = buildItem(id, { size }, 1, {});
     assert.equal(priced.item.supplier, "yoycol", size);
