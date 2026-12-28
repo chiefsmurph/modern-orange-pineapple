@@ -61,11 +61,19 @@ export const FAVORITE_CLASSICS_BASIC: Favorite[] = [
 export const favoriteClassics = (env?: Record<string, string | undefined>): Favorite[] =>
   isPreviewLive("new-classics", env) ? FAVORITE_CLASSICS : FAVORITE_CLASSICS_BASIC;
 
-export const FAVORITE_ALLOVERS: string[] = [
-  // The Oceanside pelican goes first once it is purchasable (it is not on sale now).
-  "day-all-over",
-  "sky-tee",
-  "coast-tee",
-  "gold-stripes",
-  "curious-otter-allover-tee",
+/** John 12/28: the Space Alpaca leads; the Sky Tee shows another sky, since Orbital Sunset is the Space Alpaca's background. */
+export const FAVORITE_ALLOVERS: Favorite[] = [
+  {
+    slug: "supersize-alpaca-tee",
+    query: "color=Space",
+    image: "/images/supersize-alpaca-tee/space-backdrop-front.webp",
+    title: "Space Alpaca All-Over Tee",
+    shortTitle: "Space Alpaca",
+  },
+  // The Oceanside pelican all-over goes here (second) once it can be bought.
+  { slug: "day-all-over" },
+  { slug: "coast-tee" },
+  { slug: "curious-otter-allover-tee" },
+  { slug: "sky-tee", query: "sky=milky-way", image: "/images/catalog/sky-tee/milky-way-flat.6a872c1f.webp" },
+  { slug: "gold-stripes" },
 ];

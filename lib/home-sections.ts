@@ -14,9 +14,6 @@ const isAllOver = (c: ShopCard) => c.group === "allover" || LEGACY_ALLOVERS.incl
 const isWomens = (c: ShopCard) => /(crop-top|tank|dress)/.test(slugOf(c));
 const isEmbroidered = (c: ShopCard) => /(polo|snapback)/.test(slugOf(c));
 
-const pick = (cards: ShopCard[], slugs: string[]) =>
-  slugs.flatMap((s) => cards.filter((c) => slugOf(c) === s));
-
 /** Favorites as cards: a plain slug is the product's own card; with a query it is a variant card (own link, picture, name). */
 const pickFavorites = (cards: ShopCard[], favs: Favorite[]): ShopCard[] =>
   favs.flatMap((f) =>
@@ -51,14 +48,16 @@ export function homeSections(): HomeSection[] {
   const favClassics = pickFavorites(classics, favs);
   // a plain favorite leaves More Classics; a variant card (colour or text choice) leaves the plain card where it is
   const plainFavs = favClassics.filter((c) => !c.href.includes("?"));
-  const favAllOvers = pick(allOvers, FAVORITE_ALLOVERS);
+  const favAllOvers = pickFavorites(allOvers, FAVORITE_ALLOVERS);
+  // one card per all-over: a favorite opened on a colour or sky still counts as that product
+  const favAllOverSlugs = new Set(favAllOvers.map(slugOf));
   const without = (cards: ShopCard[], fav: ShopCard[]) => cards.filter((c) => !fav.includes(c));
 
   const sections: HomeSection[] = [
     { id: "favorite-classics", heading: "John's Favorites: Classics", jump: "Classics", sub: CLASSIC_SUB, cards: favClassics },
     { id: "favorite-all-overs", heading: "John's Favorites: All-Overs", jump: "All-Overs", cards: favAllOvers },
     { id: "more-classics", heading: "More Classics", jump: "More Classics", sub: CLASSIC_SUB, cards: without(classics, plainFavs) },
-    { id: "more-all-overs", heading: "More All-Overs", jump: "More All-Overs", cards: without(allOvers, favAllOvers) },
+    { id: "more-all-overs", heading: "More All-Overs", jump: "More All-Overs", cards: allOvers.filter((c) => !favAllOverSlugs.has(slugOf(c))) },
     { id: "womens", heading: "Women's", jump: "Women's", cards: women },
     { id: "embroidered", heading: "Embroidered", jump: "Embroidered", cards: embroidered },
     { id: "more", heading: "More", jump: "More", cards: more },

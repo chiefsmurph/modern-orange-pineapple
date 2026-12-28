@@ -8,6 +8,7 @@ import legacyProducts, {
   getItemPrice,
   getProductImages,
   isLiveProduct,
+  isUnavailable,
   liveOptions,
   getTotalPrice,
   vendorDelivery,
@@ -58,6 +59,7 @@ export const checkoutBlock = (
   if (p?.comingSoon) return { status: 409, error: p.comingSoon.message.toLowerCase() };
   // a preview product (public/products.ts previewFlag) with its switch off does not exist yet
   if (p && !isLiveProduct(p)) return { status: 404, error: "not found" };
+  if (p && isUnavailable(p, opts)) return { status: 409, error: "that combination isn't available" };
   return null;
 };
 

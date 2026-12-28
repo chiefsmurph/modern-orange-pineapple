@@ -118,6 +118,8 @@ export type Product = {
    * off is not offered (page, feeds, Meta checkout) and checkout refuses it (use `liveOptions`).
    */
   valueFlags?: Record<string, Record<string, PreviewFlag>>;
+  /** Combinations with no print template: not offered on the page, refused at checkout. */
+  unavailable?: Record<string, string>[];
   /**
    * Desktop-only faint left/right ghost copies behind the page
    * (app/[productId]/CatalogProductView.tsx `Ghost`), normally the same URL
@@ -212,6 +214,10 @@ export const colorForText = (p: Pick<Product, "textColors">, text: string | unde
  * the feeds (lib/google-feed.ts) and Meta Shops checkout (lib/orders/meta-checkout.ts)
  * so a product with more than one option (not just `size`) is covered everywhere.
  */
+/** Does this pick match one of the product's `unavailable` combinations? */
+export const isUnavailable = (p: Product, opts: Record<string, unknown>) =>
+  !!p.unavailable?.some((u) => Object.entries(u).every(([k, v]) => opts[k] === v));
+
 export const legacyVariantCombos = (p: Product): Record<string, string>[] => {
   const options = Object.fromEntries(
     Object.entries(liveOptions(p)).filter((e): e is [string, string[]] => !!e[1]?.length)
@@ -219,7 +225,7 @@ export const legacyVariantCombos = (p: Product): Record<string, string>[] => {
   return Object.keys(options).reduce<Record<string, string>[]>(
     (acc, name) => acc.flatMap((o) => options[name].map((v) => ({ ...o, [name]: v }))),
     [{}]
-  );
+  ).filter((o) => !isUnavailable(p, o));
 };
 
 /** The design for the current selection (option name → chosen value). */
@@ -311,6 +317,7 @@ const products: { products: Product[] } = {
       // freeShippingMode) equals $44.76 - the same displayed price as the
       // other all-overs (John, approved launch 11/08).
       price: 37.24,
+      unavailable: [{ color: "Space", back: "Plain" }], // no plain-back template for Space yet (yoycol-config.ts)
       options: {
         color: ["White", "Sky", "Black", "Space"],
         // Back print (John, approved 11/08): "Logo" (rabbit + wordmark, the
@@ -352,9 +359,7 @@ const products: { products: Product[] } = {
           "/images/supersize-alpaca-tee/black-back.webp",
         ],
         Space: [
-          "/images/supersize-alpaca-tee/space-real-1.webp",
-          "/images/supersize-alpaca-tee/space-real-2.webp",
-          "/images/supersize-alpaca-tee/space-design.webp",
+          "/images/supersize-alpaca-tee/space-backdrop-front.webp", // John 12/28: real shirt on the backdrop, front only
         ],
       },
       // Same 4 photos per color, but the model-back photo is the plain-back
@@ -379,9 +384,7 @@ const products: { products: Product[] } = {
           "/images/supersize-alpaca-tee/black-front.webp",
         ],
         Space: [
-          "/images/supersize-alpaca-tee/space-real-1.webp",
-          "/images/supersize-alpaca-tee/space-real-2.webp",
-          "/images/supersize-alpaca-tee/space-design.webp",
+          "/images/supersize-alpaca-tee/space-backdrop-front.webp", // John 12/28: real shirt on the backdrop, front only
         ],
       },
       shipping: {

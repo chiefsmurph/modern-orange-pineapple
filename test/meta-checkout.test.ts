@@ -85,7 +85,10 @@ test("every id in /feeds/meta.xml maps to its variant at the feed's price, ready
     assert.equal(priced[0].item.unitAmount, Math.round(price * 100), id);
     if (priced[0].item.supplier === "yoycol") assert.ok(priced[0].item.yoycol?.skuCode, id);
     else assert.ok(priced[0].item.printful?.syncVariantId, id);
-    assert.equal(feedId(priced[0].item.slug, priced[0].item.opts), id);
+    // the Shooting Star's color comes with the text choice (added by buildItem), so it is not part of its feed id
+    const opts = { ...priced[0].item.opts };
+    if (priced[0].item.slug === "classic-shooting-star-tee") delete opts.color;
+    assert.equal(feedId(priced[0].item.slug, opts), id);
   }
   assert.equal(feedIndex().size, items.length);
 });

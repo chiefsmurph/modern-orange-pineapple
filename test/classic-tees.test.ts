@@ -167,7 +167,9 @@ test("cards: Classic Tees come first and are not repeated in the main grid", () 
   const cards = classicCards();
   // the Bolt Classic (John 12/05) sits after the Star in the row; the Nolli Classic follows the Bolt
   const row = DESIGNS.map(([s]) => `/${s}`);
-  row.splice(row.indexOf("/classic-star-tee") + 1, 0, "/classic-bolt-tee", "/classic-nolli-tee");
+  const star = process.env.MOP_SHOOTING_STAR === "1" ? ["/classic-shooting-star-tee"] : [];
+  const pineapple = process.env.MOP_NEW_CLASSICS === "1" ? ["/classic-pineapple-tee"] : [];
+  row.splice(row.indexOf("/classic-star-tee") + 1, 0, ...star, "/classic-bolt-tee", ...pineapple, "/classic-nolli-tee");
   row.splice(row.indexOf("/classic-oceanside-pelican-tee"), 1); // hidden from the home page (12/27, copy.ts hiddenFromHome)
   assert.deepEqual(cards.map((c) => c.href), row);
   const main = new Set(homeCards().map((c) => c.href));

@@ -16,9 +16,11 @@ import { feedIndex } from "../lib/orders/meta-checkout.ts";
 import { isPreviewLive } from "../lib/preview-flags.ts";
 
 const STAR = "classic-shooting-star-tee";
+// these describe the switch-off state, so they are skipped when the whole suite runs with it on
+const skip = process.env.MOP_SHOOTING_STAR === "1" ? "MOP_SHOOTING_STAR is on" : false;
 const star = products.products.find((p) => p.id === STAR)!;
 
-test("the switch is off unless the variable is exactly 1", () => {
+test("the switch is off unless the variable is exactly 1", { skip }, () => {
   assert.equal(process.env.MOP_SHOOTING_STAR, undefined, "off in this test process");
   assert.equal(isLiveProduct(star), false);
   assert.equal(isPreviewLive("shooting-star", { MOP_SHOOTING_STAR: "1" }), true);
@@ -26,7 +28,7 @@ test("the switch is off unless the variable is exactly 1", () => {
   assert.equal(isPreviewLive(undefined, {}), true);
 });
 
-test("hidden: not in the sitemap, home page, Places pages, feeds, Meta carts; checkout refused", () => {
+test("hidden: not in the sitemap, home page, Places pages, feeds, Meta carts; checkout refused", { skip }, () => {
   assert.ok(!sitemapPaths().includes(`/${STAR}`));
   assert.ok(!homeCards().some((c) => c.href.includes(STAR)));
   assert.ok(!classicCards().some((c) => c.href.includes(STAR)));

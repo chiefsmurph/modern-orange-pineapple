@@ -158,3 +158,16 @@ test("every other legacy product keeps its page background on (the flag is per-p
   assert.equal(shorts.pageBackground, undefined);
   assert.equal(legacyPageProduct(shorts)!.pageBackground, undefined);
 });
+
+test("Space has no plain-back template: not offered on the page, refused at checkout; its logo back and the other colors sell (12/28)", async () => {
+  const { checkoutBlock } = await import("../lib/orders/build-items.ts");
+  const { legacyPageProduct } = await import("../lib/product-page.ts");
+  const { default: all } = await import("../public/products.ts");
+  const slug = "supersize-alpaca-tee";
+  assert.equal(checkoutBlock(slug, { color: "Space", back: "Plain", size: "L" })?.status, 409);
+  assert.equal(checkoutBlock(slug, { color: "Space", back: "Logo", size: "L" }), null);
+  assert.equal(checkoutBlock(slug, { color: "Black", back: "Plain", size: "L" }), null);
+  const v = legacyPageProduct(all.products.find((p) => p.id === slug)!)!.variants;
+  assert.ok(!v.some((x) => x.opts.color === "Space" && x.opts.back === "Plain"));
+  assert.ok(v.some((x) => x.opts.color === "Space" && x.opts.back === "Logo"));
+});
