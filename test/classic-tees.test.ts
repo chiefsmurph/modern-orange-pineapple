@@ -214,8 +214,8 @@ test("Find MOP in stores: both shops, right addresses and maps links, between th
   assert.match(comp, /Find MOP in stores/);
   const home = readFileSync(new URL("../app/HomePage.tsx", import.meta.url), "utf8");
   const at = (s: string) => home.indexOf(s);
-  assert.ok(at("Classic Tees</h2>") > 0 && at("Classic Tees</h2>") < at('aria-label="Products"'));
-  assert.ok(at('aria-label="Products"') < at("<StoreSection />") && at("<StoreSection />") < at("<OutInTheWild"));
+  assert.ok(at("sections.map((s, n)") > 0 && at("sections.map((s, n)") < at("<StoreSection />"));
+  assert.ok(at("<StoreSection />") < at("<OutInTheWild"));
   assert.doesNotMatch(home, /underthesea-web\.mp4/);
   // videos are small web encodes that ship with the repo (.gitignore allows *-web.mp4)
   for (const s of stores) {

@@ -47,8 +47,8 @@ test("'made to order' is true of every card; 'Real cotton' stays out of the row 
   if (notCotton.length) for (const b of BENEFITS) assert.doesNotMatch(b, /cotton/i, b);
 });
 
-test("the home page renders them at the top: logo, sentence, slogan, benefits row, then the wild strip and the grid", () => {
-  const order = ["<h1", "{HERO_LINE}", "Escape the Ordinary", "BENEFITS.map", "</header>", "<WildStrip", "homeCards().map"];
+test("the home page renders them at the top: logo, sentence, slogan, benefits row, then the shop sections, with the wild strip after the first", () => {
+  const order = ["<h1", "{HERO_LINE}", "Escape the Ordinary", "BENEFITS.map", "</header>", "sections.map((s, n)", "<WildStrip"];
   const at = order.map((s) => page.indexOf(s));
   order.forEach((s, i) => assert.ok(at[i] >= 0, `${s} is on the page`));
   assert.deepEqual([...at].sort((a, b) => a - b), at, "in this order");

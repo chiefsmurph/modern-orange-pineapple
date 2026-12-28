@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { classicCards, homeCards } from "@/lib/shop-cards";
+import { homeSections } from "@/lib/home-sections";
 import { BENEFITS, BENEFIT_HIGHLIGHT, HERO_LINE } from "@/lib/home-copy";
 import { FOUNDING50, founding50Parts, type Founding50Line } from "@/lib/founding50";
 import { ROYALTY } from "@/lib/ideas";
@@ -30,6 +30,7 @@ import { takeHomeRestore } from "@/lib/home-scroll";
 // `founding50`: the launch-code line under the benefits (app/page.tsx reads it from
 // Stripe on the server); null hides it.
 export default function HomePage({ founding50 }: { founding50: Founding50Line | null }) {
+  const sections = homeSections();
   const [isCouponHovered, setIsCouponHovered] = useState(false);
   const [isHoveredBtn2, setIsHoveredBtn2] = useState(false);
 
@@ -152,30 +153,31 @@ export default function HomePage({ founding50 }: { founding50: Founding50Line | 
         );
       })}
 
-      {/* Classic Tees first (John 11/29): the first shirts a visitor sees. */}
-      <section className={`${styles.classic} ${styles.fadeIn}`} aria-labelledby="classic-tees">
-        <h2 id="classic-tees" className={styles.classicHeading}>Classic Tees</h2>
-        <p className={styles.classicSub}>Gildan heavyweight cotton. Free shipping.</p>
-        <div className={styles.grid}>
-          {classicCards().map((card, index) => (
-            <div key={card.href} className={styles.cell}>
-              <ProductCard card={card} priority={index < 2} position={index + 1} />
-            </div>
-          ))}
-        </div>
-      </section>
-      {wildPhotos.length > 0 && <WildStrip photos={wild?.strip ?? null} onOpen={(p) => openWild(p, "strip")} />}
-      {/* The featured cards (lib/catalog/copy.ts `featured`: the Sky Tee, Day, the shorts, ...), then the rest. */}
-      <section
-        className={`${styles.grid} ${styles.fadeIn}`}
-        aria-label="Products"
-      >
-        {homeCards().map((card, index) => (
-          <div key={card.href} className={styles.cell}>
-            <ProductCard card={card} priority={index === 0} position={index + 1} />
-          </div>
+      {/* The shop in sections (John 12/28, lib/home-sections.ts): jump links, then each section; empty ones are left out. */}
+      <nav className={styles.jump} aria-label="Shop sections">
+        {sections.map((s) => (
+          <a key={s.id} href={`#${s.id}`} className={styles.jumpLink}>{s.jump}</a>
         ))}
-      </section>
+      </nav>
+      {sections.map((s, n) => {
+        const start = sections.slice(0, n).reduce((t, x) => t + x.cards.length, 0);
+        return (
+          <Fragment key={s.id}>
+            <section id={s.id} className={`${styles.classic} ${styles.section} ${styles.fadeIn}`} aria-labelledby={`${s.id}-h`}>
+              <h2 id={`${s.id}-h`} className={styles.classicHeading}>{s.heading.split(" ").map((w, i) => (<Fragment key={i}>{i > 0 && " "}{w.includes("-") ? <span style={{ whiteSpace: "nowrap" }}>{w}</span> : w}</Fragment>))}</h2>
+              {s.sub && <p className={styles.classicSub}>{s.sub}</p>}
+              <div className={styles.grid} style={s.sub ? undefined : { marginTop: "1rem" }}>
+                {s.cards.map((card, index) => (
+                  <div key={card.href} className={styles.cell}>
+                    <ProductCard card={card} priority={start + index < 2} position={start + index + 1} />
+                  </div>
+                ))}
+              </div>
+            </section>
+            {n === 0 && wildPhotos.length > 0 && <WildStrip photos={wild?.strip ?? null} onOpen={(p) => openWild(p, "strip")} />}
+          </Fragment>
+        );
+      })}
 
       <StoreSection />
 

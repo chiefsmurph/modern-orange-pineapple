@@ -26,6 +26,6 @@ test("every card has a site photo and sizes; priced cards link to a product", ()
 
 test("the home page lists the stock sections above the made-to-order Classic Tees", () => {
   const page = readFileSync(path.join(ROOT, "app/HomePage.tsx"), "utf8");
-  assert.ok(page.indexOf("In stock classics") < page.indexOf('id="classic-tees"'));
+  assert.ok(page.indexOf("In stock classics") < page.indexOf("sections.map((s, n)"));
   assert.ok(page.indexOf("In stock classics") < page.indexOf("In stock all-overs"));
 });
