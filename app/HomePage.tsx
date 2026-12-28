@@ -134,8 +134,9 @@ export default function HomePage({ founding50 }: { founding50: Founding50Line | 
         )}
       </header>
 
-      {/* In stock (John 12/27): what is on the shelf now, above the made-to-order shop. A section with nothing in it is left out. */}
-      {([["classics", "In stock classics"], ["allovers", "In stock all-overs"]] as const).map(([section, heading], n) => {
+      {/* In stock (John 12/27): what is on the shelf now, above the made-to-order shop. A section with nothing in it is left out.
+          Off until the new shirts arrive: set MOP_IN_STOCK=1 and rebuild. */}
+      {process.env.MOP_IN_STOCK === "1" && ([["classics", "In stock classics"], ["allovers", "In stock all-overs"]] as const).map(([section, heading], n) => {
         const cards = stockCards(section);
         if (!cards.length) return null;
         return (

@@ -8,7 +8,7 @@
 
 export const FAVORITE_CLASSICS: string[] = [
   "classic-big-alpaca-tee", // the smoking alpaca
-  "classic-pelican-tee", // hidden from the home page for now, so skipped until it returns
+  "classic-pelican-tee",
   "classic-rabbit-tee",
   "classic-star-tee",
   "classic-bolt-tee",

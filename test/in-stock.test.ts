@@ -28,4 +28,5 @@ test("the home page lists the stock sections above the made-to-order Classic Tee
   const page = readFileSync(path.join(ROOT, "app/HomePage.tsx"), "utf8");
   assert.ok(page.indexOf("In stock classics") < page.indexOf("sections.map((s, n)"));
   assert.ok(page.indexOf("In stock classics") < page.indexOf("In stock all-overs"));
+  assert.match(page, /process\.env\.MOP_IN_STOCK === "1" &&/); // off until the new shirts arrive
 });

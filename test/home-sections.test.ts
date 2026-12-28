@@ -27,7 +27,7 @@ test("section order, no empty sections, favorites capped at 6", () => {
 
 test("favorites are on sale, hidden ones are skipped, and the old Dusk/Night never lead", () => {
   const byId = Object.fromEntries(homeSections().map((s) => [s.id, s.cards.map(slugOf)]));
-  assert.ok(!byId["favorite-classics"].includes("classic-pelican-tee"));
+  assert.ok(byId["favorite-classics"].includes("classic-pelican-tee"));
   assert.ok(!(byId["favorite-all-overs"] ?? []).some((s) => /dusk|night/.test(s)));
   assert.ok(!JSON.stringify(byId).includes("oceanside"));
   assert.ok(byId.womens.includes("clouds-skater-dress") && byId.womens.includes("star-crop-top"));

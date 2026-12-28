@@ -300,7 +300,7 @@ export const crossLinks: Record<string, CrossLink[]> = {
 };
 
 /** Products left off the home page cards (the Classic Tees row and the grid); still on sale, reachable by URL, in feeds and checkout. */
-export const hiddenFromHome: string[] = ["classic-pelican-tee", "classic-oceanside-pelican-tee"];
+export const hiddenFromHome: string[] = ["classic-oceanside-pelican-tee"];
 
 /**
  * Home-page order: lower first. Generated products come before the older ones

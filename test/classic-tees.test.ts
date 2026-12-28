@@ -168,8 +168,7 @@ test("cards: Classic Tees come first and are not repeated in the main grid", () 
   // the Bolt Classic (John 12/05) sits after the Star in the row; the Nolli Classic follows the Bolt
   const row = DESIGNS.map(([s]) => `/${s}`);
   row.splice(row.indexOf("/classic-star-tee") + 1, 0, "/classic-bolt-tee", "/classic-nolli-tee");
-  row.splice(row.indexOf("/classic-pelican-tee"), 1); // hidden from the home page (John 12/06, copy.ts hiddenFromHome)
-  row.splice(row.indexOf("/classic-oceanside-pelican-tee"), 1); // same for the Oceanside Pelican Classic (12/27)
+  row.splice(row.indexOf("/classic-oceanside-pelican-tee"), 1); // hidden from the home page (12/27, copy.ts hiddenFromHome)
   assert.deepEqual(cards.map((c) => c.href), row);
   const main = new Set(homeCards().map((c) => c.href));
   for (const c of cards) assert.ok(!main.has(c.href));
@@ -263,9 +262,9 @@ test("feed image links carry ?v=<content hash> (cache-buster) on image_link and 
   assert.ok(rabbit.endsWith(`?v=${want}`), "hash follows the file's bytes");
 });
 
-test("classic-pelican-tee is off the home page cards but still on sale", () => {
+test("classic-pelican-tee is in the home Classic Tees row once, and on sale (John 12/28)", () => {
   assert.ok(!homeCards().some((c) => c.href === "/classic-pelican-tee"));
-  assert.ok(!classicCards().some((c) => c.href === "/classic-pelican-tee"));
+  assert.equal(classicCards().filter((c) => c.href === "/classic-pelican-tee").length, 1);
   assert.ok(onSaleLegacy(legacy.products.find((p) => p.id === "classic-pelican-tee")!));
 });
 
