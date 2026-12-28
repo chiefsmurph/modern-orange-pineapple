@@ -17,10 +17,8 @@ export default function StockCard({ card, priority = false }: { card: Card; prio
         priority={priority}
         sizes="(max-width: 768px) calc(50vw - 34px), (max-width: 1200px) calc(50vw - 84px), 460px"
       />
-      <h3 className={styles.title}>
-        {card.isNew && <span className={styles.stockNew}>New</span>}
-        {card.name}
-      </h3>
+      {card.isNew && <span className={styles.stockNew}>New</span>}
+      <h3 className={styles.title}>{card.name}</h3>
       <p className={styles.stockColor}>{card.color}</p>
       {card.price && <p className={styles.price}>{card.price}</p>}
       <p className={styles.stockSizes}>

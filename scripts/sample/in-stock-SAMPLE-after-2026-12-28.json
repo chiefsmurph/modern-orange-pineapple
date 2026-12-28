@@ -1,11 +1,110 @@
 {
-  "_comment": "SAMPLE ONLY: how the section looks after the 12/28 Yoycol order (order-2026-12-28-FINAL-LIST.md, no phone cases). Never imported by the site. See scripts/sample/README.txt",
+  "_comment": "SAMPLE ONLY: how the sections look after the 12/28 Yoycol order (order-2026-12-28-FINAL-LIST.md, no phone cases). Never imported by the site. See scripts/sample/README.txt",
   "items": [
+    {
+      "section": "allovers",
+      "name": "Oceanside",
+      "color": "All-over",
+      "image": "/images/_sample/oceanside.jpg",
+      "new": true,
+      "sizes": [
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Heavy Shooting Star Rising",
+      "color": "Black",
+      "image": "/images/_sample/heavystar.jpg",
+      "new": true,
+      "sizes": [
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Rabbit",
+      "color": "Sand",
+      "image": "/images/_sample/rabbit.jpg",
+      "new": true,
+      "sizes": [
+        {
+          "size": "M",
+          "qty": 1
+        },
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "La Jolla Sea Lion",
+      "color": "Natural",
+      "image": "/images/_sample/lajolla.jpg",
+      "new": true,
+      "sizes": [
+        {
+          "size": "M",
+          "qty": 1
+        },
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Shooting Star Los Angeles",
+      "color": "Black",
+      "image": "/images/_sample/la.jpg",
+      "new": true,
+      "sizes": [
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Beanie Pelican",
+      "color": "Military Green",
+      "image": "/images/_sample/beanie.jpg",
+      "new": true,
+      "sizes": [
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Modern Orange Pineapple",
+      "color": "Natural",
+      "image": "/images/_sample/pineapple.jpg",
+      "new": true,
+      "sizes": [
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
     {
       "section": "classics",
       "name": "Music Heals Alpaca",
       "color": "Black",
-      "image": "/images/classic-big-alpaca-tee/front.webp",
+      "image": "/images/_sample/music.jpg",
       "new": true,
       "sizes": [
         {
@@ -22,7 +121,7 @@
       "section": "classics",
       "name": "Desert Visitors Palm Springs",
       "color": "Natural",
-      "image": "/images/classic-ufo-desert-alpaca-tee/front.webp",
+      "image": "/images/_sample/desert.jpg",
       "new": true,
       "sizes": [
         {
@@ -39,8 +138,7 @@
       "section": "classics",
       "name": "Smoking Alpaca",
       "color": "Natural",
-      "slug": "classic-big-alpaca-tee",
-      "image": "/images/classic-big-alpaca-tee/front.webp",
+      "image": "/images/_sample/smoking.jpg",
       "new": true,
       "sizes": [
         {
@@ -51,112 +149,29 @@
           "size": "L",
           "qty": 1
         }
-      ]
-    },
-    {
-      "section": "classics",
-      "name": "Smoking Alpaca",
-      "color": "Light Gold",
-      "image": "/images/classic-big-alpaca-tee/front.webp",
-      "new": true,
-      "sizes": [
-        {
-          "size": "L",
-          "qty": 1
-        }
-      ]
+      ],
+      "slug": "classic-big-alpaca-tee"
     },
     {
       "section": "classics",
       "name": "Pelican",
       "color": "Natural",
+      "image": "/images/_sample/pelnat.jpg",
+      "new": true,
+      "sizes": [
+        {
+          "size": "M",
+          "qty": 1
+        }
+      ],
       "slug": "classic-pelican-tee",
-      "linkColor": "Natural",
-      "image": "/images/classic-pelican-tee/front.webp",
-      "new": true,
-      "sizes": [
-        {
-          "size": "M",
-          "qty": 1
-        }
-      ]
-    },
-    {
-      "section": "classics",
-      "name": "Pelican",
-      "color": "Military Green",
-      "slug": "classic-pelican-tee",
-      "linkColor": "Military Green",
-      "image": "/images/classic-pelican-tee/front.webp",
-      "new": true,
-      "sizes": [
-        {
-          "size": "L",
-          "qty": 1
-        }
-      ]
-    },
-    {
-      "section": "classics",
-      "name": "Beanie Pelican",
-      "color": "Military Green",
-      "image": "/images/classic-pelican-tee/front.webp",
-      "new": true,
-      "sizes": [
-        {
-          "size": "L",
-          "qty": 1
-        }
-      ]
-    },
-    {
-      "section": "classics",
-      "name": "Rabbit",
-      "color": "Sand",
-      "image": "/images/classic-rabbit-tee/front.webp",
-      "new": true,
-      "sizes": [
-        {
-          "size": "M",
-          "qty": 1
-        },
-        {
-          "size": "L",
-          "qty": 1
-        }
-      ]
-    },
-    {
-      "section": "classics",
-      "name": "Shooting Star Rising",
-      "color": "Navy",
-      "image": "/images/classic-star-tee/front.webp",
-      "new": true,
-      "sizes": [
-        {
-          "size": "M",
-          "qty": 1
-        }
-      ]
+      "linkColor": "Natural"
     },
     {
       "section": "classics",
       "name": "Bolt",
       "color": "Navy",
-      "image": "/images/_sample/bolt-navy.png",
-      "new": true,
-      "sizes": [
-        {
-          "size": "L",
-          "qty": 1
-        }
-      ]
-    },
-    {
-      "section": "classics",
-      "name": "Shooting Star Los Angeles",
-      "color": "Black",
-      "image": "/images/_sample/star-la.png",
+      "image": "/images/_sample/bolt.jpg",
       "new": true,
       "sizes": [
         {
@@ -169,7 +184,7 @@
       "section": "classics",
       "name": "Shooting Star Joshua Tree",
       "color": "Black",
-      "image": "/images/_sample/star-jt.png",
+      "image": "/images/_sample/jt.jpg",
       "new": true,
       "sizes": [
         {
@@ -180,9 +195,9 @@
     },
     {
       "section": "classics",
-      "name": "Modern Orange Pineapple",
-      "color": "Natural",
-      "image": "/images/classic-star-tee/front.webp",
+      "name": "Smoking Alpaca",
+      "color": "Light Gold",
+      "image": "/images/_sample/lightgold.jpg",
       "new": true,
       "sizes": [
         {
@@ -190,68 +205,27 @@
           "qty": 1
         }
       ]
+    },
+    {
+      "section": "classics",
+      "name": "Pelican",
+      "color": "Military Green",
+      "image": "/images/_sample/pelmg.jpg",
+      "new": true,
+      "sizes": [
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ],
+      "slug": "classic-pelican-tee",
+      "linkColor": "Military Green"
     },
     {
       "section": "classics",
       "name": "Palm Springs Pool Sunset",
       "color": "Natural",
-      "image": "/images/classic-ufo-desert-alpaca-tee/front.webp",
-      "new": true,
-      "sizes": [
-        {
-          "size": "L",
-          "qty": 1
-        }
-      ]
-    },
-    {
-      "section": "classics",
-      "name": "La Jolla Sea Lion",
-      "color": "Natural",
-      "image": "/images/_sample/sea-lion.png",
-      "new": true,
-      "sizes": [
-        {
-          "size": "M",
-          "qty": 1
-        },
-        {
-          "size": "L",
-          "qty": 1
-        }
-      ]
-    },
-    {
-      "section": "classics",
-      "name": "Heavy Alpaca",
-      "color": "Black",
-      "image": "/images/_sample/heavy-alpaca.jpg",
-      "new": true,
-      "sizes": [
-        {
-          "size": "L",
-          "qty": 1
-        }
-      ]
-    },
-    {
-      "section": "classics",
-      "name": "Heavy Shooting Star Rising",
-      "color": "Black",
-      "image": "/images/_sample/heavy-star.jpg",
-      "new": true,
-      "sizes": [
-        {
-          "size": "L",
-          "qty": 1
-        }
-      ]
-    },
-    {
-      "section": "classics",
-      "name": "Heavy Pelican",
-      "color": "Navy",
-      "image": "/images/_sample/heavy-pelican.jpg",
+      "image": "/images/_sample/pool.jpg",
       "new": true,
       "sizes": [
         {
@@ -264,7 +238,7 @@
       "section": "classics",
       "name": "Heavy Rabbit",
       "color": "Tan",
-      "image": "/images/_sample/heavy-rabbit.jpg",
+      "image": "/images/_sample/heavyrabbit.jpg",
       "new": true,
       "sizes": [
         {
@@ -274,14 +248,40 @@
       ]
     },
     {
-      "section": "allovers",
-      "name": "Oceanside",
-      "color": "All-over",
-      "image": "/images/catalog/day-all-over/classic-flat.4b1a6c1b.webp",
+      "section": "classics",
+      "name": "Shooting Star Rising",
+      "color": "Navy",
+      "image": "/images/_sample/rising.jpg",
       "new": true,
       "sizes": [
         {
-          "size": "XL",
+          "size": "M",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Heavy Pelican",
+      "color": "Navy",
+      "image": "/images/_sample/heavypelican.jpg",
+      "new": true,
+      "sizes": [
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Heavy Alpaca",
+      "color": "Black",
+      "image": "/images/_sample/heavyalpaca.jpg",
+      "new": true,
+      "sizes": [
+        {
+          "size": "L",
           "qty": 1
         }
       ]
