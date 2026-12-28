@@ -32,6 +32,8 @@ export type PageProduct = Pick<
   pageBackground?: boolean | Record<string, string>;
   /** One line under the back picker, when a plain-back photo isn't available for every color. */
   backNote?: string;
+  /** Products whose Text decides the shirt colour: text value -> colour name (shown under the Text picker). */
+  textColors?: Record<string, string>;
 };
 
 /**
@@ -74,7 +76,10 @@ export function legacyPageProduct(p: Product): PageProduct | null {
     options,
     // the normal price (CatalogProductView applies the sale by slug, lib/sale.ts); as on the old page and in buildItem (free shipping: price + shipping)
     variants: combos.map((opts) => ({ opts, price: getBaseTotalPrice(p, opts.size), status: "DECIDED" })),
-    images: Array.isArray(p.images)
+    images: p.textImages
+      ? // one photo set per text, the way colours have one (the page switches photos when the text changes)
+        [{ when: {}, images: Array.isArray(p.images) ? p.images : [] }, ...Object.entries(p.textImages).map(([text, images]) => ({ when: { text }, images }))]
+      : Array.isArray(p.images)
       ? [{ when: {}, images: p.images }]
       : Object.entries(p.images).flatMap(([color, images]) => {
           const sets: { when: Record<string, string>; images: string[] }[] = [{ when: { color }, images }];
@@ -90,6 +95,7 @@ export function legacyPageProduct(p: Product): PageProduct | null {
     delivery: deliveryKey(p),
     buyNowOnly: true,
     pageBackground: p.pageBackground,
+    ...(p.textColors ? { textColors: p.textColors } : {}),
     // Products.ts, keyed by color: which colors are missing a plain-back photo
     // (shown as a one-line note under the picker instead - app/[productId]/CatalogProductView.tsx).
     backNote: p.options.back && !Object.keys(p.images).every((c) => p.plainBackImages?.[c])

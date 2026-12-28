@@ -190,12 +190,15 @@ export default function CatalogProductView({
               <fieldset key={name} className={own.picker}>
                 <legend className={own.legend}>
                   {optionTitle(name)}
-                  {(name === "color" || name === "sky") && sel[name] && (
+                  {(name === "color" || name === "sky" || name === "text") && sel[name] && (
                     <span className={own.current}>: {valueLabel(name, sel[name]!, product.optionLabels)}</span>
                   )}
                 </legend>
                 {name === "size" && activeSizeNote && (
                   <p className={own.sizeNote}>{activeSizeNote}</p>
+                )}
+                {name === "text" && sel.text && product.textColors?.[sel.text] && (
+                  <p className={own.sizeNote}>Shirt color: {product.textColors[sel.text]}</p>
                 )}
                 {name === "back" && product.backNote && (
                   <p className={own.sizeNote}>{product.backNote}</p>

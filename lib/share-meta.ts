@@ -64,6 +64,39 @@ export function productShareTitle(p: Pick<ShopProduct, "title" | "variants">): s
   return `${p.title}, ${r.min === r.max ? formatPrice(r.min) : `from ${formatPrice(r.min)}`}`;
 }
 
+/**
+ * Link previews for the text versions of an older product (public/products.ts `textImages`): a shared
+ * ?text= link shows that version. 1200x630 JPEGs made from the same real garment photos as the page.
+ * A product or text not listed here keeps the home image.
+ */
+export const textShareImages: Record<string, Record<string, string>> = {
+  "classic-shooting-star-tee": {
+    "No text": "/images/share/classic-shooting-star-tee--no-text.jpg",
+    "Los Angeles": "/images/share/classic-shooting-star-tee--los-angeles.jpg",
+    "Joshua Tree": "/images/share/classic-shooting-star-tee--joshua-tree.jpg",
+  },
+  "classic-ufo-desert-alpaca-tee": {
+    "Palm Springs": "/images/share/classic-ufo-desert-alpaca-tee--palm-springs.jpg",
+  },
+};
+
+/** The preview for an older product's page; `text` is the canonical text value in the link (or undefined). */
+export function legacyShareMetaFor(
+  p: { id: string; title: string; options: { text?: string[] } },
+  text: string | undefined,
+  description: string
+): Pick<Metadata, "openGraph" | "twitter"> {
+  const image = text ? textShareImages[p.id]?.[text] : undefined;
+  // the first text is the page's default look: its link stays the plain product URL
+  const named = !!text && !!image && text !== p.options.text?.[0];
+  return shareMeta({
+    title: named ? `${p.title} (${text})` : p.title,
+    description,
+    path: `/${p.id}${named ? `?text=${text}` : ""}`,
+    ...(image ? { image, alt: `${p.title}, ${text}` } : {}),
+  });
+}
+
 /** The product's colour named in a link (?color=black → "Black"), or undefined. */
 export function linkColor(p: Pick<ShopProduct, "options">, color: string | undefined): string | undefined {
   if (!color) return undefined;

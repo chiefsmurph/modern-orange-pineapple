@@ -4,8 +4,10 @@
 // client: every option is checked against the product, prices come from here.
 import legacyProducts, {
   getDelivery,
+  colorForText,
   getItemPrice,
   getProductImages,
+  isLiveProduct,
   getTotalPrice,
   vendorDelivery,
   type Delivery,
@@ -26,7 +28,7 @@ import {
 import { optionTitle, valueLabel } from "../catalog/copy.ts";
 import { addedDefault } from "../catalog/added.ts";
 import { saleClockNow } from "../sale.ts";
-import { yoycolFor, yoycolForColor, yoycolSku, yoycolSizeShiftUp, YOYCOL_RUNS_SMALL_SPUS } from "./yoycol-config.ts";
+import { yoycolFor, yoycolForColor, yoycolForText, yoycolSku, yoycolSizeShiftUp, yoycolTextProducts, YOYCOL_RUNS_SMALL_SPUS } from "./yoycol-config.ts";
 
 import type { OrderItem } from "./types.ts";
 
@@ -53,6 +55,8 @@ export const checkoutBlock = (
   if (Object.entries(opts).some(([name, value]) => typeof value === "string" && isRetiredOption(productId, name, value)))
     return { status: 410, error: "no longer available" };
   if (p?.comingSoon) return { status: 409, error: p.comingSoon.message.toLowerCase() };
+  // a preview product (public/products.ts previewFlag) with its switch off does not exist yet
+  if (p && !isLiveProduct(p)) return { status: 404, error: "not found" };
   return null;
 };
 
@@ -103,6 +107,10 @@ export function buildItem(
   );
   if (legacy) {
     const opts: Record<string, string> = {};
+    // A product whose "text" picks the Yoycol template (yoycolTextProducts): a text it does not offer (a Morro Bay
+    // Otter that is not made yet, a tampered value) is refused, never swapped for the default design.
+    const textProduct = yoycolTextProducts[legacy.id];
+    if (textProduct && rawOptions.text !== undefined && !legacy.options.text) throw new CheckoutError("invalid text");
     for (const [name, values] of Object.entries(legacy.options)) {
       // an option added to a product later (catalog/added.ts) means its old value when missing
       // (bags, feed links and carts made before the White Star Classic have no colour)
@@ -110,7 +118,16 @@ export function buildItem(
       const value = typeof raw === "string" ? values.find((v) => v === raw) : undefined;
       if (!value) throw new CheckoutError(`invalid ${name}`);
       opts[name] = value;
+      // The text decides the colour (only those pairs exist): carry the colour with the item, and refuse a pick
+      // that names another one.
+      if (name === "text" && legacy.textColors) {
+        const color = colorForText(legacy, value);
+        if (!color || (rawOptions.color !== undefined && rawOptions.color !== color)) throw new CheckoutError("invalid color");
+        opts.color = color;
+      }
     }
+    // a colour the product does not offer (its text decides it, or it has none) is refused, not ignored
+    if (textProduct && rawOptions.color !== undefined && rawOptions.color !== opts.color && !legacy.options.color) throw new CheckoutError("invalid color");
     const item: OrderItem = {
       slug: legacy.id,
       title: legacy.title,
@@ -123,7 +140,11 @@ export function buildItem(
       unitAmount: cents(legacy.freeShippingMode ? getTotalPrice(legacy, opts.size, now) : getItemPrice(legacy, opts.size)),
     };
     if (legacy.vendor.platform === "yoycol") {
-      const y = yoycolFor(legacy.id, env, opts.color) ?? yoycolForColor(legacy.id, opts.color, opts.back, env);
+      const y = textProduct
+        ? yoycolForText(legacy.id, opts.text, env)
+        : yoycolFor(legacy.id, env, opts.color) ?? yoycolForColor(legacy.id, opts.color, opts.back, env);
+      // a text with no buyable template (colour not confirmed, template not saved) is never sold as something else
+      if (textProduct && !y) throw new CheckoutError("that combination isn't available");
       if (!y || !opts.size) {
         item.manual = `Yoycol product ${legacy.vendor.productId}: no design code configured`;
       } else {
@@ -153,7 +174,7 @@ export function buildItem(
       shippingCents: legacy.freeShippingMode ? 0 : legacy.shipping.cost,
       shippingName: legacy.shipping.name,
       delivery: getDelivery(legacy),
-      image: getProductImages(legacy, opts.color)[0],
+      image: getProductImages(legacy, opts.color, opts.text)[0],
       description: describe(opts),
     };
   }

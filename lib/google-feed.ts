@@ -9,7 +9,7 @@ import { catalogProductIdFor, imageSetFor, imagesFor, optionNames, syncedQuery, 
 import { SALE_FEED_DATES } from "./sale.ts";
 import { valueLabel } from "./catalog/copy.ts";
 import { withoutAddedDefaults } from "./catalog/added.ts";
-import legacy, { getBaseTotalPrice, getTotalPrice, getProductImages, legacyVariantCombos } from "../public/products.ts";
+import legacy, { colorForText, getBaseTotalPrice, getTotalPrice, getProductImages, legacyVariantCombos } from "../public/products.ts";
 import { onSaleLegacy } from "./shop-cards.ts";
 
 /**
@@ -57,6 +57,18 @@ const LEGACY_CHECKOUT_JPEG_BY_COLOR: Record<string, Record<string, string>> = {
     Sky: "/images/supersize-alpaca-tee/sky-checkout.jpg",
     Black: "/images/supersize-alpaca-tee/black-real-checkout.jpg",
     Space: "/images/supersize-alpaca-tee/space-checkout.jpg",
+  },
+};
+
+/** One JPEG per value of a product's "text" option (Meta takes no WebP): the city versions of one shirt. */
+const LEGACY_CHECKOUT_JPEG_BY_TEXT: Record<string, Record<string, string>> = {
+  "classic-shooting-star-tee": {
+    "No text": "/images/classic-shooting-star-tee/no-text-checkout.jpg",
+    "Los Angeles": "/images/classic-shooting-star-tee/los-angeles-checkout.jpg",
+    "Joshua Tree": "/images/classic-shooting-star-tee/joshua-tree-checkout.jpg",
+  },
+  "classic-ufo-desert-alpaca-tee": {
+    "Palm Springs": "/images/classic-ufo-desert-alpaca-tee/palm-springs-checkout.jpg",
   },
 };
 
@@ -214,22 +226,28 @@ export function googleFeedXml(products: ShopProduct[], now = new Date(), flavor:
         : "Apparel & Accessories > Clothing > Shirts & Tops";
     const gender = /crop|dress/.test(p.id) ? "female" : "unisex";
     for (const opts of combos) {
-      const images = getProductImages(p, opts.color) ?? [];
+      const images = getProductImages(p, opts.color, opts.text) ?? [];
       // Meta disallows WebP, so a multi-color product needs its own JPEG per color
       // (LEGACY_CHECKOUT_JPEG_BY_COLOR); everything else falls back to its own images.
-      const hero = (opts.color ? heroByColor?.[opts.color] : undefined) ?? heroPath ?? images[0];
+      const hero =
+        (opts.text ? LEGACY_CHECKOUT_JPEG_BY_TEXT[p.id]?.[opts.text] : undefined) ??
+        (opts.color ? heroByColor?.[opts.color] : undefined) ??
+        heroPath ??
+        images[0];
       if (!hero) continue;
       const extra = flavor === "meta" ? [] : images.filter((src) => src !== images[0]).slice(0, 3);
       // The catalog's v.price above already includes US shipping (freeShippingMode);
       // getTotalPrice is the same all-in total for an older product.
       const price = getBaseTotalPrice(p, opts.size);
       const salePrice = getTotalPrice(p, opts.size, nowMs);
-      const summary = opts.color ? opts.color : "";
+      // a text still at the value the shirt sold as before (UFO "No city") adds nothing, so its listing title stays as it was
+      const shownText = withoutAddedDefaults(p.id, opts).text;
+      const color = opts.color ?? colorForText(p, opts.text);
+      const summary = [shownText, color].filter(Boolean).join(", ");
       const title = `${p.title}${summary ? ` - ${summary}` : ""}${opts.size ? `, size ${opts.size}` : ""}`.slice(0, 150);
       const query = Object.entries(opts)
         .map(([k, v]) => `${k}=${encodeURIComponent(v)}`)
         .join("&");
-      const color = opts.color;
       items.push(
         [
           "<item>",

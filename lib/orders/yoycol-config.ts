@@ -109,6 +109,89 @@ export const classicColorways: Record<string, Record<string, YoycolProduct>> = {
   },
 };
 
+/**
+ * "Text" versions of one product (the city editions): each text value is its own saved template, and on a
+ * Classic Tee its own garment colour (the SKU is ADS-2MTXMD79-<template>-<colour hex>-<size>). Read by buildItem
+ * for the product's "text" option; a text that is not listed here, or whose entry has no colorHex, cannot be bought.
+ *
+ * Colour hexes are from Yoycol's variant list for SPU 2MTXMD79 (batch-2026-12-06/rollback/yoycol-QCFET-NEW-template.json,
+ * "valueRgb"): Black 000000, Navy 222953, Natural E8E7E0.
+ *
+ * To add a text (e.g. a Morro Bay text for the Curious Otter): save the template in Yoycol, add its entry under
+ * `texts` here, add the value to the product's `options.text` (and `textImages`) in public/products.ts, and add the
+ * option's old value to lib/catalog/added.ts so existing links and feed ids keep working. Until the template exists
+ * there is nothing to add: no dead option is shown.
+ */
+export type YoycolTextVersion = YoycolProduct & {
+  /** Garment colour name, shown with the order. */
+  color?: string;
+  /** Set false (or leave colorHex empty) for a pair whose colour hex is not confirmed: it cannot be bought. */
+  buyable?: boolean;
+};
+export type YoycolTextProduct = {
+  /** The text a missing or older "text" means (what the product sold as before the option existed). */
+  defaultText: string;
+  texts: Record<string, YoycolTextVersion>;
+};
+
+export const CLASSIC_BLACK = "000000";
+/** Gildan 5000 Navy, from Yoycol's variant list (valueRgb #222953). */
+export const CLASSIC_NAVY = "222953";
+
+const classicText = (designCode: string, colorHex: string, color: string, templateName: string): YoycolTextVersion => ({
+  ...classic(designCode, colorHex, templateName),
+  color,
+});
+
+export const yoycolTextProducts: Record<string, YoycolTextProduct> = {
+  "classic-shooting-star-tee": {
+    defaultText: "No text",
+    texts: {
+      "No text": classicText("QKW76", CLASSIC_NAVY, "Navy", "Shooting Star - No text - Navy"),
+      "Los Angeles": classicText("QKTPM", CLASSIC_BLACK, "Black", "Shooting Star - Los Angeles - Black"),
+      "Joshua Tree": classicText("QKTPP", CLASSIC_BLACK, "Black", "Shooting Star - Joshua Tree - Black"),
+    },
+  },
+  "classic-ufo-desert-alpaca-tee": {
+    defaultText: "No city",
+    texts: {
+      "No city": classicText("Q9824", CLASSIC_NATURAL, "Natural", "UFO Desert Visitors Alpaca No City - Natural"),
+      "Palm Springs": classicText("QKLVQ", CLASSIC_NATURAL, "Natural", "UFO Desert Visitors Alpaca Palm Springs - Natural"),
+    },
+  },
+  // Curious Otter: only the no-text version has a finished template (Q46Q2). A Morro Bay text version is not made yet
+  // (no template or art found 12/28), so there is no second entry and the page shows no Text picker.
+  "curious-otter-allover-tee": {
+    defaultText: "No text",
+    texts: {
+      "No text": {
+        spu: "3MTXVYM32",
+        designCode: "Q46Q2",
+        colorHex: "FFFFFF",
+        templateName: "Curious Otter – Big, No Text (Morro Bay)",
+      },
+    },
+  },
+};
+
+/** The Yoycol template for a product's text, or undefined when the text is unknown or its colour is not confirmed. */
+export const yoycolForText = (
+  slug: string,
+  text: string | undefined,
+  env: Record<string, string | undefined> = process.env
+): YoycolTextVersion | undefined => {
+  const product = yoycolTextProducts[slug];
+  if (!product) return undefined;
+  const key = text ?? product.defaultText;
+  // own keys only: "__proto__" or "constructor" are not texts
+  const version = Object.prototype.hasOwnProperty.call(product.texts, key) ? product.texts[key] : undefined;
+  if (!version || version.buyable === false || !version.colorHex) return undefined;
+  const codes = parseDesignCodes(env.YOYCOL_DESIGN_CODES);
+  // "<slug>:<text>=CODE", or for the default text also the plain "<slug>=CODE" every product already accepts
+  const override = codes[`${slug}:${key}`] ?? (key === product.defaultText ? codes[slug] : undefined);
+  return override ? { ...version, designCode: override } : version;
+};
+
 export const yoycolFor = (
   slug: string,
   env: Record<string, string | undefined> = process.env,

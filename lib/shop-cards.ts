@@ -3,6 +3,7 @@
 // except an older one with a `rank`, which sits among the generated ones.
 import legacy, {
   getDelivery,
+  isLiveProduct,
   getBaseTotalPrice,
   getPriceLabel,
   getTotalPrice,
@@ -78,7 +79,7 @@ export const skySwatches = (product: ShopProduct) =>
 
 /** An older product (public/products.ts) that's on sale and not replaced by a generated one. */
 export const onSaleLegacy = (p: Product) =>
-  !p.retired && !p.comingSoon && !(p.superseded && shopProducts.some((s) => s.slug === p.id));
+  !p.retired && !p.comingSoon && isLiveProduct(p) && !(p.superseded && shopProducts.some((s) => s.slug === p.id));
 
 /**
  * Every card on sale, in home-grid order: the generated products by catalogRank,
