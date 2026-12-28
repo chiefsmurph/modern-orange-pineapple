@@ -110,14 +110,6 @@ export const places: Place[] = [
         ],
       },
       {
-        id: "ps-ufo-floatie",
-        name: "UFO Floatie Abduction Alpaca Classic",
-        kind: "classic",
-        line: "A UFO beams up the alpaca on his pool float.",
-        href: "/classic-ufo-floatie-alpaca-tee",
-        images: [{ src: "/images/classic-ufo-floatie-alpaca-tee/front.webp", width: 800, height: 800, alt: "A natural tee with a UFO beaming up the MOP alpaca on a pool float, out of this world" }],
-      },
-      {
         id: "ps-pool-sunset",
         name: "Pool Sunset Classic Tee",
         kind: "classic",
@@ -129,7 +121,7 @@ export const places: Place[] = [
         name: "Music Heals Edition",
         kind: "classic",
         line: "The Music Heals alpaca in orange, on black. Made for the shop.",
-        images: [img("ps-music-heals", 398, 398, "A black tee with MUSIC HEALS in script over the MOP alpaca in sunglasses and an orange jacket, Palm Springs")],
+        images: [img("ps-music-heals-fixed", 600, 600, "A model wearing the black tee with MUSIC HEALS above the MOP alpaca in sunglasses and an orange jacket, and PALM SPRINGS below, Palm Springs")],
       },
     ],
     stockists: [

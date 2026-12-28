@@ -21,8 +21,7 @@ test("places: unique slugs, every item has images with alt text that exist on di
 });
 
 test("places: linked products exist, stockists are the known ones", () => {
-  const floatie = getPlace("palm-springs")!.items.find((i) => i.id === "ps-ufo-floatie")!;
-  assert.equal(floatie.href, "/classic-ufo-floatie-alpaca-tee");
+  assert.equal(getPlace("palm-springs")!.items.find((i) => i.id === "ps-ufo-floatie"), undefined);
   assert.deepEqual(getPlace("palm-springs")!.stockists!.map((s) => s.name), ["Music Heals Inc.", "Desert Mischief"]);
   assert.equal(getPlace("oceanside")!.stockists, undefined);
   assert.equal(getPlace("la-jolla")!.stockists, undefined);
