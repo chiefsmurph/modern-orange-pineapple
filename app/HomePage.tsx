@@ -16,6 +16,8 @@ import MopCrew from "@/components/MopCrew";
 import { wildPhotos, type WildPhoto } from "@/lib/wild.generated";
 import { mixWild } from "@/lib/wild";
 import SplitFlap from "@/components/SplitFlap";
+import StockCard from "@/components/StockCard";
+import { stockCards } from "@/lib/in-stock";
 import StoreSection from "@/components/StoreSection";
 import { Fragment, useEffect, useState } from "react";
 import { takeHomeRestore } from "@/lib/home-scroll";
@@ -130,6 +132,25 @@ export default function HomePage({ founding50 }: { founding50: Founding50Line | 
           </p>
         )}
       </header>
+
+      {/* In stock (John 12/27): what is on the shelf now, above the made-to-order shop. A section with nothing in it is left out. */}
+      {([["classics", "In stock classics"], ["allovers", "In stock all-overs"]] as const).map(([section, heading], n) => {
+        const cards = stockCards(section);
+        if (!cards.length) return null;
+        return (
+          <section key={section} className={`${styles.classic} ${styles.fadeIn}`} aria-labelledby={`in-stock-${section}`}>
+            <h2 id={`in-stock-${section}`} className={styles.classicHeading}>{heading}</h2>
+            <p className={styles.classicSub}>On the shelf now, in the sizes shown.</p>
+            <div className={styles.grid}>
+              {cards.map((card, i) => (
+                <div key={card.key} className={styles.cell}>
+                  <StockCard card={card} priority={n === 0 && i < 2} />
+                </div>
+              ))}
+            </div>
+          </section>
+        );
+      })}
 
       {/* Classic Tees first (John 11/29): the first shirts a visitor sees. */}
       <section className={`${styles.classic} ${styles.fadeIn}`} aria-labelledby="classic-tees">
