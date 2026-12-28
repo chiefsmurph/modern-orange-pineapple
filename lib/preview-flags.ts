@@ -3,10 +3,12 @@
 // the environment variable MOP_<NAME>=1 (set in the app's .env, then rebuild: the home page is built ahead).
 // Off by default. Pure: the products file and the browser bundle both import it.
 
-export type PreviewFlag = "shooting-star";
+export type PreviewFlag = "shooting-star" | "new-classics";
 
 export const PREVIEW_ENV: Record<PreviewFlag, string> = {
   "shooting-star": "MOP_SHOOTING_STAR",
+  // 12/28: the Pineapple Classic Tee, Navy on the Bolt Classic, and the home page favorites layout that leads with them.
+  "new-classics": "MOP_NEW_CLASSICS",
 };
 
 /** True when there is no flag, or the flag's variable is exactly "1". */

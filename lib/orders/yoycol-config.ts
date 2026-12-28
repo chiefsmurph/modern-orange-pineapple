@@ -61,6 +61,8 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
   "classic-pelican-tee": classic("Q97YQ", CLASSIC_NATURAL, "Pelican - Natural"),
   "classic-oceanside-pelican-tee": classic("QKMWX", CLASSIC_NATURAL, "Oceanside Pelican - Natural"),
   "classic-rabbit-tee": classic("Q97BN", CLASSIC_SAND, "Rabbit Big Print - Sand"),
+  // Pineapple Classic (12/28, behind MOP_NEW_CLASSICS): template QKLWY, Natural.
+  "classic-pineapple-tee": classic("QKLWY", CLASSIC_NATURAL, "Pineapple - Natural"),
   // Template 13560173 "Clouds Cotton Shorts", shorts 3MPXZT40.
   "blue-sky-cotton-shorts": {
     spu: "3MPXZT40",
@@ -99,6 +101,8 @@ export const classicColorways: Record<string, Record<string, YoycolProduct>> = {
   "classic-bolt-tee": {
     White: classic("QC6B8", "FFFFFF", "Bolt Classic - White"),
     Red: classic("QC6F6", "FF0000", "Bolt Classic - Red"),
+    // Template QKTNY "Bolt Classic - Navy" (12/28, behind MOP_NEW_CLASSICS). Navy = 222953 (CLASSIC_NAVY, below), as on the Shooting Star.
+    Navy: classic("QKTNY", "222953", "Bolt Classic - Navy"),
   },
   // Template QCFET (12/06/2026, print 12% bigger) for every colour: one template covers all colours/sizes of SPU 2MTXMD79.
   // Old templates QC8VP / QC8VT / QC8VU (White / Natural / Sand) are kept on Yoycol for rollback.

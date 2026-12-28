@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { homeSections } from "@/lib/home-sections";
+import type { HomeSection } from "@/lib/home-sections";
 import { BENEFITS, BENEFIT_HIGHLIGHT, HERO_LINE } from "@/lib/home-copy";
 import { FOUNDING50, founding50Parts, type Founding50Line } from "@/lib/founding50";
 import { ROYALTY } from "@/lib/ideas";
@@ -29,8 +29,8 @@ import { takeHomeRestore } from "@/lib/home-scroll";
 // CSS fade (off under prefers-reduced-motion, see HomeGrid.module.css).
 // `founding50`: the launch-code line under the benefits (app/page.tsx reads it from
 // Stripe on the server); null hides it.
-export default function HomePage({ founding50 }: { founding50: Founding50Line | null }) {
-  const sections = homeSections();
+// The sections come from the server page: preview switches (MOP_*) are server environment variables, so a browser could not see them.
+export default function HomePage({ founding50, sections }: { founding50: Founding50Line | null; sections: HomeSection[] }) {
   const [isCouponHovered, setIsCouponHovered] = useState(false);
   const [isHoveredBtn2, setIsHoveredBtn2] = useState(false);
 

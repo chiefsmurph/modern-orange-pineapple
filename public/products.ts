@@ -2,6 +2,9 @@ import type { DesignId } from "@/lib/artists";
 import { saleClockNow, salePriceFor } from "../lib/sale.ts";
 import { isPreviewLive, type PreviewFlag } from "../lib/preview-flags.ts";
 
+// Read when this file loads (descriptions only; every on/off decision above reads the switch at the moment it is asked).
+const NEW_CLASSICS_ON = isPreviewLive("new-classics");
+
 export type ProductOptions = Partial<Record<"text" | "color" | "back" | "size", string[]>>;
 
 /**
@@ -111,6 +114,11 @@ export type Product = {
    */
   previewFlag?: PreviewFlag;
   /**
+   * Option values that are off until a preview switch is on: option name -> value -> flag. A value whose switch is
+   * off is not offered (page, feeds, Meta checkout) and checkout refuses it (use `liveOptions`).
+   */
+  valueFlags?: Record<string, Record<string, PreviewFlag>>;
+  /**
    * Desktop-only faint left/right ghost copies behind the page
    * (app/[productId]/CatalogProductView.tsx `Ghost`), normally the same URL
    * as the big photo (images[0]/[1]) - looks right when that's already a
@@ -179,6 +187,20 @@ export const getProductImages = (
 export const isLiveProduct = (p: Pick<Product, "previewFlag">, env?: Record<string, string | undefined>) =>
   isPreviewLive(p.previewFlag, env);
 
+/** A product's options with the values behind a switch that is off removed. */
+export const liveOptions = (
+  p: Pick<Product, "options" | "valueFlags">,
+  env?: Record<string, string | undefined>
+): Product["options"] => {
+  if (!p.valueFlags) return p.options;
+  return Object.fromEntries(
+    Object.entries(p.options).map(([name, values]) => [
+      name,
+      values?.filter((v) => isPreviewLive(p.valueFlags?.[name]?.[v], env)),
+    ])
+  ) as Product["options"];
+};
+
 /** The shirt colour a text version comes in (products with `textColors`), else undefined. */
 export const colorForText = (p: Pick<Product, "textColors">, text: string | undefined) =>
   text ? p.textColors?.[text] : undefined;
@@ -192,7 +214,7 @@ export const colorForText = (p: Pick<Product, "textColors">, text: string | unde
  */
 export const legacyVariantCombos = (p: Product): Record<string, string>[] => {
   const options = Object.fromEntries(
-    Object.entries(p.options).filter((e): e is [string, string[]] => !!e[1]?.length)
+    Object.entries(liveOptions(p)).filter((e): e is [string, string[]] => !!e[1]?.length)
   );
   return Object.keys(options).reduce<Record<string, string>[]>(
     (acc, name) => acc.flatMap((o) => options[name].map((v) => ({ ...o, [name]: v }))),
@@ -659,17 +681,37 @@ const products: { products: Product[] } = {
       collection: "classic-tees",
       // Gildan 5000 via Yoycol (SPU 2MTXMD79; templates QC6B8 White / QC6F6 Red, lib/orders/yoycol-config.ts). $27.73, $29.73 in 2XL, free shipping:
       // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price). Replaces the Printful Bolt Tee (original-star-tee, retired 12/05).
+      // Navy (12/28, template QKTNY) is off until MOP_NEW_CLASSICS=1 (valueFlags, lib/preview-flags.ts).
       title: "Bolt Classic Tee",
-      description:
-        "The MOP bolt, bright yellow, front and center.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Colors: White, Red\n- Made to order, ships in about 1-2 weeks",
+      description: `The MOP bolt, bright yellow, front and center.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Colors: ${NEW_CLASSICS_ON ? "White, Red, Navy" : "White, Red"}\n- Made to order, ships in about 1-2 weeks`,
       price: 27.73,
       sizePrices: { "2XL": 29.73 },
-      options: { color: ["White", "Red"], size: ["S", "M", "L", "XL", "2XL"] },
-      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QC6B8 (White), QC6F6 (Red)", printedIn: "usa" },
+      options: { color: ["White", "Red", "Navy"], size: ["S", "M", "L", "XL", "2XL"] },
+      valueFlags: { color: { Navy: "new-classics" } },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QC6B8 (White), QC6F6 (Red), QKTNY (Navy)", printedIn: "usa" },
       images: {
         White: ["/images/classic-bolt-tee/white-front.webp", "/images/classic-bolt-tee/white-model-front.webp"],
         Red: ["/images/classic-bolt-tee/red-front.webp", "/images/classic-bolt-tee/red-model-front.webp"],
+        Navy: ["/images/classic-bolt-tee/navy-front.jpg"],
       },
+      shipping: { name: "Free shipping", cost: 0 },
+      freeShippingMode: true,
+      pageBackground: false,
+    },
+    {
+      id: "classic-pineapple-tee",
+      collection: "classic-tees",
+      // NEW (12/28): off sale until MOP_NEW_CLASSICS=1. Gildan 5000 via Yoycol (SPU 2MTXMD79 / template QKLWY Natural,
+      // lib/orders/yoycol-config.ts). Same price and sizes as the other Classic Tees: $27.73, $29.73 in 2XL, free shipping.
+      title: "Pineapple Classic Tee",
+      description:
+        "A pineapple in sunglasses with a pink straw, floating on a pink and white ring, with Modern Orange Pineapple lettered underneath.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Natural\n- Made to order, ships in about 1-2 weeks",
+      price: 27.73,
+      sizePrices: { "2XL": 29.73 },
+      options: { size: ["S", "M", "L", "XL", "2XL"] },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QKLWY", printedIn: "usa" },
+      images: ["/images/classic-pineapple-tee/front.jpg"],
+      previewFlag: "new-classics",
       shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,
       pageBackground: false,

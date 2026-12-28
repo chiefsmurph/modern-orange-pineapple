@@ -174,7 +174,7 @@ test("the home page reads it on the server, cached ~5 minutes (Next revalidate),
   assert.equal(FOUNDING50_REVALIDATE, 300);
   assert.match(page, /export const revalidate = 300;/);
   assert.match(page, /lookupFounding50\(\{ init: \{ next: \{ revalidate: FOUNDING50_REVALIDATE \} \} \}\)/);
-  assert.match(page, /<HomePage founding50=\{founding50Line\(lookup\)\} \/>/);
+  assert.match(page, /<HomePage founding50=\{founding50Line\(lookup\)\} sections=\{homeSections\(\)\} \/>/);
   // the key stays on the server: the client page gets only the count
   const home = read("app/HomePage.tsx");
   assert.match(home, /^"use client";/);

@@ -5,14 +5,61 @@
 // skipped with no gap, so a favorite can be listed ahead of its return.
 // Everything not listed here shows in "More Classics" / "More All-Overs".
 // This is a proposal, not final.
+//
+// An entry is a slug, or a variant card: the same product opened on a colour or text choice, with that
+// choice's own picture (and name). A variant card does NOT take the plain card out of More Classics, so
+// the same product can show twice as long as the two links differ.
+import { isPreviewLive } from "./preview-flags.ts";
 
-export const FAVORITE_CLASSICS: string[] = [
-  "classic-big-alpaca-tee", // the smoking alpaca
-  "classic-pelican-tee",
-  "classic-rabbit-tee",
-  "classic-star-tee",
-  "classic-bolt-tee",
+export type Favorite = {
+  slug: string;
+  /** Link query that preselects the choice, e.g. "color=Navy" or "text=palm-springs". */
+  query?: string;
+  /** The card's picture, when it is not the product's first photo. Swap the path to change a picture. */
+  image?: string;
+  title?: string;
+  shortTitle?: string;
+};
+
+/** The layout that leads with the new shirts: used while MOP_NEW_CLASSICS=1 (lib/preview-flags.ts). John 12/28. */
+export const FAVORITE_CLASSICS: Favorite[] = [
+  { slug: "classic-shooting-star-tee" }, // text choices: no text on navy, Los Angeles, Joshua Tree (needs MOP_SHOOTING_STAR)
+  {
+    slug: "classic-pelican-tee",
+    query: "color=Military%20Green",
+    image: "/images/classic-pelican-tee/military-green-front.jpg",
+    title: "Beanie Pelican Classic Tee",
+    shortTitle: "Beanie Pelican Classic",
+  },
+  { slug: "classic-big-alpaca-tee" }, // the smoking alpaca
+  {
+    slug: "classic-bolt-tee",
+    query: "color=Navy",
+    image: "/images/classic-bolt-tee/navy-front.jpg",
+    title: "Navy Bolt Classic Tee",
+    shortTitle: "Navy Bolt Classic",
+  },
+  {
+    slug: "classic-ufo-desert-alpaca-tee",
+    query: "text=palm-springs",
+    image: "/images/places/ps-desert-visitors.webp",
+    title: "UFO Desert Visitors Palm Springs Classic Tee",
+    shortTitle: "Desert Visitors Palm Springs Classic",
+  },
+  { slug: "classic-pineapple-tee" },
 ];
+
+/** The layout while the new shirts are off (what the page showed before). */
+export const FAVORITE_CLASSICS_BASIC: Favorite[] = [
+  { slug: "classic-big-alpaca-tee" }, // the smoking alpaca
+  { slug: "classic-pelican-tee" },
+  { slug: "classic-rabbit-tee" },
+  { slug: "classic-star-tee" },
+  { slug: "classic-bolt-tee" },
+];
+
+export const favoriteClassics = (env?: Record<string, string | undefined>): Favorite[] =>
+  isPreviewLive("new-classics", env) ? FAVORITE_CLASSICS : FAVORITE_CLASSICS_BASIC;
 
 export const FAVORITE_ALLOVERS: string[] = [
   // The Oceanside pelican goes first once it is purchasable (it is not on sale now).

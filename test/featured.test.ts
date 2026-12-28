@@ -90,7 +90,7 @@ test("after the first six: everything else, in the usual order, no repeats; Nigh
 
 test("the home page is one grid: no separate Featured heading, the first card loads first", () => {
   const src = readFileSync(path.join(ROOT, "app/HomePage.tsx"), "utf8");
-  assert.match(src, /homeSections\(\)/);
+  assert.match(readFileSync(path.join(ROOT, "app/page.tsx"), "utf8"), /homeSections\(\)/);
   assert.match(src, /priority=\{start \+ index < 2\}/);
   assert.doesNotMatch(src, /featuredCards\(\)|restCards\(\)/);
   assert.doesNotMatch(src, /featured\.title|id="featured"/);

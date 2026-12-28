@@ -15,7 +15,7 @@ import { valueLabel } from "@/lib/catalog/copy";
 import { clientIp, createRateLimiter } from "@/lib/subscribers";
 import { dataDir } from "@/lib/orders/store";
 import { getShopProduct } from "@/lib/catalog";
-import legacy, { isLiveProduct } from "@/public/products";
+import legacy, { isLiveProduct, liveOptions } from "@/public/products";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -28,7 +28,7 @@ const optionsFor = (slug: string) => {
   const p = getShopProduct(slug);
   if (p) return p.options;
   const old = legacy.products.find((x) => x.id === slug && !x.retired && isLiveProduct(x));
-  return old ? old.options : undefined;
+  return old ? liveOptions(old) : undefined;
 };
 
 const noStore = { "Cache-Control": "no-store" };

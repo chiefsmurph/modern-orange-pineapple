@@ -7,7 +7,7 @@
 // before. It can't go in the bag yet (lib/bag.ts and the bag checkout only know
 // the line-up), so its page has "Buy now" and no "Add to bag".
 import type { ShopProduct } from "./catalog/index.ts";
-import { deliveryKey, getBaseTotalPrice, legacyVariantCombos, type DeliveryKey, type Product } from "../public/products.ts";
+import { deliveryKey, getBaseTotalPrice, legacyVariantCombos, liveOptions, type DeliveryKey, type Product } from "../public/products.ts";
 import { getArtist, getDesign } from "./artists.ts";
 
 export type PageProduct = Pick<
@@ -47,7 +47,7 @@ export type PageProduct = Pick<
 export function legacyPageProduct(p: Product): PageProduct | null {
   if (!p.freeShippingMode || (p.design && typeof p.design !== "string")) return null;
   const options = Object.fromEntries(
-    Object.entries(p.options).filter((e): e is [string, string[]] => !!e[1]?.length)
+    Object.entries(liveOptions(p)).filter((e): e is [string, string[]] => !!e[1]?.length)
   );
   // every combination of the options, e.g. each size (or color x size)
   const combos = legacyVariantCombos(p);

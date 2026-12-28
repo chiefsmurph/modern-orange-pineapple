@@ -80,7 +80,7 @@ test("every id in /feeds/meta.xml maps to its variant at the feed's price, ready
   for (const it of items) {
     const id = /<g:id>([^<]+)<\/g:id>/.exec(it)![1];
     const price = Number(/<g:price>([\d.]+) USD<\/g:price>/.exec(it)![1]);
-    const { priced, skipped } = resolveMetaCart([{ id, qty: 1 }], {});
+    const { priced, skipped } = resolveMetaCart([{ id, qty: 1 }], process.env);
     assert.deepEqual(skipped, [], id);
     assert.equal(priced[0].item.unitAmount, Math.round(price * 100), id);
     if (priced[0].item.supplier === "yoycol") assert.ok(priced[0].item.yoycol?.skuCode, id);

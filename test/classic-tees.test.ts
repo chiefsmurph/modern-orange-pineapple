@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { buildItem } from "../lib/orders/build-items.ts";
-import legacy, { getProductImages, getPriceLabel, getTotalPrice, getBaseTotalPrice } from "../public/products.ts";
+import legacy, { getProductImages, getPriceLabel, getTotalPrice, getBaseTotalPrice, liveOptions } from "../public/products.ts";
 import { classicCards, homeCards, legacyCard, onSaleLegacy } from "../lib/shop-cards.ts";
 import { stores, mapsHref } from "../lib/stores.ts";
 import { googleFeedXml } from "../lib/google-feed.ts";
@@ -79,7 +79,7 @@ test("Google feed lists Star Classic White (new ids) and keeps the Natural ids u
 
 test("Bolt Classic: White (default, QC6B8, FFFFFF) and Red (QC6F6, FF0000), own SKUs, same price as the other classics", () => {
   const p = legacy.products.find((x) => x.id === "classic-bolt-tee")!;
-  assert.deepEqual(p.options.color, ["White", "Red"]);
+  assert.deepEqual(liveOptions(p).color, process.env.MOP_NEW_CLASSICS === "1" ? ["White", "Red", "Navy"] : ["White", "Red"]);
   assert.deepEqual(p.options.size, SIZES);
   for (const [color, code, hex] of [["White", "QC6B8", "FFFFFF"], ["Red", "QC6F6", "FF0000"]])
     for (const size of SIZES) {
@@ -92,7 +92,7 @@ test("Bolt Classic: White (default, QC6B8, FFFFFF) and Red (QC6F6, FF0000), own 
     }
   assert.throws(() => buildItem("classic-bolt-tee", { color: "Black", size: "M" }, 1, {}), /invalid color/);
   assert.match(p.description, /Classic Tee: Gildan heavyweight cotton, printed in the USA/);
-  assert.match(p.description, /Colors: White, Red/);
+  assert.match(p.description, /Colors: White, Red/); // also true with Navy added
   assert.deepEqual(getProductImages(p), ["/images/classic-bolt-tee/white-front.webp", "/images/classic-bolt-tee/white-model-front.webp"]);
   for (const src of [...getProductImages(p, "White"), ...getProductImages(p, "Red"), "/images/classic-bolt-tee/white-checkout.jpg", "/images/classic-bolt-tee/red-checkout.jpg"])
     assert.ok(existsSync(new URL(`../public${src}`, import.meta.url)), src);

@@ -6,15 +6,16 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { classicCards, homeCards } from "../lib/shop-cards.ts";
 import { homeSections, slugOf } from "../lib/home-sections.ts";
-import { FAVORITE_ALLOVERS, FAVORITE_CLASSICS } from "../lib/home-favorites.ts";
+import { checkEveryProductShowsOnce } from "./home-sections-check.ts";
+import { FAVORITE_ALLOVERS, FAVORITE_CLASSICS, FAVORITE_CLASSICS_BASIC } from "../lib/home-favorites.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 
-test("every product on the home page appears exactly once across the sections", () => {
-  const expected = [...classicCards(), ...homeCards()].map(slugOf).sort();
-  const shown = homeSections().flatMap((s) => s.cards.map(slugOf)).sort();
-  assert.deepEqual(shown, expected);
-  assert.equal(new Set(shown).size, shown.length);
+test("every product on the home page shows, and no two cards share a link (new classics off)", { skip: process.env.MOP_NEW_CLASSICS === "1" }, () => {
+  checkEveryProductShowsOnce();
+  const all = homeSections().flatMap((s) => s.cards.map(slugOf));
+  assert.ok(!all.includes("classic-pineapple-tee"));
+  assert.deepEqual(homeSections()[0].cards.map(slugOf), FAVORITE_CLASSICS_BASIC.map((f) => f.slug));
 });
 
 test("section order, no empty sections, favorites capped at 6", () => {
@@ -36,7 +37,8 @@ test("favorites are on sale, hidden ones are skipped, and the old Dusk/Night nev
 
 test("the page uses the sections with jump links, and no dashes in the copy", () => {
   const page = readFileSync(path.join(ROOT, "app/HomePage.tsx"), "utf8");
-  assert.match(page, /homeSections\(\)/);
+  assert.match(readFileSync(path.join(ROOT, "app/page.tsx"), "utf8"), /homeSections\(\)/);
+  assert.match(page, /sections: HomeSection\[\]/);
   assert.match(page, /href=\{`#\$\{s\.id\}`\}/);
   for (const s of homeSections()) assert.doesNotMatch(s.heading + (s.sub ?? "") + s.jump, /[–—]/);
 });

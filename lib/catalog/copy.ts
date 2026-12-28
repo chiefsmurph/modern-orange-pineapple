@@ -243,6 +243,7 @@ export const shortNames: Record<string, string> = {
   "classic-pelican-tee": "Pelican Classic",
   "classic-oceanside-pelican-tee": "Oceanside Pelican Classic",
   "classic-rabbit-tee": "Rabbit Classic",
+  "classic-pineapple-tee": "Pineapple Classic",
 };
 
 /** The phone card's name for a product: its short name, else the full one. */

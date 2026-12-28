@@ -35,6 +35,7 @@ const LEGACY_CHECKOUT_JPEG: Record<string, string> = {
   "classic-pelican-tee": "/images/classic-pelican-tee/checkout.jpg",
   "classic-oceanside-pelican-tee": "/images/classic-oceanside-pelican-tee/checkout.jpg",
   "classic-rabbit-tee": "/images/classic-rabbit-tee/real-checkout.jpg",
+  "classic-pineapple-tee": "/images/classic-pineapple-tee/checkout.jpg",
 };
 
 /** Same idea as LEGACY_CHECKOUT_JPEG, for an older product with a color option: one JPEG per color. */
@@ -42,6 +43,7 @@ const LEGACY_CHECKOUT_JPEG_BY_COLOR: Record<string, Record<string, string>> = {
   "classic-bolt-tee": {
     White: "/images/classic-bolt-tee/white-checkout.jpg",
     Red: "/images/classic-bolt-tee/red-checkout.jpg",
+    Navy: "/images/classic-bolt-tee/navy-checkout.jpg",
   },
   "classic-nolli-tee": {
     White: "/images/classic-nolli-tee/white-checkout.b1cf818f.jpg",

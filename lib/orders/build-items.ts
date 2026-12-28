@@ -8,6 +8,7 @@ import legacyProducts, {
   getItemPrice,
   getProductImages,
   isLiveProduct,
+  liveOptions,
   getTotalPrice,
   vendorDelivery,
   type Delivery,
@@ -111,7 +112,7 @@ export function buildItem(
     // Otter that is not made yet, a tampered value) is refused, never swapped for the default design.
     const textProduct = yoycolTextProducts[legacy.id];
     if (textProduct && rawOptions.text !== undefined && !legacy.options.text) throw new CheckoutError("invalid text");
-    for (const [name, values] of Object.entries(legacy.options)) {
+    for (const [name, values] of Object.entries(liveOptions(legacy, env))) {
       // an option added to a product later (catalog/added.ts) means its old value when missing
       // (bags, feed links and carts made before the White Star Classic have no colour)
       const raw = rawOptions[name] ?? addedDefault(legacy.id, name);

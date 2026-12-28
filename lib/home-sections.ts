@@ -2,7 +2,7 @@
 // except John's favorites (lib/home-favorites.ts): every card comes from the
 // catalog (classicCards + homeCards) and falls into exactly one section.
 import { classicCards, homeCards, type ShopCard } from "./shop-cards.ts";
-import { FAVORITE_ALLOVERS, FAVORITE_CLASSICS } from "./home-favorites.ts";
+import { FAVORITE_ALLOVERS, favoriteClassics, type Favorite } from "./home-favorites.ts";
 
 export type HomeSection = { id: string; heading: string; jump: string; sub?: string; cards: ShopCard[] };
 
@@ -17,6 +17,24 @@ const isEmbroidered = (c: ShopCard) => /(polo|snapback)/.test(slugOf(c));
 const pick = (cards: ShopCard[], slugs: string[]) =>
   slugs.flatMap((s) => cards.filter((c) => slugOf(c) === s));
 
+/** Favorites as cards: a plain slug is the product's own card; with a query it is a variant card (own link, picture, name). */
+const pickFavorites = (cards: ShopCard[], favs: Favorite[]): ShopCard[] =>
+  favs.flatMap((f) =>
+    cards
+      .filter((c) => slugOf(c) === f.slug)
+      .map((c) =>
+        f.query || f.image || f.title
+          ? {
+              ...c,
+              href: f.query ? `${c.href.split("?")[0]}?${f.query}` : c.href,
+              image: f.image ?? c.image,
+              title: f.title ?? c.title,
+              shortTitle: f.shortTitle ?? f.title ?? c.shortTitle,
+            }
+          : c
+      )
+  );
+
 const CLASSIC_SUB = "Gildan heavyweight cotton. Free shipping.";
 
 export function homeSections(): HomeSection[] {
@@ -29,14 +47,17 @@ export function homeSections(): HomeSection[] {
   const embroidered = others.filter((c) => !isWomens(c) && isEmbroidered(c));
   const more = others.filter((c) => !isWomens(c) && !isEmbroidered(c));
 
-  const favClassics = pick(classics, FAVORITE_CLASSICS);
+  const favs = favoriteClassics();
+  const favClassics = pickFavorites(classics, favs);
+  // a plain favorite leaves More Classics; a variant card (colour or text choice) leaves the plain card where it is
+  const plainFavs = favClassics.filter((c) => !c.href.includes("?"));
   const favAllOvers = pick(allOvers, FAVORITE_ALLOVERS);
   const without = (cards: ShopCard[], fav: ShopCard[]) => cards.filter((c) => !fav.includes(c));
 
   const sections: HomeSection[] = [
     { id: "favorite-classics", heading: "John's Favorites: Classics", jump: "Classics", sub: CLASSIC_SUB, cards: favClassics },
     { id: "favorite-all-overs", heading: "John's Favorites: All-Overs", jump: "All-Overs", cards: favAllOvers },
-    { id: "more-classics", heading: "More Classics", jump: "More Classics", sub: CLASSIC_SUB, cards: without(classics, favClassics) },
+    { id: "more-classics", heading: "More Classics", jump: "More Classics", sub: CLASSIC_SUB, cards: without(classics, plainFavs) },
     { id: "more-all-overs", heading: "More All-Overs", jump: "More All-Overs", cards: without(allOvers, favAllOvers) },
     { id: "womens", heading: "Women's", jump: "Women's", cards: women },
     { id: "embroidered", heading: "Embroidered", jump: "Embroidered", cards: embroidered },
