@@ -1,0 +1,337 @@
+{
+  "_comment": "SAMPLE ONLY: how the section looks after the 12/28 Yoycol order (order-2026-12-28-FINAL-LIST.md, no phone cases). Never imported by the site. See scripts/sample/README.txt",
+  "items": [
+    {
+      "section": "classics",
+      "name": "Music Heals Alpaca",
+      "color": "Black",
+      "image": "/images/classic-big-alpaca-tee/front.webp",
+      "new": true,
+      "sizes": [
+        {
+          "size": "M",
+          "qty": 1
+        },
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Desert Visitors Palm Springs",
+      "color": "Natural",
+      "image": "/images/classic-ufo-desert-alpaca-tee/front.webp",
+      "new": true,
+      "sizes": [
+        {
+          "size": "M",
+          "qty": 1
+        },
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Smoking Alpaca",
+      "color": "Natural",
+      "slug": "classic-big-alpaca-tee",
+      "image": "/images/classic-big-alpaca-tee/front.webp",
+      "new": true,
+      "sizes": [
+        {
+          "size": "M",
+          "qty": 1
+        },
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Smoking Alpaca",
+      "color": "Light Gold",
+      "image": "/images/classic-big-alpaca-tee/front.webp",
+      "new": true,
+      "sizes": [
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Pelican",
+      "color": "Natural",
+      "slug": "classic-pelican-tee",
+      "linkColor": "Natural",
+      "image": "/images/classic-pelican-tee/front.webp",
+      "new": true,
+      "sizes": [
+        {
+          "size": "M",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Pelican",
+      "color": "Military Green",
+      "slug": "classic-pelican-tee",
+      "linkColor": "Military Green",
+      "image": "/images/classic-pelican-tee/front.webp",
+      "new": true,
+      "sizes": [
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Beanie Pelican",
+      "color": "Military Green",
+      "image": "/images/classic-pelican-tee/front.webp",
+      "new": true,
+      "sizes": [
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Rabbit",
+      "color": "Sand",
+      "image": "/images/classic-rabbit-tee/front.webp",
+      "new": true,
+      "sizes": [
+        {
+          "size": "M",
+          "qty": 1
+        },
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Shooting Star Rising",
+      "color": "Navy",
+      "image": "/images/classic-star-tee/front.webp",
+      "new": true,
+      "sizes": [
+        {
+          "size": "M",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Bolt",
+      "color": "Navy",
+      "image": "/images/_sample/bolt-navy.png",
+      "new": true,
+      "sizes": [
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Shooting Star Los Angeles",
+      "color": "Black",
+      "image": "/images/_sample/star-la.png",
+      "new": true,
+      "sizes": [
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Shooting Star Joshua Tree",
+      "color": "Black",
+      "image": "/images/_sample/star-jt.png",
+      "new": true,
+      "sizes": [
+        {
+          "size": "M",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Modern Orange Pineapple",
+      "color": "Natural",
+      "image": "/images/classic-star-tee/front.webp",
+      "new": true,
+      "sizes": [
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Palm Springs Pool Sunset",
+      "color": "Natural",
+      "image": "/images/classic-ufo-desert-alpaca-tee/front.webp",
+      "new": true,
+      "sizes": [
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "La Jolla Sea Lion",
+      "color": "Natural",
+      "image": "/images/_sample/sea-lion.png",
+      "new": true,
+      "sizes": [
+        {
+          "size": "M",
+          "qty": 1
+        },
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Heavy Alpaca",
+      "color": "Black",
+      "image": "/images/_sample/heavy-alpaca.jpg",
+      "new": true,
+      "sizes": [
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Heavy Shooting Star Rising",
+      "color": "Black",
+      "image": "/images/_sample/heavy-star.jpg",
+      "new": true,
+      "sizes": [
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Heavy Pelican",
+      "color": "Navy",
+      "image": "/images/_sample/heavy-pelican.jpg",
+      "new": true,
+      "sizes": [
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "Heavy Rabbit",
+      "color": "Tan",
+      "image": "/images/_sample/heavy-rabbit.jpg",
+      "new": true,
+      "sizes": [
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "allovers",
+      "name": "Oceanside",
+      "color": "All-over",
+      "image": "/images/catalog/day-all-over/classic-flat.4b1a6c1b.webp",
+      "new": true,
+      "sizes": [
+        {
+          "size": "XL",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "classics",
+      "name": "UFO Floatie Abduction Alpaca",
+      "color": "Natural",
+      "slug": "classic-ufo-floatie-alpaca-tee",
+      "image": "/images/classic-ufo-floatie-alpaca-tee/front.webp",
+      "sizes": [
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "allovers",
+      "name": "Pelican on Sky",
+      "color": "Sky print",
+      "image": "/images/catalog/day-all-over/classic-flat.4b1a6c1b.webp",
+      "sizes": [
+        {
+          "size": "XS",
+          "qty": 1
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        },
+        {
+          "size": "2XL",
+          "qty": 6
+        }
+      ]
+    },
+    {
+      "section": "allovers",
+      "name": "Supersize Alpaca",
+      "color": "Black",
+      "slug": "supersize-alpaca-tee",
+      "linkColor": "Black",
+      "image": "/images/supersize-alpaca-tee/black-real-front.webp",
+      "sizes": [
+        {
+          "size": "XL",
+          "qty": 1
+        }
+      ]
+    }
+  ]
+}

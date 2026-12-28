@@ -152,3 +152,31 @@
 /* Cyber Week sale: normal price struck through beside the sale price */
 .was { opacity: 0.6; font-weight: 400; margin-right: 0.2em; }
 .nowPrice { color: #d90429; font-weight: 800; }
+
+/* "In stock" cards (components/StockCard.tsx) */
+.stockColor {
+  margin: 0.15rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #444;
+}
+
+.stockSizes {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #14232b;
+}
+
+.stockNew {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 0.3rem;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: #ff8c00;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}

@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "section": "classics",
+      "name": "UFO Floatie Abduction Alpaca",
+      "color": "Natural",
+      "slug": "classic-ufo-floatie-alpaca-tee",
+      "image": "/images/classic-ufo-floatie-alpaca-tee/front.webp",
+      "sizes": [
+        {
+          "size": "L",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "section": "allovers",
+      "name": "Pelican on Sky",
+      "color": "Sky print",
+      "image": "/images/catalog/day-all-over/classic-flat.4b1a6c1b.webp",
+      "sizes": [
+        {
+          "size": "XS",
+          "qty": 1
+        },
+        {
+          "size": "XL",
+          "qty": 2
+        },
+        {
+          "size": "2XL",
+          "qty": 6
+        }
+      ]
+    },
+    {
+      "section": "allovers",
+      "name": "Supersize Alpaca",
+      "color": "Black",
+      "slug": "supersize-alpaca-tee",
+      "linkColor": "Black",
+      "image": "/images/supersize-alpaca-tee/black-real-front.webp",
+      "sizes": [
+        {
+          "size": "XL",
+          "qty": 1
+        }
+      ]
+    }
+  ]
+}
