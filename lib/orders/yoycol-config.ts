@@ -61,6 +61,8 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
   "classic-pelican-tee": classic("Q97YQ", CLASSIC_NATURAL, "Pelican - Natural"),
   "classic-oceanside-pelican-tee": classic("QKMWX", CLASSIC_NATURAL, "Oceanside Pelican - Natural"),
   "classic-rabbit-tee": classic("Q97BN", CLASSIC_SAND, "Rabbit Big Print - Sand"),
+  // Naples golf rabbit (John 12/28): one template, QL3LR, for both colours; Navy is the default, Forest is in classicColorways.
+  "classic-naples-rabbit-tee": classic("QL3LR", "222953", "Naples Golf Rabbit - Navy"),
   // Pineapple Classic (12/28, behind MOP_NEW_CLASSICS): template QKLWY, Natural.
   "classic-pineapple-tee": classic("QKLWY", CLASSIC_NATURAL, "Pineapple - Natural"),
   // Template 13560173 "Clouds Cotton Shorts", shorts 3MPXZT40.
@@ -92,6 +94,11 @@ export const classicColorways: Record<string, Record<string, YoycolProduct>> = {
   // Template QKLXA "beanie-pelican" Military Green (saved 12/26/2026, read from John's Yoycol dashboard). Military Green only.
   "classic-pelican-tee": {
     "Military Green": classic("QKLXA", CLASSIC_MILITARY_GREEN, "Beanie Pelican - Military Green"),
+  },
+  // Forest = 193129 in the editor's colour list (Yoycol SPU 2MTXMD79).
+  "classic-naples-rabbit-tee": {
+    Navy: classic("QL3LR", "222953", "Naples Golf Rabbit - Navy"),
+    Forest: classic("QL3LR", "193129", "Naples Golf Rabbit - Forest"),
   },
   // Template QC6AZ "Star Classic - White" (copy of Q97Z7, White = hex FFFFFF).
   "classic-star-tee": {

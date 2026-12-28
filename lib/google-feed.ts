@@ -35,6 +35,7 @@ const LEGACY_CHECKOUT_JPEG: Record<string, string> = {
   "classic-pelican-tee": "/images/classic-pelican-tee/checkout.jpg",
   "classic-oceanside-pelican-tee": "/images/classic-oceanside-pelican-tee/checkout.jpg",
   "classic-rabbit-tee": "/images/classic-rabbit-tee/real-checkout.jpg",
+  "classic-naples-rabbit-tee": "/images/classic-naples-rabbit-tee/navy-checkout.jpg",
   "classic-pineapple-tee": "/images/classic-pineapple-tee/checkout.jpg",
 };
 
@@ -53,6 +54,10 @@ const LEGACY_CHECKOUT_JPEG_BY_COLOR: Record<string, Record<string, string>> = {
   "classic-star-tee": {
     Natural: "/images/classic-star-tee/real-checkout.jpg",
     White: "/images/classic-star-tee/white-checkout.jpg",
+  },
+  "classic-naples-rabbit-tee": {
+    Navy: "/images/classic-naples-rabbit-tee/navy-checkout.jpg",
+    Forest: "/images/classic-naples-rabbit-tee/forest-checkout.jpg",
   },
   "supersize-alpaca-tee": {
     White: "/images/supersize-alpaca-tee/white-checkout.jpg",

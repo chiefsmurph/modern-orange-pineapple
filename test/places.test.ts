@@ -98,3 +98,22 @@ test("places: Morro Bay holds the Curious Otter All-Over at its real price", asy
   const { sitemapPaths } = await import("../lib/sitemap.ts");
   assert.ok(sitemapPaths().includes("/places/morro-bay"));
 });
+
+test("places: Naples, FL sells the golf rabbit in Navy and Forest from one template, and it stays off the home page", async () => {
+  const { itemPrice, placeLabel } = await import("../lib/places.ts");
+  const { buildItem, checkoutBlock } = await import("../lib/orders/build-items.ts");
+  const { sitemapPaths } = await import("../lib/sitemap.ts");
+  const { homeSections, slugOf } = await import("../lib/home-sections.ts");
+  const slug = "classic-naples-rabbit-tee";
+  const n = getPlace("naples")!;
+  assert.equal(placeLabel(n), "Naples, FL");
+  assert.equal(n.items[0].href, `/${slug}`);
+  assert.equal(itemPrice(n.items[0]), "$27.73");
+  for (const [color, hex] of [["Navy", "222953"], ["Forest", "193129"]]) {
+    assert.equal(checkoutBlock(slug, { color, size: "L" }), null);
+    assert.deepEqual(buildItem(slug, { color, size: "L" }, 1, {}).item.yoycol, { designCode: "QL3LR", skuCode: `ADS-2MTXMD79-QL3LR-${hex}-L` });
+  }
+  assert.throws(() => buildItem(slug, { color: "Sand", size: "L" }, 1, {}), /invalid color/);
+  for (const p of ["/places/naples", `/${slug}`]) assert.ok(sitemapPaths().includes(p), p);
+  assert.ok(!homeSections().flatMap((s) => s.cards).some((c) => slugOf(c) === slug));
+});

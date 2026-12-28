@@ -197,6 +197,26 @@ export const places: Place[] = [
     ],
   },
   {
+    slug: "naples",
+    name: "Naples",
+    state: "FL",
+    blurb: "The classy rabbit, dressed for the first tee, with Naples, Florida in script.",
+    items: [
+      {
+        id: "naples-rabbit",
+        name: "Naples Rabbit Classic Tee",
+        kind: "classic",
+        line: "Monocle, bow tie, ball and driver, in navy or forest green.",
+        href: "/classic-naples-rabbit-tee",
+        priceSlug: "classic-naples-rabbit-tee",
+        images: [
+          { src: "/images/classic-naples-rabbit-tee/navy-front.webp", width: 1000, height: 1000, alt: "Navy tee, flat: a white rabbit in a monocle and orange bow tie beside a golf ball on a tee and a driver, with Naples, Florida in script" },
+          { src: "/images/classic-naples-rabbit-tee/forest-model-front.webp", width: 1000, height: 1000, alt: "A model wearing the Naples rabbit golf tee in forest green" },
+        ],
+      },
+    ],
+  },
+  {
     slug: "florida-gulf-coast",
     name: "Florida Gulf Coast",
     state: "",
