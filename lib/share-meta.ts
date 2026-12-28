@@ -80,20 +80,26 @@ export const textShareImages: Record<string, Record<string, string>> = {
   },
 };
 
+/** Link preview for an older product as a whole (no text choice): same 1200x630 size, from the page's own photo. */
+export const legacyShareImages: Record<string, string> = {
+  "classic-naples-rabbit-tee": "/images/share/classic-naples-rabbit-tee.jpg",
+  "classic-pineapple-tee": "/images/share/classic-pineapple-tee.jpg",
+};
+
 /** The preview for an older product's page; `text` is the canonical text value in the link (or undefined). */
 export function legacyShareMetaFor(
   p: { id: string; title: string; options: { text?: string[] } },
   text: string | undefined,
   description: string
 ): Pick<Metadata, "openGraph" | "twitter"> {
-  const image = text ? textShareImages[p.id]?.[text] : undefined;
+  const image = (text ? textShareImages[p.id]?.[text] : undefined) ?? legacyShareImages[p.id];
   // the first text is the page's default look: its link stays the plain product URL
   const named = !!text && !!image && text !== p.options.text?.[0];
   return shareMeta({
     title: named ? `${p.title} (${text})` : p.title,
     description,
     path: `/${p.id}${named ? `?text=${text}` : ""}`,
-    ...(image ? { image, alt: `${p.title}, ${text}` } : {}),
+    ...(image ? { image, alt: text ? `${p.title}, ${text}` : p.title } : {}),
   });
 }
 

@@ -117,3 +117,16 @@ test("places: Naples, FL sells the golf rabbit in Navy and Forest from one templ
   for (const p of ["/places/naples", `/${slug}`]) assert.ok(sitemapPaths().includes(p), p);
   assert.ok(!homeSections().flatMap((s) => s.cards).some((c) => slugOf(c) === slug));
 });
+
+test("the Naples and Pineapple links preview their own shirt", async () => {
+  const { legacyShareMetaFor } = await import("../lib/share-meta.ts");
+  const { existsSync } = await import("node:fs");
+  const { default: products } = await import("../public/products.ts");
+  for (const id of ["classic-naples-rabbit-tee", "classic-pineapple-tee"]) {
+    const p = products.products.find((x) => x.id === id)!;
+    const og = legacyShareMetaFor(p, undefined, "d").openGraph as { images: { url: string }[]; url: string };
+    assert.equal(og.images[0].url, `https://mopclothing.com/images/share/${id}.jpg`);
+    assert.equal(og.url, `https://mopclothing.com/${id}`);
+    assert.ok(existsSync(new URL(`../public/images/share/${id}.jpg`, import.meta.url)));
+  }
+});
