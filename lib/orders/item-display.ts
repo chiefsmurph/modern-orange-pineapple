@@ -36,7 +36,7 @@ export function imageFor(slug: string, opts: Record<string, string>): string | u
     return p ? absoluteUrl(p) : undefined;
   }
   const legacy = legacyProducts.products.find((p) => p.id === slug);
-  const p = legacy ? getProductImages(legacy, opts.color)?.[0] : undefined;
+  const p = legacy ? getProductImages(legacy, opts.color, opts.text)?.[0] : undefined;
   return p ? absoluteUrl(p) : undefined;
 }
 

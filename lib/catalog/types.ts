@@ -10,7 +10,7 @@
  * Original Star Tee's Star / Bolt, John 10/21) comes first: which picture, then
  * how big it's printed, then the shirt.
  */
-export const OPTION_ORDER = ["design", "version", "style", "emblem", "sky", "color", "size"] as const;
+export const OPTION_ORDER = ["design", "version", "style", "emblem", "sky", "text", "color", "size"] as const;
 
 /** Option name -> chosen value. */
 export type Selection = Record<string, string | undefined>;

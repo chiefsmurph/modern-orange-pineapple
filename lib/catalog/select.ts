@@ -37,12 +37,21 @@ export const visualOptionNames = (product: Pick<CatalogProduct, "options">) =>
 const eq = (a: string | undefined, b: string | undefined) =>
   a !== undefined && b !== undefined && a.toLowerCase() === b.toLowerCase();
 
-/** The product's own spelling of a value (case-insensitive match), or undefined. */
+/** "Joshua Tree" -> "joshua-tree": the form a link uses (?text=joshua-tree). */
+export const valueSlug = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/**
+ * The product's own spelling of a value (case-insensitive match), or undefined.
+ * Only the "text" option also takes its link form ("joshua-tree"): every other
+ * option keeps matching exactly as before.
+ */
 export const canonicalValue = (
   product: Pick<CatalogProduct, "options">,
   name: string,
   value: string | undefined
-) => product.options[name]?.find((v) => eq(v, value));
+) =>
+  product.options[name]?.find((v) => eq(v, value)) ??
+  (name === "text" && value ? product.options[name]?.find((v) => valueSlug(v) === valueSlug(value)) : undefined);
 
 /**
  * A clean selection from untrusted input (query string, request body): only the

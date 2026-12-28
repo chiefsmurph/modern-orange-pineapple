@@ -1,7 +1,8 @@
 import type { DesignId } from "@/lib/artists";
 import { saleClockNow, salePriceFor } from "../lib/sale.ts";
+import { isPreviewLive, type PreviewFlag } from "../lib/preview-flags.ts";
 
-export type ProductOptions = Partial<Record<"color" | "back" | "size", string[]>>;
+export type ProductOptions = Partial<Record<"text" | "color" | "back" | "size", string[]>>;
 
 /**
  * Which artwork (lib/artists.ts `designs`) a product shows, for its artist
@@ -92,6 +93,24 @@ export type Product = {
   /** The artwork, for the artist credit. Leave unset when the artist isn't known. */
   design?: ProductDesign;
   /**
+   * Photos per value of the "text" option (the city versions of one shirt), the way `images` is
+   * per colour. A text without an entry shows `images`. Server pages, feeds and emails all read it
+   * through getProductImages(product, color, text).
+   */
+  textImages?: Record<string, string[]>;
+  /**
+   * Products whose "text" decides the shirt colour (only those pairs exist, so there is no separate
+   * colour picker): text value -> colour name. The colour is added to the ordered item's options
+   * (build-items.ts) and shown under the Text picker.
+   */
+  textColors?: Record<string, string>;
+  /**
+   * Off sale until this switch is on (lib/preview-flags.ts: env MOP_<flag>=1). Not on the home page, the
+   * Places pages, the sitemap or the feeds; its page and new checkouts say not found. Orders already paid
+   * (a webhook) are not affected.
+   */
+  previewFlag?: PreviewFlag;
+  /**
    * Desktop-only faint left/right ghost copies behind the page
    * (app/[productId]/CatalogProductView.tsx `Ghost`), normally the same URL
    * as the big photo (images[0]/[1]) - looks right when that's already a
@@ -151,9 +170,18 @@ export const deliveryKey = (product: Product): DeliveryKey =>
 export const getDelivery = (product: Product) => vendorDelivery[deliveryKey(product)];
 
 export const getProductImages = (
-  { images, options: { color: colorOptions = [] } }: Product,
-  color: string | undefined = colorOptions[0]
-) => (Array.isArray(images) ? images : images[color]);
+  { images, textImages, options: { color: colorOptions = [] } }: Product,
+  color: string | undefined = colorOptions[0],
+  text?: string
+) => (text && textImages?.[text]) || (Array.isArray(images) ? images : images[color]);
+
+/** On sale for new visitors: not hidden behind a preview switch that is off (lib/preview-flags.ts). */
+export const isLiveProduct = (p: Pick<Product, "previewFlag">, env?: Record<string, string | undefined>) =>
+  isPreviewLive(p.previewFlag, env);
+
+/** The shirt colour a text version comes in (products with `textColors`), else undefined. */
+export const colorForText = (p: Pick<Product, "textColors">, text: string | undefined) =>
+  text ? p.textColors?.[text] : undefined;
 
 /**
  * Every combination of a product's options (e.g. each size, or each
@@ -547,10 +575,16 @@ const products: { products: Product[] } = {
         "An alpaca in shades under a desert sunset, with a UFO on a visit. Out of this world.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Natural\n- Made to order, ships in about 1-2 weeks",
       price: 27.73,
       sizePrices: { "2XL": 29.73 },
-      options: { size: ["S", "M", "L", "XL", "2XL"] },
-      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q9824", printedIn: "usa" },
+      // Text (12/28): "No city" is today's shirt (Q9824) and the default; "Palm Springs" is QKLVQ, same Natural blank
+      // (lib/orders/yoycol-config.ts yoycolTextProducts). Same price.
+      options: { text: ["No city", "Palm Springs"], size: ["S", "M", "L", "XL", "2XL"] },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q9824 (No city), QKLVQ (Palm Springs)", printedIn: "usa" },
       design: "smoking-alpaca",
       images: ["/images/classic-ufo-desert-alpaca-tee/front.webp", "/images/classic-ufo-desert-alpaca-tee/model-front.webp"],
+      textImages: {
+        "No city": ["/images/classic-ufo-desert-alpaca-tee/front.webp", "/images/classic-ufo-desert-alpaca-tee/model-front.webp"],
+        "Palm Springs": ["/images/places/ps-desert-visitors.webp", "/images/places/ps-desert-visitors-model.webp"],
+      },
       shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,
       pageBackground: false,
@@ -590,6 +624,32 @@ const products: { products: Product[] } = {
         Natural: ["/images/classic-star-tee/real-front.webp", "/images/classic-star-tee/front.webp", "/images/classic-star-tee/model-front.webp"],
         White: ["/images/classic-star-tee/white-front.webp", "/images/classic-star-tee/white-model-front.webp"],
       },
+      shipping: { name: "Free shipping", cost: 0 },
+      freeShippingMode: true,
+      pageBackground: false,
+    },
+    {
+      id: "classic-shooting-star-tee",
+      collection: "classic-tees",
+      // PREVIEW (John 12/28): off sale until MOP_SHOOTING_STAR=1 (lib/preview-flags.ts). Gildan 5000 via Yoycol (SPU 2MTXMD79;
+      // templates QKW76 No text / QKTPM Los Angeles / QKTPP Joshua Tree, lib/orders/yoycol-config.ts yoycolTextProducts).
+      // The text decides the colour: No text is Navy, the two city versions are Black. $27.73 is SUGGESTED, not confirmed by John.
+      title: "Shooting Star Classic Tee",
+      description:
+        "A shooting star with a long trail, front and center. Pick no text, Los Angeles or Joshua Tree.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Colors: Navy with no text, Black with a city\n- Made to order, ships in about 1-2 weeks",
+      price: 27.73,
+      sizePrices: { "2XL": 29.73 },
+      options: { text: ["No text", "Los Angeles", "Joshua Tree"], size: ["S", "M", "L", "XL", "2XL"] },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QKW76 (No text, Navy), QKTPM (Los Angeles, Black), QKTPP (Joshua Tree, Black)", printedIn: "usa" },
+      design: "original-star",
+      images: ["/images/classic-shooting-star-tee/no-text-front.webp"],
+      textImages: {
+        "No text": ["/images/classic-shooting-star-tee/no-text-front.webp"],
+        "Los Angeles": ["/images/classic-shooting-star-tee/los-angeles-front.webp"],
+        "Joshua Tree": ["/images/classic-shooting-star-tee/joshua-tree-front.webp"],
+      },
+      textColors: { "No text": "Navy", "Los Angeles": "Black", "Joshua Tree": "Black" },
+      previewFlag: "shooting-star",
       shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,
       pageBackground: false,

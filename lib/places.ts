@@ -6,6 +6,7 @@
 import { mapsHref } from "./stores.ts";
 import { getShopProduct } from "./catalog/index.ts";
 import legacyProducts, { getBaseTotalPrice } from "../public/products.ts";
+import { isPreviewLive, type PreviewFlag } from "./preview-flags.ts";
 
 export type PlaceImage = { src: string; width: number; height: number; alt: string };
 
@@ -20,6 +21,8 @@ export type PlaceItem = {
   href?: string;
   /** Catalog slug whose price is shown next to "Shop it" (read from the catalog, never copied here). */
   priceSlug?: string;
+  /** Left off the page until this preview switch is on (lib/preview-flags.ts). */
+  previewFlag?: PreviewFlag;
 };
 
 export type PlaceStockist = { name: string; street?: string; cityLine?: string; mapsQuery: string };
@@ -84,6 +87,9 @@ export const places: Place[] = [
         name: "Desert Visitors Classic Tee",
         kind: "classic",
         line: "The sunglasses alpaca at sunset with a UFO overhead: Palm Springs, out of this world.",
+        // the same page as the UFO Desert Visitors tee, with its Palm Springs text already picked
+        href: "/classic-ufo-desert-alpaca-tee?text=palm-springs",
+        priceSlug: "classic-ufo-desert-alpaca-tee",
         images: [
           img("ps-desert-visitors", 398, 398, "A natural tee, flat: the MOP alpaca in a sunset circle, wind turbines, a UFO and PALM SPRINGS out of this world"),
           img("ps-desert-visitors-model", 298, 299, "A model wearing the natural tee with the MOP alpaca in a sunset circle, a UFO and PALM SPRINGS out of this world"),
@@ -157,6 +163,17 @@ export const places: Place[] = [
         line: "A UFO over Joshua trees and boulders, a tortoise crossing below.",
         images: [img("jt-ufo-tortoise", 398, 398, "A natural tee, flat, with a Joshua Tree California print: a UFO over Joshua trees, boulders and a tortoise")],
       },
+      {
+        id: "jt-shooting-star",
+        name: "Shooting Star Classic Tee",
+        kind: "classic",
+        line: "A shooting star with a long trail, with Joshua Tree in script. Black tee.",
+        // the same page as the Shooting Star tee, with its Joshua Tree text already picked
+        href: "/classic-shooting-star-tee?text=joshua-tree",
+        priceSlug: "classic-shooting-star-tee",
+        previewFlag: "shooting-star",
+        images: [{ src: "/images/classic-shooting-star-tee/joshua-tree-front.webp", width: 800, height: 800, alt: "A black tee with a shooting star and a long trail, Joshua Tree in white script at the top right" }],
+      },
     ],
   },
   {
@@ -200,6 +217,9 @@ export const places: Place[] = [
     ],
   },
 ];
+
+// Items behind a preview switch that is off are not on the pages (checked once, when the server starts).
+for (const c of places) c.items = c.items.filter((i) => isPreviewLive(i.previewFlag));
 
 /** "Oceanside, CA" for a town; just the name when there is no state ("Florida Gulf Coast"). */
 export const placeLabel = (c: Pick<Place, "name" | "state">) => (c.state ? `${c.name}, ${c.state}` : c.name);

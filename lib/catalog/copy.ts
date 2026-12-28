@@ -237,6 +237,7 @@ export const shortNames: Record<string, string> = {
   "classic-ufo-desert-alpaca-tee": "UFO Desert Visitors Alpaca Classic",
   "classic-ufo-floatie-alpaca-tee": "UFO Floatie Abduction Alpaca Classic",
   "classic-star-tee": "Star Classic",
+  "classic-shooting-star-tee": "Shooting Star Classic",
   "classic-bolt-tee": "Bolt Classic",
   "classic-nolli-tee": "Nolli Classic",
   "classic-pelican-tee": "Pelican Classic",
@@ -314,6 +315,7 @@ export const optionTitles: Record<string, string> = {
   style: "Style",
   emblem: "Emblem",
   sky: "Sky",
+  text: "Text",
   color: "Color",
   size: "Size",
 };
@@ -336,4 +338,4 @@ export const valueLabel = (
 ) =>
   labels?.[name]?.[value] ??
   valueLabels[name]?.[value.toLowerCase()] ??
-  (name === "color" || name === "size" ? value : capitalize(value));
+  (name === "color" || name === "size" || name === "text" ? value : capitalize(value));
