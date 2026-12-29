@@ -684,18 +684,19 @@ const products: { products: Product[] } = {
       collection: "classic-tees",
       // Gildan 5000 via Yoycol (SPU 2MTXMD79; template QKTNY for every colour, lib/orders/yoycol-config.ts). $27.73, $29.73 in 2XL, free shipping:
       // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price). Replaces the Printful Bolt Tee (original-star-tee, retired 12/05).
-      // Navy (12/28, template QKTNY) is off until MOP_NEW_CLASSICS=1 (valueFlags, lib/preview-flags.ts).
+      // Navy and Black (12/28, template QKTNY) are off until MOP_NEW_CLASSICS=1 (valueFlags, lib/preview-flags.ts).
       title: "Bolt Classic Tee",
-      description: `The MOP bolt, bright yellow, front and center.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Colors: ${NEW_CLASSICS_ON ? "White, Red, Navy" : "White, Red"}\n- Made to order, ships in about 1-2 weeks`,
+      description: `The MOP bolt, bright yellow, front and center.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Colors: ${NEW_CLASSICS_ON ? "White, Red, Navy, Black" : "White, Red"}\n- Made to order, ships in about 1-2 weeks`,
       price: 27.73,
       sizePrices: { "2XL": 29.73 },
-      options: { color: ["White", "Red", "Navy"], size: ["S", "M", "L", "XL", "2XL"] },
-      valueFlags: { color: { Navy: "new-classics" } },
-      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QKTNY (White, Red, Navy)", printedIn: "usa" },
+      options: { color: ["White", "Red", "Navy", "Black"], size: ["S", "M", "L", "XL", "2XL"] },
+      valueFlags: { color: { Navy: "new-classics", Black: "new-classics" } },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QKTNY (White, Red, Navy, Black)", printedIn: "usa" },
       images: {
         White: ["/images/classic-bolt-tee/white-front-small.webp", "/images/classic-bolt-tee/white-model-front-small.webp"],
         Red: ["/images/classic-bolt-tee/red-front-small.webp", "/images/classic-bolt-tee/red-model-front-small.webp"],
         Navy: ["/images/classic-bolt-tee/navy-front.jpg"],
+        Black: ["/images/classic-bolt-tee/black-front.webp", "/images/classic-bolt-tee/black-model-front.webp"],
       },
       shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,

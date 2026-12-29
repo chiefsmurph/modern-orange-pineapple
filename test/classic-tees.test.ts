@@ -79,7 +79,7 @@ test("Google feed lists Star Classic White (new ids) and keeps the Natural ids u
 
 test("Bolt Classic: White (default, FFFFFF) and Red (FF0000), both template QKTNY, own SKUs, same price as the other classics", () => {
   const p = legacy.products.find((x) => x.id === "classic-bolt-tee")!;
-  assert.deepEqual(liveOptions(p).color, process.env.MOP_NEW_CLASSICS === "1" ? ["White", "Red", "Navy"] : ["White", "Red"]);
+  assert.deepEqual(liveOptions(p).color, process.env.MOP_NEW_CLASSICS === "1" ? ["White", "Red", "Navy", "Black"] : ["White", "Red"]);
   assert.deepEqual(p.options.size, SIZES);
   for (const [color, code, hex] of [["White", "QKTNY", "FFFFFF"], ["Red", "QKTNY", "FF0000"]])
     for (const size of SIZES) {
@@ -90,7 +90,7 @@ test("Bolt Classic: White (default, FFFFFF) and Red (FF0000), both template QKTN
       assert.equal(item.unitAmount + shippingCents, size === "2XL" ? 2973 : 2773);
       assert.equal(buildItem("classic-bolt-tee", { color, size }, 1, {}, { now: DURING }).item.unitAmount, size === "2XL" ? 2573 : 2373);
     }
-  assert.throws(() => buildItem("classic-bolt-tee", { color: "Black", size: "M" }, 1, {}), /invalid color/);
+  assert.throws(() => buildItem("classic-bolt-tee", { color: "Sand", size: "M" }, 1, {}), /invalid color/);
   assert.match(p.description, /Classic Tee: Gildan heavyweight cotton, printed in the USA/);
   assert.match(p.description, /Colors: White, Red/); // also true with Navy added
   assert.deepEqual(getProductImages(p), ["/images/classic-bolt-tee/white-front-small.webp", "/images/classic-bolt-tee/white-model-front-small.webp"]);

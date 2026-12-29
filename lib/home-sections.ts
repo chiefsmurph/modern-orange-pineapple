@@ -34,20 +34,19 @@ const pickFavorites = (cards: ShopCard[], favs: Favorite[]): ShopCard[] =>
 
 /**
  * More Classics (John 12/28: "too many natural shirts in the middle of the page"): this order keeps two pale
- * shirts from sitting side by side, the Rabbit card opens on Navy and the Bolt on Red. Anything not listed goes last.
+ * shirts from sitting side by side, the Rabbit card opens on Navy. Anything not listed goes last.
  */
 const MORE_CLASSICS_ORDER = [
   "classic-ufo-desert-alpaca-tee", // light blue
   "classic-ufo-floatie-alpaca-tee", // light pink
   "classic-star-tee", // natural
   "classic-rabbit-tee", // navy
-  "classic-bolt-tee", // red
-  "classic-pelican-tee", // natural
   "classic-nolli-tee", // white
+  "classic-pelican-tee", // natural
+  "classic-bolt-tee", // white; here only when it is not a favorite
 ];
 const MORE_CLASSICS_LEAD: Favorite[] = [
   { slug: "classic-rabbit-tee", query: "color=Navy", image: "/images/classic-rabbit-tee/navy-front.webp" },
-  { slug: "classic-bolt-tee", query: "color=Red", image: "/images/classic-bolt-tee/red-front-small.webp" },
 ];
 const arrangeMore = (cards: ShopCard[]): ShopCard[] => {
   const rank = (c: ShopCard) => (MORE_CLASSICS_ORDER.indexOf(slugOf(c)) + 1 || Infinity);
@@ -71,7 +70,8 @@ export function homeSections(): HomeSection[] {
   const favs = favoriteClassics();
   const favClassics = pickFavorites(classics, favs);
   // a plain favorite leaves More Classics; a variant card (colour or text choice) leaves the plain card where it is
-  const plainFavs = favClassics.filter((c) => !c.href.includes("?"));
+  const only = new Set(favs.filter((f) => f.only).map((f) => f.slug));
+  const plainFavs = [...favClassics.filter((c) => !c.href.includes("?")), ...classics.filter((c) => only.has(slugOf(c)))];
   const favAllOvers = pickFavorites(allOvers, FAVORITE_ALLOVERS);
   // one card per all-over: a favorite opened on a colour or sky still counts as that product
   const favAllOverSlugs = new Set(favAllOvers.map(slugOf));

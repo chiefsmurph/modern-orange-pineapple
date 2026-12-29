@@ -125,6 +125,7 @@ export const classicColorways: Record<string, Record<string, YoycolProduct>> = {
     Red: classic("QKTNY", "FF0000", "Bolt Classic - Red"),
     // Template QKTNY "Bolt Classic - Navy" (12/28, behind MOP_NEW_CLASSICS). Navy = 222953 (CLASSIC_NAVY, below), as on the Shooting Star.
     Navy: classic("QKTNY", "222953", "Bolt Classic - Navy"),
+    Black: classic("QKTNY", "000000", "Bolt Classic - Black"),
   },
   // Template QCFET (12/06/2026, print 12% bigger) for every colour: one template covers all colours/sizes of SPU 2MTXMD79.
   // Old templates QC8VP / QC8VT / QC8VU (White / Natural / Sand) are kept on Yoycol for rollback.

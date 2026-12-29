@@ -8,7 +8,7 @@
 //
 // An entry is a slug, or a variant card: the same product opened on a colour or text choice, with that
 // choice's own picture (and name). A variant card does NOT take the plain card out of More Classics, so
-// the same product can show twice as long as the two links differ.
+// the same product can show twice as long as the two links differ (unless the entry says `only`).
 import { isPreviewLive } from "./preview-flags.ts";
 
 export type Favorite = {
@@ -17,6 +17,8 @@ export type Favorite = {
   query?: string;
   /** The card's picture, when it is not the product's first photo. Swap the path to change a picture. */
   image?: string;
+  /** The product shows only here: its plain card leaves More Classics too (otherwise a variant card leaves it there). */
+  only?: boolean;
   title?: string;
   shortTitle?: string;
 };
@@ -34,10 +36,10 @@ export const FAVORITE_CLASSICS: Favorite[] = [
   { slug: "classic-big-alpaca-tee" }, // the smoking alpaca
   {
     slug: "classic-bolt-tee",
-    query: "color=Navy",
-    image: "/images/classic-bolt-tee/navy-front.jpg",
-    title: "Navy Bolt Classic Tee",
-    shortTitle: "Navy Bolt Classic",
+    // Red, so it does not repeat the navy Shooting Star; every colour is on its page (John 12/28)
+    query: "color=Red",
+    image: "/images/classic-bolt-tee/red-front-small.webp",
+    only: true,
   },
   {
     slug: "classic-ufo-desert-alpaca-tee",

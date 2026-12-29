@@ -45,6 +45,7 @@ const LEGACY_CHECKOUT_JPEG_BY_COLOR: Record<string, Record<string, string>> = {
     White: "/images/classic-bolt-tee/white-checkout-small.jpg",
     Red: "/images/classic-bolt-tee/red-checkout-small.jpg",
     Navy: "/images/classic-bolt-tee/navy-checkout.jpg",
+    Black: "/images/classic-bolt-tee/black-checkout.jpg",
   },
   "classic-nolli-tee": {
     White: "/images/classic-nolli-tee/white-checkout.b1cf818f.jpg",
