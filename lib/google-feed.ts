@@ -95,7 +95,7 @@ const LEGACY_CHECKOUT_JPEG_BY_TEXT: Record<string, Record<string, string>> = {
     "Palm Springs": "/images/classic-ufo-desert-alpaca-tee/palm-springs-gold-checkout.jpg",
   },
   "curious-otter-allover-tee": {
-    "Morro Bay": "/images/curious-otter-allover-tee/morro-bay-checkout.jpg",
+    "Morro Bay": "/images/curious-otter-allover-tee/morro-bay-checkout-2.jpg",
   },
 };
 

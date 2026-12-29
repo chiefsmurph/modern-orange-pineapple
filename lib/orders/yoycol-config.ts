@@ -45,12 +45,12 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
     colorHex: "FFFFFF",
     templateName: "Clouds In Sky Shirt",
   },
-  // Template 17172772 "Curious Otter – Big, No Text (Morro Bay)", same tee blank
+  // Template QL5SJ "Curious Otter All-Over" (12/28: the water runs around the back, handwritten MOP; was Q46Q2), same tee blank
   // 3MTXVYM32 (Yoycol Open API, read 2026-11-19). Fulfilled by Yoycol: the Stripe
   // webhook creates an UNPAID Yoycol order (John pays it) and never calls Printful.
   "curious-otter-allover-tee": {
     spu: "3MTXVYM32",
-    designCode: "Q46Q2",
+    designCode: "QL5SJ",
     colorHex: "FFFFFF",
     templateName: "Curious Otter – Big, No Text (Morro Bay)",
   },
@@ -199,19 +199,19 @@ export const yoycolTextProducts: Record<string, YoycolTextProduct> = {
       "Palm Springs": classicText("QL4V5", CLASSIC_LIGHT_GOLD, "Light Gold", "UFO Desert Visitors Alpaca Palm Springs - Light Gold"),
     },
   },
-  // Curious Otter: Morro Bay (12/28) is a copy of Q46Q2 with the name beside the otter; same blank and SKU.
+  // Curious Otter (12/28): QL5SJ no text, QL5SG with Morro Bay beside the otter; same blank and SKU. Before: Q46Q2 / QL4E8 (rabbit logo and Morro Rock badge on the back).
   "curious-otter-allover-tee": {
     defaultText: "No text",
     texts: {
       "No text": {
         spu: "3MTXVYM32",
-        designCode: "Q46Q2",
+        designCode: "QL5SJ",
         colorHex: "FFFFFF",
         templateName: "Curious Otter – Big, No Text (Morro Bay)",
       },
       "Morro Bay": {
         spu: "3MTXVYM32",
-        designCode: "QL4E8",
+        designCode: "QL5SG",
         colorHex: "FFFFFF",
         templateName: "Curious Otter - Morro Bay",
       },
