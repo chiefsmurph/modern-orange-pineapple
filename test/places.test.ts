@@ -136,3 +136,18 @@ test("home page: Shop by Place has one card per place, each with a real photo an
   assert.deepEqual(cards.map((c) => c.href), places.map((c) => `/places/${c.slug}`));
   for (const c of cards) assert.ok(existsSync(new URL(`../public${c.image}`, import.meta.url)), c.image);
 });
+
+test("places: La Jolla sells the sea lion tee (QKTQN Natural) at the classic price, off the home page", async () => {
+  const { itemPrice } = await import("../lib/places.ts");
+  const { buildItem, checkoutBlock } = await import("../lib/orders/build-items.ts");
+  const { sitemapPaths } = await import("../lib/sitemap.ts");
+  const { homeSections, slugOf } = await import("../lib/home-sections.ts");
+  const slug = "classic-la-jolla-sea-lion-tee";
+  const item = getPlace("la-jolla")!.items[0];
+  assert.equal(item.href, `/${slug}`);
+  assert.equal(itemPrice(item), "$27.73");
+  assert.equal(checkoutBlock(slug, { size: "L" }), null);
+  assert.deepEqual(buildItem(slug, { size: "L" }, 1, {}).item.yoycol, { designCode: "QKTQN", skuCode: "ADS-2MTXMD79-QKTQN-E8E7E0-L" });
+  assert.ok(sitemapPaths().includes(`/${slug}`));
+  assert.ok(!homeSections().flatMap((s) => s.cards).some((c) => slugOf(c) === slug));
+});

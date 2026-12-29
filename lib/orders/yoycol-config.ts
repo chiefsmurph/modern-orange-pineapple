@@ -67,6 +67,8 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
   "classic-oceanside-pelican-tee": classic("QKMWX", CLASSIC_NATURAL, "Oceanside Pelican - Natural"),
   // QKRTB = the smaller print, placed lower (12/28); the old big print was Q97BN. Navy is in classicColorways.
   "classic-rabbit-tee": classic("QKRTB", CLASSIC_SAND, "Rabbit - Sand"),
+  // La Jolla sea lion (John 12/28): template QKTQN, Natural.
+  "classic-la-jolla-sea-lion-tee": classic("QKTQN", CLASSIC_NATURAL, "La Jolla Sea Lion - Natural"),
   // Naples golf rabbit (John 12/28): one template, QL3LR, for both colours; Navy is the default, Forest is in classicColorways.
   "classic-naples-rabbit-tee": classic("QL3LR", "222953", "Naples Golf Rabbit - Navy"),
   // Pineapple Classic (12/28, behind MOP_NEW_CLASSICS): template QKLWY; White is the default, Natural is in classicColorways.

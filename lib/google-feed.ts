@@ -35,6 +35,7 @@ const LEGACY_CHECKOUT_JPEG: Record<string, string> = {
   "classic-pelican-tee": "/images/classic-pelican-tee/natural-checkout.jpg",
   "classic-oceanside-pelican-tee": "/images/classic-oceanside-pelican-tee/checkout.jpg",
   "classic-rabbit-tee": "/images/classic-rabbit-tee/sand-checkout.jpg",
+  "classic-la-jolla-sea-lion-tee": "/images/classic-la-jolla-sea-lion-tee/checkout.jpg",
   "classic-naples-rabbit-tee": "/images/classic-naples-rabbit-tee/navy-checkout-v3.jpg",
   "classic-pineapple-tee": "/images/classic-pineapple-tee/white-checkout.jpg",
 };

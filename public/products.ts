@@ -793,6 +793,23 @@ const products: { products: Product[] } = {
       pageBackground: false,
     },
     {
+      id: "classic-la-jolla-sea-lion-tee",
+      collection: "classic-tees",
+      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template QKTQN Natural, lib/orders/yoycol-config.ts). Same price and sizes as the
+      // other Classic Tees: $27.73, $29.73 in 2XL, free shipping (shipping cost 0). Sold from /places/la-jolla, not the home page.
+      title: "La Jolla Sea Lion Classic Tee",
+      description:
+        "A sea lion in sunglasses, soaking up the sun on the rocks, with La Jolla in script beside him.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Natural\n- Made to order, ships in about 1-2 weeks",
+      price: 27.73,
+      sizePrices: { "2XL": 29.73 },
+      options: { size: ["S", "M", "L", "XL", "2XL"] },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QKTQN", printedIn: "usa" },
+      images: ["/images/classic-la-jolla-sea-lion-tee/front.webp"],
+      shipping: { name: "Free shipping", cost: 0 },
+      freeShippingMode: true,
+      pageBackground: false,
+    },
+    {
       id: "classic-naples-rabbit-tee",
       collection: "classic-tees",
       // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template QL3LR, Navy and Forest, lib/orders/yoycol-config.ts). Same price and sizes as the
