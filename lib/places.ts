@@ -33,6 +33,8 @@ export type Place = {
   /** Two-letter state for towns ("CA"); empty for a coastline like Florida Gulf Coast. */
   state: string;
   blurb: string;
+  /** The home page card's picture, when it should not be the first item's first photo. */
+  cardImage?: string;
   items: PlaceItem[];
   /** "Find it in person at…"; empty/absent = the line is left out. */
   stockists?: PlaceStockist[];
@@ -83,6 +85,8 @@ export const places: Place[] = [
     name: "Palm Springs",
     state: "CA",
     blurb: "Pools, mid-century postcards and the odd UFO over the desert.",
+    // the gold Desert Visitors shirt already shows in the home page favorites (John 12/28: "showing twice")
+    cardImage: "/images/places/ps-midmod.webp",
     items: [
       {
         id: "ps-desert-visitors",
@@ -270,4 +274,4 @@ export const kindLabel = (k: PlaceItem["kind"]) => (k === "classic" ? "Classic t
 /** The home page's "Shop by Place" cards: the place's first photo, its name and its page. */
 export type PlaceCard = { label: string; href: string; image: string };
 export const placeCards = (): PlaceCard[] =>
-  places.filter((c) => c.items.length > 0).map((c) => ({ label: placeLabel(c), href: placePath(c), image: c.items[0].images[0].src }));
+  places.filter((c) => c.items.length > 0).map((c) => ({ label: placeLabel(c), href: placePath(c), image: c.cardImage ?? c.items[0].images[0].src }));

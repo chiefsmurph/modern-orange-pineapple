@@ -372,7 +372,7 @@ const products: { products: Product[] } = {
           "/images/supersize-alpaca-tee/black-back.webp",
         ],
         Space: [
-          "/images/supersize-alpaca-tee/space-backdrop-front.webp", // John 12/28: real shirt on the backdrop, front only
+          "/images/supersize-alpaca-tee/space-backdrop-front-2.webp", // John 12/28: real shirt on the backdrop, front only
         ],
       },
       // Same 4 photos per color, but the model-back photo is the plain-back
@@ -397,7 +397,7 @@ const products: { products: Product[] } = {
           "/images/supersize-alpaca-tee/black-front.webp",
         ],
         Space: [
-          "/images/supersize-alpaca-tee/space-backdrop-front.webp", // John 12/28: real shirt on the backdrop, front only
+          "/images/supersize-alpaca-tee/space-backdrop-front-2.webp", // John 12/28: real shirt on the backdrop, front only
         ],
       },
       shipping: {
@@ -510,7 +510,7 @@ const products: { products: Product[] } = {
       // Shorts, which are retired in lib/catalog/retired.ts and redirect here (2026-10-16).
       title: "Blue Sky Cotton Shorts",
       description:
-        "The blue sky, on soft cotton shorts.\n\n- Fabric: 100% cotton\n- Regular fit\n- Side pocket, back pocket, elastic waist\n- Fabric weight: 245 g/m²",
+        "Royal blue sky and white clouds, on soft cotton shorts.\n\n- Fabric: 100% cotton\n- Regular fit\n- Side pocket, back pocket, elastic waist\n- Fabric weight: 245 g/m²",
       // No measurements from Yoycol yet, so no Size guide: fabric and fit only.
       sizeNote: "100% cotton. True to size, size up for a longer, below-the-knee fit",
       options: {
@@ -527,27 +527,11 @@ const products: { products: Product[] } = {
       rank: 2,
       vendor: {
         platform: "yoycol",
-        productId: "ID LRWGN",
+        productId: "ID QL5U7",
       },
-      images: [
-        // John wearing his own pair (real photos, 2025-12-27; background cut out with Apple Vision, no generated pixels)
-        // lead: cropped to the shorts (chest to knees) so cards and email thumbnails show the shorts, not a tiny figure (John 10/17)
-        "/images/blue-sky-cotton-shorts/worn-front-shorts-crop-v2.webp",
-        "/images/blue-sky-cotton-shorts/worn-front-v2.webp",
-        "/images/blue-sky-cotton-shorts/worn-hands-in-pockets-crop.webp",
-        "/images/blue-sky-cotton-shorts/worn-side-crop.webp",
-        "/images/blue-sky-cotton-shorts/worn-back-crop.webp",
-        "/images/blue-sky-cotton-shorts/flat-back.webp",
-        "/images/blue-sky-cotton-shorts/erasebg-transformed(3).webp",
-        "/images/blue-sky-cotton-shorts/erasebg-transformed (1).webp",
-        "/images/blue-sky-cotton-shorts/erasebg-transformed.webp",
-        "/images/blue-sky-cotton-shorts/erasebg-transformed (2).webp",
-
-        // "/images/blue-sky-cotton-shorts/267961-7c8b62ac-0a77-4665-b3ba-88f31ad038e4.webp",
-        // "/images/blue-sky-cotton-shorts/267961-044d27a7-62d2-47a2-abd2-2939d8963afe.webp",
-        // "/images/blue-sky-cotton-shorts/267961-18563b72-bc8a-4dce-a9d3-ce81e047be97.webp",
-        // "/images/blue-sky-cotton-shorts/267961-d3ce8cb8-61cc-40c5-bac2-d8274f65c48b.webp"
-      ],
+      // Royal blue with white clouds (John 12/28, template QL5U7): Yoycol's own photos. The older photos show the lighter pair.
+      images: ["/images/blue-sky-cotton-shorts/royal-front.webp", "/images/blue-sky-cotton-shorts/royal-back.webp", "/images/blue-sky-cotton-shorts/royal-detail.webp", "/images/blue-sky-cotton-shorts/royal-hem.webp"],
+      pageBackground: false,
       shipping: {
         name: "Standard Shipping",
         cost: 1453,
@@ -593,6 +577,23 @@ const products: { products: Product[] } = {
       pageBackground: false,
     },
     {
+      id: "shooting-star-allover-tee",
+      // Yoycol all-over tee (template QL5XP, lib/orders/yoycol-config.ts), John 12/28. Same blank, price and one-size-up shift as the
+      // Curious Otter. The star is the Original Star: $1.50 royalty.
+      title: "Shooting Star All-Over Tee",
+      description:
+        "The shooting star, lit up on a real night sky with a crescent moon. The stars carry on around the back, with MOP handwritten in the corner.\n\n- All-over print, 100% cotton\n- Regular fit with classic O-neck\n- Fabric weight: 190 g/m²\n- Made to order, ships in about 3-4 weeks",
+      price: 37.24,
+      options: { size: ["XS", "S", "M", "L", "XL", "2XL"] },
+      vendor: { platform: "yoycol", productId: "SPU 3MTXVYM32 / design QL5XP" },
+      design: "night-star",
+      images: ["/images/shooting-star-allover-tee/model-front.webp", "/images/shooting-star-allover-tee/model-back.webp"],
+      shipping: { name: "Standard Shipping", cost: 752 },
+      freeShippingMode: true,
+      sizeNote: "True to size: order your normal size.",
+      pageBackground: false,
+    },
+    {
       id: "oceanside-pelican-allover-tee",
       // Yoycol all-over tee (template QKRU1, lib/orders/yoycol-config.ts), John 12/28. Same blank, price and one-size-up shift as the
       // Curious Otter. The pelican is JCM's: $1.50 royalty.
@@ -622,7 +623,7 @@ const products: { products: Product[] } = {
       options: { size: ["S", "M", "L", "XL", "2XL"] },
       vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q9815", printedIn: "usa" },
       design: "smoking-alpaca",
-      images: ["/images/classic-big-alpaca-tee/real-front.webp", "/images/classic-big-alpaca-tee/front.webp", "/images/classic-big-alpaca-tee/model-front.webp"],
+      images: ["/images/classic-big-alpaca-tee/real-front-2.webp", "/images/classic-big-alpaca-tee/front.webp", "/images/classic-big-alpaca-tee/model-front.webp"],
       shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,
       pageBackground: false,

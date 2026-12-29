@@ -25,9 +25,9 @@ import { onSaleLegacy } from "./shop-cards.ts";
  * file's main loop below.
  */
 const LEGACY_CHECKOUT_JPEG: Record<string, string> = {
-  "blue-sky-cotton-shorts": "/images/blue-sky-cotton-shorts/worn-front-shorts-crop-v2-checkout.jpg",
+  "blue-sky-cotton-shorts": "/images/blue-sky-cotton-shorts/royal-checkout.jpg",
   "curious-otter-allover-tee": "/images/curious-otter-allover-tee/checkout.jpg",
-  "classic-big-alpaca-tee": "/images/classic-big-alpaca-tee/real-checkout.jpg",
+  "classic-big-alpaca-tee": "/images/classic-big-alpaca-tee/real-checkout-2.jpg",
   "classic-ufo-desert-alpaca-tee": "/images/classic-ufo-desert-alpaca-tee/light-blue-checkout.jpg",
   "classic-ufo-floatie-alpaca-tee": "/images/classic-ufo-floatie-alpaca-tee/light-pink-checkout.jpg",
   "classic-star-tee": "/images/classic-star-tee/natural-checkout-small.jpg",
@@ -37,6 +37,7 @@ const LEGACY_CHECKOUT_JPEG: Record<string, string> = {
   "classic-oceanside-pelican-tee": "/images/classic-oceanside-pelican-tee/checkout.jpg",
   "classic-rabbit-tee": "/images/classic-rabbit-tee/sand-checkout.jpg",
   "classic-joshua-tree-ufo-tee": "/images/classic-joshua-tree-ufo-tee/checkout.jpg",
+  "shooting-star-allover-tee": "/images/shooting-star-allover-tee/checkout.jpg",
   "oceanside-pelican-allover-tee": "/images/oceanside-pelican-allover-tee/checkout.jpg",
   "classic-la-jolla-sea-lion-tee": "/images/classic-la-jolla-sea-lion-tee/checkout.jpg",
   "classic-naples-rabbit-tee": "/images/classic-naples-rabbit-tee/navy-checkout-v4.jpg",
@@ -80,7 +81,7 @@ const LEGACY_CHECKOUT_JPEG_BY_COLOR: Record<string, Record<string, string>> = {
     White: "/images/supersize-alpaca-tee/white-checkout.jpg",
     Sky: "/images/supersize-alpaca-tee/sky-checkout.jpg",
     Black: "/images/supersize-alpaca-tee/black-real-checkout.jpg",
-    Space: "/images/supersize-alpaca-tee/space-checkout.jpg",
+    Space: "/images/supersize-alpaca-tee/space-checkout-2.jpg",
   },
 };
 

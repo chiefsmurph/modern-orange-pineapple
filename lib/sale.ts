@@ -55,6 +55,7 @@ export const SALE_RULES: Record<string, Rule[]> = {
   "supersize-alpaca-tee": [{ base: 4476, sale: 3476 }],
   "curious-otter-allover-tee": [{ base: 4476, sale: 3476 }],
   "oceanside-pelican-allover-tee": [{ base: 4476, sale: 3476 }],
+  "shooting-star-allover-tee": [{ base: 4476, sale: 3476 }],
   "classic-big-alpaca-tee": CLASSIC_RULES,
   "classic-ufo-desert-alpaca-tee": CLASSIC_RULES,
   "classic-ufo-floatie-alpaca-tee": CLASSIC_RULES,

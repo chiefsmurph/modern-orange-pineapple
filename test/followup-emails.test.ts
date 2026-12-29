@@ -636,7 +636,7 @@ test("the being-made email: headline, the 3–4 weeks, 'we'll email tracking', t
   assert.match(e.html, /From order to your door/);
   assert.match(e.html, /About <span style="white-space:nowrap;">3–4 weeks<\/span> in total/);
   assert.match(e.html, /We&#39;ll email tracking as soon as they ship\./);
-  assert.match(e.html, /src="https:\/\/mopclothing\.com\/images\/blue-sky-cotton-shorts\/worn-front-shorts-crop-v2\.webp"/);
+  assert.match(e.html, /src="https:\/\/mopclothing\.com\/images\/blue-sky-cotton-shorts\/royal-front\.webp"/);
   assert.doesNotMatch(e.html + e.text, /sorry|apolog|delay/i);
   for (const s of [e.html, e.text, e.subject, e.preheader]) assert.doesNotMatch(s, /\$\d|USD/);
   assert.deepEqual(beingMadeSubject([{ title: "Clouds In Sky Shirt", options: "L", qty: 1 }]), { what: "Clouds In Sky Shirt", plural: false });

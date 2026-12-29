@@ -23,7 +23,7 @@ test("section order, no empty sections, favorites stay short", () => {
   const order = ["favorite-classics", "favorite-all-overs", "more-classics", "more-all-overs", "womens", "embroidered", "phone-cases", "more"];
   assert.deepEqual(ids, order.filter((i) => ids.includes(i)));
   for (const s of homeSections()) assert.ok(s.cards.length > 0, s.id);
-  assert.ok(FAVORITE_CLASSICS.length <= 6 && FAVORITE_ALLOVERS.length <= 8);
+  assert.ok(FAVORITE_CLASSICS.length <= 6 && FAVORITE_ALLOVERS.length <= 9);
 });
 
 test("favorites are on sale, hidden ones are skipped, and the old Dusk/Night never lead", () => {
@@ -42,4 +42,21 @@ test("the page uses the sections with jump links, and no dashes in the copy", ()
   assert.match(page, /sections: HomeSection\[\]/);
   assert.match(page, /href=\{`#\$\{s\.id\}`\}/);
   for (const s of homeSections()) assert.doesNotMatch(s.heading + (s.sub ?? "") + s.jump, /[–—]/);
+});
+
+test("the home page shows the gold Palm Springs shirt once: the Palm Springs place card has another picture (John 12/28)", async () => {
+  const { placeCards } = await import("../lib/places.ts");
+  const card = placeCards().find((c) => c.href.endsWith("/palm-springs"))!;
+  assert.doesNotMatch(card.image, /palm-springs-gold/);
+  const { existsSync } = await import("node:fs");
+  assert.ok(existsSync(path.join(ROOT, "public", card.image)));
+});
+
+test("the all-over shooting star orders QL5XP one size up, at the all-over price, and pays the star's artist (John 12/28)", async () => {
+  const { buildItem } = await import("../lib/orders/build-items.ts");
+  const { legacyRoyalties } = await import("../lib/orders/royalties.ts");
+  const { item, shippingCents } = buildItem("shooting-star-allover-tee", { size: "L" }, 1, {});
+  assert.deepEqual(item.yoycol, { designCode: "QL5XP", skuCode: "ADS-3MTXVYM32-00000-FFFFFF-XL" });
+  assert.equal(item.unitAmount + shippingCents, 4476);
+  assert.deepEqual(legacyRoyalties["shooting-star-allover-tee"], [{ artist: "sunshine", perItem: 1.5 }]);
 });

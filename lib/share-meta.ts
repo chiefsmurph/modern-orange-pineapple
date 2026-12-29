@@ -90,6 +90,8 @@ export const legacyShareImages: Record<string, string> = {
   "sea-otter-phone-case": "/images/share/sea-otter-phone-case.jpg",
   "rabbit-phone-case": "/images/share/rabbit-phone-case.jpg",
   "classic-joshua-tree-ufo-tee": "/images/share/classic-joshua-tree-ufo-tee.jpg",
+  "shooting-star-allover-tee": "/images/share/shooting-star-allover-tee.jpg",
+  "blue-sky-cotton-shorts": "/images/share/blue-sky-cotton-shorts-royal.jpg",
   "oceanside-pelican-allover-tee": "/images/share/oceanside-pelican-allover-tee.jpg",
   "classic-la-jolla-sea-lion-tee": "/images/share/classic-la-jolla-sea-lion-tee.jpg",
   "classic-naples-rabbit-tee": "/images/share/classic-naples-rabbit-tee-4.jpg",

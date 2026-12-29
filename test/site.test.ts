@@ -140,7 +140,7 @@ test("the original Blue Sky Cotton Shorts are on sale again through Yoycol: S–
   assert.equal(p.retired, undefined);
   assert.equal(p.comingSoon, undefined);
   assert.equal(p.superseded, undefined);
-  assert.deepEqual(p.vendor, { platform: "yoycol", productId: "ID LRWGN" });
+  assert.deepEqual(p.vendor, { platform: "yoycol", productId: "ID QL5U7" });
   assert.deepEqual(p.options.size, SHORTS_SIZES);
   assert.match(p.description, /100% cotton/);
   assert.match(p.description, /245\sg\/m²/); // (a narrow no-break space)
@@ -151,13 +151,13 @@ test("the original Blue Sky Cotton Shorts are on sale again through Yoycol: S–
   assert.equal(cards[0].freeShipping, true);
   assert.equal(cards[0].delivery, vendorDelivery.yoycol.text);
   assert.match(cards[0].delivery, /3–4 weeks/);
-  // new checkouts are allowed and go to Yoycol's saved template (spu 3MPXZT40, design LRWGN)
+  // new checkouts are allowed and go to Yoycol's saved template (spu 3MPXZT40, design QL5U7)
   assert.equal(checkoutBlock(id), null);
-  assert.deepEqual(yoycolFor(id, {}), { spu: "3MPXZT40", designCode: "LRWGN", colorHex: "FFFFFF", templateName: "Clouds Cotton Shorts" });
+  assert.deepEqual(yoycolFor(id, {}), { spu: "3MPXZT40", designCode: "QL5U7", colorHex: "FFFFFF", templateName: "Clouds Cotton Shorts" });
   for (const size of SHORTS_SIZES) {
     const priced = buildItem(id, { size }, 1, {});
     assert.equal(priced.item.supplier, "yoycol", size);
-    assert.deepEqual(priced.item.yoycol, { designCode: "LRWGN", skuCode: `ADS-3MPXZT40-00000-FFFFFF-${size}` }, size);
+    assert.deepEqual(priced.item.yoycol, { designCode: "QL5U7", skuCode: `ADS-3MPXZT40-00000-FFFFFF-${size}` }, size);
     assert.equal(priced.item.unitAmount, SHORTS_TOTAL_CENTS[size], `${size} with shipping included`);
     assert.equal(priced.shippingCents, 0, size);
     assert.deepEqual(priced.delivery, vendorDelivery.yoycol, size);
@@ -171,7 +171,7 @@ test("the original Blue Sky Cotton Shorts are on sale again through Yoycol: S–
   });
   assert.equal(params.phone_number_collection?.enabled, true, "Yoycol needs the recipient's phone");
   assert.deepEqual(itemsFromSessionMetadata(params.metadata as Record<string, string>)![0].yoycol, {
-    designCode: "LRWGN",
+    designCode: "QL5U7",
     skuCode: "ADS-3MPXZT40-00000-FFFFFF-M",
   });
 });
@@ -220,7 +220,7 @@ test("the Blue Sky Cotton Shorts (the one older product with no generated catalo
     }
     // the same hand-made checkout JPEG for every size, both flavors
     assert.ok(
-      xml.includes(`https://mopclothing.com/images/${id}/worn-front-shorts-crop-v2-checkout.jpg`),
+      xml.includes(`https://mopclothing.com/images/${id}/royal-checkout.jpg`),
       `${flavor} checkout image`
     );
     // not duplicated: the old pelican tee is retired (its feed items come from

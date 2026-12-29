@@ -233,11 +233,11 @@ test("John's real photos (12/05) lead: Big Alpaca, Star Natural, Gold Stripes; c
   // the smaller print (12/28) replaced the hanger photos, which show the old big one
   for (const c of ["Sand", "Navy"]) for (const f of getProductImages(rabbit, c)) assert.ok(exists(f), f);
   const alpaca = legacy.products.find((x) => x.id === "classic-big-alpaca-tee")!;
-  assert.equal(getProductImages(alpaca)[0], "/images/classic-big-alpaca-tee/real-front.webp");
+  assert.equal(getProductImages(alpaca)[0], "/images/classic-big-alpaca-tee/real-front-2.webp");
   assert.equal(getProductImages(legacy.products.find((x) => x.id === "classic-star-tee")!, "White")[0], "/images/classic-star-tee/white-front-small.webp");
   for (const slug of ["classic-big-alpaca-tee"]) {
-    assert.ok(exists(`/images/${slug}/real-front.webp`) && exists(`/images/${slug}/real-checkout.jpg`), slug);
-    assert.ok(googleFeedXml(shopProducts, new Date(BEFORE)).includes(`/images/${slug}/real-checkout.jpg`), slug);
+    assert.ok(exists(`/images/${slug}/real-front-2.webp`) && exists(`/images/${slug}/real-checkout-2.jpg`), slug);
+    assert.ok(googleFeedXml(shopProducts, new Date(BEFORE)).includes(`/images/${slug}/real-checkout-2.jpg`), slug);
   }
   const gold = shopProducts.find((x) => x.slug === "gold-stripes")!;
   assert.match(gold.images[0].images[0], /\/real-front\.[0-9a-f]{8}\.webp$/);

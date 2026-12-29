@@ -154,9 +154,11 @@ test("gallery order per color: model front, model back, then the flat-lay front,
 });
 
 test("every other legacy product keeps its page background on (the flag is per-product, not a global off-switch)", () => {
-  const shorts = legacy.products.find((x) => x.id === "blue-sky-cotton-shorts")!;
-  assert.equal(shorts.pageBackground, undefined);
-  assert.equal(legacyPageProduct(shorts)!.pageBackground, undefined);
+  // the shorts turned theirs off 12/28 (the new photos are on white); the clouds tee still has the default
+  const other = legacy.products.find((x) => x.id === "clouds-in-sky-shirt")!;
+  assert.equal(other.pageBackground, undefined);
+  assert.equal(legacyPageProduct(other)!.pageBackground, undefined);
+  assert.equal(legacy.products.find((x) => x.id === "blue-sky-cotton-shorts")!.pageBackground, false);
 });
 
 test("Space has no plain-back template: not offered on the page, refused at checkout; its logo back and the other colors sell (12/28)", async () => {

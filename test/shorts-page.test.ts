@@ -61,7 +61,7 @@ test("the shorts still go to Yoycol exactly as before: design code, SKU per size
         qty: 1,
         opts: { size },
         unitAmount: CENTS[size],
-        yoycol: { designCode: "LRWGN", skuCode: `ADS-3MPXZT40-00000-FFFFFF-${size}` },
+        yoycol: { designCode: "QL5U7", skuCode: `ADS-3MPXZT40-00000-FFFFFF-${size}` },
       },
       size
     );
@@ -70,14 +70,14 @@ test("the shorts still go to Yoycol exactly as before: design code, SKU per size
     const params = checkoutSessionParams(priced);
     assert.equal(
       params.metadata!.mop_item_0,
-      `{"s":"${ID}","t":"Blue Sky Cotton Shorts","sup":"yoycol","q":1,"o":{"size":"${size}"},"u":${CENTS[size]},"yc":{"dc":"LRWGN","sku":"ADS-3MPXZT40-00000-FFFFFF-${size}"}}`,
+      `{"s":"${ID}","t":"Blue Sky Cotton Shorts","sup":"yoycol","q":1,"o":{"size":"${size}"},"u":${CENTS[size]},"yc":{"dc":"QL5U7","sku":"ADS-3MPXZT40-00000-FFFFFF-${size}"}}`,
       size
     );
     const items = itemsFromSessionMetadata(params.metadata as Record<string, string>)!;
     assert.deepEqual(yoycolOrderBody(record, items, {}).items, [
       {
         source: "productTemplate",
-        designCode: "LRWGN",
+        designCode: "QL5U7",
         skuCode: `ADS-3MPXZT40-00000-FFFFFF-${size}`,
         quantity: 1,
         thirdItemId: "mop-test-1",
@@ -101,7 +101,7 @@ test("the page renders hand-written products in the shared view; Buy now only wh
 
 test("the shorts' copy: a MOP lead line, then the facts; no supplier blurb", () => {
   const lines = shorts.description.split("\n");
-  assert.equal(lines[0], "The blue sky, on soft cotton shorts.");
+  assert.equal(lines[0], "Royal blue sky and white clouds, on soft cotton shorts.");
   assert.doesNotMatch(shorts.description, /natural fiber|many scenarios/);
   for (const fact of [/100% cotton/, /Regular fit/, /Side pocket, back pocket, elastic waist/, /245\sg\/m²/])
     assert.match(shorts.description, fact);

@@ -54,6 +54,13 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
     colorHex: "FFFFFF",
     templateName: "Curious Otter – Big, No Text (Morro Bay)",
   },
+  // Shooting star all-over (John 12/28): template QL5XP, black thread.
+  "shooting-star-allover-tee": {
+    spu: "3MTXVYM32",
+    designCode: "QL5XP",
+    colorHex: "FFFFFF",
+    templateName: "Shooting Star All-Over",
+  },
   // Oceanside pelican all-over (John 12/28): template QKRU1.
   "oceanside-pelican-allover-tee": {
     spu: "3MTXVYM32",
@@ -84,10 +91,10 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
   "classic-naples-rabbit-tee": classic("QL3LR", "222953", "Naples Golf Rabbit - Navy"),
   // Pineapple Classic (12/28, behind MOP_NEW_CLASSICS): template QKLWY; White is the default, Natural is in classicColorways.
   "classic-pineapple-tee": classic("QKLWY", "FFFFFF", "Pineapple - White"),
-  // Template 13560173 "Clouds Cotton Shorts", shorts 3MPXZT40.
+  // Template QL5U7 (12/28: royal blue, white clouds; was 13560173 / LRWGN), shorts 3MPXZT40.
   "blue-sky-cotton-shorts": {
     spu: "3MPXZT40",
-    designCode: "LRWGN",
+    designCode: "QL5U7",
     colorHex: "FFFFFF",
     templateName: "Clouds Cotton Shorts",
   },

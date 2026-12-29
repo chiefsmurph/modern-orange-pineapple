@@ -72,6 +72,15 @@ export const designs = {
       { artist: "mop", role: "Colour & design" },
     ],
   },
+  // The all-over shooting star: the Original Star on a photographed sky (both photos CC0; credited anyway).
+  "night-star": {
+    title: "Shooting Star",
+    credits: [
+      { artist: "sunshine-austina", role: "Original star" },
+      { artist: "mop", role: "Colour & design" },
+    ],
+    notes: ["Night sky photo: W.carter (CC0)", "Moon photo: Giuseppe Donatiello (CC0)"],
+  },
   // The otter photo is public domain. The Morro Rock badge (CC BY 3.0) left the shirt 12/28, and its credit with it.
   "curious-otter": {
     title: "Curious Otter",
