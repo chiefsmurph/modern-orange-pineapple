@@ -655,7 +655,7 @@ const products: { products: Product[] } = {
     {
       id: "classic-star-tee",
       collection: "classic-tees",
-      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template Q97Z7 Natural / QC6AZ White, lib/orders/yoycol-config.ts). $27.73, $29.73 in 2XL, free shipping:
+      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template QKRTE Natural / QKRTG White, lib/orders/yoycol-config.ts). $27.73, $29.73 in 2XL, free shipping:
       // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price).
       title: "Star Classic Tee",
       description:
@@ -663,11 +663,11 @@ const products: { products: Product[] } = {
       price: 27.73,
       sizePrices: { "2XL": 29.73 },
       options: { color: ["Natural", "White"], size: ["S", "M", "L", "XL", "2XL"] },
-      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q97Z7 (Natural), QC6AZ (White)", printedIn: "usa" },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QKRTE (Natural), QKRTG (White)", printedIn: "usa" },
       design: "original-star",
       images: {
-        Natural: ["/images/classic-star-tee/real-front.webp", "/images/classic-star-tee/front.webp", "/images/classic-star-tee/model-front.webp"],
-        White: ["/images/classic-star-tee/white-front.webp", "/images/classic-star-tee/white-model-front.webp"],
+        Natural: ["/images/classic-star-tee/natural-front-small.webp"],
+        White: ["/images/classic-star-tee/white-front-small.webp"],
       },
       shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,

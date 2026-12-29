@@ -273,7 +273,7 @@ test("ORDER_DRY_RUN=1 logs the exact payloads and sends nothing", async () => {
   assert.doesNotMatch(log, /pf_test_token|SK_TEST|pp_test_token/); // never log secrets
 });
 
-test("Star Classic White: checkout item -> webhook -> Yoycol order is template QC6AZ on the White (FFFFFF) SKU", async () => {
+test("Star Classic White: checkout item -> webhook -> Yoycol order is template QKRTG on the White (FFFFFF) SKU", async () => {
   const dir = tmpDir();
   const { fetch, calls } = fakeFetch(happyResponder);
   const { item } = buildItem("classic-star-tee", { color: "White", size: "L" }, 1, {});
@@ -281,12 +281,12 @@ test("Star Classic White: checkout item -> webhook -> Yoycol order is template Q
   const res = await handleStripeEvent(makeEvent(makeSession([item])), deps);
   assert.equal(res.body.status, "done");
   const yc = calls.find((c) => c.url.startsWith("https://www.yoycol.com"))!;
-  assert.equal(yc.body.items[0].designCode, "QC6AZ");
-  assert.equal(yc.body.items[0].skuCode, "ADS-2MTXMD79-QC6AZ-FFFFFF-L");
+  assert.equal(yc.body.items[0].designCode, "QKRTG");
+  assert.equal(yc.body.items[0].skuCode, "ADS-2MTXMD79-QKRTG-FFFFFF-L");
   // ORDER_DRY_RUN: the exact payload is logged, nothing is sent
   const dry = makeDeps(tmpDir(), fakeFetch(happyResponder).fetch, { ORDER_DRY_RUN: "1" });
   await handleStripeEvent(makeEvent(makeSession([item])), dry);
-  assert.match(dry.logs.join("\n"), /"skuCode": "ADS-2MTXMD79-QC6AZ-FFFFFF-L"/);
+  assert.match(dry.logs.join("\n"), /"skuCode": "ADS-2MTXMD79-QKRTG-FFFFFF-L"/);
 });
 
 test("Bolt Classic Red/White: checkout item -> webhook -> Yoycol order is the colour's own template and hex (also ORDER_DRY_RUN)", async () => {
@@ -314,7 +314,7 @@ test("Star Classic White from Stripe line items (no session metadata) still maps
   const res = await handleStripeEvent(makeEvent(makeSession([], { metadata: {}, amount_total: 2973 })), deps);
   assert.equal(res.body.status, "done");
   const yc = calls.find((c) => c.url.startsWith("https://www.yoycol.com"))!;
-  assert.equal(yc.body.items[0].skuCode, "ADS-2MTXMD79-QC6AZ-FFFFFF-2XL");
+  assert.equal(yc.body.items[0].skuCode, "ADS-2MTXMD79-QKRTG-FFFFFF-2XL");
 });
 
 test("sessions from before this code: items come from Stripe line items", async () => {

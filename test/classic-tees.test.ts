@@ -15,7 +15,7 @@ const DESIGNS: [string, string, string][] = [
   ["classic-big-alpaca-tee", "Q9815", "E8E7E0"],
   ["classic-ufo-desert-alpaca-tee", "Q9824", "B3C6E7"],
   ["classic-ufo-floatie-alpaca-tee", "Q981F", "F6CAD2"],
-  ["classic-star-tee", "Q97Z7", "E8E7E0"],
+  ["classic-star-tee", "QKRTE", "E8E7E0"],
   ["classic-pelican-tee", "QKLV9", "E8E7E0"],
   ["classic-oceanside-pelican-tee", "QKMWX", "E8E7E0"],
   ["classic-rabbit-tee", "QKRTB", "C5B9AC"],
@@ -35,20 +35,20 @@ test("SKU per design and size: ADS-2MTXMD79-<template>-<colour hex>-<size>", () 
     }
 });
 
-test("Star Classic White: its own Yoycol template QC6AZ, white garment hex FFFFFF, same price as Natural", () => {
+test("Star Classic White: its own Yoycol template QKRTG, white garment hex FFFFFF, same price as Natural", () => {
   for (const size of SIZES) {
     const { item, shippingCents, description } = buildItem("classic-star-tee", { color: "White", size }, 1, {}, { now: BEFORE });
     assert.equal(item.supplier, "yoycol");
     assert.equal(item.manual, undefined);
-    assert.deepEqual(item.yoycol, { designCode: "QC6AZ", skuCode: `ADS-2MTXMD79-QC6AZ-FFFFFF-${size}` });
+    assert.deepEqual(item.yoycol, { designCode: "QKRTG", skuCode: `ADS-2MTXMD79-QKRTG-FFFFFF-${size}` });
     assert.equal(item.unitAmount + shippingCents, size === "2XL" ? 2973 : 2773);
     assert.match(description, /White/);
     assert.equal(item.opts.color, "White");
   }
-  // Natural is explicit or the default (old bags / feed links have no colour): still Q97Z7 / E8E7E0
+  // Natural is explicit or the default (old bags / feed links have no colour): still QKRTE / E8E7E0
   for (const opts of [{ color: "Natural", size: "M" }, { size: "M" }]) {
     const { item } = buildItem("classic-star-tee", opts, 1, {}, { now: BEFORE });
-    assert.deepEqual(item.yoycol, { designCode: "Q97Z7", skuCode: "ADS-2MTXMD79-Q97Z7-E8E7E0-M" });
+    assert.deepEqual(item.yoycol, { designCode: "QKRTE", skuCode: "ADS-2MTXMD79-QKRTE-E8E7E0-M" });
   }
   assert.throws(() => buildItem("classic-star-tee", { color: "Black", size: "M" }, 1, {}), /invalid color/);
   // YOYCOL_DESIGN_CODES can re-point just the White template
@@ -59,9 +59,9 @@ test("Star Classic White: its own Yoycol template QC6AZ, white garment hex FFFFF
 test("Star Classic colors: Natural first (default), White has its own photos, description lists both", () => {
   const p = legacy.products.find((x) => x.id === "classic-star-tee")!;
   assert.deepEqual(p.options.color, ["Natural", "White"]);
-  assert.deepEqual(getProductImages(p), ["/images/classic-star-tee/real-front.webp", "/images/classic-star-tee/front.webp", "/images/classic-star-tee/model-front.webp"]);
-  assert.deepEqual(getProductImages(p, "White"), ["/images/classic-star-tee/white-front.webp", "/images/classic-star-tee/white-model-front.webp"]);
-  for (const src of [...getProductImages(p, "White"), "/images/classic-star-tee/white-checkout.jpg"])
+  assert.deepEqual(getProductImages(p), ["/images/classic-star-tee/natural-front-small.webp"]);
+  assert.deepEqual(getProductImages(p, "White"), ["/images/classic-star-tee/white-front-small.webp"]);
+  for (const src of [...getProductImages(p, "White"), "/images/classic-star-tee/white-checkout-small.jpg"])
     assert.ok(existsSync(new URL(`../public${src}`, import.meta.url)), src);
   assert.match(p.description, /Colors: Natural, White/);
   assert.doesNotMatch(p.description, /Color: Natural/);
@@ -73,7 +73,7 @@ test("Google feed lists Star Classic White (new ids) and keeps the Natural ids u
     assert.ok(xml.includes(`<g:id>classic-star-tee-white-${size.toLowerCase()}</g:id>`), `white ${size}`);
     assert.ok(xml.includes(`<g:id>classic-star-tee-${size.toLowerCase()}</g:id>`), `natural ${size}`);
   }
-  assert.ok(xml.includes("/images/classic-star-tee/white-checkout.jpg"));
+  assert.ok(xml.includes("/images/classic-star-tee/white-checkout-small.jpg"));
   assert.match(xml, /Star Classic Tee - White, size M/);
 });
 
@@ -234,8 +234,8 @@ test("John's real photos (12/05) lead: Big Alpaca, Star Natural, Gold Stripes; c
   for (const c of ["Sand", "Navy"]) for (const f of getProductImages(rabbit, c)) assert.ok(exists(f), f);
   const alpaca = legacy.products.find((x) => x.id === "classic-big-alpaca-tee")!;
   assert.equal(getProductImages(alpaca)[0], "/images/classic-big-alpaca-tee/real-front.webp");
-  assert.equal(getProductImages(legacy.products.find((x) => x.id === "classic-star-tee")!, "White")[0], "/images/classic-star-tee/white-front.webp");
-  for (const slug of ["classic-big-alpaca-tee", "classic-star-tee"]) {
+  assert.equal(getProductImages(legacy.products.find((x) => x.id === "classic-star-tee")!, "White")[0], "/images/classic-star-tee/white-front-small.webp");
+  for (const slug of ["classic-big-alpaca-tee"]) {
     assert.ok(exists(`/images/${slug}/real-front.webp`) && exists(`/images/${slug}/real-checkout.jpg`), slug);
     assert.ok(googleFeedXml(shopProducts, new Date(BEFORE)).includes(`/images/${slug}/real-checkout.jpg`), slug);
   }

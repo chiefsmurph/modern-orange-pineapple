@@ -57,7 +57,7 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
   "classic-ufo-desert-alpaca-tee": classic("Q9824", CLASSIC_LIGHT_BLUE, "UFO Desert Visitors Alpaca No City - Light Blue"),
   // Light Pink since 12/28 (was Natural): same template, the colour is in the SKU.
   "classic-ufo-floatie-alpaca-tee": classic("Q981F", CLASSIC_LIGHT_PINK, "UFO Floatie Abduction Alpaca No City - Light Pink"),
-  "classic-star-tee": classic("Q97Z7", CLASSIC_NATURAL, "Star - Natural"),
+  "classic-star-tee": classic("QKRTE", CLASSIC_NATURAL, "Star - Natural"),
   // Bolt Classic (John 12/05): White is the default colour; Red is in classicColorways.
   "classic-bolt-tee": classic("QKTNY", "FFFFFF", "Bolt Classic - White"),
   // Nolli Classic (John 12/05): White is the default colour; Natural and Sand are in classicColorways.
@@ -117,9 +117,9 @@ export const classicColorways: Record<string, Record<string, YoycolProduct>> = {
     Sand: classic("QKRTB", CLASSIC_SAND, "Rabbit - Sand"),
     Navy: classic("QL3RU", "222953", "Rabbit - Navy"),
   },
-  // Template QC6AZ "Star Classic - White" (copy of Q97Z7, White = hex FFFFFF).
+  // The 11 inch star (12/28): QKRTE Natural, QKRTG White. The old big prints were Q97Z7 / QC6AZ.
   "classic-star-tee": {
-    White: classic("QC6AZ", "FFFFFF", "Star Classic - White"),
+    White: classic("QKRTG", "FFFFFF", "Star Classic - White"),
   },
   // One template, QKTNY (the smaller print with the white outline, 12/28), for every colour. The old big prints were QC6B8 White / QC6F6 Red.
   "classic-bolt-tee": {
