@@ -57,7 +57,7 @@ export type ShopPageEntry = {
 };
 
 /** Pictures changed 12/29: a new file name, so no browser or cache keeps showing the old shirt. Bump it when the library pictures change again. */
-export const SHOP_IMAGE_REV = "-r3";
+export const SHOP_IMAGE_REV = "-r4";
 /** Photo credits that must stay on a page that shows the design (Milky Way is CC BY 4.0). */
 export const SHOP_PHOTO_CREDITS: Partial<Record<ShopDesignKey, string>> = {
   "red-rock-alpaca": "Red Rock sky photo: BLM Nevada (CC BY 2.0)",

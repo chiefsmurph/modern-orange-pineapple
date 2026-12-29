@@ -296,8 +296,8 @@ test("shop pages show the current shirts (John 12/29): no retired design, new fi
   const items = previews.filter((p) => p.layout === "simple" && p.slug !== "morro-bay-0b7d6793");
   for (const p of items) {
     for (const i of p.options!.flatMap((o) => o.images)) {
-      assert.match(i.src, /-r3\.webp$/, i.src);
-      assert.doesNotMatch(i.src, /\/(star|alpaca-allover|pelican-allover|orbital-sunset-allover)-r3/);
+      assert.match(i.src, /-r4\.webp$/, i.src);
+      assert.doesNotMatch(i.src, /\/(star|alpaca-allover|pelican-allover|orbital-sunset-allover)-r4/);
     }
     const names = p.options!.map((o) => o.name).join("|");
     if (/Milky Way/.test(names)) assert.match(p.credit!, /ESO\/B\. Tafreshi .*CC BY 4\.0/, p.slug);
