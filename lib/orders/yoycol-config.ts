@@ -325,3 +325,89 @@ export const yoycolSizeShiftUp = (
   }
   return { size: order[idx + 1], shifted: true, atTop: false };
 };
+
+// --- iPhone cases (John 12/27): Yoycol "Case TPU" products, back print on clear TPU ---
+//
+// One site product per design, with a `model` option. Yoycol sells one SPU per series, and each
+// design needs one saved template per series, so model -> series -> (spu, designCode).
+// The case SKU has no design and no colour: ADS-<spu>-00000-FFFFFF-<model label>
+// (confirmed from the live iPhone 16 template: "ADS-2ACPPG37-00000-FFFFFF-iPhone 16").
+
+export type PhoneSeries = "14-15" | "16" | "17";
+
+export const PHONE_SERIES_SPU: Record<PhoneSeries, string> = {
+  "14-15": "2ACPPG23",
+  "16": "2ACPPG37",
+  "17": "2ACPPG35",
+};
+
+/** Site model option value -> the series (SPU) that covers it. Order = the picker's order. */
+export const PHONE_MODELS: Record<string, PhoneSeries> = {
+  "iPhone 14": "14-15",
+  "iPhone 14 Plus": "14-15",
+  "iPhone 14 Pro": "14-15",
+  "iPhone 14 Pro Max": "14-15",
+  "iPhone 15": "14-15",
+  "iPhone 15 Plus": "14-15",
+  "iPhone 15 Pro": "14-15",
+  "iPhone 15 Pro Max": "14-15",
+  "iPhone 16": "16",
+  "iPhone 16 Plus": "16",
+  "iPhone 16 Pro": "16",
+  "iPhone 16 Pro Max": "16",
+  "iPhone 17": "17",
+  "iPhone 17 Air": "17",
+  "iPhone 17 Pro": "17",
+  "iPhone 17 Pro Max": "17",
+};
+
+/**
+ * The exact size label in the SKU for each model, read from Yoycol's Open API 12/28 (product_templates QKS49, QKS4K, QKS4C).
+ * The 14/15 product uses the bare number ("14 Pro"); 16 and 17 spell out "iPhone". A model without a label cannot be bought.
+ */
+export const PHONE_MODEL_SKU_SIZE: Record<string, string | null> = {
+  "iPhone 14": "14",
+  "iPhone 14 Plus": "14 Plus",
+  "iPhone 14 Pro": "14 Pro",
+  "iPhone 14 Pro Max": "14 Pro Max",
+  "iPhone 15": "15",
+  "iPhone 15 Plus": "15 Plus",
+  "iPhone 15 Pro": "15 Pro",
+  "iPhone 15 Pro Max": "15 Pro Max",
+  "iPhone 16": "iPhone 16",
+  "iPhone 16 Plus": "iPhone 16 Plus",
+  "iPhone 16 Pro": "iPhone 16 Pro",
+  "iPhone 16 Pro Max": "iPhone 16 Pro Max",
+  "iPhone 17": "iPhone 17",
+  "iPhone 17 Air": "iPhone 17 Air",
+  "iPhone 17 Pro": "iPhone 17 Pro",
+  "iPhone 17 Pro Max": "iPhone 17 Pro Max",
+};
+
+/**
+ * SWAP IDS HERE. Saved template (designCode) per design and series.
+ * All three designs are final (John 12/28).
+ * Override without a code change: YOYCOL_DESIGN_CODES="sea-lion-phone-case:16=NEWCODE"
+ */
+export const PHONE_CASE_TEMPLATES: Record<string, Record<PhoneSeries, string>> = {
+  "sea-lion-phone-case": { "14-15": "QL4NG", "16": "QKS7S", "17": "QL4NE" }, // the medium sea lion
+  "pelican-clouds-phone-case": { "14-15": "QKS49", "16": "QKS4K", "17": "QKS4C" }, // final
+  "rabbit-phone-case": { "14-15": "QL4NL", "16": "QKS81", "17": "QL4NK" }, // the gold portrait frame
+};
+
+export const isPhoneCase = (slug: string) => slug in PHONE_CASE_TEMPLATES;
+
+/** The Yoycol line for a case and model, or undefined when the model's SKU label isn't known yet. */
+export const phoneCaseYoycol = (
+  slug: string,
+  model: string,
+  env: Record<string, string | undefined> = process.env
+): { designCode: string; skuCode: string } | undefined => {
+  const series = PHONE_MODELS[model];
+  const label = PHONE_MODEL_SKU_SIZE[model];
+  const saved = series ? PHONE_CASE_TEMPLATES[slug]?.[series] : undefined;
+  if (!series || !label || !saved) return undefined;
+  const codes = parseDesignCodes(env.YOYCOL_DESIGN_CODES);
+  const designCode = codes[`${slug}:${series}`] ?? codes[slug] ?? saved;
+  return { designCode, skuCode: `ADS-${PHONE_SERIES_SPU[series]}-00000-FFFFFF-${label}` };
+};

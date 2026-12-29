@@ -26,6 +26,8 @@ export const legacyRoyalties: Record<string, RoyaltyRule[]> = {
   "classic-pelican-tee": [{ artist: "janette", perItem: 1.5, when: { color: "Military Green" } }, JCM],
   // The Shooting Star is the Original Star (Sunshine Austina): $1.50 on every version, same ledger key as the other star products.
   "classic-shooting-star-tee": [{ artist: "sunshine", perItem: 1.5 }],
+  // The pelican is JCM's drawing: $1.50 on the pelican case too (12/27). Sea lion and rabbit cases: none.
+  "pelican-clouds-phone-case": [JCM],
 };
 
 export const parseRates = (raw: string | undefined): Record<string, number> => {

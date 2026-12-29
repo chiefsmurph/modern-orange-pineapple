@@ -14,6 +14,8 @@ const isAllOver = (c: ShopCard) => c.group === "allover" || LEGACY_ALLOVERS.incl
 const isWomens = (c: ShopCard) => /(crop-top|tank|dress)/.test(slugOf(c));
 const isEmbroidered = (c: ShopCard) => /(polo|snapback)/.test(slugOf(c));
 
+const isPhoneCaseCard = (c: ShopCard) => /-phone-case$/.test(slugOf(c));
+
 /** Favorites as cards: a plain slug is the product's own card; with a query it is a variant card (own link, picture, name). */
 const pickFavorites = (cards: ShopCard[], favs: Favorite[]): ShopCard[] =>
   favs.flatMap((f) =>
@@ -62,7 +64,8 @@ export function homeSections(): HomeSection[] {
   const classicSet = new Set(classics.map(slugOf));
   const rest = homeCards().filter((c) => !classicSet.has(slugOf(c)));
   const allOvers = rest.filter(isAllOver);
-  const others = rest.filter((c) => !isAllOver(c));
+  const cases = rest.filter(isPhoneCaseCard);
+  const others = rest.filter((c) => !isAllOver(c) && !isPhoneCaseCard(c));
   const women = others.filter(isWomens);
   const embroidered = others.filter((c) => !isWomens(c) && isEmbroidered(c));
   const more = others.filter((c) => !isWomens(c) && !isEmbroidered(c));
@@ -84,6 +87,7 @@ export function homeSections(): HomeSection[] {
     { id: "more-all-overs", heading: "More All-Overs", jump: "More All-Overs", cards: allOvers.filter((c) => !favAllOverSlugs.has(slugOf(c))) },
     { id: "womens", heading: "Women's", jump: "Women's", cards: women },
     { id: "embroidered", heading: "Embroidered", jump: "Embroidered", cards: embroidered },
+    { id: "phone-cases", heading: "Phone Cases", jump: "Phone Cases", sub: "iPhone 14 to 17. Free shipping.", cards: cases },
     { id: "more", heading: "More", jump: "More", cards: more },
   ];
   return sections.filter((s) => s.cards.length > 0);

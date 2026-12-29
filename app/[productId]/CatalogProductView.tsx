@@ -53,6 +53,9 @@ import own from "./CatalogProductView.module.css";
 // applies to (e.g. "Beanie by Janette Garcia" on the Grind Beanie style).
 // The older hand-written products use it too (lib/product-page.ts), with
 // "Buy now" only.
+/** A link to or from a phone case: shown low on the page, not beside the picker. */
+const isCaseLink = (href: string, slug: string) => /-phone-case(\?|$)/.test(href) || /-phone-case$/.test(slug);
+
 export default function CatalogProductView({
   product,
   initialSelection,
@@ -281,7 +284,7 @@ export default function CatalogProductView({
 
           <ArtistCredit design={credit} className={styles.credit} />
 
-          {crossLinks.map((crossLink) => (
+          {crossLinks.filter((l) => !isCaseLink(l.href, product.slug)).map((crossLink) => (
             <p className={own.crossLink} key={crossLink.href}>
               <Link
                 href={crossLink.href}
@@ -306,6 +309,18 @@ export default function CatalogProductView({
           <p className={own.customLine}>
             Want this for your team? <Link href="/custom">Custom orders</Link>
           </p>
+
+          {/* the same art on a phone case, or the case on a shirt: one quiet line (John 12/28) */}
+          {crossLinks.filter((l) => isCaseLink(l.href, product.slug)).map((crossLink) => (
+            <p className={own.customLine} key={crossLink.href}>
+              <Link
+                href={crossLink.href}
+                onClick={() => track("crosslink-case", { from: product.slug, to: crossLink.href.split("?")[0].slice(1) })}
+              >
+                {crossLink.text}
+              </Link>
+            </p>
+          ))}
 
           <ProductReviews data={reviews} styles={reviewStyles} />
 
@@ -332,7 +347,7 @@ export default function CatalogProductView({
           sel={sel}
           variant={variant}
           chooseLabel={
-            missing.includes("size") ? "Choose a size" : `Choose ${missing.map(optionTitle).join(", ").toLowerCase()}`
+            missing.includes("size") ? "Choose a size" : missing.includes("model") ? "Choose your iPhone" : `Choose ${missing.map(optionTitle).join(", ").toLowerCase()}`
           }
         />
         <Link href="/shipping-returns" className={own.buyPolicy}>

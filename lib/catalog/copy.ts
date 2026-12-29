@@ -246,6 +246,9 @@ export const shortNames: Record<string, string> = {
   "classic-la-jolla-sea-lion-tee": "La Jolla Sea Lion Classic",
   "classic-naples-rabbit-tee": "Naples Rabbit Classic",
   "classic-pineapple-tee": "Pineapple Classic",
+  "sea-lion-phone-case": "Sea Lion Case",
+  "pelican-clouds-phone-case": "Pelican Clouds Case",
+  "rabbit-phone-case": "Rabbit Case",
 };
 
 /** The phone card's name for a product: its short name, else the full one. */
@@ -296,7 +299,18 @@ export const crossLinks: Record<string, CrossLink[]> = {
     { to: "classic-pelican-tee", text: "Want it lighter and cheaper? Pelican Classic Tee, from {from}" },
     { to: "day-all-over", text: "Also as an all-over: Day", carry: ["style"] },
   ],
-  "classic-pelican-tee": [{ to: "day-all-over", text: "Also as an all-over: Day" }],
+  "classic-pelican-tee": [
+    { to: "day-all-over", text: "Also as an all-over: Day" },
+    { to: "pelican-clouds-phone-case", text: "Also on a phone case" },
+  ],
+  // shirts <-> phone cases (John 12/28): one quiet line each way
+  "classic-oceanside-pelican-tee": [{ to: "pelican-clouds-phone-case", text: "Also on a phone case" }],
+  "classic-rabbit-tee": [{ to: "rabbit-phone-case", text: "Also on a phone case" }],
+  "classic-naples-rabbit-tee": [{ to: "rabbit-phone-case", text: "Also on a phone case" }],
+  "classic-la-jolla-sea-lion-tee": [{ to: "sea-lion-phone-case", text: "Also on a phone case" }],
+  "sea-lion-phone-case": [{ to: "classic-la-jolla-sea-lion-tee", text: "Also on a shirt: La Jolla Sea Lion" }],
+  "pelican-clouds-phone-case": [{ to: "classic-pelican-tee", text: "Also on a shirt: Pelican Classic" }],
+  "rabbit-phone-case": [{ to: "classic-rabbit-tee", text: "Also on a shirt: Rabbit Classic" }],
   // alpaca-tee and rabbit-tee are retired (12/05); their cross-links stay for the allover test
   "alpaca-tee": [{ to: "dusk-all-over", text: "Also as an all-over: Dusk" }],
   "rabbit-tee": [{ to: "night-all-over", text: "Also as an all-over: Night" }],
@@ -321,6 +335,7 @@ export const optionTitles: Record<string, string> = {
   text: "Text",
   color: "Color",
   size: "Size",
+  model: "iPhone model",
 };
 
 /** Display labels for coded option values (colours and sizes show as they are). */
@@ -341,4 +356,4 @@ export const valueLabel = (
 ) =>
   labels?.[name]?.[value] ??
   valueLabels[name]?.[value.toLowerCase()] ??
-  (name === "color" || name === "size" || name === "text" ? value : capitalize(value));
+  (name === "color" || name === "size" || name === "text" || name === "model" ? value : capitalize(value));

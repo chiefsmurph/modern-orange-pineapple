@@ -124,6 +124,6 @@ test("$44.76 all the way through: feeds, Meta checkout and the Stripe line item"
 
 test("the Pelican Classic links to the Day all-over; the Printful Pelican Tee is retired to it (12/27)", { skip: !present }, () => {
   const back = crossLinksFor("classic-pelican-tee", {});
-  assert.deepEqual(back, [{ text: "Also as an all-over: Day", href: "/day-all-over" }]);
+  assert.deepEqual(back, [{ text: "Also as an all-over: Day", href: "/day-all-over" }, { text: "Also on a phone case", href: "/pelican-clouds-phone-case" }]);
   assert.equal(getShopProduct("pelican-tee"), undefined);
 });

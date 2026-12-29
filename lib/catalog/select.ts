@@ -71,7 +71,8 @@ export const normalizeSelection = (
     const values = product.options[name];
     out[name] =
       v ??
-      (fillDefaults && (name !== "size" || values.length === 1) ? values[0] : undefined);
+      // a size, or which iPhone, is never guessed: the visitor picks it
+      (fillDefaults && ((name !== "size" && name !== "model") || values.length === 1) ? values[0] : undefined);
   }
   return out;
 };

@@ -5,7 +5,7 @@ import { isPreviewLive, type PreviewFlag } from "../lib/preview-flags.ts";
 // Read when this file loads (descriptions only; every on/off decision above reads the switch at the moment it is asked).
 const NEW_CLASSICS_ON = isPreviewLive("new-classics");
 
-export type ProductOptions = Partial<Record<"text" | "color" | "back" | "size", string[]>>;
+export type ProductOptions = Partial<Record<"text" | "color" | "back" | "size" | "model", string[]>>;
 
 /**
  * Which artwork (lib/artists.ts `designs`) a product shows, for its artist
@@ -50,6 +50,8 @@ export type Product = {
          * arrives in about 1–2 weeks (vendorDelivery["yoycol-usa"]) instead of the overseas 3–4.
          */
         printedIn?: "usa";
+        /** "case": the iPhone cases (Yoycol TPU cases, 6 days to make + overseas shipping), vendorDelivery["yoycol-case"]. */
+        delivery?: "case";
       }
     | {
         platform: "printful";
@@ -150,7 +152,7 @@ export type Delivery = {
 // Per supplier: Yoycol makes each piece to order (~10–12 days) before ~8–15 days of shipping;
 // Printful prints and ships from the US in about 1–2 weeks. Yoycol's US-printed blank (the Gildan
 // 5000 Classic Tees, "Men's T-Shirt Printed in USA") is quicker: "yoycol-usa" (John 2026-12-05).
-export type DeliveryKey = Product["vendor"]["platform"] | "yoycol-usa";
+export type DeliveryKey = Product["vendor"]["platform"] | "yoycol-usa" | "yoycol-case";
 
 export const vendorDelivery: Record<DeliveryKey, Delivery> = {
   yoycol: {
@@ -165,6 +167,13 @@ export const vendorDelivery: Record<DeliveryKey, Delivery> = {
     maxBusinessDays: 12,
     production: "about 2–5 days",
   },
+  // Yoycol case SPUs: 6 days to make, then YunExpress 7-15 business days to the US.
+  "yoycol-case": {
+    text: "Made to order, arrives in about 2–3 weeks",
+    minBusinessDays: 13,
+    maxBusinessDays: 21,
+    production: "about 6 days",
+  },
   printful: {
     text: "Made to order, arrives in about 1–2 weeks",
     minBusinessDays: 5,
@@ -175,7 +184,11 @@ export const vendorDelivery: Record<DeliveryKey, Delivery> = {
 
 /** Which vendorDelivery entry a legacy product uses. */
 export const deliveryKey = (product: Product): DeliveryKey =>
-  product.vendor.platform === "yoycol" && product.vendor.printedIn === "usa" ? "yoycol-usa" : product.vendor.platform;
+  product.vendor.platform === "yoycol" && product.vendor.delivery === "case"
+    ? "yoycol-case"
+    : product.vendor.platform === "yoycol" && product.vendor.printedIn === "usa"
+      ? "yoycol-usa"
+      : product.vendor.platform;
 
 export const getDelivery = (product: Product) => vendorDelivery[deliveryKey(product)];
 
@@ -849,6 +862,56 @@ const products: { products: Product[] } = {
       },
       shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,
+      pageBackground: false,
+    },
+    {
+      id: "sea-lion-phone-case",
+      // Yoycol TPU phone case (SPUs and templates per iPhone series: lib/orders/yoycol-config.ts PHONE_CASE_TEMPLATES). $24.67, free shipping:
+      // shipping cost 0 (Yoycol's ~$5.75 US shipping comes out of the price).
+      title: "Sea Lion Phone Case",
+      description:
+        "A sea lion in sunglasses on a rock off the coast, soaking up the sun.\n\n- Fits iPhone 14 to 17 only (no Android yet)\n- Clear slim TPU case, glossy back print\n- Made to order, ships in about 2-3 weeks",
+      price: 24.67,
+      options: { model: ["iPhone 14", "iPhone 14 Plus", "iPhone 14 Pro", "iPhone 14 Pro Max", "iPhone 15", "iPhone 15 Plus", "iPhone 15 Pro", "iPhone 15 Pro Max", "iPhone 16", "iPhone 16 Plus", "iPhone 16 Pro", "iPhone 16 Pro Max", "iPhone 17", "iPhone 17 Air", "iPhone 17 Pro", "iPhone 17 Pro Max"] },
+      vendor: { platform: "yoycol", productId: "SPU 2ACPPG23 / 2ACPPG37 / 2ACPPG35", delivery: "case" },
+      images: ["/images/sea-lion-phone-case/in-hand.webp", "/images/sea-lion-phone-case/single.webp", "/images/sea-lion-phone-case/iphone-16.webp", "/images/sea-lion-phone-case/iphone-17.webp"],
+      shipping: { name: "Free shipping", cost: 0 },
+      freeShippingMode: true,
+      sizeNote: "Pick your exact iPhone model. This case fits iPhone 14, 15, 16 and 17 models only.",
+      pageBackground: false,
+    },
+    {
+      id: "pelican-clouds-phone-case",
+      // Yoycol TPU phone case (SPUs and templates per iPhone series: lib/orders/yoycol-config.ts PHONE_CASE_TEMPLATES). $24.67, free shipping:
+      // shipping cost 0 (Yoycol's ~$5.75 US shipping comes out of the price).
+      title: "Pelican Clouds Phone Case",
+      description:
+        "The MOP pelican, perched on its post in a blue cloudy sky.\n\n- Fits iPhone 14 to 17 only (no Android yet)\n- Clear slim TPU case, glossy back print\n- Made to order, ships in about 2-3 weeks",
+      price: 24.67,
+      options: { model: ["iPhone 14", "iPhone 14 Plus", "iPhone 14 Pro", "iPhone 14 Pro Max", "iPhone 15", "iPhone 15 Plus", "iPhone 15 Pro", "iPhone 15 Pro Max", "iPhone 16", "iPhone 16 Plus", "iPhone 16 Pro", "iPhone 16 Pro Max", "iPhone 17", "iPhone 17 Air", "iPhone 17 Pro", "iPhone 17 Pro Max"] },
+      vendor: { platform: "yoycol", productId: "SPU 2ACPPG23 / 2ACPPG37 / 2ACPPG35", delivery: "case" },
+      design: "pelican-classic",
+      images: ["/images/pelican-clouds-phone-case/in-hand.webp", "/images/pelican-clouds-phone-case/single.webp", "/images/pelican-clouds-phone-case/iphone-16.webp", "/images/pelican-clouds-phone-case/iphone-17.webp"],
+      shipping: { name: "Free shipping", cost: 0 },
+      freeShippingMode: true,
+      sizeNote: "Pick your exact iPhone model. This case fits iPhone 14, 15, 16 and 17 models only.",
+      pageBackground: false,
+    },
+    {
+      id: "rabbit-phone-case",
+      // Yoycol TPU phone case (SPUs and templates per iPhone series: lib/orders/yoycol-config.ts PHONE_CASE_TEMPLATES). $24.67, free shipping:
+      // shipping cost 0 (Yoycol's ~$5.75 US shipping comes out of the price).
+      title: "Rabbit Phone Case",
+      description:
+        "The classy rabbit in a monocle and orange bow tie, in a gold portrait frame.\n\n- Fits iPhone 14 to 17 only (no Android yet)\n- Clear slim TPU case, glossy back print\n- Made to order, ships in about 2-3 weeks",
+      price: 24.67,
+      options: { model: ["iPhone 14", "iPhone 14 Plus", "iPhone 14 Pro", "iPhone 14 Pro Max", "iPhone 15", "iPhone 15 Plus", "iPhone 15 Pro", "iPhone 15 Pro Max", "iPhone 16", "iPhone 16 Plus", "iPhone 16 Pro", "iPhone 16 Pro Max", "iPhone 17", "iPhone 17 Air", "iPhone 17 Pro", "iPhone 17 Pro Max"] },
+      vendor: { platform: "yoycol", productId: "SPU 2ACPPG23 / 2ACPPG37 / 2ACPPG35", delivery: "case" },
+      design: "classy-rabbit",
+      images: ["/images/rabbit-phone-case/in-hand.webp", "/images/rabbit-phone-case/single.webp", "/images/rabbit-phone-case/iphone-16.webp", "/images/rabbit-phone-case/iphone-17.webp"],
+      shipping: { name: "Free shipping", cost: 0 },
+      freeShippingMode: true,
+      sizeNote: "Pick your exact iPhone model. This case fits iPhone 14, 15, 16 and 17 models only.",
       pageBackground: false,
     },
   ],

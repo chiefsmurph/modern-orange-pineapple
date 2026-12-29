@@ -127,7 +127,7 @@ export default function LikeButton({
         <span className={styles.heart} aria-hidden="true">
           {liked ? "♥" : "♡"}
         </span>
-        {liked ? "Liked" : "I'd wear this"}
+        {liked ? "Liked" : /-phone-case$/.test(slug) ? "I want this" : "I'd wear this"}
       </button>
       {count !== null && <span className={styles.count}>{count} people would</span>}
     </p>

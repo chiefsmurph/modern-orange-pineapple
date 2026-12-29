@@ -20,7 +20,7 @@ test("every product on the home page shows, and no two cards share a link (new c
 
 test("section order, no empty sections, favorites capped at 6", () => {
   const ids = homeSections().map((s) => s.id);
-  const order = ["favorite-classics", "favorite-all-overs", "more-classics", "more-all-overs", "womens", "embroidered", "more"];
+  const order = ["favorite-classics", "favorite-all-overs", "more-classics", "more-all-overs", "womens", "embroidered", "phone-cases", "more"];
   assert.deepEqual(ids, order.filter((i) => ids.includes(i)));
   for (const s of homeSections()) assert.ok(s.cards.length > 0, s.id);
   assert.ok(FAVORITE_CLASSICS.length <= 6 && FAVORITE_ALLOVERS.length <= 6);

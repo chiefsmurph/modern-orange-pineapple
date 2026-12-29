@@ -85,6 +85,9 @@ export const textShareImages: Record<string, Record<string, string>> = {
 
 /** Link preview for an older product as a whole (no text choice): same 1200x630 size, from the page's own photo. */
 export const legacyShareImages: Record<string, string> = {
+  "sea-lion-phone-case": "/images/share/sea-lion-phone-case.jpg",
+  "pelican-clouds-phone-case": "/images/share/pelican-clouds-phone-case.jpg",
+  "rabbit-phone-case": "/images/share/rabbit-phone-case.jpg",
   "classic-la-jolla-sea-lion-tee": "/images/share/classic-la-jolla-sea-lion-tee.jpg",
   "classic-naples-rabbit-tee": "/images/share/classic-naples-rabbit-tee-3.jpg",
   "classic-pineapple-tee": "/images/share/classic-pineapple-tee-2.jpg",
