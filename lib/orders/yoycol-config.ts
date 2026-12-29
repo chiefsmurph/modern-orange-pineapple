@@ -68,10 +68,10 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
     colorHex: "FFFFFF",
     templateName: "Milky Way All-Over",
   },
-  // Carlsbad all-over (John 12/28): template QL66C, white thread.
+  // Carlsbad all-over (John 12/28): template QL6HU, white thread.
   "carlsbad-allover-tee": {
     spu: "3MTXVYM32",
-    designCode: "QL66C",
+    designCode: "QL6HU",
     colorHex: "FFFFFF",
     templateName: "Carlsbad All-Over",
   },

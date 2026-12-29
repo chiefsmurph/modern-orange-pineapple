@@ -95,8 +95,8 @@ export const places: Place[] = [
         href: "/carlsbad-allover-tee",
         priceSlug: "carlsbad-allover-tee",
         images: [
-          { src: "/images/carlsbad-allover-tee/model-front.webp", width: 1000, height: 1000, alt: "A model wearing an all-over tee printed with the stairs down to the beach in Carlsbad, with a small pelican and Carlsbad on the chest" },
-          { src: "/images/carlsbad-allover-tee/model-back.webp", width: 1000, height: 1000, alt: "Back of the Carlsbad all-over tee: the same stairs and ocean, with MOP handwritten in the corner" },
+          { src: "/images/carlsbad-allover-tee/model-front-2.webp", width: 1000, height: 1000, alt: "A model wearing an all-over tee printed with the stairs down to the beach in Carlsbad, with a small pelican and Carlsbad on the chest" },
+          { src: "/images/carlsbad-allover-tee/model-back-2.webp", width: 1000, height: 1000, alt: "Back of the Carlsbad all-over tee: the same stairs and ocean, with MOP handwritten in the corner" },
         ],
       },
     ],

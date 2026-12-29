@@ -156,7 +156,7 @@ test("Oceanside all-over and Joshua Tree UFO tee: for sale from their places, ex
   assert.deepEqual(buildItem("classic-joshua-tree-ufo-tee", { size: "L" }, 1, {}).item.yoycol, { designCode: "Q8UWH", skuCode: "ADS-2MTXMD79-Q8UWH-B3C6E7-L" });
 });
 
-test("Carlsbad all-over: on sale from its place at the all-over price, QL66C one size up, JCM royalty (John 12/28)", async () => {
+test("Carlsbad all-over: on sale from its place at the all-over price, QL6HU one size up, JCM royalty (John 12/28)", async () => {
   const { itemPrice } = await import("../lib/places.ts");
   const { buildItem, checkoutBlock } = await import("../lib/orders/build-items.ts");
   const { legacyRoyalties } = await import("../lib/orders/royalties.ts");
@@ -164,7 +164,7 @@ test("Carlsbad all-over: on sale from its place at the all-over price, QL66C one
   assert.equal(item.href, "/carlsbad-allover-tee");
   assert.equal(itemPrice(item), "$44.76");
   assert.equal(checkoutBlock("carlsbad-allover-tee", { size: "L" }), null);
-  assert.deepEqual(buildItem("carlsbad-allover-tee", { size: "L" }, 1, {}).item.yoycol, { designCode: "QL66C", skuCode: "ADS-3MTXVYM32-00000-FFFFFF-XL" });
+  assert.deepEqual(buildItem("carlsbad-allover-tee", { size: "L" }, 1, {}).item.yoycol, { designCode: "QL6HU", skuCode: "ADS-3MTXVYM32-00000-FFFFFF-XL" });
   assert.equal(legacyRoyalties["carlsbad-allover-tee"][0].perItem, 1.5);
 });
 

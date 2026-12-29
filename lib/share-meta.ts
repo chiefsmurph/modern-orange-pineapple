@@ -93,7 +93,7 @@ export const legacyShareImages: Record<string, string> = {
   "shooting-star-allover-tee": "/images/share/shooting-star-allover-tee-2.jpg",
   "blue-sky-cotton-shorts": "/images/share/blue-sky-cotton-shorts-royal.jpg",
   "milky-way-allover-tee": "/images/share/milky-way-allover-tee.jpg",
-  "carlsbad-allover-tee": "/images/share/carlsbad-allover-tee.jpg",
+  "carlsbad-allover-tee": "/images/share/carlsbad-allover-tee-2.jpg",
   "oceanside-pelican-allover-tee": "/images/share/oceanside-pelican-allover-tee-2.jpg",
   "classic-la-jolla-sea-lion-tee": "/images/share/classic-la-jolla-sea-lion-tee.jpg",
   "classic-naples-rabbit-tee": "/images/share/classic-naples-rabbit-tee-4.jpg",
