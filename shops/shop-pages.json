@@ -22,7 +22,7 @@
       "pelican",
       "big-alpaca",
       "rabbit",
-      "star",
+      "shooting-star",
       "desert-visitors",
       "floatie-abduction",
       "night-city-ufo"
@@ -60,11 +60,11 @@
     "intro": "Roots in Twentynine Palms, and quirky illustrated tees are right up your alley.",
     "designs": [
       "rabbit",
-      "desert-visitors",
+      "desert-visitors-ps",
       "pelican",
       "floatie-abduction",
       "big-alpaca",
-      "star"
+      "shooting-star"
     ]
   },
   {
@@ -72,6 +72,8 @@
     "shop": "JT Trading Post",
     "intro": "With 16+ local makers on your shelves, we would love to be one more.",
     "designs": [
+      "jt-ufo-tortoise",
+      "shooting-star-jt",
       "desert-visitors",
       "floatie-abduction",
       "rabbit"
@@ -82,7 +84,7 @@
     "shop": "Hey There Projects",
     "intro": "Thanks for considering the Star and the Joshua Tree UFO! Here are a few more that would sit well beside them.",
     "designs": [
-      "star",
+      "shooting-star-jt",
       "jt-ufo-tortoise",
       "desert-visitors",
       "floatie-abduction",
@@ -94,11 +96,14 @@
     "shop": "Mojave Flea Trading Post",
     "intro": "A makers collective deserves original designs from a small independent maker line.",
     "designs": [
+      "jt-ufo-tortoise",
+      "shooting-star-jt",
       "desert-visitors",
       "floatie-abduction",
-      "jt-ufo-tortoise",
       "rabbit",
-      "pelican-allover"
+      "space-alpaca-allover",
+      "shooting-star-allover",
+      "milky-way-allover"
     ]
   },
   {
@@ -106,9 +111,10 @@
     "shop": "Coyote Corner",
     "intro": "A souvenir stop near the park entrance: Joshua Tree UFO tees made for exactly that shelf.",
     "designs": [
+      "jt-ufo-tortoise",
+      "shooting-star-jt",
       "desert-visitors",
       "floatie-abduction",
-      "jt-ufo-tortoise",
       "rabbit"
     ]
   },
@@ -117,11 +123,11 @@
     "shop": "Desert Nest Co.",
     "intro": "A desert-sky collection for Desert Nest: tees around $30 retail; all-over prints around $50.",
     "designs": [
+      "shooting-star-jt",
       "jt-ufo-tortoise",
       "desert-visitors",
       "rabbit",
-      "orbital-sunset-allover",
-      "pelican-allover",
+      "shooting-star-allover",
       "milky-way-allover"
     ]
   },
@@ -130,15 +136,14 @@
     "shop": "L3 Oasis",
     "intro": "Three concept tees in your colors to start, then the rest of what we make: classic tees and all-over prints.",
     "designs": [
-      "l3-alpaca",
-      "l3-pelican",
+      "l3-ladder",
       "l3-emblem",
+      "l3-alpaca",
       "rabbit",
       "pelican",
-      "star",
-      "pelican-allover",
-      "milky-way-allover",
-      "orbital-sunset-allover"
+      "shooting-star",
+      "shooting-star-allover",
+      "milky-way-allover"
     ]
   },
   {
@@ -147,7 +152,7 @@
     "intro": "We drew a shirt idea for rabbit RABBIT: our rabbit with your name on it. A few more MOP designs are below.",
     "designs": [
       "rabbit",
-      "star",
+      "shooting-star",
       "pelican",
       "floatie-abduction"
     ],
@@ -159,7 +164,7 @@
     "intro": "We drew a shirt idea for Bunny Haven Cafe: our rabbit with your name on it. A few more MOP designs are below.",
     "designs": [
       "rabbit",
-      "star",
+      "shooting-star",
       "pelican",
       "floatie-abduction"
     ],
@@ -171,7 +176,7 @@
     "intro": "We drew a shirt idea for Rabbit Ears Motel: our rabbit with your name on it. A few more MOP designs are below.",
     "designs": [
       "rabbit",
-      "star",
+      "shooting-star",
       "pelican",
       "floatie-abduction"
     ],
@@ -184,7 +189,7 @@
     "designs": [
       "pelican",
       "rabbit",
-      "star",
+      "shooting-star",
       "floatie-abduction"
     ],
     "hero": "pelican-motel.webp"
@@ -196,7 +201,7 @@
     "designs": [
       "pelican",
       "rabbit",
-      "star",
+      "shooting-star",
       "floatie-abduction"
     ],
     "hero": "blue-pelican-inn.webp"
@@ -207,7 +212,7 @@
     "intro": "We drew a shirt idea for The Rabbit Hole Bookshop & Cafe: our rabbit with your name on it. A few more MOP designs are below.",
     "designs": [
       "rabbit",
-      "star",
+      "shooting-star",
       "pelican",
       "floatie-abduction"
     ],
@@ -219,7 +224,7 @@
     "intro": "We drew a shirt idea for Bunny's Cafe Gift Shop: our rabbit with your name on it. A few more MOP designs are below.",
     "designs": [
       "rabbit",
-      "star",
+      "shooting-star",
       "pelican",
       "floatie-abduction"
     ],
@@ -231,7 +236,7 @@
     "intro": "We drew a shirt idea for Fluffy Bunny: our rabbit with your name on it. A few more MOP designs are below.",
     "designs": [
       "rabbit",
-      "star",
+      "shooting-star",
       "pelican",
       "floatie-abduction"
     ],
@@ -244,7 +249,7 @@
     "designs": [
       "pelican",
       "rabbit",
-      "star",
+      "shooting-star",
       "floatie-abduction"
     ],
     "hero": "the-peaceful-pelican-bed-and-breakfast.webp"
@@ -255,7 +260,7 @@
     "intro": "We drew a shirt idea for Rabbit Coffee Roasting Company: our rabbit with your name on it. A few more MOP designs are below.",
     "designs": [
       "rabbit",
-      "star",
+      "shooting-star",
       "pelican",
       "floatie-abduction"
     ],
@@ -267,7 +272,7 @@
     "intro": "We drew a shirt idea for Swamp Rabbit Inn: our rabbit with your name on it. A few more MOP designs are below.",
     "designs": [
       "rabbit",
-      "star",
+      "shooting-star",
       "pelican",
       "floatie-abduction"
     ],
@@ -279,7 +284,7 @@
     "intro": "We drew a shirt idea for The White Rabbit: our rabbit with your name on it. A few more MOP designs are below.",
     "designs": [
       "rabbit",
-      "star",
+      "shooting-star",
       "pelican",
       "floatie-abduction"
     ],
@@ -292,7 +297,7 @@
     "designs": [
       "pelican",
       "rabbit",
-      "star",
+      "shooting-star",
       "floatie-abduction"
     ],
     "hero": "d-and-r-pelican-bay-resort.webp"
@@ -302,7 +307,7 @@
     "shop": "Mad Llama Coffee",
     "intro": "We drew a shirt idea for Mad Llama Coffee: our alpaca with your name on it. A few more MOP designs are below.",
     "designs": [
-      "star",
+      "shooting-star",
       "pelican",
       "rabbit",
       "floatie-abduction"
@@ -315,7 +320,7 @@
     "intro": "We drew a shirt idea for White Rabbit Dessert Experience: our rabbit with your name on it. A few more MOP designs are below.",
     "designs": [
       "rabbit",
-      "star",
+      "shooting-star",
       "pelican",
       "floatie-abduction"
     ],
@@ -327,7 +332,7 @@
     "intro": "We drew a shirt idea for Rabbit Hill Inn: our rabbit with your name on it. A few more MOP designs are below.",
     "designs": [
       "rabbit",
-      "star",
+      "shooting-star",
       "pelican",
       "floatie-abduction"
     ],
@@ -339,7 +344,7 @@
     "intro": "We drew a shirt idea for Lonely JackRabbit: our rabbit with your name on it. A few more MOP designs are below.",
     "designs": [
       "rabbit",
-      "star",
+      "shooting-star",
       "pelican",
       "floatie-abduction"
     ],
@@ -353,7 +358,7 @@
       "floatie-abduction",
       "desert-visitors",
       "jt-ufo-tortoise",
-      "star"
+      "shooting-star"
     ],
     "hero": "cup-and-saucer-diner.webp"
   },
@@ -364,7 +369,7 @@
     "designs": [
       "pelican",
       "rabbit",
-      "star",
+      "shooting-star",
       "floatie-abduction"
     ],
     "hero": "pelican-cottages.webp"
@@ -375,7 +380,7 @@
     "intro": "We drew a shirt idea for Rabbit Hole Coffee Co.: our rabbit with your name on it. A few more MOP designs are below.",
     "designs": [
       "rabbit",
-      "star",
+      "shooting-star",
       "pelican",
       "floatie-abduction"
     ],
@@ -388,7 +393,7 @@
     "designs": [
       "pelican",
       "rabbit",
-      "star",
+      "shooting-star",
       "floatie-abduction"
     ],
     "hero": "pelican-cove-inn.webp",

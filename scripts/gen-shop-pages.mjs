@@ -12,7 +12,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync } from "node:fs";
 import { randomBytes } from "node:crypto";
 import path from "node:path";
-import { SHOP_DESIGNS, SHOP_LINES } from "../lib/shop-designs.ts";
+import { SHOP_DESIGNS, SHOP_IMAGE_REV, SHOP_LINES } from "../lib/shop-designs.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const DATA = path.join(ROOT, "shops", "shop-pages.json");
@@ -71,7 +71,7 @@ export function copyImages(entries) {
     for (const k of e.designs) {
       const src = path.join(LIB, `${k}.webp`);
       if (!existsSync(src)) throw new Error(`missing library image ${src}`);
-      copyFileSync(src, path.join(dir, `${k}.webp`));
+      copyFileSync(src, path.join(dir, `${k}${SHOP_IMAGE_REV}.webp`));
     }
     for (const [file, out] of [[e.hero, "hero"], [e.extra?.file, "extra"]]) {
       if (!file) continue;

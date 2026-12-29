@@ -165,15 +165,15 @@ test("shop pages: simple layout, own items only, UFO shop switch, prices in the 
     assert.equal(p.options!.filter((o) => o.section).length, 1);
     assert.match(p.credit!, /john@mopclothing\.com/);
   }
-  assert.deepEqual(names("boss-dog-e66a70da"), ["Pelican", "Star", "UFO Floatie Abduction", "Joshua Tree UFO Tortoise"]);
-  assert.deepEqual(names("music-heals-7bbfa550"), ["Rabbit", "Big Alpaca", "UFO Desert Visitors"]);
+  assert.deepEqual(names("boss-dog-e66a70da"), ["Pelican", "Shooting Star", "UFO Floatie Abduction", "UFO Desert Visitors Palm Springs"]);
+  assert.deepEqual(names("music-heals-7bbfa550"), ["Rabbit", "Big Alpaca", "UFO Desert Visitors Palm Springs"]);
 });
 
 test("las vegas page: UFO tees first, all-overs $24, no Las Vegas/casino wording in designs", () => {
   const p = getPreview("las-vegas-5c1e9a47")!;
   assert.equal(p.layout, "simple");
   assert.equal(p.headline, "MOP for Las Vegas");
-  assert.deepEqual(p.options!.map((o) => o.name), ["UFO Desert Visitors", "UFO Floatie Abduction", "Joshua Tree UFO Tortoise", "Rabbit", "Alpaca All-Over", "Pelican All-Over", "Crooner Rabbit", "Red Rock Alpaca", "Night City UFO"]);
+  assert.deepEqual(p.options!.map((o) => o.name), ["UFO Desert Visitors", "UFO Floatie Abduction", "Joshua Tree UFO Tortoise", "Rabbit", "Space Alpaca All-Over", "Shooting Star All-Over", "Crooner Rabbit", "Red Rock Alpaca", "Night City UFO"]);
   assert.equal(p.options!.filter((o) => o.section).length, 3);
   assert.match(p.credit!, /BLM Nevada \(CC BY 2\.0\)/);
   assert.equal(p.options![4].wholesale, "$24");
@@ -290,4 +290,18 @@ test("custom-hero shop pages: own mock first, price line, 3-4 tee designs, unlis
   const cove = heroes.find((e: { shop: string }) => e.shop === "Pelican Cove Inn") as { slug: string };
   assert.equal(getPreview(cove.slug)!.inWorks!.caption, "Carlsbad, in the works");
   for (const e of shopEntries.filter((x: { hero?: string }) => !x.hero)) assert.equal(getPreview((e as { slug: string }).slug)!.hero, undefined);
+});
+
+test("shop pages show the current shirts (John 12/29): no retired design, new file names, Milky Way credit, no town on the wrong shop", () => {
+  const items = previews.filter((p) => p.layout === "simple" && p.slug !== "morro-bay-0b7d6793");
+  for (const p of items) {
+    for (const i of p.options!.flatMap((o) => o.images)) {
+      assert.match(i.src, /-r2\.webp$/, i.src);
+      assert.doesNotMatch(i.src, /\/(star|alpaca-allover|pelican-allover|orbital-sunset-allover)-r2/);
+    }
+    const names = p.options!.map((o) => o.name).join("|");
+    if (/Milky Way/.test(names)) assert.match(p.credit!, /ESO\/B\. Tafreshi .*CC BY 4\.0/, p.slug);
+    if (/desert-mischief|homeboys|boss-dog|music-heals|palm-springs|l-oasis/.test(p.slug)) assert.doesNotMatch(names, /Joshua Tree/, p.slug);
+    if (/jt-trading|hey-there|mojave|coyote|desert-nest/.test(p.slug)) assert.doesNotMatch(names, /Palm Springs/, p.slug);
+  }
 });

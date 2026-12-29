@@ -4,7 +4,7 @@
 // public/preview/<slug>/ (WebP, ≤300 KB each).
 import type { DesignId } from "./artists";
 import shopPageData from "../shops/shop-pages.json" with { type: "json" };
-import { SHOP_DESIGNS, type ShopPageEntry } from "./shop-designs.ts";
+import { SHOP_DESIGNS, SHOP_IMAGE_REV, SHOP_PHOTO_CREDITS, type ShopPageEntry } from "./shop-designs.ts";
 import type { SketchStep } from "@/components/SketchToShirt";
 
 export type PreviewImage = {
@@ -331,10 +331,8 @@ export const previews: Preview[] = [
         retail: "$45\u2013$54",
         ships: "Ships in 2\u20133 weeks",
         images: [
-          IMG("otter-allover-front", "All-over tee: a sea otter floating on its back in blue water, with Morro Bay, CA script", "Front \u00b7 photo: Erin Strand / USFWS (public domain)"),
-          IMG("otter-allover-model", "The Curious Otter all-over tee, worn", "Worn"),
-          IMG("otter-allover-back", "Back of the otter tee: the MOP bunny logo and a small Morro Rock badge", "Back"),
-          IMG("otter-allover-model-back", "The back of the Curious Otter tee, worn", "Back, worn"),
+          IMG("otter-allover-morro-bay", "All-over tee: a sea otter floating on its back in blue water, with Morro Bay lettering, worn", "Front \u00b7 photo: Erin Strand / USFWS (public domain)"),
+          IMG("otter-allover-water-back", "Back of the otter tee: the same blue water all the way around", "Back"),
         ],
       },
       {
@@ -428,7 +426,9 @@ const DESIGN_NAMES = {
   "big-alpaca": "Big Alpaca",
   pelican: "Pelican",
   rabbit: "Rabbit",
-  star: "Star",
+  "shooting-star": "Shooting Star",
+  "shooting-star-jt": "Shooting Star Joshua Tree",
+  "desert-visitors-ps": "UFO Desert Visitors Palm Springs",
 } as const;
 type DesignKey = keyof typeof DESIGN_NAMES;
 const shopItems = (slug: string, keys: DesignKey[]): PreviewOption[] =>
@@ -441,7 +441,7 @@ const shopItems = (slug: string, keys: DesignKey[]): PreviewOption[] =>
     wholesale: "$12",
     retail: "$24\u2013$31",
     ships: "Printed to order",
-    images: [img(slug, k, 1000, 1000, `${DESIGN_NAMES[k]} tee mockup`, DESIGN_NAMES[k])],
+    images: [img(slug, `${k}${SHOP_IMAGE_REV}`, 1000, 1000, `${DESIGN_NAMES[k]} tee mockup`, DESIGN_NAMES[k])],
   }));
 const shopPage = (slug: string, headline: string, keys: DesignKey[], privateFor?: string): Preview => ({
   slug,
@@ -456,8 +456,8 @@ const shopPage = (slug: string, headline: string, keys: DesignKey[], privateFor?
 
 // Per-shop picks (John 12/01): the shops on one block get different designs. Switch a design
 // between shops by editing these two lists (and copying its .webp into the other shop's folder).
-const BOSS_DOG_PICKS: DesignKey[] = ["pelican", "star", "floatie-abduction", "jt-ufo-tortoise"];
-const MUSIC_HEALS_PICKS: DesignKey[] = ["rabbit", "big-alpaca", "desert-visitors"];
+const BOSS_DOG_PICKS: DesignKey[] = ["pelican", "shooting-star", "floatie-abduction", "desert-visitors-ps"];
+const MUSIC_HEALS_PICKS: DesignKey[] = ["rabbit", "big-alpaca", "desert-visitors-ps"];
 
 export const SHOP_SLUGS = {
   desertMischief: "desert-mischief-d20d01d7",
@@ -475,10 +475,10 @@ previews.push(
   shopPage(SHOP_SLUGS.bossDog, "MOP Clothing \u00b7 picked for Boss Dog Art & Friends", BOSS_DOG_PICKS, "Boss Dog Art & Friends"),
   shopPage(SHOP_SLUGS.musicHeals, "MOP Clothing \u00b7 picked for Music Heals", MUSIC_HEALS_PICKS, "Music Heals"),
   shopPage(SHOP_SLUGS.palmSprings, "MOP Clothing \u00b7 Palm Springs collection", [
-    "mid-mod-postcard", "pool-day", "70s-stripes", "desert-visitors", "floatie-abduction",
+    "mid-mod-postcard", "pool-day", "70s-stripes", "desert-visitors-ps", "floatie-abduction",
   ]),
   shopPage(SHOP_SLUGS.desert, "MOP Clothing \u00b7 Desert collection", [
-    "jt-ufo-tortoise", "desert-visitors", "star", "big-alpaca",
+    "jt-ufo-tortoise", "shooting-star-jt", "desert-visitors", "big-alpaca",
   ]),
 );
 
@@ -500,8 +500,8 @@ previews.push({
     ...shopItems(LV, ["desert-visitors", "floatie-abduction", "jt-ufo-tortoise", "rabbit"]),
     ...(
       [
-        ["alpaca-allover", "Alpaca All-Over", 1200, 1129, "All-over tee: the alpaca in sunglasses and an orange jacket on a dusk sky"],
-        ["pelican-allover", "Pelican All-Over", 1200, 1100, "All-over tee: the MOP pelican on a blue sky"],
+        ["space-alpaca-allover", "Space Alpaca All-Over", 1400, 1400, "All-over tee: the alpaca in sunglasses above an orbital sunset"],
+        ["shooting-star-allover", "Shooting Star All-Over", 1000, 1000, "All-over tee: the MOP shooting star on a starry night sky"],
       ] as const
     ).map(([name, title, w, h, alt], i): PreviewOption => ({
       name: title,
@@ -512,7 +512,7 @@ previews.push({
       wholesale: "$24",
       retail: "$45\u2013$54",
       ships: "Printed to order",
-      images: [img(LV, name, w, h, alt, title)],
+      images: [img(LV, `${name}${SHOP_IMAGE_REV}`, w, h, alt, title)],
     })),
     ...(
       [
@@ -529,7 +529,7 @@ previews.push({
       wholesale: "$24",
       retail: "$45\u2013$54",
       ships: "Printed once a shop says yes",
-      images: [img(LV, name, w, h, alt, title)],
+      images: [img(LV, `${name}${SHOP_IMAGE_REV}`, w, h, alt, title)],
     })),
   ],
   credit: `${SHOP_CREDIT} \u00b7 Red Rock sky photo: BLM Nevada (CC BY 2.0)`,
@@ -564,7 +564,7 @@ export const shopPageFromEntry = (e: ShopPageEntry): Preview => {
         wholesale: c.wholesale,
         retail: c.retail,
         ships: c.ships,
-        images: [img(e.slug, k, d.width, d.height, d.alt, d.name)],
+        images: [img(e.slug, `${k}${SHOP_IMAGE_REV}`, d.width, d.height, d.alt, d.name)],
       };
     })
   );
@@ -575,7 +575,7 @@ export const shopPageFromEntry = (e: ShopPageEntry): Preview => {
     line: e.intro,
     gallery: [],
     layout: "simple",
-    credit: kinds.includes("concept") && e.designs.includes("red-rock-alpaca") ? `${SHOP_CREDIT} \u00b7 Red Rock sky photo: BLM Nevada (CC BY 2.0)` : SHOP_CREDIT,
+    credit: [SHOP_CREDIT, ...e.designs.flatMap((k) => SHOP_PHOTO_CREDITS[k] ?? [])].join(" \u00b7 "),
     ...(e.edition
       ? { terms: `Your own ${e.edition} edition: a tee made just for ${e.shop}, designed with you and sold only there. Write john@mopclothing.com to start.` }
       : e.hero ? { terms: SHOP_HERO_TERMS } : {}),
