@@ -1,0 +1,20 @@
+/* "Shop by Place" on the home page (John 12/28): two columns of photo + name on a phone, so all the
+   places fit in about half a screen with no sideways scroll; four photo cards per row on a computer. */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.card {
+  display: flex; align-items: center; gap: .6rem; height: 100%; box-sizing: border-box; padding: .4rem;
+  border-radius: 14px; background: rgba(255, 255, 255, .82); color: #14232b; text-decoration: none;
+  box-shadow: 0 1px 4px rgba(0, 30, 60, .18);
+}
+.photo { flex: none; width: 76px; height: 76px; border-radius: 10px; object-fit: cover; background: var(--photo-tile); }
+.name { font-size: .82rem; font-weight: 700; line-height: 1.25; }
+.all { justify-content: center; min-height: 88px; border: 2px solid #ff8c00; text-align: center; }
+.card:focus-visible { outline: 3px solid #ff8c00; outline-offset: 2px; }
+
+@media (min-width: 769px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  .card { flex-direction: column; gap: .5rem; padding: .6rem .6rem .8rem; text-align: center; }
+  .photo { width: 100%; height: auto; aspect-ratio: 1; }
+  .name { font-size: 1rem; }
+  .all { justify-content: center; }
+}

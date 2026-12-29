@@ -290,7 +290,7 @@ test("Star Classic White: checkout item -> webhook -> Yoycol order is template Q
 });
 
 test("Bolt Classic Red/White: checkout item -> webhook -> Yoycol order is the colour's own template and hex (also ORDER_DRY_RUN)", async () => {
-  for (const [color, code, hex] of [["Red", "QC6F6", "FF0000"], ["White", "QC6B8", "FFFFFF"]]) {
+  for (const [color, code, hex] of [["Red", "QKTNY", "FF0000"], ["White", "QKTNY", "FFFFFF"]]) {
     const { item } = buildItem("classic-bolt-tee", { color, size: "XL" }, 1, {});
     const { fetch, calls } = fakeFetch(happyResponder);
     const res = await handleStripeEvent(makeEvent(makeSession([item])), makeDeps(tmpDir(), fetch, {}));

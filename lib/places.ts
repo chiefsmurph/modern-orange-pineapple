@@ -260,3 +260,8 @@ export const stockistMapsHref = (s: PlaceStockist) => mapsHref(s.mapsQuery);
 /** What an item without a product page says: "Coming soon", plus "available in shops" only where the place lists shops that carry its designs. */
 export const soonLabel = (c: Pick<Place, "stockists">) => (c.stockists?.length ? "Coming soon / available in shops" : "Coming soon");
 export const kindLabel = (k: PlaceItem["kind"]) => (k === "classic" ? "Classic tee" : "All-over");
+
+/** The home page's "Shop by Place" cards: the place's first photo, its name and its page. */
+export type PlaceCard = { label: string; href: string; image: string };
+export const placeCards = (): PlaceCard[] =>
+  places.filter((c) => c.items.length > 0).map((c) => ({ label: placeLabel(c), href: placePath(c), image: c.items[0].images[0].src }));

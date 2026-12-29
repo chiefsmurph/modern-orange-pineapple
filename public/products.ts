@@ -597,7 +597,7 @@ const products: { products: Product[] } = {
       // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price).
       title: "UFO Desert Visitors Alpaca Classic Tee",
       description:
-        "An alpaca in shades under a desert sunset, with a UFO on a visit. Out of this world.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Natural\n- Made to order, ships in about 1-2 weeks",
+        "An alpaca in shades under a desert sunset, with a UFO on a visit. Out of this world.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Light Blue (Palm Springs: Natural)\n- Made to order, ships in about 1-2 weeks",
       price: 27.73,
       sizePrices: { "2XL": 29.73 },
       // Text (12/28): "No city" is today's shirt (Q9824) and the default; "Palm Springs" is QKLVQ, same Natural blank
@@ -605,9 +605,9 @@ const products: { products: Product[] } = {
       options: { text: ["No city", "Palm Springs"], size: ["S", "M", "L", "XL", "2XL"] },
       vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q9824 (No city), QKLVQ (Palm Springs)", printedIn: "usa" },
       design: "smoking-alpaca",
-      images: ["/images/classic-ufo-desert-alpaca-tee/front.webp", "/images/classic-ufo-desert-alpaca-tee/model-front.webp"],
+      images: ["/images/classic-ufo-desert-alpaca-tee/light-blue-front.webp", "/images/classic-ufo-desert-alpaca-tee/light-blue-model-front.webp"],
       textImages: {
-        "No city": ["/images/classic-ufo-desert-alpaca-tee/front.webp", "/images/classic-ufo-desert-alpaca-tee/model-front.webp"],
+        "No city": ["/images/classic-ufo-desert-alpaca-tee/light-blue-front.webp", "/images/classic-ufo-desert-alpaca-tee/light-blue-model-front.webp"],
         "Palm Springs": ["/images/places/ps-desert-visitors.webp", "/images/places/ps-desert-visitors-model.webp"],
       },
       shipping: { name: "Free shipping", cost: 0 },
@@ -621,13 +621,13 @@ const products: { products: Product[] } = {
       // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price).
       title: "UFO Floatie Abduction Alpaca Classic Tee",
       description:
-        "An alpaca floating in the ocean on a floatie, getting abducted by a UFO. Out of this world.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Natural\n- Made to order, ships in about 1-2 weeks",
+        "An alpaca floating in the ocean on a floatie, getting abducted by a UFO. Out of this world.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Light Pink\n- Made to order, ships in about 1-2 weeks",
       price: 27.73,
       sizePrices: { "2XL": 29.73 },
       options: { size: ["S", "M", "L", "XL", "2XL"] },
       vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q981F", printedIn: "usa" },
       design: "smoking-alpaca",
-      images: ["/images/classic-ufo-floatie-alpaca-tee/front.webp", "/images/classic-ufo-floatie-alpaca-tee/model-front.webp"],
+      images: ["/images/classic-ufo-floatie-alpaca-tee/light-pink-front.webp", "/images/classic-ufo-floatie-alpaca-tee/light-pink-model-front.webp"],
       shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,
       pageBackground: false,
@@ -682,7 +682,7 @@ const products: { products: Product[] } = {
     {
       id: "classic-bolt-tee",
       collection: "classic-tees",
-      // Gildan 5000 via Yoycol (SPU 2MTXMD79; templates QC6B8 White / QC6F6 Red, lib/orders/yoycol-config.ts). $27.73, $29.73 in 2XL, free shipping:
+      // Gildan 5000 via Yoycol (SPU 2MTXMD79; template QKTNY for every colour, lib/orders/yoycol-config.ts). $27.73, $29.73 in 2XL, free shipping:
       // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price). Replaces the Printful Bolt Tee (original-star-tee, retired 12/05).
       // Navy (12/28, template QKTNY) is off until MOP_NEW_CLASSICS=1 (valueFlags, lib/preview-flags.ts).
       title: "Bolt Classic Tee",
@@ -691,10 +691,10 @@ const products: { products: Product[] } = {
       sizePrices: { "2XL": 29.73 },
       options: { color: ["White", "Red", "Navy"], size: ["S", "M", "L", "XL", "2XL"] },
       valueFlags: { color: { Navy: "new-classics" } },
-      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QC6B8 (White), QC6F6 (Red), QKTNY (Navy)", printedIn: "usa" },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QKTNY (White, Red, Navy)", printedIn: "usa" },
       images: {
-        White: ["/images/classic-bolt-tee/white-front.webp", "/images/classic-bolt-tee/white-model-front.webp"],
-        Red: ["/images/classic-bolt-tee/red-front.webp", "/images/classic-bolt-tee/red-model-front.webp"],
+        White: ["/images/classic-bolt-tee/white-front-small.webp", "/images/classic-bolt-tee/white-model-front-small.webp"],
+        Red: ["/images/classic-bolt-tee/red-front-small.webp", "/images/classic-bolt-tee/red-model-front-small.webp"],
         Navy: ["/images/classic-bolt-tee/navy-front.jpg"],
       },
       shipping: { name: "Free shipping", cost: 0 },
@@ -744,7 +744,7 @@ const products: { products: Product[] } = {
     {
       id: "classic-pelican-tee",
       collection: "classic-tees",
-      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template Q97YQ Natural / QKLXA Military Green with the beanie, lib/orders/yoycol-config.ts). $27.73, $29.73 in 2XL, free shipping:
+      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template QKLV9 Natural / QKLXA Military Green with the beanie, lib/orders/yoycol-config.ts). $27.73, $29.73 in 2XL, free shipping:
       // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price).
       title: "Pelican Classic Tee",
       description:
@@ -752,10 +752,10 @@ const products: { products: Product[] } = {
       price: 27.73,
       sizePrices: { "2XL": 29.73 },
       options: { color: ["Natural", "Military Green"], size: ["S", "M", "L", "XL", "2XL"] },
-      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q97YQ (Natural), QKLXA (Military Green, beanie)", printedIn: "usa" },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QKLV9 (Natural), QKLXA (Military Green, beanie)", printedIn: "usa" },
       design: "pelican-classic",
       images: {
-        Natural: ["/images/classic-pelican-tee/front.webp", "/images/classic-pelican-tee/model-front.webp"],
+        Natural: ["/images/classic-pelican-tee/natural-front.webp", "/images/classic-pelican-tee/natural-model-front.webp"],
         "Military Green": ["/images/classic-pelican-tee/military-green-front.jpg", "/images/classic-pelican-tee/military-green-model-front.jpg"],
       },
       shipping: { name: "Free shipping", cost: 0 },
@@ -805,17 +805,20 @@ const products: { products: Product[] } = {
     {
       id: "classic-rabbit-tee",
       collection: "classic-tees",
-      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template Q97BN, lib/orders/yoycol-config.ts). $27.73, $29.73 in 2XL, free shipping:
+      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template QKRTB Sand / QL3RU Navy, lib/orders/yoycol-config.ts). $27.73, $29.73 in 2XL, free shipping:
       // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price).
       title: "Rabbit Classic Tee",
       description:
-        "The classy rabbit in a monocle and orange bow tie, big print.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Sand\n- Made to order, ships in about 1-2 weeks",
+        "The classy rabbit in a monocle and orange bow tie.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Colors: Sand, Navy\n- Made to order, ships in about 1-2 weeks",
       price: 27.73,
       sizePrices: { "2XL": 29.73 },
-      options: { size: ["S", "M", "L", "XL", "2XL"] },
-      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q97BN", printedIn: "usa" },
+      options: { color: ["Sand", "Navy"], size: ["S", "M", "L", "XL", "2XL"] },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QKRTB (Sand), QL3RU (Navy)", printedIn: "usa" },
       design: "classy-rabbit",
-      images: ["/images/classic-rabbit-tee/real-front.webp", "/images/classic-rabbit-tee/real-detail.webp", "/images/classic-rabbit-tee/front.webp", "/images/classic-rabbit-tee/model-front.webp"],
+      images: {
+        Sand: ["/images/classic-rabbit-tee/sand-front.webp", "/images/classic-rabbit-tee/sand-model-front.webp"],
+        Navy: ["/images/classic-rabbit-tee/navy-front.webp", "/images/classic-rabbit-tee/navy-model-front.webp"],
+      },
       shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,
       pageBackground: false,

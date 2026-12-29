@@ -17,6 +17,8 @@ export const addedOptions: Record<string, Record<string, string>> = {
   "classic-star-tee": { color: "Natural" },
   // 2026-12-27: the Pelican Classic gets Military Green (the beanie pelican) next to Natural.
   "classic-pelican-tee": { color: "Natural" },
+  // 2026-12-28: the Rabbit Classic gets Navy next to Sand (Sand = before the option existed).
+  "classic-rabbit-tee": { color: "Sand" },
   // 2026-12-28: the UFO Desert Visitors Classic gets a Text choice; "No city" is the shirt it sold as before (Q9824).
   "classic-ufo-desert-alpaca-tee": { text: "No city" },
 };

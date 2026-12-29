@@ -42,7 +42,7 @@ const TABLE: [string, string, string | undefined, string, string][] = [
   [STAR, "No text", "Navy", "QKW76", "222953"],
   [STAR, "Los Angeles", "Black", "QKTPM", "000000"],
   [STAR, "Joshua Tree", "Black", "QKTPP", "000000"],
-  [UFO, "No city", undefined, "Q9824", "E8E7E0"],
+  [UFO, "No city", undefined, "Q9824", "B3C6E7"],
   [UFO, "Palm Springs", undefined, "QKLVQ", "E8E7E0"],
 ];
 
@@ -120,7 +120,7 @@ test("old links, bags, feed ids and orders without a text keep working", () => {
   // the UFO sold as "No city" before the option existed
   const old = buildItem(UFO, { size: "L" }, 1, {}).item;
   assert.equal(old.opts.text, "No city");
-  assert.equal(old.yoycol!.skuCode, "ADS-2MTXMD79-Q9824-E8E7E0-L");
+  assert.equal(old.yoycol!.skuCode, "ADS-2MTXMD79-Q9824-B3C6E7-L");
   // the old config table still describes the default
   assert.deepEqual(
     { d: yoycolProducts[UFO].designCode, h: yoycolProducts[UFO].colorHex },
@@ -212,7 +212,7 @@ test("customer confirmation and John's order email name the text; photos follow 
   const order = orderEmail({ items: [item], customer: { name: "A", email: "", phone: "", address: {} }, amount_total: 2773, livemode: false, session_id: "s", order_ref: "mop-1" } as any, {}, []);
   assert.match(order.subject, /Joshua Tree · Black · M/);
   assert.equal(imageFor(UFO, { text: "Palm Springs", size: "M" }), "https://mopclothing.com/images/places/ps-desert-visitors.webp");
-  assert.equal(imageFor(UFO, { size: "M" }), "https://mopclothing.com/images/classic-ufo-desert-alpaca-tee/front.webp");
+  assert.equal(imageFor(UFO, { size: "M" }), "https://mopclothing.com/images/classic-ufo-desert-alpaca-tee/light-blue-front.webp");
 });
 
 test("past orders: a Yoycol/Printful item name 'Title (Text · Colour · Size)' parses back to the product and text", () => {
@@ -247,7 +247,7 @@ test("page: Text picker first, photos follow the text, deep link ?text=joshua-tr
   const ufo = legacyPageProduct(get(UFO))!;
   assert.equal(normalizeSelection(ufo, {}).text, "No city");
   assert.equal(normalizeSelection(ufo, { text: "palm-springs" }).text, "Palm Springs");
-  assert.deepEqual(imagesFor(ufo, { text: "No city" }), ["/images/classic-ufo-desert-alpaca-tee/front.webp", "/images/classic-ufo-desert-alpaca-tee/model-front.webp"]);
+  assert.deepEqual(imagesFor(ufo, { text: "No city" }), ["/images/classic-ufo-desert-alpaca-tee/light-blue-front.webp", "/images/classic-ufo-desert-alpaca-tee/light-blue-model-front.webp"]);
   assert.deepEqual(imagesFor(ufo, { text: "Palm Springs" }), ["/images/places/ps-desert-visitors.webp", "/images/places/ps-desert-visitors-model.webp"]);
   // the other options keep matching exactly as before (no slug matching for colours)
   assert.equal(normalizeSelection({ options: { color: ["Light Blue"], size: ["M"] } }, { color: "light-blue" }).color, "Light Blue");
@@ -282,7 +282,7 @@ test("feeds: one listing per text and size with its own link, photo (JPEG), colo
   }
   assert.match(item("classic-shooting-star-tee-joshua-tree-m"), /classic-shooting-star-tee\/joshua-tree-checkout\.jpg/);
   assert.match(item("classic-ufo-desert-alpaca-tee-palm-springs-m"), /classic-ufo-desert-alpaca-tee\/palm-springs-checkout\.jpg/);
-  assert.match(item("classic-ufo-desert-alpaca-tee-m"), /classic-ufo-desert-alpaca-tee\/checkout\.jpg/);
+  assert.match(item("classic-ufo-desert-alpaca-tee-m"), /classic-ufo-desert-alpaca-tee\/light-blue-checkout\.jpg/);
   assert.match(item("classic-ufo-desert-alpaca-tee-m"), /<g:title>UFO Desert Visitors Alpaca Classic Tee, size M<\/g:title>/); // unchanged
   for (const f of ["no-text", "los-angeles", "joshua-tree"]) assert.ok(existsSync(path.join(ROOT, `public/images/classic-shooting-star-tee/${f}-checkout.jpg`)));
 });

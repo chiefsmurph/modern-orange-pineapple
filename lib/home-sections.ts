@@ -32,6 +32,29 @@ const pickFavorites = (cards: ShopCard[], favs: Favorite[]): ShopCard[] =>
       )
   );
 
+/**
+ * More Classics (John 12/28: "too many natural shirts in the middle of the page"): this order keeps two pale
+ * shirts from sitting side by side, and the Rabbit card opens on Navy. Anything not listed goes last.
+ */
+const MORE_CLASSICS_ORDER = [
+  "classic-ufo-desert-alpaca-tee", // light blue
+  "classic-ufo-floatie-alpaca-tee", // light pink
+  "classic-star-tee", // natural
+  "classic-rabbit-tee", // navy
+  "classic-bolt-tee", // white
+  "classic-pelican-tee", // natural
+  "classic-nolli-tee", // white
+];
+const MORE_CLASSICS_LEAD: Favorite[] = [
+  { slug: "classic-rabbit-tee", query: "color=Navy", image: "/images/classic-rabbit-tee/navy-front.webp" },
+];
+const arrangeMore = (cards: ShopCard[]): ShopCard[] => {
+  const rank = (c: ShopCard) => (MORE_CLASSICS_ORDER.indexOf(slugOf(c)) + 1 || Infinity);
+  return [...cards]
+    .sort((a, b) => (rank(a) === rank(b) ? 0 : rank(a) - rank(b)))
+    .map((c) => pickFavorites([c], MORE_CLASSICS_LEAD)[0] ?? c);
+};
+
 const CLASSIC_SUB = "Gildan heavyweight cotton. Free shipping.";
 
 export function homeSections(): HomeSection[] {
@@ -56,7 +79,7 @@ export function homeSections(): HomeSection[] {
   const sections: HomeSection[] = [
     { id: "favorite-classics", heading: "John's Favorites: Classics", jump: "Classics", sub: CLASSIC_SUB, cards: favClassics },
     { id: "favorite-all-overs", heading: "John's Favorites: All-Overs", jump: "All-Overs", cards: favAllOvers },
-    { id: "more-classics", heading: "More Classics", jump: "More Classics", sub: CLASSIC_SUB, cards: without(classics, plainFavs) },
+    { id: "more-classics", heading: "More Classics", jump: "More Classics", sub: CLASSIC_SUB, cards: arrangeMore(without(classics, plainFavs)) },
     { id: "more-all-overs", heading: "More All-Overs", jump: "More All-Overs", cards: allOvers.filter((c) => !favAllOverSlugs.has(slugOf(c))) },
     { id: "womens", heading: "Women's", jump: "Women's", cards: women },
     { id: "embroidered", heading: "Embroidered", jump: "Embroidered", cards: embroidered },

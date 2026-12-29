@@ -8,6 +8,8 @@ import { ROYALTY } from "@/lib/ideas";
 import styles from "./HomeGrid.module.css";
 import ProductCard from "@/components/ProductCard";
 import OutInTheWild from "@/components/OutInTheWild";
+import PlacesRow from "@/components/PlacesRow";
+import type { PlaceCard } from "@/lib/places";
 import WildStrip from "@/components/WildStrip";
 import DropsSignup from "@/components/DropsSignup";
 import { track } from "@/lib/umami";
@@ -22,6 +24,9 @@ import StoreSection from "@/components/StoreSection";
 import { Fragment, useEffect, useState } from "react";
 import { takeHomeRestore } from "@/lib/home-scroll";
 
+/** "Shop by Place" sits right after John's Favorites, above this section (John 12/28). */
+const PLACES_BEFORE = "more-classics";
+
 // Products first: a compact hero (the logo, one line under it, the slogan and
 // the benefits row), the "Out in the wild" strip, then the grid, then the links
 // and the brand story. Everything is server-rendered visible — no
@@ -30,7 +35,7 @@ import { takeHomeRestore } from "@/lib/home-scroll";
 // `founding50`: the launch-code line under the benefits (app/page.tsx reads it from
 // Stripe on the server); null hides it.
 // The sections come from the server page: preview switches (MOP_*) are server environment variables, so a browser could not see them.
-export default function HomePage({ founding50, sections }: { founding50: Founding50Line | null; sections: HomeSection[] }) {
+export default function HomePage({ founding50, sections, places }: { founding50: Founding50Line | null; sections: HomeSection[]; places: PlaceCard[] }) {
   const [isCouponHovered, setIsCouponHovered] = useState(false);
   const [isHoveredBtn2, setIsHoveredBtn2] = useState(false);
 
@@ -157,13 +162,22 @@ export default function HomePage({ founding50, sections }: { founding50: Foundin
       {/* The shop in sections (John 12/28, lib/home-sections.ts): jump links, then each section; empty ones are left out. */}
       <nav className={styles.jump} aria-label="Shop sections">
         {sections.map((s) => (
-          <a key={s.id} href={`#${s.id}`} className={styles.jumpLink}>{s.jump}</a>
+          <Fragment key={s.id}>
+            {s.id === PLACES_BEFORE && places.length > 0 && <a href="#places" className={styles.jumpLink}>Places</a>}
+            <a href={`#${s.id}`} className={styles.jumpLink}>{s.jump}</a>
+          </Fragment>
         ))}
       </nav>
       {sections.map((s, n) => {
         const start = sections.slice(0, n).reduce((t, x) => t + x.cards.length, 0);
         return (
           <Fragment key={s.id}>
+            {s.id === PLACES_BEFORE && places.length > 0 && (
+              <section id="places" className={`${styles.classic} ${styles.section} ${styles.fadeIn}`} aria-labelledby="places-h">
+                <h2 id="places-h" className={styles.classicHeading}>Shop by Place</h2>
+                <PlacesRow places={places} />
+              </section>
+            )}
             <section id={s.id} className={`${styles.classic} ${styles.section} ${styles.fadeIn}`} aria-labelledby={`${s.id}-h`}>
               <h2 id={`${s.id}-h`} className={styles.classicHeading}>{s.heading.split(" ").map((w, i) => (<Fragment key={i}>{i > 0 && " "}{w.includes("-") ? <span style={{ whiteSpace: "nowrap" }}>{w}</span> : w}</Fragment>))}</h2>
               {s.sub && <p className={styles.classicSub}>{s.sub}</p>}

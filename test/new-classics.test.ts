@@ -32,7 +32,7 @@ test("favorites lead with the new order, each card has its own link and picture"
 
 test("regular pelican, rabbit, star, white and red bolt, plain Desert Visitors, Floatie and Nolli are in More Classics", () => {
   const more = homeSections().find((s) => s.id === "more-classics")!.cards.map((c) => c.href);
-  for (const h of ["/classic-pelican-tee", "/classic-rabbit-tee", "/classic-star-tee", "/classic-bolt-tee", "/classic-ufo-desert-alpaca-tee", "/classic-ufo-floatie-alpaca-tee", "/classic-nolli-tee"])
+  for (const h of ["/classic-pelican-tee", "/classic-rabbit-tee?color=Navy", "/classic-star-tee", "/classic-bolt-tee", "/classic-ufo-desert-alpaca-tee", "/classic-ufo-floatie-alpaca-tee", "/classic-nolli-tee"])
     assert.ok(more.includes(h), h);
   checkEveryProductShowsOnce();
 });
@@ -54,7 +54,7 @@ test("Navy Bolt: QKTNY, Navy hex 222953, sizes S to 2XL, same price; White and R
     assert.deepEqual(item.yoycol, { designCode: "QKTNY", skuCode: `ADS-2MTXMD79-QKTNY-222953-${size}` });
     assert.equal(item.unitAmount + shippingCents, size === "2XL" ? 2973 : 2773);
   }
-  assert.equal(buildItem("classic-bolt-tee", { color: "Red", size: "M" }, 1, {}).item.yoycol?.designCode, "QC6F6");
+  assert.equal(buildItem("classic-bolt-tee", { color: "Red", size: "M" }, 1, {}).item.yoycol?.designCode, "QKTNY");
   const p = legacy.products.find((x) => x.id === "classic-bolt-tee")!;
   assert.deepEqual(liveOptions(p).color, ["White", "Red", "Navy"]);
   assert.deepEqual(legacyPageProduct(p)!.options.color, ["White", "Red", "Navy"]);

@@ -72,7 +72,7 @@ test("the Bolt Classic is in the Classic Tees row (not the main grid); no Printf
   assert.ok(c, "in the Classic Tees row");
   assert.equal(c.title, "Bolt Classic Tee");
   assert.equal(c.shortTitle, "Bolt Classic");
-  assert.match(c.image, /^\/images\/classic-bolt-tee\/white-front\.webp$/);
+  assert.match(c.image, /^\/images\/classic-bolt-tee\/white-front-small\.webp$/);
 });
 
 test("every bolt colour and print has its own real photos; the star keeps its own", () => {

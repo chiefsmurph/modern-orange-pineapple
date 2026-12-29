@@ -29,6 +29,9 @@ const classic = (designCode: string, colorHex: string, templateName: string): Yo
 });
 export const CLASSIC_NATURAL = "E8E7E0";
 export const CLASSIC_SAND = "C5B9AC";
+/** Gildan 5000 Light Blue and Light Pink, from Yoycol's variant list (valueRgb #B3C6E7, #F6CAD2). */
+export const CLASSIC_LIGHT_BLUE = "B3C6E7";
+export const CLASSIC_LIGHT_PINK = "F6CAD2";
 /** Gildan 5000 Military Green, from Yoycol's variant list (valueRgb #63655A, e.g. SKU ADS-2MTXMD79-QCFET-63655A-L). */
 export const CLASSIC_MILITARY_GREEN = "63655A";
 
@@ -51,16 +54,19 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
   },
   // Classic Tees (John 11/29): template ids confirmed from a real Yoycol order.
   "classic-big-alpaca-tee": classic("Q9815", CLASSIC_NATURAL, "Big Alpaca Centered - Natural"),
-  "classic-ufo-desert-alpaca-tee": classic("Q9824", CLASSIC_NATURAL, "UFO Desert Visitors Alpaca No City - Natural"),
-  "classic-ufo-floatie-alpaca-tee": classic("Q981F", CLASSIC_NATURAL, "UFO Floatie Abduction Alpaca No City - Natural"),
+  "classic-ufo-desert-alpaca-tee": classic("Q9824", CLASSIC_LIGHT_BLUE, "UFO Desert Visitors Alpaca No City - Light Blue"),
+  // Light Pink since 12/28 (was Natural): same template, the colour is in the SKU.
+  "classic-ufo-floatie-alpaca-tee": classic("Q981F", CLASSIC_LIGHT_PINK, "UFO Floatie Abduction Alpaca No City - Light Pink"),
   "classic-star-tee": classic("Q97Z7", CLASSIC_NATURAL, "Star - Natural"),
   // Bolt Classic (John 12/05): White is the default colour; Red is in classicColorways.
-  "classic-bolt-tee": classic("QC6B8", "FFFFFF", "Bolt Classic - White"),
+  "classic-bolt-tee": classic("QKTNY", "FFFFFF", "Bolt Classic - White"),
   // Nolli Classic (John 12/05): White is the default colour; Natural and Sand are in classicColorways.
   "classic-nolli-tee": classic("QCFET", "FFFFFF", "Nolli Classic v2 (bigger print)"),
-  "classic-pelican-tee": classic("Q97YQ", CLASSIC_NATURAL, "Pelican - Natural"),
+  // QKLV9 = the smaller print, placed lower (12/28); the old big print was Q97YQ.
+  "classic-pelican-tee": classic("QKLV9", CLASSIC_NATURAL, "Pelican - Natural"),
   "classic-oceanside-pelican-tee": classic("QKMWX", CLASSIC_NATURAL, "Oceanside Pelican - Natural"),
-  "classic-rabbit-tee": classic("Q97BN", CLASSIC_SAND, "Rabbit Big Print - Sand"),
+  // QKRTB = the smaller print, placed lower (12/28); the old big print was Q97BN. Navy is in classicColorways.
+  "classic-rabbit-tee": classic("QKRTB", CLASSIC_SAND, "Rabbit - Sand"),
   // Naples golf rabbit (John 12/28): one template, QL3LR, for both colours; Navy is the default, Forest is in classicColorways.
   "classic-naples-rabbit-tee": classic("QL3LR", "222953", "Naples Golf Rabbit - Navy"),
   // Pineapple Classic (12/28, behind MOP_NEW_CLASSICS): template QKLWY, Natural.
@@ -100,14 +106,19 @@ export const classicColorways: Record<string, Record<string, YoycolProduct>> = {
     Navy: classic("QL3LR", "222953", "Naples Golf Rabbit - Navy"),
     Forest: classic("QL3LR", "193129", "Naples Golf Rabbit - Forest"),
   },
+  // Navy (12/28): its own template, QL3RU, whose art has the white outline.
+  "classic-rabbit-tee": {
+    Sand: classic("QKRTB", CLASSIC_SAND, "Rabbit - Sand"),
+    Navy: classic("QL3RU", "222953", "Rabbit - Navy"),
+  },
   // Template QC6AZ "Star Classic - White" (copy of Q97Z7, White = hex FFFFFF).
   "classic-star-tee": {
     White: classic("QC6AZ", "FFFFFF", "Star Classic - White"),
   },
-  // Templates QC6B8 "Bolt Classic - White" and QC6F6 "Bolt Classic - Red" (Red = hex FF0000 in the editor).
+  // One template, QKTNY (the smaller print with the white outline, 12/28), for every colour. The old big prints were QC6B8 White / QC6F6 Red.
   "classic-bolt-tee": {
-    White: classic("QC6B8", "FFFFFF", "Bolt Classic - White"),
-    Red: classic("QC6F6", "FF0000", "Bolt Classic - Red"),
+    White: classic("QKTNY", "FFFFFF", "Bolt Classic - White"),
+    Red: classic("QKTNY", "FF0000", "Bolt Classic - Red"),
     // Template QKTNY "Bolt Classic - Navy" (12/28, behind MOP_NEW_CLASSICS). Navy = 222953 (CLASSIC_NAVY, below), as on the Shooting Star.
     Navy: classic("QKTNY", "222953", "Bolt Classic - Navy"),
   },
@@ -166,7 +177,7 @@ export const yoycolTextProducts: Record<string, YoycolTextProduct> = {
   "classic-ufo-desert-alpaca-tee": {
     defaultText: "No city",
     texts: {
-      "No city": classicText("Q9824", CLASSIC_NATURAL, "Natural", "UFO Desert Visitors Alpaca No City - Natural"),
+      "No city": classicText("Q9824", CLASSIC_LIGHT_BLUE, "Light Blue", "UFO Desert Visitors Alpaca No City - Light Blue"),
       "Palm Springs": classicText("QKLVQ", CLASSIC_NATURAL, "Natural", "UFO Desert Visitors Alpaca Palm Springs - Natural"),
     },
   },

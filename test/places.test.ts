@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { places, getPlace } from "../lib/places.ts";
+import { places, getPlace, placeCards } from "../lib/places.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 
@@ -129,4 +129,10 @@ test("the Naples and Pineapple links preview their own shirt", async () => {
     assert.equal(og.url, `https://mopclothing.com/${id}`);
     assert.ok(existsSync(new URL(`../public/images/share/${id}.jpg`, import.meta.url)));
   }
+});
+
+test("home page: Shop by Place has one card per place, each with a real photo and its own page", () => {
+  const cards = placeCards();
+  assert.deepEqual(cards.map((c) => c.href), places.map((c) => `/places/${c.slug}`));
+  for (const c of cards) assert.ok(existsSync(new URL(`../public${c.image}`, import.meta.url)), c.image);
 });

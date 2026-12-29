@@ -27,14 +27,14 @@ const LEGACY_CHECKOUT_JPEG: Record<string, string> = {
   "blue-sky-cotton-shorts": "/images/blue-sky-cotton-shorts/worn-front-shorts-crop-v2-checkout.jpg",
   "curious-otter-allover-tee": "/images/curious-otter-allover-tee/checkout.jpg",
   "classic-big-alpaca-tee": "/images/classic-big-alpaca-tee/real-checkout.jpg",
-  "classic-ufo-desert-alpaca-tee": "/images/classic-ufo-desert-alpaca-tee/checkout.jpg",
-  "classic-ufo-floatie-alpaca-tee": "/images/classic-ufo-floatie-alpaca-tee/checkout.jpg",
+  "classic-ufo-desert-alpaca-tee": "/images/classic-ufo-desert-alpaca-tee/light-blue-checkout.jpg",
+  "classic-ufo-floatie-alpaca-tee": "/images/classic-ufo-floatie-alpaca-tee/light-pink-checkout.jpg",
   "classic-star-tee": "/images/classic-star-tee/real-checkout.jpg",
-  "classic-bolt-tee": "/images/classic-bolt-tee/white-checkout.jpg",
+  "classic-bolt-tee": "/images/classic-bolt-tee/white-checkout-small.jpg",
   "classic-nolli-tee": "/images/classic-nolli-tee/white-checkout.b1cf818f.jpg",
-  "classic-pelican-tee": "/images/classic-pelican-tee/checkout.jpg",
+  "classic-pelican-tee": "/images/classic-pelican-tee/natural-checkout.jpg",
   "classic-oceanside-pelican-tee": "/images/classic-oceanside-pelican-tee/checkout.jpg",
-  "classic-rabbit-tee": "/images/classic-rabbit-tee/real-checkout.jpg",
+  "classic-rabbit-tee": "/images/classic-rabbit-tee/sand-checkout.jpg",
   "classic-naples-rabbit-tee": "/images/classic-naples-rabbit-tee/navy-checkout.jpg",
   "classic-pineapple-tee": "/images/classic-pineapple-tee/checkout.jpg",
 };
@@ -42,8 +42,8 @@ const LEGACY_CHECKOUT_JPEG: Record<string, string> = {
 /** Same idea as LEGACY_CHECKOUT_JPEG, for an older product with a color option: one JPEG per color. */
 const LEGACY_CHECKOUT_JPEG_BY_COLOR: Record<string, Record<string, string>> = {
   "classic-bolt-tee": {
-    White: "/images/classic-bolt-tee/white-checkout.jpg",
-    Red: "/images/classic-bolt-tee/red-checkout.jpg",
+    White: "/images/classic-bolt-tee/white-checkout-small.jpg",
+    Red: "/images/classic-bolt-tee/red-checkout-small.jpg",
     Navy: "/images/classic-bolt-tee/navy-checkout.jpg",
   },
   "classic-nolli-tee": {
@@ -54,6 +54,10 @@ const LEGACY_CHECKOUT_JPEG_BY_COLOR: Record<string, Record<string, string>> = {
   "classic-star-tee": {
     Natural: "/images/classic-star-tee/real-checkout.jpg",
     White: "/images/classic-star-tee/white-checkout.jpg",
+  },
+  "classic-rabbit-tee": {
+    Sand: "/images/classic-rabbit-tee/sand-checkout.jpg",
+    Navy: "/images/classic-rabbit-tee/navy-checkout.jpg",
   },
   "classic-naples-rabbit-tee": {
     Navy: "/images/classic-naples-rabbit-tee/navy-checkout.jpg",

@@ -13,12 +13,12 @@ import { shopProducts } from "../lib/catalog/index.ts";
 
 const DESIGNS: [string, string, string][] = [
   ["classic-big-alpaca-tee", "Q9815", "E8E7E0"],
-  ["classic-ufo-desert-alpaca-tee", "Q9824", "E8E7E0"],
-  ["classic-ufo-floatie-alpaca-tee", "Q981F", "E8E7E0"],
+  ["classic-ufo-desert-alpaca-tee", "Q9824", "B3C6E7"],
+  ["classic-ufo-floatie-alpaca-tee", "Q981F", "F6CAD2"],
   ["classic-star-tee", "Q97Z7", "E8E7E0"],
-  ["classic-pelican-tee", "Q97YQ", "E8E7E0"],
+  ["classic-pelican-tee", "QKLV9", "E8E7E0"],
   ["classic-oceanside-pelican-tee", "QKMWX", "E8E7E0"],
-  ["classic-rabbit-tee", "Q97BN", "C5B9AC"],
+  ["classic-rabbit-tee", "QKRTB", "C5B9AC"],
 ];
 const SIZES = ["S", "M", "L", "XL", "2XL"];
 const BEFORE = Date.parse("2026-11-29T12:00:00Z");
@@ -77,11 +77,11 @@ test("Google feed lists Star Classic White (new ids) and keeps the Natural ids u
   assert.match(xml, /Star Classic Tee - White, size M/);
 });
 
-test("Bolt Classic: White (default, QC6B8, FFFFFF) and Red (QC6F6, FF0000), own SKUs, same price as the other classics", () => {
+test("Bolt Classic: White (default, FFFFFF) and Red (FF0000), both template QKTNY, own SKUs, same price as the other classics", () => {
   const p = legacy.products.find((x) => x.id === "classic-bolt-tee")!;
   assert.deepEqual(liveOptions(p).color, process.env.MOP_NEW_CLASSICS === "1" ? ["White", "Red", "Navy"] : ["White", "Red"]);
   assert.deepEqual(p.options.size, SIZES);
-  for (const [color, code, hex] of [["White", "QC6B8", "FFFFFF"], ["Red", "QC6F6", "FF0000"]])
+  for (const [color, code, hex] of [["White", "QKTNY", "FFFFFF"], ["Red", "QKTNY", "FF0000"]])
     for (const size of SIZES) {
       const { item, shippingCents } = buildItem("classic-bolt-tee", { color, size }, 1, {}, { now: BEFORE });
       assert.equal(item.supplier, "yoycol");
@@ -93,8 +93,8 @@ test("Bolt Classic: White (default, QC6B8, FFFFFF) and Red (QC6F6, FF0000), own 
   assert.throws(() => buildItem("classic-bolt-tee", { color: "Black", size: "M" }, 1, {}), /invalid color/);
   assert.match(p.description, /Classic Tee: Gildan heavyweight cotton, printed in the USA/);
   assert.match(p.description, /Colors: White, Red/); // also true with Navy added
-  assert.deepEqual(getProductImages(p), ["/images/classic-bolt-tee/white-front.webp", "/images/classic-bolt-tee/white-model-front.webp"]);
-  for (const src of [...getProductImages(p, "White"), ...getProductImages(p, "Red"), "/images/classic-bolt-tee/white-checkout.jpg", "/images/classic-bolt-tee/red-checkout.jpg"])
+  assert.deepEqual(getProductImages(p), ["/images/classic-bolt-tee/white-front-small.webp", "/images/classic-bolt-tee/white-model-front-small.webp"]);
+  for (const src of [...getProductImages(p, "White"), ...getProductImages(p, "Red"), "/images/classic-bolt-tee/white-checkout-small.jpg", "/images/classic-bolt-tee/red-checkout-small.jpg"])
     assert.ok(existsSync(new URL(`../public${src}`, import.meta.url)), src);
   assert.equal(getBaseTotalPrice(p, "M"), 27.73);
   assert.equal(getBaseTotalPrice(p, "2XL"), 29.73);
@@ -103,7 +103,7 @@ test("Bolt Classic: White (default, QC6B8, FFFFFF) and Red (QC6F6, FF0000), own 
 test("Google feed lists the Bolt Classic in White and Red, nothing for the retired Bolt Tee", () => {
   const xml = googleFeedXml(shopProducts, new Date(BEFORE));
   for (const c of ["white", "red"]) for (const size of SIZES) assert.ok(xml.includes(`<g:id>classic-bolt-tee-${c}-${size.toLowerCase()}</g:id>`), `${c} ${size}`);
-  assert.ok(xml.includes("/images/classic-bolt-tee/red-checkout.jpg") && xml.includes("/images/classic-bolt-tee/white-checkout.jpg"));
+  assert.ok(xml.includes("/images/classic-bolt-tee/red-checkout-small.jpg") && xml.includes("/images/classic-bolt-tee/white-checkout-small.jpg"));
   assert.match(xml, /Bolt Classic Tee - Red, size M/);
   assert.doesNotMatch(xml, /original-star-tee/);
 });
@@ -226,15 +226,16 @@ test("Find MOP in stores: both shops, right addresses and maps links, between th
   }
 });
 
-test("John's real photos (12/05) lead: Rabbit (hanger, then worn), Big Alpaca, Star Natural, Gold Stripes; checkout/feed use the same hanger shot", () => {
+test("John's real photos (12/05) lead: Big Alpaca, Star Natural, Gold Stripes; checkout/feed use the same hanger shot", () => {
   const exists = (src: string) => existsSync(new URL(`../public${src}`, import.meta.url));
   const rabbit = legacy.products.find((x) => x.id === "classic-rabbit-tee")!;
-  assert.deepEqual(getProductImages(rabbit), ["/images/classic-rabbit-tee/real-front.webp", "/images/classic-rabbit-tee/real-detail.webp", "/images/classic-rabbit-tee/front.webp", "/images/classic-rabbit-tee/model-front.webp"]);
-  for (const f of ["real-detail"]) assert.ok(exists(`/images/classic-rabbit-tee/${f}.webp`), f);
+  assert.deepEqual(getProductImages(rabbit), ["/images/classic-rabbit-tee/sand-front.webp", "/images/classic-rabbit-tee/sand-model-front.webp"]);
+  // the smaller print (12/28) replaced the hanger photos, which show the old big one
+  for (const c of ["Sand", "Navy"]) for (const f of getProductImages(rabbit, c)) assert.ok(exists(f), f);
   const alpaca = legacy.products.find((x) => x.id === "classic-big-alpaca-tee")!;
   assert.equal(getProductImages(alpaca)[0], "/images/classic-big-alpaca-tee/real-front.webp");
   assert.equal(getProductImages(legacy.products.find((x) => x.id === "classic-star-tee")!, "White")[0], "/images/classic-star-tee/white-front.webp");
-  for (const slug of ["classic-rabbit-tee", "classic-big-alpaca-tee", "classic-star-tee"]) {
+  for (const slug of ["classic-big-alpaca-tee", "classic-star-tee"]) {
     assert.ok(exists(`/images/${slug}/real-front.webp`) && exists(`/images/${slug}/real-checkout.jpg`), slug);
     assert.ok(googleFeedXml(shopProducts, new Date(BEFORE)).includes(`/images/${slug}/real-checkout.jpg`), slug);
   }
@@ -258,9 +259,9 @@ test("feed image links carry ?v=<content hash> (cache-buster) on image_link and 
   const links = [...xml.matchAll(/<g:(?:additional_)?image_link>([^<]+)<\/g:(?:additional_)?image_link>/g)].map((m) => m[1]);
   assert.ok(links.length > 50);
   for (const l of links) assert.match(l, /\?v=[0-9a-f]{8}$/, l);
-  const rabbit = links.find((l) => l.includes("/classic-rabbit-tee/real-checkout.jpg"))!;
+  const rabbit = links.find((l) => l.includes("/classic-rabbit-tee/sand-checkout.jpg"))!;
   assert.ok(rabbit, "rabbit hero present");
-  const want = createHash("sha256").update(readFileSync(new URL("../public/images/classic-rabbit-tee/real-checkout.jpg", import.meta.url))).digest("hex").slice(0, 8);
+  const want = createHash("sha256").update(readFileSync(new URL("../public/images/classic-rabbit-tee/sand-checkout.jpg", import.meta.url))).digest("hex").slice(0, 8);
   assert.ok(rabbit.endsWith(`?v=${want}`), "hash follows the file's bytes");
 });
 
@@ -270,7 +271,7 @@ test("classic-pelican-tee is in the home Classic Tees row once, and on sale (Joh
   assert.ok(onSaleLegacy(legacy.products.find((p) => p.id === "classic-pelican-tee")!));
 });
 
-test("Pelican Classic Military Green = the beanie pelican: template QKLXA (read from John's Yoycol dashboard 12/27), hex 63655A, same price; Natural stays Q97YQ", () => {
+test("Pelican Classic Military Green = the beanie pelican: template QKLXA (read from John's Yoycol dashboard 12/27), hex 63655A, same price; Natural stays QKLV9", () => {
   for (const size of SIZES) {
     const { item, shippingCents } = buildItem("classic-pelican-tee", { color: "Military Green", size }, 1, {}, { now: BEFORE });
     assert.equal(item.supplier, "yoycol");
@@ -280,7 +281,7 @@ test("Pelican Classic Military Green = the beanie pelican: template QKLXA (read 
   }
   for (const opts of [{ color: "Natural", size: "M" }, { size: "M" }]) {
     const { item } = buildItem("classic-pelican-tee", opts, 1, {}, { now: BEFORE });
-    assert.deepEqual(item.yoycol, { designCode: "Q97YQ", skuCode: "ADS-2MTXMD79-Q97YQ-E8E7E0-M" });
+    assert.deepEqual(item.yoycol, { designCode: "QKLV9", skuCode: "ADS-2MTXMD79-QKLV9-E8E7E0-M" });
   }
   assert.throws(() => buildItem("classic-pelican-tee", { color: "Black", size: "M" }, 1, {}), /invalid color/);
   const p = legacy.products.find((x) => x.id === "classic-pelican-tee")!;
@@ -305,4 +306,13 @@ test("Oceanside Pelican Classic Tee: SKU, Natural only, title, true to size, off
   assert.ok(xml.includes("/images/classic-oceanside-pelican-tee/checkout.jpg"));
   const { sitemapPaths } = await import("../lib/sitemap.ts");
   assert.ok(sitemapPaths().includes("/classic-oceanside-pelican-tee"));
+});
+
+test("Rabbit Classic (12/28): Sand is the old default (QKRTB), Navy is its own template (QL3RU)", () => {
+  for (const [opts, sku] of [[{ size: "L" }, "ADS-2MTXMD79-QKRTB-C5B9AC-L"], [{ color: "Sand", size: "L" }, "ADS-2MTXMD79-QKRTB-C5B9AC-L"], [{ color: "Navy", size: "L" }, "ADS-2MTXMD79-QL3RU-222953-L"]] as const)
+    assert.equal(buildItem("classic-rabbit-tee", { ...opts }, 1, {}, { now: BEFORE }).item.yoycol?.skuCode, sku);
+  assert.throws(() => buildItem("classic-rabbit-tee", { color: "Black", size: "M" }, 1, {}), /invalid color/);
+  const xml = googleFeedXml(shopProducts, new Date(BEFORE));
+  assert.ok(xml.includes("<g:id>classic-rabbit-tee-m</g:id>") && xml.includes("<g:id>classic-rabbit-tee-navy-m</g:id>"), "old Sand feed ids stay, Navy gets its own");
+  assert.ok(xml.includes("/images/classic-rabbit-tee/navy-checkout.jpg"));
 });
