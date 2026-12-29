@@ -62,9 +62,9 @@ test("every text x size of every text product orders the exact Yoycol template a
 });
 
 test("the table covers every offered text, and every offered text is buyable (no dead option, no unbuyable pair)", () => {
-  for (const slug of [STAR, UFO]) {
+  for (const slug of [STAR, UFO, OTTER]) {
     const offered = get(slug).options.text!;
-    assert.deepEqual(offered, TABLE.filter((r) => r[0] === slug).map((r) => r[1]), slug);
+    if (slug !== OTTER) assert.deepEqual(offered, TABLE.filter((r) => r[0] === slug).map((r) => r[1]), slug); // the Otter is another blank, tested below
     assert.deepEqual(Object.keys(yoycolTextProducts[slug].texts), offered, `${slug}: config and page list the same texts`);
     for (const t of offered) assert.ok(yoycolForText(slug, t, {}), `${slug} ${t}`);
     assert.deepEqual(Object.keys(get(slug).textImages!), offered);
@@ -112,8 +112,7 @@ test("tampered or unknown options are refused, never defaulted", () => {
   bad(UFO, { text: "Los Angeles", size: "M" }, /invalid text/); // another product's text
   bad(UFO, { text: "Palm Springs ", size: "M" }, /invalid text/);
   bad(UFO, { text: "No city", color: "Black", size: "M" }, /invalid color/);
-  bad(OTTER, { text: "Morro Bay", size: "M" }, /invalid text/); // not made: must not order the no-text design
-  bad(OTTER, { text: "No text", size: "M" }, /invalid text/);
+  bad(OTTER, { text: "Los Angeles", size: "M" }, /invalid text/);
 });
 
 test("old links, bags, feed ids and orders without a text keep working", () => {
@@ -126,12 +125,15 @@ test("old links, bags, feed ids and orders without a text keep working", () => {
     { d: yoycolProducts[UFO].designCode, h: yoycolProducts[UFO].colorHex },
     { d: yoycolTextProducts[UFO].texts["No city"].designCode, h: yoycolTextProducts[UFO].texts["No city"].colorHex }
   );
-  // the Otter: no Text option on the page, the order is the same Q46Q2 / 3MTXVYM32 shirt, shifted one size up as before
-  assert.equal(get(OTTER).options.text, undefined);
+  // the Otter sold as "No text" before the option existed: the order is the same Q46Q2 / 3MTXVYM32 shirt, shifted one size up as before
+  assert.deepEqual(get(OTTER).options.text, ["No text", "Morro Bay"]);
   const otter = buildItem(OTTER, { size: "M" }, 1, {}).item;
   assert.equal(otter.yoycol!.designCode, "Q46Q2");
   assert.equal(otter.yoycol!.skuCode, "ADS-3MTXVYM32-00000-FFFFFF-L");
-  assert.deepEqual(otter.opts, { size: "M" });
+  assert.deepEqual(otter.opts, { text: "No text", size: "M" });
+  const mb = buildItem(OTTER, { text: "Morro Bay", size: "M" }, 1, {}).item;
+  assert.deepEqual(mb.yoycol, { designCode: "QL4E8", skuCode: "ADS-3MTXVYM32-00000-FFFFFF-L" });
+  assert.equal(mb.unitAmount, otter.unitAmount);
   // an env override still works for the default text and for a named one
   assert.equal(buildItem(UFO, { text: "No city", size: "M" }, 1, { YOYCOL_DESIGN_CODES: `${UFO}=ZZZZZ` }).item.yoycol!.designCode, "ZZZZZ");
   assert.equal(buildItem(UFO, { text: "Palm Springs", size: "M" }, 1, { YOYCOL_DESIGN_CODES: `${UFO}=ZZZZZ` }).item.yoycol!.designCode, "QKLVQ");

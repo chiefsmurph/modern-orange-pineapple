@@ -23,6 +23,8 @@ export const addedOptions: Record<string, Record<string, string>> = {
   "classic-rabbit-tee": { color: "Sand" },
   // 2026-12-28: the UFO Desert Visitors Classic gets a Text choice; "No city" is the shirt it sold as before (Q9824).
   "classic-ufo-desert-alpaca-tee": { text: "No city" },
+  // 2026-12-28: the Curious Otter gets a Text choice; "No text" is the shirt it sold as before (Q46Q2).
+  "curious-otter-allover-tee": { text: "No text" },
 };
 
 /** The value a selection without `name` means, for an option added later (else undefined). */

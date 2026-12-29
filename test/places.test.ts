@@ -93,7 +93,7 @@ test("places: Morro Bay holds the Curious Otter All-Over at its real price", asy
   const m = getPlace("morro-bay")!;
   assert.equal(placeLabel(m), "Morro Bay, CA");
   assert.equal(placePath(m), "/places/morro-bay");
-  assert.equal(m.items[0].href, "/curious-otter-allover-tee");
+  assert.equal(m.items[0].href, "/curious-otter-allover-tee?text=morro-bay");
   assert.equal(itemPrice(m.items[0]), "$44.76");
   const { sitemapPaths } = await import("../lib/sitemap.ts");
   assert.ok(sitemapPaths().includes("/places/morro-bay"));

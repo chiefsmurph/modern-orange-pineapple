@@ -552,11 +552,14 @@ const products: { products: Product[] } = {
         "A sea otter floating in calm blue water, front and centre, under a soft foggy sky that fades down the whole shirt. A small Morro Rock badge sits on the back below the MOP bunny.\n\n- All-over print, 100% cotton\n- Regular fit with classic O-neck\n- Fabric weight: 190 g/m²\n- Made to order, ships in about 3-4 weeks",
       price: 37.24,
       options: {
+        // Text (12/28): "No text" is the shirt it sold as before (Q46Q2) and the default; "Morro Bay" is QL4E8, the same shirt
+        // with the name beside the otter. Same price.
+        text: ["No text", "Morro Bay"],
         size: ["XS", "S", "M", "L", "XL", "2XL"],
       },
       vendor: {
         platform: "yoycol",
-        productId: "SPU 3MTXVYM32 / design Q46Q2",
+        productId: "SPU 3MTXVYM32 / design Q46Q2 (No text), QL4E8 (Morro Bay)",
       },
       design: "curious-otter",
       // Yoycol's own model mockups for the template (Open API product_templates/17172772, 2026-11-19).
@@ -564,6 +567,10 @@ const products: { products: Product[] } = {
         "/images/curious-otter-allover-tee/model-front.webp",
         "/images/curious-otter-allover-tee/model-back.webp",
       ],
+      textImages: {
+        "No text": ["/images/curious-otter-allover-tee/model-front.webp", "/images/curious-otter-allover-tee/model-back.webp"],
+        "Morro Bay": ["/images/curious-otter-allover-tee/morro-bay-model-front.webp", "/images/curious-otter-allover-tee/model-back.webp"],
+      },
       shipping: {
         name: "Standard Shipping",
         cost: 752,

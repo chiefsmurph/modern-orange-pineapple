@@ -86,6 +86,9 @@ const LEGACY_CHECKOUT_JPEG_BY_TEXT: Record<string, Record<string, string>> = {
   "classic-ufo-desert-alpaca-tee": {
     "Palm Springs": "/images/classic-ufo-desert-alpaca-tee/palm-springs-checkout.jpg",
   },
+  "curious-otter-allover-tee": {
+    "Morro Bay": "/images/curious-otter-allover-tee/morro-bay-checkout.jpg",
+  },
 };
 
 export const SITE = "https://mopclothing.com";

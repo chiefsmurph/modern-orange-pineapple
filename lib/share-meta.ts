@@ -78,6 +78,9 @@ export const textShareImages: Record<string, Record<string, string>> = {
   "classic-ufo-desert-alpaca-tee": {
     "Palm Springs": "/images/share/classic-ufo-desert-alpaca-tee--palm-springs.jpg",
   },
+  "curious-otter-allover-tee": {
+    "Morro Bay": "/images/share/curious-otter-allover-tee--morro-bay.jpg",
+  },
 };
 
 /** Link preview for an older product as a whole (no text choice): same 1200x630 size, from the page's own photo. */

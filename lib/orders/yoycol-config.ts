@@ -144,7 +144,7 @@ export const classicColorways: Record<string, Record<string, YoycolProduct>> = {
  * Colour hexes are from Yoycol's variant list for SPU 2MTXMD79 (batch-2026-12-06/rollback/yoycol-QCFET-NEW-template.json,
  * "valueRgb"): Black 000000, Navy 222953, Natural E8E7E0.
  *
- * To add a text (e.g. a Morro Bay text for the Curious Otter): save the template in Yoycol, add its entry under
+ * To add a text: save the template in Yoycol, add its entry under
  * `texts` here, add the value to the product's `options.text` (and `textImages`) in public/products.ts, and add the
  * option's old value to lib/catalog/added.ts so existing links and feed ids keep working. Until the template exists
  * there is nothing to add: no dead option is shown.
@@ -186,8 +186,7 @@ export const yoycolTextProducts: Record<string, YoycolTextProduct> = {
       "Palm Springs": classicText("QKLVQ", CLASSIC_NATURAL, "Natural", "UFO Desert Visitors Alpaca Palm Springs - Natural"),
     },
   },
-  // Curious Otter: only the no-text version has a finished template (Q46Q2). A Morro Bay text version is not made yet
-  // (no template or art found 12/28), so there is no second entry and the page shows no Text picker.
+  // Curious Otter: Morro Bay (12/28) is a copy of Q46Q2 with the name beside the otter; same blank and SKU.
   "curious-otter-allover-tee": {
     defaultText: "No text",
     texts: {
@@ -196,6 +195,12 @@ export const yoycolTextProducts: Record<string, YoycolTextProduct> = {
         designCode: "Q46Q2",
         colorHex: "FFFFFF",
         templateName: "Curious Otter – Big, No Text (Morro Bay)",
+      },
+      "Morro Bay": {
+        spu: "3MTXVYM32",
+        designCode: "QL4E8",
+        colorHex: "FFFFFF",
+        templateName: "Curious Otter - Morro Bay",
       },
     },
   },
