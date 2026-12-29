@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
         source: "/preview/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
+      { source: "/gift/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     ];
   },
   // Retired products (public/products.ts `retired`, lib/catalog/retired.ts) move
