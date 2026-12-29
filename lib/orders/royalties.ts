@@ -24,6 +24,7 @@ export const legacyRoyalties: Record<string, RoyaltyRule[]> = {
   // Military Green is the beanie pelican (Janette's beanie + JCM's pelican); Natural is the plain pelican.
   "classic-oceanside-pelican-tee": [JCM],
   "oceanside-pelican-allover-tee": [JCM],
+  "carlsbad-allover-tee": [JCM],
   "classic-pelican-tee": [{ artist: "janette", perItem: 1.5, when: { color: "Military Green" } }, JCM],
   // The Shooting Star is the Original Star (Sunshine Austina): $1.50 on every version, same ledger key as the other star products.
   "classic-shooting-star-tee": [{ artist: "sunshine", perItem: 1.5 }],

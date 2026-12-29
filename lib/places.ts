@@ -53,6 +53,7 @@ export const places: Place[] = [
     name: "Oceanside",
     state: "CA",
     blurb: "The MOP pelican, drawn by JCM and found in Oceanside, on a piling with Oceanside in script.",
+    cardImage: "/images/oceanside-pelican-allover-tee/model-front.webp", // John's favorite
     items: [
       {
         id: "oceanside-classic",
@@ -81,12 +82,49 @@ export const places: Place[] = [
     ],
   },
   {
+    slug: "carlsbad",
+    name: "Carlsbad",
+    state: "CA",
+    blurb: "The stairs down to the beach, printed edge to edge.",
+    items: [
+      {
+        id: "carlsbad-allover",
+        name: "Carlsbad All-Over",
+        kind: "allover",
+        line: "The beach stairs and the blue Pacific all the way around, with the pelican on the chest.",
+        href: "/carlsbad-allover-tee",
+        priceSlug: "carlsbad-allover-tee",
+        images: [
+          { src: "/images/carlsbad-allover-tee/model-front.webp", width: 1000, height: 1000, alt: "A model wearing an all-over tee printed with the stairs down to the beach in Carlsbad, with a small pelican and Carlsbad on the chest" },
+          { src: "/images/carlsbad-allover-tee/model-back.webp", width: 1000, height: 1000, alt: "Back of the Carlsbad all-over tee: the same stairs and ocean, with MOP handwritten in the corner" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "los-angeles",
+    name: "Los Angeles",
+    state: "CA",
+    blurb: "A shooting star over the city.",
+    items: [
+      {
+        id: "la-shooting-star",
+        name: "Shooting Star Classic Tee",
+        kind: "classic",
+        line: "A shooting star with a long trail, with Los Angeles in script. Black tee.",
+        // the same page as the Shooting Star tee, with its Los Angeles text already picked
+        href: "/classic-shooting-star-tee?text=los-angeles",
+        priceSlug: "classic-shooting-star-tee",
+        previewFlag: "shooting-star",
+        images: [{ src: "/images/classic-shooting-star-tee/los-angeles-front.webp", width: 800, height: 800, alt: "A black tee with a shooting star and a long trail, Los Angeles in white script at the top right" }],
+      },
+    ],
+  },
+  {
     slug: "palm-springs",
     name: "Palm Springs",
     state: "CA",
     blurb: "Pools, mid-century postcards and the odd UFO over the desert.",
-    // the gold Desert Visitors shirt already shows in the home page favorites (John 12/28: "showing twice")
-    cardImage: "/images/places/ps-midmod.webp",
     items: [
       {
         id: "ps-desert-visitors",
@@ -162,17 +200,8 @@ export const places: Place[] = [
     slug: "joshua-tree",
     name: "Joshua Tree",
     state: "CA",
-    blurb: "Joshua trees, boulders, a tortoise and a UFO.",
+    blurb: "A shooting star over the desert, and a UFO that stopped for a tortoise.",
     items: [
-      {
-        id: "jt-ufo-tortoise",
-        name: "Joshua Tree UFO Classic Tee",
-        kind: "classic",
-        line: "A UFO over Joshua trees and boulders, a tortoise crossing below.",
-        href: "/classic-joshua-tree-ufo-tee",
-        priceSlug: "classic-joshua-tree-ufo-tee",
-        images: [{ src: "/images/classic-joshua-tree-ufo-tee/light-blue-front.webp", width: 1000, height: 1000, alt: "A light blue tee, flat: a UFO beaming up a tortoise over boulders and Joshua trees, with Joshua Tree, California underneath" }],
-      },
       {
         id: "jt-shooting-star",
         name: "Shooting Star Classic Tee",
@@ -183,6 +212,15 @@ export const places: Place[] = [
         priceSlug: "classic-shooting-star-tee",
         previewFlag: "shooting-star",
         images: [{ src: "/images/classic-shooting-star-tee/joshua-tree-front.webp", width: 800, height: 800, alt: "A black tee with a shooting star and a long trail, Joshua Tree in white script at the top right" }],
+      },
+      {
+        id: "jt-ufo-tortoise",
+        name: "Joshua Tree UFO Classic Tee",
+        kind: "classic",
+        line: "A UFO over Joshua trees and boulders, a tortoise crossing below.",
+        href: "/classic-joshua-tree-ufo-tee",
+        priceSlug: "classic-joshua-tree-ufo-tee",
+        images: [{ src: "/images/classic-joshua-tree-ufo-tee/light-blue-front.webp", width: 1000, height: 1000, alt: "A light blue tee, flat: a UFO beaming up a tortoise over boulders and Joshua trees, with Joshua Tree, California underneath" }],
       },
     ],
   },
@@ -250,6 +288,8 @@ export const places: Place[] = [
 
 // Items behind a preview switch that is off are not on the pages (checked once, when the server starts).
 for (const c of places) c.items = c.items.filter((i) => isPreviewLive(i.previewFlag));
+// a place with nothing to show (its only shirt is behind a switch) is left out
+for (let i = places.length - 1; i >= 0; i--) if (places[i].items.length === 0) places.splice(i, 1);
 
 /** "Oceanside, CA" for a town; just the name when there is no state ("Florida Gulf Coast"). */
 export const placeLabel = (c: Pick<Place, "name" | "state">) => (c.state ? `${c.name}, ${c.state}` : c.name);

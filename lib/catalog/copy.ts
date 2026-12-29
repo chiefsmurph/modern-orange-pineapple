@@ -246,6 +246,7 @@ export const shortNames: Record<string, string> = {
   "classic-la-jolla-sea-lion-tee": "La Jolla Sea Lion Classic",
   "classic-joshua-tree-ufo-tee": "Joshua Tree UFO Classic",
   "oceanside-pelican-allover-tee": "Oceanside All-Over",
+  "carlsbad-allover-tee": "Carlsbad All-Over",
   "shooting-star-allover-tee": "Shooting Star All-Over",
   "classic-naples-rabbit-tee": "Naples Rabbit Classic",
   "classic-pineapple-tee": "Pineapple Classic",
@@ -323,8 +324,8 @@ export const crossLinks: Record<string, CrossLink[]> = {
   "rabbit-tee": [{ to: "night-all-over", text: "Also as an all-over: Night" }],
 };
 
-/** Products left off the home page cards (the Classic Tees row and the grid); still on sale, reachable by URL, in feeds and checkout. */
-export const hiddenFromHome: string[] = ["dusk-all-over", "night-all-over", "classic-oceanside-pelican-tee", "classic-la-jolla-sea-lion-tee", "classic-joshua-tree-ufo-tee", "classic-naples-rabbit-tee"];
+/** Products left off the home page cards (place shirts live in Shop by Place, John 12/28) (the Classic Tees row and the grid); still on sale, reachable by URL, in feeds and checkout. */
+export const hiddenFromHome: string[] = ["dusk-all-over", "night-all-over", "classic-oceanside-pelican-tee", "classic-la-jolla-sea-lion-tee", "classic-joshua-tree-ufo-tee", "classic-naples-rabbit-tee", "oceanside-pelican-allover-tee", "carlsbad-allover-tee", "coast-tee"];
 
 /**
  * Home-page order: lower first. Generated products come before the older ones

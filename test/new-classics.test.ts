@@ -18,11 +18,11 @@ test("favorites lead with the new order, each card has its own link and picture"
   const fav = homeSections()[0];
   assert.equal(fav.id, "favorite-classics");
   assert.deepEqual(fav.cards.map((c) => c.href), [
-    "/classic-shooting-star-tee?text=joshua-tree",
+    "/classic-shooting-star-tee",
     "/classic-pelican-tee?color=Military%20Green",
     "/classic-big-alpaca-tee",
     "/classic-bolt-tee?color=Red",
-    "/classic-ufo-desert-alpaca-tee?text=palm-springs",
+    "/classic-rabbit-tee?color=Navy",
     "/classic-pineapple-tee",
   ]);
   assert.equal(fav.cards.length, FAVORITE_CLASSICS.length);
@@ -32,7 +32,7 @@ test("favorites lead with the new order, each card has its own link and picture"
 
 test("regular pelican, rabbit, star, plain Desert Visitors, Floatie and Nolli are in More Classics", () => {
   const more = homeSections().find((s) => s.id === "more-classics")!.cards.map((c) => c.href);
-  for (const h of ["/classic-pelican-tee", "/classic-rabbit-tee?color=Navy", "/classic-star-tee", "/classic-ufo-desert-alpaca-tee", "/classic-ufo-floatie-alpaca-tee", "/classic-nolli-tee"])
+  for (const h of ["/classic-pelican-tee", "/classic-star-tee", "/classic-ufo-desert-alpaca-tee", "/classic-ufo-floatie-alpaca-tee", "/classic-nolli-tee"])
     assert.ok(more.includes(h), h);
   assert.ok(!more.some((h) => h.startsWith("/classic-bolt-tee")), "the Bolt shows once, in the favorites");
   checkEveryProductShowsOnce();

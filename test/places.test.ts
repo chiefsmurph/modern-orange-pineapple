@@ -155,3 +155,21 @@ test("Oceanside all-over and Joshua Tree UFO tee: for sale from their places, ex
   assert.deepEqual(buildItem("oceanside-pelican-allover-tee", { size: "L" }, 1, {}).item.yoycol, { designCode: "QKRU1", skuCode: "ADS-3MTXVYM32-00000-FFFFFF-XL" });
   assert.deepEqual(buildItem("classic-joshua-tree-ufo-tee", { size: "L" }, 1, {}).item.yoycol, { designCode: "Q8UWH", skuCode: "ADS-2MTXMD79-Q8UWH-B3C6E7-L" });
 });
+
+test("Carlsbad all-over: on sale from its place at the all-over price, QL66C one size up, JCM royalty (John 12/28)", async () => {
+  const { itemPrice } = await import("../lib/places.ts");
+  const { buildItem, checkoutBlock } = await import("../lib/orders/build-items.ts");
+  const { legacyRoyalties } = await import("../lib/orders/royalties.ts");
+  const item = getPlace("carlsbad")!.items[0];
+  assert.equal(item.href, "/carlsbad-allover-tee");
+  assert.equal(itemPrice(item), "$44.76");
+  assert.equal(checkoutBlock("carlsbad-allover-tee", { size: "L" }), null);
+  assert.deepEqual(buildItem("carlsbad-allover-tee", { size: "L" }, 1, {}).item.yoycol, { designCode: "QL66C", skuCode: "ADS-3MTXVYM32-00000-FFFFFF-XL" });
+  assert.equal(legacyRoyalties["carlsbad-allover-tee"][0].perItem, 1.5);
+});
+
+test("Los Angeles is a place only while the Shooting Star is on sale; Joshua Tree leads with its star then", () => {
+  const on = process.env.MOP_SHOOTING_STAR === "1";
+  assert.equal(!!getPlace("los-angeles"), on);
+  assert.equal(getPlace("joshua-tree")!.items[0].id, on ? "jt-shooting-star" : "jt-ufo-tortoise");
+});

@@ -25,15 +25,8 @@ export type Favorite = {
 
 /** The layout that leads with the new shirts: used while MOP_NEW_CLASSICS=1 (lib/preview-flags.ts). John 12/28. */
 export const FAVORITE_CLASSICS: Favorite[] = [
-  {
-    // Joshua Tree leads (John 12/28); Los Angeles and the plain navy one are choices on its page (needs MOP_SHOOTING_STAR)
-    slug: "classic-shooting-star-tee",
-    query: "text=joshua-tree",
-    image: "/images/classic-shooting-star-tee/joshua-tree-front.webp",
-    title: "Joshua Tree Shooting Star Classic Tee",
-    shortTitle: "Joshua Tree Shooting Star",
-    only: true,
-  },
+  // The plain star leads (John 12/28). Places (Joshua Tree, Los Angeles, Palm Springs) live in Shop by Place. Needs MOP_SHOOTING_STAR.
+  { slug: "classic-shooting-star-tee" },
   {
     slug: "classic-pelican-tee",
     query: "color=Military%20Green",
@@ -49,13 +42,7 @@ export const FAVORITE_CLASSICS: Favorite[] = [
     image: "/images/classic-bolt-tee/red-front-small.webp",
     only: true,
   },
-  {
-    slug: "classic-ufo-desert-alpaca-tee",
-    query: "text=palm-springs",
-    image: "/images/classic-ufo-desert-alpaca-tee/palm-springs-gold-front.webp",
-    title: "UFO Desert Visitors Palm Springs Classic Tee",
-    shortTitle: "Desert Visitors Palm Springs Classic",
-  },
+  { slug: "classic-rabbit-tee", query: "color=Navy", image: "/images/classic-rabbit-tee/navy-front.webp", only: true },
   { slug: "classic-pineapple-tee" },
 ];
 
@@ -73,7 +60,6 @@ export const favoriteClassics = (env?: Record<string, string | undefined>): Favo
 
 /** John 12/28: the Space Alpaca leads; the Sky Tee shows another sky, since Orbital Sunset is the Space Alpaca's background. */
 export const FAVORITE_ALLOVERS: Favorite[] = [
-  { slug: "oceanside-pelican-allover-tee" },
   { slug: "shooting-star-allover-tee" }, // John 12/28
   { slug: "blue-sky-cotton-shorts" }, // the shorts lead, right under the classics (John 12/28)
   {
@@ -84,8 +70,7 @@ export const FAVORITE_ALLOVERS: Favorite[] = [
     shortTitle: "Space Alpaca",
   },
   { slug: "day-all-over" },
-  { slug: "coast-tee" },
   { slug: "curious-otter-allover-tee" },
-  { slug: "sky-tee", query: "sky=milky-way", image: "/images/catalog/sky-tee/milky-way-flat.6a872c1f.webp" },
+  { slug: "sky-tee", query: "sky=milky-way", image: "/images/catalog/sky-tee/milky-way-flat.6a872c1f.webp", title: "Milky Way All-Over Tee", shortTitle: "Milky Way" },
   { slug: "gold-stripes" },
 ];

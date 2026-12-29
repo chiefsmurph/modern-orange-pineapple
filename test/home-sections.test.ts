@@ -30,7 +30,7 @@ test("favorites are on sale, hidden ones are skipped, and the old Dusk/Night nev
   const byId = Object.fromEntries(homeSections().map((s) => [s.id, s.cards.map(slugOf)]));
   assert.ok(byId["favorite-classics"].includes("classic-pelican-tee"));
   assert.ok(!(byId["favorite-all-overs"] ?? []).some((s) => /dusk|night/.test(s)));
-  assert.equal(byId["favorite-all-overs"][0], "oceanside-pelican-allover-tee"); // leads (John 12/28)
+  assert.equal(byId["favorite-all-overs"][0], "shooting-star-allover-tee"); // leads (John 12/28); place shirts live in Shop by Place
   assert.ok(!JSON.stringify(byId).includes("classic-oceanside"));
   assert.ok(byId.womens.includes("clouds-skater-dress") && byId.womens.includes("star-crop-top"));
   assert.ok(byId.embroidered.includes("star-snapback") && byId.embroidered.includes("rabbit-polo"));
@@ -44,10 +44,11 @@ test("the page uses the sections with jump links, and no dashes in the copy", ()
   for (const s of homeSections()) assert.doesNotMatch(s.heading + (s.sub ?? "") + s.jump, /[–—]/);
 });
 
-test("the home page shows the gold Palm Springs shirt once: the Palm Springs place card has another picture (John 12/28)", async () => {
+test("the home page shows the gold Palm Springs shirt once: it is in Shop by Place, not in the favorites (John 12/28)", async () => {
   const { placeCards } = await import("../lib/places.ts");
   const card = placeCards().find((c) => c.href.endsWith("/palm-springs"))!;
-  assert.doesNotMatch(card.image, /palm-springs-gold/);
+  assert.match(card.image, /palm-springs-gold/);
+  assert.doesNotMatch(JSON.stringify(homeSections()), /palm-springs|joshua-tree|los-angeles|carlsbad|oceanside|coast-tee/);
   const { existsSync } = await import("node:fs");
   assert.ok(existsSync(path.join(ROOT, "public", card.image)));
 });

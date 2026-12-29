@@ -295,7 +295,7 @@ test("with the switch on: in the sitemap and on the home page; Places pages link
   assert.ok(homeCards().every((c) => c.href !== `/${STAR}`), "classics sit in their own row");
   assert.equal(getPlace("joshua-tree")!.items.find((i) => i.id === "jt-shooting-star")!.href, `/${STAR}?text=joshua-tree`);
   assert.equal(getPlace("palm-springs")!.items.find((i) => i.id === "ps-desert-visitors")!.href, `/${UFO}?text=palm-springs`);
-  assert.equal(getPlace("los-angeles"), undefined, "no Los Angeles places page");
+  assert.equal(getPlace("los-angeles")!.items[0].href, "/classic-shooting-star-tee?text=los-angeles"); // its own place since 12/28 (John)
   assert.equal(checkoutBlock(STAR), null);
   // the links name real texts
   const sel = normalizeSelection(legacyPageProduct(get(STAR))!, { text: "joshua-tree" });
