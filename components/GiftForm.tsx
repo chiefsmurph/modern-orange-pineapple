@@ -51,19 +51,20 @@ export default function GiftForm({ slug, featured, others }: { slug: string; fea
   if (done) {
     return (
       <section className={styles.thanks} role="status" aria-live="polite">
-        <h2 className={styles.h2}>Thank you</h2>
-        <p className={styles.line}>We got your request for the {design.label}, size {size}. We will mail it to the address you gave us.</p>
-        <p className={styles.line}>That is all you need to do. We only used your address for this one shirt.</p>
+        <p className={styles.line}>Got it! Your {design.label} in size {size} is on the list. I&apos;ll order it and mail it to you. It can take a few weeks.</p>
         <p className={styles.line}>And if you&apos;d ever want to make a shirt together, I&apos;d love to send you some ideas.</p>
-        <p className={styles.line}>John</p>
+        <p className={styles.line}>John, MOP Clothing</p>
       </section>
     );
   }
 
   return (
     <>
+      <section className={styles.panel}>
+        <p className={styles.line}>I make shirts in LA, and I&apos;d love to send you one. It&apos;s free, no strings attached.</p>
+      </section>
       <section className={styles.featured} aria-label="Your shirt">
-        <p className={styles.kicker}>We picked this one for you</p>
+        <p className={styles.kicker}>I picked this one for you</p>
         <Image src={featured.image} alt={featured.alt} width={800} height={800} sizes="(max-width: 600px) 92vw, 460px" priority className={styles.big} />
         <h2 className={styles.h2}>{featured.label}</h2>
       </section>
@@ -106,11 +107,7 @@ export default function GiftForm({ slug, featured, others }: { slug: string; fea
         <input className={styles.hp} tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} />
         {error && <p className={styles.error} role="alert">{error}</p>}
         <button type="submit" className={styles.send} disabled={busy}>{busy ? "Sending..." : "Send me the shirt"}</button>
-        <ul className={styles.terms}>
-          <li>It is free. You do not have to buy anything.</li>
-          <li>You do not have to post about it or do anything in return.</li>
-          <li>We use your address only to mail you this shirt.</li>
-        </ul>
+        <p className={styles.terms}>No purchase, no post needed. I&apos;ll only use your address to mail this shirt.</p>
       </form>
     </>
   );

@@ -1,6 +1,7 @@
 "use client";
 // The bag button (top right on every page): a link to /bag with the item count.
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { bagCount, useBag } from "@/lib/bag";
 import styles from "./Bag.module.css";
 
@@ -16,6 +17,8 @@ export function BagIcon() {
 export default function BagButton() {
   const { lines } = useBag();
   const n = bagCount(lines);
+  // private gift pages stay free of shop chrome
+  if (usePathname()?.startsWith("/gift/")) return null;
   return (
     <Link href="/bag" className={styles.bagButton} aria-label={n ? `Bag, ${n} item${n === 1 ? "" : "s"}` : "Bag, empty"}>
       <BagIcon />

@@ -33,6 +33,9 @@ export type GiftPage = {
   /** Artist or band name, as it is greeted. */
   name: string;
   featured: GiftDesignKey;
+  /** Optional: a second pick, shown first in "Or pick a different one". */
+  second?: GiftDesignKey;
+  /** The other designs offered, in order. */
   others: GiftDesignKey[];
 };
 

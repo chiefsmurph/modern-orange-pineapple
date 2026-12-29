@@ -21,17 +21,16 @@ export default async function GiftPage({ params }: Props) {
   const page = getGiftPage(slug);
   if (!page) notFound();
   const featured = giftDesign(page.featured);
-  const others = page.others.map((k) => giftDesign(k)).filter((d): d is GiftDesign => !!d && d.live);
+  const others = [...(page.second ? [page.second] : []), ...page.others].map((k) => giftDesign(k)).filter((d): d is GiftDesign => !!d && d.live);
   if (!featured || !featured.live) notFound();
   return (
     <main className={styles.page}>
-      <p className={styles.brand}>MOP Clothing</p>
-      <h1 className={styles.headline}>Hi, {page.name}</h1>
-      <p className={styles.line}>
-        We would like to send you a shirt, free. You do not have to buy anything or post anything. Tell us where to mail it and we will.
-      </p>
+      <header className={styles.panel}>
+        <p className={styles.brand}>MOP Clothing</p>
+        <h1 className={styles.headline}>Hi, {page.name}</h1>
+      </header>
       <GiftForm slug={page.slug} featured={featured} others={others} />
-      <p className={styles.fine}>A private page, not listed on our site. mopclothing.com</p>
+      <p className={styles.fine}>A private page, not listed on our site.</p>
     </main>
   );
 }

@@ -111,3 +111,19 @@ test("the thank-you state carries John's note, and the form state does not", () 
   assert.match(thanks, /make a shirt together, I&apos;d love to send you some ideas/);
   assert.doesNotMatch(form, /make a shirt together/);
 });
+
+test("an optional second pick is offered and accepted, and the page copy is first person", async () => {
+  const page = { slug: "test-band-00000000", name: "Test Band", featured: "star-allover" as const, second: "rabbit-navy" as const, others: ["milky-way-allover" as const] };
+  giftPages.push(page);
+  try {
+    const { deps } = mk();
+    assert.equal((await handleGift({ ...good, slug: page.slug, design: "rabbit-navy", size: "S" }, { ip: "1" }, deps)).status, 200);
+    // a design not on that page is refused
+    assert.equal((await handleGift({ ...good, slug: page.slug, design: "otter-allover" }, { ip: "1" }, mk().deps)).status, 400);
+  } finally {
+    giftPages.pop();
+  }
+  const src = readFileSync(path.join(ROOT, "components/GiftForm.tsx"), "utf8");
+  for (const s of ["I make shirts in LA", "I picked this one for you", "No purchase, no post needed.", "is on the list", "John, MOP Clothing"]) assert.ok(src.includes(s), s);
+  assert.match(readFileSync(path.join(ROOT, "components/BagButton.tsx"), "utf8"), /startsWith\("\/gift\/"\)/);
+});

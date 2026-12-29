@@ -27,7 +27,7 @@ export async function handleGift(input: GiftInput, req: { ip: string }, deps: Gi
 
   const page = typeof input.slug === "string" ? getGiftPage(input.slug) : null;
   if (!page) return { status: 404, body: { ok: false, error: "This page was not found." } };
-  const allowed = [page.featured, ...page.others];
+  const allowed = [page.featured, ...(page.second ? [page.second] : []), ...page.others];
   const design = typeof input.design === "string" && allowed.includes(input.design as never) ? giftDesign(input.design) : null;
   if (!design || !design.live) return { status: 400, body: { ok: false, field: "design", error: "Please pick one of the shirts shown." } };
   const size = typeof input.size === "string" && design.sizes.includes(input.size) ? input.size : null;
