@@ -806,8 +806,8 @@ const products: { products: Product[] } = {
       vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QL3LR (Navy, Forest)", printedIn: "usa" },
       design: "classy-rabbit",
       images: {
-        Navy: ["/images/classic-naples-rabbit-tee/navy-front.webp", "/images/classic-naples-rabbit-tee/navy-model-front.webp"],
-        Forest: ["/images/classic-naples-rabbit-tee/forest-front.webp", "/images/classic-naples-rabbit-tee/forest-model-front.webp"],
+        Navy: ["/images/classic-naples-rabbit-tee/navy-front-v3.webp", "/images/classic-naples-rabbit-tee/navy-model-front-v3.webp"],
+        Forest: ["/images/classic-naples-rabbit-tee/forest-front-v3.webp", "/images/classic-naples-rabbit-tee/forest-model-front-v3.webp"],
       },
       shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,

@@ -122,7 +122,7 @@ test("the Naples and Pineapple links preview their own shirt", async () => {
   const { legacyShareMetaFor } = await import("../lib/share-meta.ts");
   const { existsSync } = await import("node:fs");
   const { default: products } = await import("../public/products.ts");
-  for (const [id, file] of [["classic-naples-rabbit-tee", "classic-naples-rabbit-tee-2"], ["classic-pineapple-tee", "classic-pineapple-tee-2"]]) {
+  for (const [id, file] of [["classic-naples-rabbit-tee", "classic-naples-rabbit-tee-3"], ["classic-pineapple-tee", "classic-pineapple-tee-2"]]) {
     const p = products.products.find((x) => x.id === id)!;
     const og = legacyShareMetaFor(p, undefined, "d").openGraph as { images: { url: string }[]; url: string };
     assert.equal(og.images[0].url, `https://mopclothing.com/images/share/${file}.jpg`);
