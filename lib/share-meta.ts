@@ -83,7 +83,7 @@ export const textShareImages: Record<string, Record<string, string>> = {
 /** Link preview for an older product as a whole (no text choice): same 1200x630 size, from the page's own photo. */
 export const legacyShareImages: Record<string, string> = {
   "classic-naples-rabbit-tee": "/images/share/classic-naples-rabbit-tee-2.jpg",
-  "classic-pineapple-tee": "/images/share/classic-pineapple-tee.jpg",
+  "classic-pineapple-tee": "/images/share/classic-pineapple-tee-2.jpg",
 };
 
 /** The preview for an older product's page; `text` is the canonical text value in the link (or undefined). */

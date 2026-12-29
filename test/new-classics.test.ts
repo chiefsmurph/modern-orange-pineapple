@@ -32,15 +32,15 @@ test("favorites lead with the new order, each card has its own link and picture"
 
 test("regular pelican, rabbit, star, white and red bolt, plain Desert Visitors, Floatie and Nolli are in More Classics", () => {
   const more = homeSections().find((s) => s.id === "more-classics")!.cards.map((c) => c.href);
-  for (const h of ["/classic-pelican-tee", "/classic-rabbit-tee?color=Navy", "/classic-star-tee", "/classic-bolt-tee", "/classic-ufo-desert-alpaca-tee", "/classic-ufo-floatie-alpaca-tee", "/classic-nolli-tee"])
+  for (const h of ["/classic-pelican-tee", "/classic-rabbit-tee?color=Navy", "/classic-star-tee", "/classic-bolt-tee?color=Red", "/classic-ufo-desert-alpaca-tee", "/classic-ufo-floatie-alpaca-tee", "/classic-nolli-tee"])
     assert.ok(more.includes(h), h);
   checkEveryProductShowsOnce();
 });
 
-test("Pineapple: QKLWY Natural, sizes S to 2XL, same price as the other classics", () => {
+test("Pineapple: QKLWY White (default), sizes S to 2XL, same price as the other classics", () => {
   for (const size of SIZES) {
     const { item, shippingCents } = buildItem("classic-pineapple-tee", { size }, 1, {}, { now: BEFORE });
-    assert.deepEqual(item.yoycol, { designCode: "QKLWY", skuCode: `ADS-2MTXMD79-QKLWY-E8E7E0-${size}` });
+    assert.deepEqual(item.yoycol, { designCode: "QKLWY", skuCode: `ADS-2MTXMD79-QKLWY-FFFFFF-${size}` });
     assert.equal(item.unitAmount + shippingCents, size === "2XL" ? 2973 : 2773);
   }
   assert.throws(() => buildItem("classic-pineapple-tee", { size: "3XL" }, 1, {}), /invalid size/);

@@ -63,6 +63,7 @@ export const favoriteClassics = (env?: Record<string, string | undefined>): Favo
 
 /** John 12/28: the Space Alpaca leads; the Sky Tee shows another sky, since Orbital Sunset is the Space Alpaca's background. */
 export const FAVORITE_ALLOVERS: Favorite[] = [
+  { slug: "blue-sky-cotton-shorts" }, // the shorts lead, right under the classics (John 12/28)
   {
     slug: "supersize-alpaca-tee",
     query: "color=Space",
@@ -75,5 +76,4 @@ export const FAVORITE_ALLOVERS: Favorite[] = [
   { slug: "coast-tee" },
   { slug: "curious-otter-allover-tee" },
   { slug: "sky-tee", query: "sky=milky-way", image: "/images/catalog/sky-tee/milky-way-flat.6a872c1f.webp" },
-  { slug: "gold-stripes" },
 ];

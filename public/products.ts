@@ -704,16 +704,19 @@ const products: { products: Product[] } = {
     {
       id: "classic-pineapple-tee",
       collection: "classic-tees",
-      // NEW (12/28): off sale until MOP_NEW_CLASSICS=1. Gildan 5000 via Yoycol (SPU 2MTXMD79 / template QKLWY Natural,
+      // NEW (12/28): off sale until MOP_NEW_CLASSICS=1. Gildan 5000 via Yoycol (SPU 2MTXMD79 / template QKLWY, White first (John 12/28) and Natural,
       // lib/orders/yoycol-config.ts). Same price and sizes as the other Classic Tees: $27.73, $29.73 in 2XL, free shipping.
       title: "Pineapple Classic Tee",
       description:
-        "A pineapple in sunglasses with a pink straw, floating on a pink and white ring, with Modern Orange Pineapple lettered underneath.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Natural\n- Made to order, ships in about 1-2 weeks",
+        "A pineapple in sunglasses with a pink straw, floating on a pink and white ring, with Modern Orange Pineapple lettered underneath.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Colors: White, Natural\n- Made to order, ships in about 1-2 weeks",
       price: 27.73,
       sizePrices: { "2XL": 29.73 },
-      options: { size: ["S", "M", "L", "XL", "2XL"] },
-      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QKLWY", printedIn: "usa" },
-      images: ["/images/classic-pineapple-tee/front.jpg"],
+      options: { color: ["White", "Natural"], size: ["S", "M", "L", "XL", "2XL"] },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QKLWY (White, Natural)", printedIn: "usa" },
+      images: {
+        White: ["/images/classic-pineapple-tee/white-front.webp", "/images/classic-pineapple-tee/white-model-front.webp"],
+        Natural: ["/images/classic-pineapple-tee/front.jpg"],
+      },
       previewFlag: "new-classics",
       shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,

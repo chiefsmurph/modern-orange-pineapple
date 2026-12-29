@@ -69,8 +69,8 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
   "classic-rabbit-tee": classic("QKRTB", CLASSIC_SAND, "Rabbit - Sand"),
   // Naples golf rabbit (John 12/28): one template, QL3LR, for both colours; Navy is the default, Forest is in classicColorways.
   "classic-naples-rabbit-tee": classic("QL3LR", "222953", "Naples Golf Rabbit - Navy"),
-  // Pineapple Classic (12/28, behind MOP_NEW_CLASSICS): template QKLWY, Natural.
-  "classic-pineapple-tee": classic("QKLWY", CLASSIC_NATURAL, "Pineapple - Natural"),
+  // Pineapple Classic (12/28, behind MOP_NEW_CLASSICS): template QKLWY; White is the default, Natural is in classicColorways.
+  "classic-pineapple-tee": classic("QKLWY", "FFFFFF", "Pineapple - White"),
   // Template 13560173 "Clouds Cotton Shorts", shorts 3MPXZT40.
   "blue-sky-cotton-shorts": {
     spu: "3MPXZT40",
@@ -105,6 +105,10 @@ export const classicColorways: Record<string, Record<string, YoycolProduct>> = {
   "classic-naples-rabbit-tee": {
     Navy: classic("QL3LR", "222953", "Naples Golf Rabbit - Navy"),
     Forest: classic("QL3LR", "193129", "Naples Golf Rabbit - Forest"),
+  },
+  "classic-pineapple-tee": {
+    White: classic("QKLWY", "FFFFFF", "Pineapple - White"),
+    Natural: classic("QKLWY", CLASSIC_NATURAL, "Pineapple - Natural"),
   },
   // Navy (12/28): its own template, QL3RU, whose art has the white outline.
   "classic-rabbit-tee": {

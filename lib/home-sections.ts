@@ -9,7 +9,7 @@ export type HomeSection = { id: string; heading: string; jump: string; sub?: str
 export const slugOf = (card: ShopCard) => card.href.split("?")[0].replace(/^\//, "");
 
 /** Older all-over products that carry no catalog `group`. */
-const LEGACY_ALLOVERS = ["supersize-alpaca-tee"];
+const LEGACY_ALLOVERS = ["supersize-alpaca-tee", "blue-sky-cotton-shorts"];
 const isAllOver = (c: ShopCard) => c.group === "allover" || LEGACY_ALLOVERS.includes(slugOf(c)) || /all-over/i.test(c.title);
 const isWomens = (c: ShopCard) => /(crop-top|tank|dress)/.test(slugOf(c));
 const isEmbroidered = (c: ShopCard) => /(polo|snapback)/.test(slugOf(c));
@@ -34,19 +34,20 @@ const pickFavorites = (cards: ShopCard[], favs: Favorite[]): ShopCard[] =>
 
 /**
  * More Classics (John 12/28: "too many natural shirts in the middle of the page"): this order keeps two pale
- * shirts from sitting side by side, and the Rabbit card opens on Navy. Anything not listed goes last.
+ * shirts from sitting side by side, the Rabbit card opens on Navy and the Bolt on Red. Anything not listed goes last.
  */
 const MORE_CLASSICS_ORDER = [
   "classic-ufo-desert-alpaca-tee", // light blue
   "classic-ufo-floatie-alpaca-tee", // light pink
   "classic-star-tee", // natural
   "classic-rabbit-tee", // navy
-  "classic-bolt-tee", // white
+  "classic-bolt-tee", // red
   "classic-pelican-tee", // natural
   "classic-nolli-tee", // white
 ];
 const MORE_CLASSICS_LEAD: Favorite[] = [
   { slug: "classic-rabbit-tee", query: "color=Navy", image: "/images/classic-rabbit-tee/navy-front.webp" },
+  { slug: "classic-bolt-tee", query: "color=Red", image: "/images/classic-bolt-tee/red-front-small.webp" },
 ];
 const arrangeMore = (cards: ShopCard[]): ShopCard[] => {
   const rank = (c: ShopCard) => (MORE_CLASSICS_ORDER.indexOf(slugOf(c)) + 1 || Infinity);
