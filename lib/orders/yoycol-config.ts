@@ -393,6 +393,7 @@ export const PHONE_CASE_TEMPLATES: Record<string, Record<PhoneSeries, string>> =
   "sea-lion-phone-case": { "14-15": "QL4NG", "16": "QKS7S", "17": "QL4NE" }, // the medium sea lion
   "pelican-clouds-phone-case": { "14-15": "QKS49", "16": "QKS4K", "17": "QKS4C" }, // final
   "rabbit-phone-case": { "14-15": "QL4NL", "16": "QKS81", "17": "QL4NK" }, // the gold portrait frame
+  "sea-otter-phone-case": { "14-15": "QL4QZ", "16": "QL4QU", "17": "QL4QW" }, // the close up (John 12/28)
 };
 
 export const isPhoneCase = (slug: string) => slug in PHONE_CASE_TEMPLATES;

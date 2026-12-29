@@ -42,6 +42,7 @@ const LEGACY_CHECKOUT_JPEG: Record<string, string> = {
   "sea-lion-phone-case": "/images/sea-lion-phone-case/checkout.jpg",
   "pelican-clouds-phone-case": "/images/pelican-clouds-phone-case/checkout.jpg",
   "rabbit-phone-case": "/images/rabbit-phone-case/checkout.jpg",
+  "sea-otter-phone-case": "/images/sea-otter-phone-case/checkout.jpg",
 };
 
 /** Same idea as LEGACY_CHECKOUT_JPEG, for an older product with a color option: one JPEG per color. */

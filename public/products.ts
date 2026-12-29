@@ -914,6 +914,23 @@ const products: { products: Product[] } = {
       sizeNote: "Pick your exact iPhone model. This case fits iPhone 14, 15, 16 and 17 models only.",
       pageBackground: false,
     },
+    {
+      id: "sea-otter-phone-case",
+      // Yoycol TPU phone case (SPUs and templates per iPhone series: lib/orders/yoycol-config.ts PHONE_CASE_TEMPLATES). $24.67, free shipping:
+      // shipping cost 0 (Yoycol's ~$5.75 US shipping comes out of the price).
+      title: "Sea Otter Phone Case",
+      description:
+        "A sea otter floating in calm blue water, looking right at you.\n\n- Fits iPhone 14 to 17 only (no Android yet)\n- Clear slim TPU case, glossy back print\n- Made to order, ships in about 2-3 weeks",
+      price: 24.67,
+      options: { model: ["iPhone 14", "iPhone 14 Plus", "iPhone 14 Pro", "iPhone 14 Pro Max", "iPhone 15", "iPhone 15 Plus", "iPhone 15 Pro", "iPhone 15 Pro Max", "iPhone 16", "iPhone 16 Plus", "iPhone 16 Pro", "iPhone 16 Pro Max", "iPhone 17", "iPhone 17 Air", "iPhone 17 Pro", "iPhone 17 Pro Max"] },
+      vendor: { platform: "yoycol", productId: "SPU 2ACPPG23 / 2ACPPG37 / 2ACPPG35", delivery: "case" },
+      design: "curious-otter",
+      images: ["/images/sea-otter-phone-case/in-hand.webp", "/images/sea-otter-phone-case/single.webp", "/images/sea-otter-phone-case/iphone-16.webp", "/images/sea-otter-phone-case/iphone-17.webp"],
+      shipping: { name: "Free shipping", cost: 0 },
+      freeShippingMode: true,
+      sizeNote: "Pick your exact iPhone model. This case fits iPhone 14, 15, 16 and 17 models only.",
+      pageBackground: false,
+    },
   ],
 };
 

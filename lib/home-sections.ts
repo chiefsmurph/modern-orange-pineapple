@@ -2,6 +2,7 @@
 // except John's favorites (lib/home-favorites.ts): every card comes from the
 // catalog (classicCards + homeCards) and falls into exactly one section.
 import { classicCards, homeCards, type ShopCard } from "./shop-cards.ts";
+import { hiddenFromHome } from "./catalog/copy.ts";
 import { FAVORITE_ALLOVERS, favoriteClassics, type Favorite } from "./home-favorites.ts";
 
 export type HomeSection = { id: string; heading: string; jump: string; sub?: string; cards: ShopCard[] };
@@ -62,7 +63,8 @@ const CLASSIC_SUB = "Gildan heavyweight cotton. Free shipping.";
 export function homeSections(): HomeSection[] {
   const classics = classicCards();
   const classicSet = new Set(classics.map(slugOf));
-  const rest = homeCards().filter((c) => !classicSet.has(slugOf(c)));
+  // the old big-character Dusk and Night are off the home page (John 12/28); their pages still work
+  const rest = homeCards().filter((c) => !classicSet.has(slugOf(c)) && !hiddenFromHome.includes(slugOf(c)));
   const allOvers = rest.filter(isAllOver);
   const cases = rest.filter(isPhoneCaseCard);
   const others = rest.filter((c) => !isAllOver(c) && !isPhoneCaseCard(c));

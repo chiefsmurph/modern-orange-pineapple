@@ -78,4 +78,5 @@ export const FAVORITE_ALLOVERS: Favorite[] = [
   { slug: "coast-tee" },
   { slug: "curious-otter-allover-tee" },
   { slug: "sky-tee", query: "sky=milky-way", image: "/images/catalog/sky-tee/milky-way-flat.6a872c1f.webp" },
+  { slug: "gold-stripes" },
 ];

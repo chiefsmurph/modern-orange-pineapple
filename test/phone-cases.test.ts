@@ -10,11 +10,11 @@ import { shopProducts } from "../lib/catalog/index.ts";
 import { normalizeSelection } from "../lib/catalog/select.ts";
 import { legacyPageProduct } from "../lib/product-page.ts";
 
-const SLUGS = ["sea-lion-phone-case", "pelican-clouds-phone-case", "rabbit-phone-case"];
+const SLUGS = ["sea-lion-phone-case", "pelican-clouds-phone-case", "rabbit-phone-case", "sea-otter-phone-case"];
 const find = (slug: string) => legacy.products.find((p) => p.id === slug)!;
 
-test("three cases: title, all 16 models, price, free shipping, copy rules", () => {
-  assert.deepEqual(SLUGS.map((s) => find(s).title), ["Sea Lion Phone Case", "Pelican Clouds Phone Case", "Rabbit Phone Case"]);
+test("the cases: title, all 16 models, price, free shipping, copy rules", () => {
+  assert.deepEqual(SLUGS.map((s) => find(s).title), ["Sea Lion Phone Case", "Pelican Clouds Phone Case", "Rabbit Phone Case", "Sea Otter Phone Case"]);
   for (const slug of SLUGS) {
     const p = find(slug);
     assert.deepEqual(p.options.model, Object.keys(PHONE_MODELS));
@@ -37,11 +37,12 @@ test("templates: one per design and iPhone series", () => {
   assert.deepEqual(PHONE_CASE_TEMPLATES["pelican-clouds-phone-case"], { "14-15": "QKS49", "16": "QKS4K", "17": "QKS4C" });
   assert.deepEqual(PHONE_CASE_TEMPLATES["sea-lion-phone-case"], { "14-15": "QL4NG", "16": "QKS7S", "17": "QL4NE" });
   assert.deepEqual(PHONE_CASE_TEMPLATES["rabbit-phone-case"], { "14-15": "QL4NL", "16": "QKS81", "17": "QL4NK" });
+  assert.deepEqual(PHONE_CASE_TEMPLATES["sea-otter-phone-case"], { "14-15": "QL4QZ", "16": "QL4QU", "17": "QL4QW" });
   assert.deepEqual(PHONE_SERIES_SPU, { "14-15": "2ACPPG23", "16": "2ACPPG37", "17": "2ACPPG35" });
 });
 
 test("iPhone 16 orders the right template and SKU", () => {
-  for (const [slug, code] of [["sea-lion-phone-case", "QKS7S"], ["pelican-clouds-phone-case", "QKS4K"], ["rabbit-phone-case", "QKS81"]]) {
+  for (const [slug, code] of [["sea-lion-phone-case", "QKS7S"], ["pelican-clouds-phone-case", "QKS4K"], ["rabbit-phone-case", "QKS81"], ["sea-otter-phone-case", "QL4QU"]]) {
     const { item, shippingCents } = buildItem(slug, { model: "iPhone 16" }, 1, {});
     assert.equal(item.supplier, "yoycol");
     assert.deepEqual(item.yoycol, { designCode: code, skuCode: "ADS-2ACPPG37-00000-FFFFFF-iPhone 16" });

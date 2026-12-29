@@ -18,12 +18,12 @@ test("every product on the home page shows, and no two cards share a link (new c
   assert.deepEqual(homeSections()[0].cards.map(slugOf), FAVORITE_CLASSICS_BASIC.map((f) => f.slug));
 });
 
-test("section order, no empty sections, favorites capped at 6", () => {
+test("section order, no empty sections, favorites stay short", () => {
   const ids = homeSections().map((s) => s.id);
   const order = ["favorite-classics", "favorite-all-overs", "more-classics", "more-all-overs", "womens", "embroidered", "phone-cases", "more"];
   assert.deepEqual(ids, order.filter((i) => ids.includes(i)));
   for (const s of homeSections()) assert.ok(s.cards.length > 0, s.id);
-  assert.ok(FAVORITE_CLASSICS.length <= 6 && FAVORITE_ALLOVERS.length <= 6);
+  assert.ok(FAVORITE_CLASSICS.length <= 6 && FAVORITE_ALLOVERS.length <= 7);
 });
 
 test("favorites are on sale, hidden ones are skipped, and the old Dusk/Night never lead", () => {
