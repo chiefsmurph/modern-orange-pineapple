@@ -53,12 +53,6 @@ test("places: Florida Gulf Coast holds the Gulf Coast Tee with its real price an
   assert.ok(!/, CA/.test(fl.blurb + fl.items[0].line));
 });
 
-test("places: Oceanside all-over uses the v5C front and the seagull back", () => {
-  const ao = getPlace("oceanside")!.items.find((i) => i.kind === "allover")!;
-  assert.match(ao.images[1].alt, /seagull/);
-  assert.equal(ao.href, undefined);
-});
-
 test("sitemap: sold products, places and info pages in; retired, coming-soon, preview, checkout out", async () => {
   const { sitemapPaths } = await import("../lib/sitemap.ts");
   const { default: robots } = await import("../app/robots.ts");
@@ -122,7 +116,7 @@ test("the Naples and Pineapple links preview their own shirt", async () => {
   const { legacyShareMetaFor } = await import("../lib/share-meta.ts");
   const { existsSync } = await import("node:fs");
   const { default: products } = await import("../public/products.ts");
-  for (const [id, file] of [["classic-naples-rabbit-tee", "classic-naples-rabbit-tee-3"], ["classic-pineapple-tee", "classic-pineapple-tee-2"]]) {
+  for (const [id, file] of [["classic-naples-rabbit-tee", "classic-naples-rabbit-tee-4"], ["classic-pineapple-tee", "classic-pineapple-tee-2"]]) {
     const p = products.products.find((x) => x.id === id)!;
     const og = legacyShareMetaFor(p, undefined, "d").openGraph as { images: { url: string }[]; url: string };
     assert.equal(og.images[0].url, `https://mopclothing.com/images/share/${file}.jpg`);
@@ -150,4 +144,14 @@ test("places: La Jolla sells the sea lion tee (QKTQN Natural) at the classic pri
   assert.deepEqual(buildItem(slug, { size: "L" }, 1, {}).item.yoycol, { designCode: "QKTQN", skuCode: "ADS-2MTXMD79-QKTQN-E8E7E0-L" });
   assert.ok(sitemapPaths().includes(`/${slug}`));
   assert.ok(!homeSections().flatMap((s) => s.cards).some((c) => slugOf(c) === slug));
+});
+
+test("Oceanside all-over and Joshua Tree UFO tee: for sale from their places, exact Yoycol SKUs", async () => {
+  const { itemPrice } = await import("../lib/places.ts");
+  const { buildItem } = await import("../lib/orders/build-items.ts");
+  const by = (slug: string, id: string) => getPlace(slug)!.items.find((i) => i.id === id)!;
+  assert.equal(itemPrice(by("oceanside", "oceanside-allover")), "$44.76");
+  assert.equal(itemPrice(by("joshua-tree", "jt-ufo-tortoise")), "$27.73");
+  assert.deepEqual(buildItem("oceanside-pelican-allover-tee", { size: "L" }, 1, {}).item.yoycol, { designCode: "QKRU1", skuCode: "ADS-3MTXVYM32-00000-FFFFFF-XL" });
+  assert.deepEqual(buildItem("classic-joshua-tree-ufo-tee", { size: "L" }, 1, {}).item.yoycol, { designCode: "Q8UWH", skuCode: "ADS-2MTXMD79-Q8UWH-B3C6E7-L" });
 });

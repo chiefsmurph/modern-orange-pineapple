@@ -25,7 +25,15 @@ export type Favorite = {
 
 /** The layout that leads with the new shirts: used while MOP_NEW_CLASSICS=1 (lib/preview-flags.ts). John 12/28. */
 export const FAVORITE_CLASSICS: Favorite[] = [
-  { slug: "classic-shooting-star-tee" }, // text choices: no text on navy, Los Angeles, Joshua Tree (needs MOP_SHOOTING_STAR)
+  {
+    // Joshua Tree leads (John 12/28); Los Angeles and the plain navy one are choices on its page (needs MOP_SHOOTING_STAR)
+    slug: "classic-shooting-star-tee",
+    query: "text=joshua-tree",
+    image: "/images/classic-shooting-star-tee/joshua-tree-front.webp",
+    title: "Joshua Tree Shooting Star Classic Tee",
+    shortTitle: "Joshua Tree Shooting Star",
+    only: true,
+  },
   {
     slug: "classic-pelican-tee",
     query: "color=Military%20Green",
@@ -44,7 +52,7 @@ export const FAVORITE_CLASSICS: Favorite[] = [
   {
     slug: "classic-ufo-desert-alpaca-tee",
     query: "text=palm-springs",
-    image: "/images/places/ps-desert-visitors.webp",
+    image: "/images/classic-ufo-desert-alpaca-tee/palm-springs-gold-front.webp",
     title: "UFO Desert Visitors Palm Springs Classic Tee",
     shortTitle: "Desert Visitors Palm Springs Classic",
   },
@@ -65,6 +73,7 @@ export const favoriteClassics = (env?: Record<string, string | undefined>): Favo
 
 /** John 12/28: the Space Alpaca leads; the Sky Tee shows another sky, since Orbital Sunset is the Space Alpaca's background. */
 export const FAVORITE_ALLOVERS: Favorite[] = [
+  { slug: "oceanside-pelican-allover-tee" },
   { slug: "blue-sky-cotton-shorts" }, // the shorts lead, right under the classics (John 12/28)
   {
     slug: "supersize-alpaca-tee",
@@ -73,7 +82,6 @@ export const FAVORITE_ALLOVERS: Favorite[] = [
     title: "Space Alpaca All-Over Tee",
     shortTitle: "Space Alpaca",
   },
-  // The Oceanside pelican all-over goes here (second) once it can be bought.
   { slug: "day-all-over" },
   { slug: "coast-tee" },
   { slug: "curious-otter-allover-tee" },

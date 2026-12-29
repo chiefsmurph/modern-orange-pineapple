@@ -18,7 +18,7 @@ test("favorites lead with the new order, each card has its own link and picture"
   const fav = homeSections()[0];
   assert.equal(fav.id, "favorite-classics");
   assert.deepEqual(fav.cards.map((c) => c.href), [
-    "/classic-shooting-star-tee",
+    "/classic-shooting-star-tee?text=joshua-tree",
     "/classic-pelican-tee?color=Military%20Green",
     "/classic-big-alpaca-tee",
     "/classic-bolt-tee?color=Red",

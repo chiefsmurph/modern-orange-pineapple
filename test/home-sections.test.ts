@@ -23,14 +23,15 @@ test("section order, no empty sections, favorites stay short", () => {
   const order = ["favorite-classics", "favorite-all-overs", "more-classics", "more-all-overs", "womens", "embroidered", "phone-cases", "more"];
   assert.deepEqual(ids, order.filter((i) => ids.includes(i)));
   for (const s of homeSections()) assert.ok(s.cards.length > 0, s.id);
-  assert.ok(FAVORITE_CLASSICS.length <= 6 && FAVORITE_ALLOVERS.length <= 7);
+  assert.ok(FAVORITE_CLASSICS.length <= 6 && FAVORITE_ALLOVERS.length <= 8);
 });
 
 test("favorites are on sale, hidden ones are skipped, and the old Dusk/Night never lead", () => {
   const byId = Object.fromEntries(homeSections().map((s) => [s.id, s.cards.map(slugOf)]));
   assert.ok(byId["favorite-classics"].includes("classic-pelican-tee"));
   assert.ok(!(byId["favorite-all-overs"] ?? []).some((s) => /dusk|night/.test(s)));
-  assert.ok(!JSON.stringify(byId).includes("oceanside"));
+  assert.equal(byId["favorite-all-overs"][0], "oceanside-pelican-allover-tee"); // leads (John 12/28)
+  assert.ok(!JSON.stringify(byId).includes("classic-oceanside"));
   assert.ok(byId.womens.includes("clouds-skater-dress") && byId.womens.includes("star-crop-top"));
   assert.ok(byId.embroidered.includes("star-snapback") && byId.embroidered.includes("rabbit-polo"));
 });

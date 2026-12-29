@@ -76,7 +76,7 @@ export const textShareImages: Record<string, Record<string, string>> = {
     "Joshua Tree": "/images/share/classic-shooting-star-tee--joshua-tree.jpg",
   },
   "classic-ufo-desert-alpaca-tee": {
-    "Palm Springs": "/images/share/classic-ufo-desert-alpaca-tee--palm-springs.jpg",
+    "Palm Springs": "/images/share/classic-ufo-desert-alpaca-tee--palm-springs-2.jpg",
   },
   "curious-otter-allover-tee": {
     "Morro Bay": "/images/share/curious-otter-allover-tee--morro-bay.jpg",
@@ -89,8 +89,10 @@ export const legacyShareImages: Record<string, string> = {
   "pelican-clouds-phone-case": "/images/share/pelican-clouds-phone-case.jpg",
   "sea-otter-phone-case": "/images/share/sea-otter-phone-case.jpg",
   "rabbit-phone-case": "/images/share/rabbit-phone-case.jpg",
+  "classic-joshua-tree-ufo-tee": "/images/share/classic-joshua-tree-ufo-tee.jpg",
+  "oceanside-pelican-allover-tee": "/images/share/oceanside-pelican-allover-tee.jpg",
   "classic-la-jolla-sea-lion-tee": "/images/share/classic-la-jolla-sea-lion-tee.jpg",
-  "classic-naples-rabbit-tee": "/images/share/classic-naples-rabbit-tee-3.jpg",
+  "classic-naples-rabbit-tee": "/images/share/classic-naples-rabbit-tee-4.jpg",
   "classic-pineapple-tee": "/images/share/classic-pineapple-tee-2.jpg",
 };
 

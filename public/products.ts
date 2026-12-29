@@ -593,6 +593,23 @@ const products: { products: Product[] } = {
       pageBackground: false,
     },
     {
+      id: "oceanside-pelican-allover-tee",
+      // Yoycol all-over tee (template QKRU1, lib/orders/yoycol-config.ts), John 12/28. Same blank, price and one-size-up shift as the
+      // Curious Otter. The pelican is JCM's: $1.50 royalty.
+      title: "Oceanside Pelican All-Over Tee",
+      description:
+        "The pelican on his piling in a big blue Oceanside sky, clouds printed edge to edge, with a seagull soaring across the back.\n\n- All-over print, 100% cotton\n- Regular fit with classic O-neck\n- Fabric weight: 190 g/m²\n- Made to order, ships in about 3-4 weeks",
+      price: 37.24,
+      options: { size: ["XS", "S", "M", "L", "XL", "2XL"] },
+      vendor: { platform: "yoycol", productId: "SPU 3MTXVYM32 / design QKRU1" },
+      design: "pelican-classic",
+      images: ["/images/oceanside-pelican-allover-tee/model-front.webp", "/images/oceanside-pelican-allover-tee/model-back.webp"],
+      shipping: { name: "Standard Shipping", cost: 752 },
+      freeShippingMode: true,
+      sizeNote: "True to size: order your normal size.",
+      pageBackground: false,
+    },
+    {
       id: "classic-big-alpaca-tee",
       collection: "classic-tees",
       // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template Q9815, lib/orders/yoycol-config.ts). $27.73, $29.73 in 2XL, free shipping:
@@ -617,18 +634,18 @@ const products: { products: Product[] } = {
       // shipping cost 0 (Yoycol's ~$6.19 US shipping comes out of the price).
       title: "UFO Desert Visitors Alpaca Classic Tee",
       description:
-        "An alpaca in shades under a desert sunset, with a UFO on a visit. Out of this world.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Light Blue (Palm Springs: Natural)\n- Made to order, ships in about 1-2 weeks",
+        "An alpaca in shades under a desert sunset, with a UFO on a visit. Out of this world.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Light Blue (Palm Springs: Light Gold)\n- Made to order, ships in about 1-2 weeks",
       price: 27.73,
       sizePrices: { "2XL": 29.73 },
-      // Text (12/28): "No city" is today's shirt (Q9824) and the default; "Palm Springs" is QKLVQ, same Natural blank
+      // Text (12/28): "No city" is today's shirt (Q9824) and the default; "Palm Springs" is QL4V5 on Light Gold, with cream and navy lettering so it reads
       // (lib/orders/yoycol-config.ts yoycolTextProducts). Same price.
       options: { text: ["No city", "Palm Springs"], size: ["S", "M", "L", "XL", "2XL"] },
-      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q9824 (No city), QKLVQ (Palm Springs)", printedIn: "usa" },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q9824 (No city), QL4V5 (Palm Springs, Light Gold)", printedIn: "usa" },
       design: "smoking-alpaca",
       images: ["/images/classic-ufo-desert-alpaca-tee/light-blue-front.webp", "/images/classic-ufo-desert-alpaca-tee/light-blue-model-front.webp"],
       textImages: {
         "No city": ["/images/classic-ufo-desert-alpaca-tee/light-blue-front.webp", "/images/classic-ufo-desert-alpaca-tee/light-blue-model-front.webp"],
-        "Palm Springs": ["/images/places/ps-desert-visitors.webp", "/images/places/ps-desert-visitors-model.webp"],
+        "Palm Springs": ["/images/classic-ufo-desert-alpaca-tee/palm-springs-gold-front.webp", "/images/classic-ufo-desert-alpaca-tee/palm-springs-gold-model-front.webp"],
       },
       shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,
@@ -823,6 +840,23 @@ const products: { products: Product[] } = {
       pageBackground: false,
     },
     {
+      id: "classic-joshua-tree-ufo-tee",
+      collection: "classic-tees",
+      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template Q8UWH, Light Blue; lib/orders/yoycol-config.ts). Same price and sizes as the
+      // other Classic Tees. Sold from /places/joshua-tree, not the home page.
+      title: "Joshua Tree UFO Classic Tee",
+      description:
+        "A UFO beaming up a tortoise over the boulders, with Joshua Tree, California underneath.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Color: Light Blue\n- Made to order, ships in about 1-2 weeks",
+      price: 27.73,
+      sizePrices: { "2XL": 29.73 },
+      options: { size: ["S", "M", "L", "XL", "2XL"] },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design Q8UWH", printedIn: "usa" },
+      images: ["/images/classic-joshua-tree-ufo-tee/light-blue-front.webp"],
+      shipping: { name: "Free shipping", cost: 0 },
+      freeShippingMode: true,
+      pageBackground: false,
+    },
+    {
       id: "classic-naples-rabbit-tee",
       collection: "classic-tees",
       // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template QL3LR, Navy and Forest, lib/orders/yoycol-config.ts). Same price and sizes as the
@@ -836,8 +870,8 @@ const products: { products: Product[] } = {
       vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QL3LR (Navy, Forest)", printedIn: "usa" },
       design: "classy-rabbit",
       images: {
-        Navy: ["/images/classic-naples-rabbit-tee/navy-front-v3.webp", "/images/classic-naples-rabbit-tee/navy-model-front-v3.webp"],
-        Forest: ["/images/classic-naples-rabbit-tee/forest-front-v3.webp", "/images/classic-naples-rabbit-tee/forest-model-front-v3.webp"],
+        Navy: ["/images/classic-naples-rabbit-tee/navy-front-v4.webp", "/images/classic-naples-rabbit-tee/navy-model-front-v4.webp"],
+        Forest: ["/images/classic-naples-rabbit-tee/forest-front-v4.webp", "/images/classic-naples-rabbit-tee/forest-model-front-v4.webp"],
       },
       shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,

@@ -43,7 +43,7 @@ const TABLE: [string, string, string | undefined, string, string][] = [
   [STAR, "Los Angeles", "Black", "QKTPM", "000000"],
   [STAR, "Joshua Tree", "Black", "QKTPP", "000000"],
   [UFO, "No city", undefined, "Q9824", "B3C6E7"],
-  [UFO, "Palm Springs", undefined, "QKLVQ", "E8E7E0"],
+  [UFO, "Palm Springs", undefined, "QL4V5", "F2B150"],
 ];
 
 test("every text x size of every text product orders the exact Yoycol template and SKU", () => {
@@ -136,7 +136,7 @@ test("old links, bags, feed ids and orders without a text keep working", () => {
   assert.equal(mb.unitAmount, otter.unitAmount);
   // an env override still works for the default text and for a named one
   assert.equal(buildItem(UFO, { text: "No city", size: "M" }, 1, { YOYCOL_DESIGN_CODES: `${UFO}=ZZZZZ` }).item.yoycol!.designCode, "ZZZZZ");
-  assert.equal(buildItem(UFO, { text: "Palm Springs", size: "M" }, 1, { YOYCOL_DESIGN_CODES: `${UFO}=ZZZZZ` }).item.yoycol!.designCode, "QKLVQ");
+  assert.equal(buildItem(UFO, { text: "Palm Springs", size: "M" }, 1, { YOYCOL_DESIGN_CODES: `${UFO}=ZZZZZ` }).item.yoycol!.designCode, "QL4V5");
   assert.equal(buildItem(UFO, { text: "Palm Springs", size: "M" }, 1, { YOYCOL_DESIGN_CODES: `${UFO}:Palm Springs=YYYYY` }).item.yoycol!.designCode, "YYYYY");
   // a legacy feed/Meta id for the default UFO is unchanged; Palm Springs gets its own
   assert.equal(feedId(UFO, { text: "No city", size: "M" }), "classic-ufo-desert-alpaca-tee-m");
@@ -213,7 +213,7 @@ test("customer confirmation and John's order email name the text; photos follow 
   assert.match(email.text, /Joshua Tree · Black · M/);
   const order = orderEmail({ items: [item], customer: { name: "A", email: "", phone: "", address: {} }, amount_total: 2773, livemode: false, session_id: "s", order_ref: "mop-1" } as any, {}, []);
   assert.match(order.subject, /Joshua Tree · Black · M/);
-  assert.equal(imageFor(UFO, { text: "Palm Springs", size: "M" }), "https://mopclothing.com/images/places/ps-desert-visitors.webp");
+  assert.equal(imageFor(UFO, { text: "Palm Springs", size: "M" }), "https://mopclothing.com/images/classic-ufo-desert-alpaca-tee/palm-springs-gold-front.webp");
   assert.equal(imageFor(UFO, { size: "M" }), "https://mopclothing.com/images/classic-ufo-desert-alpaca-tee/light-blue-front.webp");
 });
 
@@ -250,7 +250,7 @@ test("page: Text picker first, photos follow the text, deep link ?text=joshua-tr
   assert.equal(normalizeSelection(ufo, {}).text, "No city");
   assert.equal(normalizeSelection(ufo, { text: "palm-springs" }).text, "Palm Springs");
   assert.deepEqual(imagesFor(ufo, { text: "No city" }), ["/images/classic-ufo-desert-alpaca-tee/light-blue-front.webp", "/images/classic-ufo-desert-alpaca-tee/light-blue-model-front.webp"]);
-  assert.deepEqual(imagesFor(ufo, { text: "Palm Springs" }), ["/images/places/ps-desert-visitors.webp", "/images/places/ps-desert-visitors-model.webp"]);
+  assert.deepEqual(imagesFor(ufo, { text: "Palm Springs" }), ["/images/classic-ufo-desert-alpaca-tee/palm-springs-gold-front.webp", "/images/classic-ufo-desert-alpaca-tee/palm-springs-gold-model-front.webp"]);
   // the other options keep matching exactly as before (no slug matching for colours)
   assert.equal(normalizeSelection({ options: { color: ["Light Blue"], size: ["M"] } }, { color: "light-blue" }).color, "Light Blue");
 });
@@ -260,10 +260,10 @@ test("link previews: ?text= shows that version's image; default stays the home i
   assert.match(og(STAR, "Joshua Tree"), /classic-shooting-star-tee--joshua-tree\.jpg$/);
   assert.match(og(STAR, "Los Angeles"), /classic-shooting-star-tee--los-angeles\.jpg$/);
   assert.match(og(STAR, undefined), /home\./);
-  assert.match(og(UFO, "Palm Springs"), /classic-ufo-desert-alpaca-tee--palm-springs\.jpg$/);
+  assert.match(og(UFO, "Palm Springs"), /classic-ufo-desert-alpaca-tee--palm-springs-2\.jpg$/);
   assert.match(og(UFO, "No city"), /home\./);
   assert.equal(legacyShareMetaFor(get(UFO) as any, "Palm Springs", "d").openGraph!.url, "https://mopclothing.com/classic-ufo-desert-alpaca-tee?text=Palm%20Springs");
-  for (const f of ["classic-shooting-star-tee--no-text", "classic-shooting-star-tee--los-angeles", "classic-shooting-star-tee--joshua-tree", "classic-ufo-desert-alpaca-tee--palm-springs"])
+  for (const f of ["classic-shooting-star-tee--no-text", "classic-shooting-star-tee--los-angeles", "classic-shooting-star-tee--joshua-tree", "classic-ufo-desert-alpaca-tee--palm-springs-2"])
     assert.ok(existsSync(path.join(ROOT, "public/images/share", `${f}.jpg`)), f);
 });
 
@@ -283,7 +283,7 @@ test("feeds: one listing per text and size with its own link, photo (JPEG), colo
     assert.equal(buildItem(hit.slug, hit.opts, 1, {}).item.yoycol!.skuCode.split("-")[2], TABLE.find((r) => r[0] === slug && r[1] === text)![3]);
   }
   assert.match(item("classic-shooting-star-tee-joshua-tree-m"), /classic-shooting-star-tee\/joshua-tree-checkout\.jpg/);
-  assert.match(item("classic-ufo-desert-alpaca-tee-palm-springs-m"), /classic-ufo-desert-alpaca-tee\/palm-springs-checkout\.jpg/);
+  assert.match(item("classic-ufo-desert-alpaca-tee-palm-springs-m"), /classic-ufo-desert-alpaca-tee\/palm-springs-gold-checkout\.jpg/);
   assert.match(item("classic-ufo-desert-alpaca-tee-m"), /classic-ufo-desert-alpaca-tee\/light-blue-checkout\.jpg/);
   assert.match(item("classic-ufo-desert-alpaca-tee-m"), /<g:title>UFO Desert Visitors Alpaca Classic Tee, size M<\/g:title>/); // unchanged
   for (const f of ["no-text", "los-angeles", "joshua-tree"]) assert.ok(existsSync(path.join(ROOT, `public/images/classic-shooting-star-tee/${f}-checkout.jpg`)));

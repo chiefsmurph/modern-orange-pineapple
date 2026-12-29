@@ -36,8 +36,10 @@ const LEGACY_CHECKOUT_JPEG: Record<string, string> = {
   "classic-pelican-tee": "/images/classic-pelican-tee/natural-checkout.jpg",
   "classic-oceanside-pelican-tee": "/images/classic-oceanside-pelican-tee/checkout.jpg",
   "classic-rabbit-tee": "/images/classic-rabbit-tee/sand-checkout.jpg",
+  "classic-joshua-tree-ufo-tee": "/images/classic-joshua-tree-ufo-tee/checkout.jpg",
+  "oceanside-pelican-allover-tee": "/images/oceanside-pelican-allover-tee/checkout.jpg",
   "classic-la-jolla-sea-lion-tee": "/images/classic-la-jolla-sea-lion-tee/checkout.jpg",
-  "classic-naples-rabbit-tee": "/images/classic-naples-rabbit-tee/navy-checkout-v3.jpg",
+  "classic-naples-rabbit-tee": "/images/classic-naples-rabbit-tee/navy-checkout-v4.jpg",
   "classic-pineapple-tee": "/images/classic-pineapple-tee/white-checkout.jpg",
   "sea-lion-phone-case": "/images/sea-lion-phone-case/checkout.jpg",
   "pelican-clouds-phone-case": "/images/pelican-clouds-phone-case/checkout.jpg",
@@ -71,8 +73,8 @@ const LEGACY_CHECKOUT_JPEG_BY_COLOR: Record<string, Record<string, string>> = {
     Navy: "/images/classic-rabbit-tee/navy-checkout.jpg",
   },
   "classic-naples-rabbit-tee": {
-    Navy: "/images/classic-naples-rabbit-tee/navy-checkout-v3.jpg",
-    Forest: "/images/classic-naples-rabbit-tee/forest-checkout-v3.jpg",
+    Navy: "/images/classic-naples-rabbit-tee/navy-checkout-v4.jpg",
+    Forest: "/images/classic-naples-rabbit-tee/forest-checkout-v4.jpg",
   },
   "supersize-alpaca-tee": {
     White: "/images/supersize-alpaca-tee/white-checkout.jpg",
@@ -90,7 +92,7 @@ const LEGACY_CHECKOUT_JPEG_BY_TEXT: Record<string, Record<string, string>> = {
     "Joshua Tree": "/images/classic-shooting-star-tee/joshua-tree-checkout.jpg",
   },
   "classic-ufo-desert-alpaca-tee": {
-    "Palm Springs": "/images/classic-ufo-desert-alpaca-tee/palm-springs-checkout.jpg",
+    "Palm Springs": "/images/classic-ufo-desert-alpaca-tee/palm-springs-gold-checkout.jpg",
   },
   "curious-otter-allover-tee": {
     "Morro Bay": "/images/curious-otter-allover-tee/morro-bay-checkout.jpg",

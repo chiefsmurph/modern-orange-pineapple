@@ -69,9 +69,11 @@ export const places: Place[] = [
         name: "Oceanside Pelican All-Over",
         kind: "allover",
         line: "The pelican in the clouds, printed edge to edge on blue, with a blue collar.",
+        href: "/oceanside-pelican-allover-tee",
+        priceSlug: "oceanside-pelican-allover-tee",
         images: [
-          img("oceanside-allover-front", 800, 800, "Front of a blue all-over tee covered in clouds, with the MOP pelican on a piling and Oceanside in script on the chest"),
-          img("oceanside-allover-back", 800, 800, "Back of the blue cloud all-over tee: a seagull soaring across the sky and the small MOP bunny near the hem"),
+          { src: "/images/oceanside-pelican-allover-tee/model-front.webp", width: 1000, height: 1000, alt: "A model wearing a blue all-over tee covered in clouds, with the MOP pelican on a piling and Oceanside in script" },
+          { src: "/images/oceanside-pelican-allover-tee/model-back.webp", width: 1000, height: 1000, alt: "Back of the blue cloud all-over tee: a seagull soaring across the sky and the small MOP bunny" },
         ],
       },
     ],
@@ -91,8 +93,8 @@ export const places: Place[] = [
         href: "/classic-ufo-desert-alpaca-tee?text=palm-springs",
         priceSlug: "classic-ufo-desert-alpaca-tee",
         images: [
-          img("ps-desert-visitors", 398, 398, "A natural tee, flat: the MOP alpaca in a sunset circle, wind turbines, a UFO and PALM SPRINGS out of this world"),
-          img("ps-desert-visitors-model", 298, 299, "A model wearing the natural tee with the MOP alpaca in a sunset circle, a UFO and PALM SPRINGS out of this world"),
+          { src: "/images/classic-ufo-desert-alpaca-tee/palm-springs-gold-front.webp", width: 1000, height: 1000, alt: "A light gold tee, flat: the MOP alpaca in a sunset circle, wind turbines, a UFO and PALM SPRINGS out of this world" },
+          { src: "/images/classic-ufo-desert-alpaca-tee/palm-springs-gold-model-front.webp", width: 1000, height: 1000, alt: "A model wearing the light gold tee with the MOP alpaca, a UFO and PALM SPRINGS out of this world" },
         ],
       },
       {
@@ -160,10 +162,12 @@ export const places: Place[] = [
     items: [
       {
         id: "jt-ufo-tortoise",
-        name: "Joshua Tree UFO Tortoise Classic Tee",
+        name: "Joshua Tree UFO Classic Tee",
         kind: "classic",
         line: "A UFO over Joshua trees and boulders, a tortoise crossing below.",
-        images: [img("jt-ufo-tortoise", 398, 398, "A natural tee, flat, with a Joshua Tree California print: a UFO over Joshua trees, boulders and a tortoise")],
+        href: "/classic-joshua-tree-ufo-tee",
+        priceSlug: "classic-joshua-tree-ufo-tee",
+        images: [{ src: "/images/classic-joshua-tree-ufo-tee/light-blue-front.webp", width: 1000, height: 1000, alt: "A light blue tee, flat: a UFO beaming up a tortoise over boulders and Joshua trees, with Joshua Tree, California underneath" }],
       },
       {
         id: "jt-shooting-star",
@@ -212,8 +216,8 @@ export const places: Place[] = [
         href: "/classic-naples-rabbit-tee",
         priceSlug: "classic-naples-rabbit-tee",
         images: [
-          { src: "/images/classic-naples-rabbit-tee/navy-front-v3.webp", width: 1000, height: 1000, alt: "Navy tee, flat: a white rabbit in a monocle and orange bow tie beside a golf ball on a tee and a driver, with Naples, Florida in script" },
-          { src: "/images/classic-naples-rabbit-tee/forest-model-front-v3.webp", width: 1000, height: 1000, alt: "A model wearing the Naples rabbit golf tee in forest green" },
+          { src: "/images/classic-naples-rabbit-tee/navy-front-v4.webp", width: 1000, height: 1000, alt: "Navy tee, flat: a white rabbit in a monocle and orange bow tie beside a golf ball on a tee and a driver, with Naples, Florida in script" },
+          { src: "/images/classic-naples-rabbit-tee/forest-model-front-v4.webp", width: 1000, height: 1000, alt: "A model wearing the Naples rabbit golf tee in forest green" },
         ],
       },
     ],

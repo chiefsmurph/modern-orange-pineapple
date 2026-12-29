@@ -244,6 +244,8 @@ export const shortNames: Record<string, string> = {
   "classic-oceanside-pelican-tee": "Oceanside Pelican Classic",
   "classic-rabbit-tee": "Rabbit Classic",
   "classic-la-jolla-sea-lion-tee": "La Jolla Sea Lion Classic",
+  "classic-joshua-tree-ufo-tee": "Joshua Tree UFO Classic",
+  "oceanside-pelican-allover-tee": "Oceanside All-Over",
   "classic-naples-rabbit-tee": "Naples Rabbit Classic",
   "classic-pineapple-tee": "Pineapple Classic",
   "sea-lion-phone-case": "Sea Lion Case",
@@ -311,6 +313,7 @@ export const crossLinks: Record<string, CrossLink[]> = {
   "classic-la-jolla-sea-lion-tee": [{ to: "sea-lion-phone-case", text: "Also on a phone case" }],
   "sea-lion-phone-case": [{ to: "classic-la-jolla-sea-lion-tee", text: "Also on a shirt: La Jolla Sea Lion" }],
   "pelican-clouds-phone-case": [{ to: "classic-pelican-tee", text: "Also on a shirt: Pelican Classic" }],
+  "oceanside-pelican-allover-tee": [{ to: "pelican-clouds-phone-case", text: "Also on a phone case" }],
   "curious-otter-allover-tee": [{ to: "sea-otter-phone-case", text: "Also on a phone case" }],
   "sea-otter-phone-case": [{ to: "curious-otter-allover-tee", text: "Also on a shirt: Curious Otter All-Over" }],
   "rabbit-phone-case": [{ to: "classic-rabbit-tee", text: "Also on a shirt: Rabbit Classic" }],
@@ -320,7 +323,7 @@ export const crossLinks: Record<string, CrossLink[]> = {
 };
 
 /** Products left off the home page cards (the Classic Tees row and the grid); still on sale, reachable by URL, in feeds and checkout. */
-export const hiddenFromHome: string[] = ["dusk-all-over", "night-all-over", "classic-oceanside-pelican-tee", "classic-la-jolla-sea-lion-tee", "classic-naples-rabbit-tee"];
+export const hiddenFromHome: string[] = ["dusk-all-over", "night-all-over", "classic-oceanside-pelican-tee", "classic-la-jolla-sea-lion-tee", "classic-joshua-tree-ufo-tee", "classic-naples-rabbit-tee"];
 
 /**
  * Home-page order: lower first. Generated products come before the older ones

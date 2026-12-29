@@ -32,6 +32,8 @@ export const CLASSIC_SAND = "C5B9AC";
 /** Gildan 5000 Light Blue and Light Pink, from Yoycol's variant list (valueRgb #B3C6E7, #F6CAD2). */
 export const CLASSIC_LIGHT_BLUE = "B3C6E7";
 export const CLASSIC_LIGHT_PINK = "F6CAD2";
+/** Light Gold (valueRgb #F2B150). Orange and teal lettering vanish on it: use art made for gold (test/legibility.test.ts). */
+export const CLASSIC_LIGHT_GOLD = "F2B150";
 /** Gildan 5000 Military Green, from Yoycol's variant list (valueRgb #63655A, e.g. SKU ADS-2MTXMD79-QCFET-63655A-L). */
 export const CLASSIC_MILITARY_GREEN = "63655A";
 
@@ -52,6 +54,13 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
     colorHex: "FFFFFF",
     templateName: "Curious Otter – Big, No Text (Morro Bay)",
   },
+  // Oceanside pelican all-over (John 12/28): template QKRU1.
+  "oceanside-pelican-allover-tee": {
+    spu: "3MTXVYM32",
+    designCode: "QKRU1",
+    colorHex: "FFFFFF",
+    templateName: "Oceanside All-Over v5C - Clouds Balanced - Seagull Back",
+  },
   // Classic Tees (John 11/29): template ids confirmed from a real Yoycol order.
   "classic-big-alpaca-tee": classic("Q9815", CLASSIC_NATURAL, "Big Alpaca Centered - Natural"),
   "classic-ufo-desert-alpaca-tee": classic("Q9824", CLASSIC_LIGHT_BLUE, "UFO Desert Visitors Alpaca No City - Light Blue"),
@@ -67,6 +76,8 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
   "classic-oceanside-pelican-tee": classic("QKMWX", CLASSIC_NATURAL, "Oceanside Pelican - Natural"),
   // QKRTB = the smaller print, placed lower (12/28); the old big print was Q97BN. Navy is in classicColorways.
   "classic-rabbit-tee": classic("QKRTB", CLASSIC_SAND, "Rabbit - Sand"),
+  // Joshua Tree UFO tortoise (John 12/28): template Q8UWH on Light Blue.
+  "classic-joshua-tree-ufo-tee": classic("Q8UWH", CLASSIC_LIGHT_BLUE, "Joshua Tree UFO Tortoise - Light Blue"),
   // La Jolla sea lion (John 12/28): template QKTQN, Natural.
   "classic-la-jolla-sea-lion-tee": classic("QKTQN", CLASSIC_NATURAL, "La Jolla Sea Lion - Natural"),
   // Naples golf rabbit (John 12/28): one template, QL3LR, for both colours; Navy is the default, Forest is in classicColorways.
@@ -185,7 +196,7 @@ export const yoycolTextProducts: Record<string, YoycolTextProduct> = {
     defaultText: "No city",
     texts: {
       "No city": classicText("Q9824", CLASSIC_LIGHT_BLUE, "Light Blue", "UFO Desert Visitors Alpaca No City - Light Blue"),
-      "Palm Springs": classicText("QKLVQ", CLASSIC_NATURAL, "Natural", "UFO Desert Visitors Alpaca Palm Springs - Natural"),
+      "Palm Springs": classicText("QL4V5", CLASSIC_LIGHT_GOLD, "Light Gold", "UFO Desert Visitors Alpaca Palm Springs - Light Gold"),
     },
   },
   // Curious Otter: Morro Bay (12/28) is a copy of Q46Q2 with the name beside the otter; same blank and SKU.

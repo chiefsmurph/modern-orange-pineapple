@@ -54,6 +54,7 @@ export const SALE_RULES: Record<string, Rule[]> = {
   // Older hand-written Yoycol products (public/products.ts): the sale replaces the all-in total.
   "supersize-alpaca-tee": [{ base: 4476, sale: 3476 }],
   "curious-otter-allover-tee": [{ base: 4476, sale: 3476 }],
+  "oceanside-pelican-allover-tee": [{ base: 4476, sale: 3476 }],
   "classic-big-alpaca-tee": CLASSIC_RULES,
   "classic-ufo-desert-alpaca-tee": CLASSIC_RULES,
   "classic-ufo-floatie-alpaca-tee": CLASSIC_RULES,
@@ -64,6 +65,7 @@ export const SALE_RULES: Record<string, Rule[]> = {
   "classic-oceanside-pelican-tee": CLASSIC_RULES,
   "classic-rabbit-tee": CLASSIC_RULES,
   "classic-la-jolla-sea-lion-tee": CLASSIC_RULES,
+  "classic-joshua-tree-ufo-tee": CLASSIC_RULES,
   "classic-naples-rabbit-tee": CLASSIC_RULES,
   "classic-pineapple-tee": CLASSIC_RULES,
   "blue-sky-cotton-shorts": [{ base: 4443, sale: 3443 }, { base: 4643, sale: 3643 }, { base: 4843, sale: 3843 }],
