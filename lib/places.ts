@@ -238,8 +238,8 @@ export const places: Place[] = [
         href: "/curious-otter-allover-tee?text=morro-bay",
         priceSlug: "curious-otter-allover-tee",
         images: [
-          { src: "/images/curious-otter-allover-tee/morro-bay-model-front-2.webp", width: 1000, height: 1000, alt: "A model wearing the Curious Otter All-Over tee: a sea otter floating in blue water with Morro Bay in script beside him" },
-          { src: "/images/curious-otter-allover-tee/model-back-water.webp", width: 1000, height: 1000, alt: "Back of the Curious Otter All-Over tee: the same blue water with MOP handwritten in the corner" },
+          { src: "/images/curious-otter-allover-tee/morro-bay-model-front-bright.webp", width: 1000, height: 1000, alt: "A model wearing the Curious Otter All-Over tee: a sea otter floating in blue water with Morro Bay in script beside him" },
+          { src: "/images/curious-otter-allover-tee/model-back-bright.webp", width: 1000, height: 1000, alt: "Back of the Curious Otter All-Over tee: the same blue water with MOP handwritten in the corner" },
         ],
       },
     ],

@@ -79,7 +79,7 @@ export const textShareImages: Record<string, Record<string, string>> = {
     "Palm Springs": "/images/share/classic-ufo-desert-alpaca-tee--palm-springs-2.jpg",
   },
   "curious-otter-allover-tee": {
-    "Morro Bay": "/images/share/curious-otter-allover-tee--morro-bay-2.jpg",
+    "Morro Bay": "/images/share/curious-otter-allover-tee--morro-bay-bright.jpg",
   },
 };
 

@@ -26,7 +26,7 @@ import { onSaleLegacy } from "./shop-cards.ts";
  */
 const LEGACY_CHECKOUT_JPEG: Record<string, string> = {
   "blue-sky-cotton-shorts": "/images/blue-sky-cotton-shorts/royal-checkout.jpg",
-  "curious-otter-allover-tee": "/images/curious-otter-allover-tee/checkout.jpg",
+  "curious-otter-allover-tee": "/images/curious-otter-allover-tee/checkout-bright.jpg",
   "classic-big-alpaca-tee": "/images/classic-big-alpaca-tee/real-checkout-2.jpg",
   "classic-ufo-desert-alpaca-tee": "/images/classic-ufo-desert-alpaca-tee/light-blue-checkout.jpg",
   "classic-ufo-floatie-alpaca-tee": "/images/classic-ufo-floatie-alpaca-tee/light-pink-checkout.jpg",
@@ -98,7 +98,7 @@ const LEGACY_CHECKOUT_JPEG_BY_TEXT: Record<string, Record<string, string>> = {
     "Palm Springs": "/images/classic-ufo-desert-alpaca-tee/palm-springs-gold-checkout.jpg",
   },
   "curious-otter-allover-tee": {
-    "Morro Bay": "/images/curious-otter-allover-tee/morro-bay-checkout-2.jpg",
+    "Morro Bay": "/images/curious-otter-allover-tee/morro-bay-checkout-bright.jpg",
   },
 };
 

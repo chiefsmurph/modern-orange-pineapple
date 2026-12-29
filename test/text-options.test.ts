@@ -125,14 +125,14 @@ test("old links, bags, feed ids and orders without a text keep working", () => {
     { d: yoycolProducts[UFO].designCode, h: yoycolProducts[UFO].colorHex },
     { d: yoycolTextProducts[UFO].texts["No city"].designCode, h: yoycolTextProducts[UFO].texts["No city"].colorHex }
   );
-  // the Otter sold as "No text" before the option existed: the order is the default QL5SJ / 3MTXVYM32 shirt, shifted one size up as before
+  // the Otter sold as "No text" before the option existed: the order is the default QLAS7 / 3MTXVYM32 shirt, shifted one size up as before
   assert.deepEqual(get(OTTER).options.text, ["No text", "Morro Bay"]);
   const otter = buildItem(OTTER, { size: "M" }, 1, {}).item;
-  assert.equal(otter.yoycol!.designCode, "QL5SJ");
+  assert.equal(otter.yoycol!.designCode, "QLAS7");
   assert.equal(otter.yoycol!.skuCode, "ADS-3MTXVYM32-00000-FFFFFF-L");
   assert.deepEqual(otter.opts, { text: "No text", size: "M" });
   const mb = buildItem(OTTER, { text: "Morro Bay", size: "M" }, 1, {}).item;
-  assert.deepEqual(mb.yoycol, { designCode: "QL5SG", skuCode: "ADS-3MTXVYM32-00000-FFFFFF-L" });
+  assert.deepEqual(mb.yoycol, { designCode: "QLAR2", skuCode: "ADS-3MTXVYM32-00000-FFFFFF-L" });
   assert.equal(mb.unitAmount, otter.unitAmount);
   // an env override still works for the default text and for a named one
   assert.equal(buildItem(UFO, { text: "No city", size: "M" }, 1, { YOYCOL_DESIGN_CODES: `${UFO}=ZZZZZ` }).item.yoycol!.designCode, "ZZZZZ");

@@ -6,10 +6,10 @@ import legacy from "../public/products.ts";
 import { legacyPageProduct } from "../lib/product-page.ts";
 import { creditText, getDesign } from "../lib/artists.ts";
 
-test("the otter tee orders from Yoycol (design QL5SJ, one size up) at the all-over price", () => {
+test("the otter tee orders from Yoycol (design QLAS7, one size up) at the all-over price", () => {
   const { item, shippingCents } = buildItem("curious-otter-allover-tee", { size: "L" }, 1, {});
   assert.equal(item.supplier, "yoycol");
-  assert.deepEqual(item.yoycol, { designCode: "QL5SJ", skuCode: "ADS-3MTXVYM32-00000-FFFFFF-XL" }, "customer L ships as XL: this blank runs small");
+  assert.deepEqual(item.yoycol, { designCode: "QLAS7", skuCode: "ADS-3MTXVYM32-00000-FFFFFF-XL" }, "customer L ships as XL: this blank runs small");
   assert.match(item.manual!, /customer picked L, ordered Yoycol XL/);
   assert.equal(item.opts.size, "L");
   assert.equal(item.unitAmount + shippingCents, 4476);

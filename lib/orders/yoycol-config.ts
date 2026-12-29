@@ -45,14 +45,14 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
     colorHex: "FFFFFF",
     templateName: "Clouds In Sky Shirt",
   },
-  // Template QL5SJ "Curious Otter All-Over" (12/28: the water runs around the back, handwritten MOP; was Q46Q2), same tee blank
+  // Template QLAS7 "Curious Otter All-Over" (12/29: brighter artwork; 12/28 version was QL5SJ, before that Q46Q2), same tee blank
   // 3MTXVYM32 (Yoycol Open API, read 2026-11-19). Fulfilled by Yoycol: the Stripe
   // webhook creates an UNPAID Yoycol order (John pays it) and never calls Printful.
   "curious-otter-allover-tee": {
     spu: "3MTXVYM32",
-    designCode: "QL5SJ",
+    designCode: "QLAS7",
     colorHex: "FFFFFF",
-    templateName: "Curious Otter – Big, No Text (Morro Bay)",
+    templateName: "Curious Otter All-Over",
   },
   // Shooting star all-over (John 12/28): template QL5XP, black thread.
   "shooting-star-allover-tee": {
@@ -220,21 +220,21 @@ export const yoycolTextProducts: Record<string, YoycolTextProduct> = {
       "Palm Springs": classicText("QL4V5", CLASSIC_LIGHT_GOLD, "Light Gold", "UFO Desert Visitors Alpaca Palm Springs - Light Gold"),
     },
   },
-  // Curious Otter (12/28): QL5SJ no text, QL5SG with Morro Bay beside the otter; same blank and SKU. Before: Q46Q2 / QL4E8 (rabbit logo and Morro Rock badge on the back).
+  // Curious Otter (12/29, brighter artwork): QLAS7 no text, QLAR2 with Morro Bay beside the otter; same blank and SKU. Before: QL5SJ / QL5SG (12/28), Q46Q2 / QL4E8 (rabbit logo and Morro Rock badge on the back).
   "curious-otter-allover-tee": {
     defaultText: "No text",
     texts: {
       "No text": {
         spu: "3MTXVYM32",
-        designCode: "QL5SJ",
+        designCode: "QLAS7",
         colorHex: "FFFFFF",
-        templateName: "Curious Otter – Big, No Text (Morro Bay)",
+        templateName: "Curious Otter All-Over",
       },
       "Morro Bay": {
         spu: "3MTXVYM32",
-        designCode: "QL5SG",
+        designCode: "QLAR2",
         colorHex: "FFFFFF",
-        templateName: "Curious Otter - Morro Bay",
+        templateName: "Curious Otter All-Over (Morro Bay)",
       },
     },
   },

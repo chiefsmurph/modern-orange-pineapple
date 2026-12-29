@@ -331,8 +331,8 @@ export const previews: Preview[] = [
         retail: "$45\u2013$54",
         ships: "Ships in 2\u20133 weeks",
         images: [
-          IMG("otter-allover-morro-bay", "All-over tee: a sea otter floating on its back in blue water, with Morro Bay lettering, worn", "Front \u00b7 photo: Erin Strand / USFWS (public domain)"),
-          IMG("otter-allover-water-back", "Back of the otter tee: the same blue water all the way around", "Back"),
+          IMG("otter-allover-morro-bay-bright", "All-over tee: a sea otter floating on its back in blue water, with Morro Bay lettering, worn", "Front \u00b7 photo: Erin Strand / USFWS (public domain)"),
+          IMG("otter-allover-water-back-bright", "Back of the otter tee: the same blue water all the way around", "Back"),
         ],
       },
       {

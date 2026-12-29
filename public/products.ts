@@ -540,7 +540,7 @@ const products: { products: Product[] } = {
     },
     {
       id: "curious-otter-allover-tee",
-      // Yoycol all-over tee (templates QL5SJ / QL5SG since 12/28, lib/orders/yoycol-config.ts), fulfilled by
+      // Yoycol all-over tee (templates QLAS7 / QLAR2 since 12/29 (QL5SJ / QL5SG before), lib/orders/yoycol-config.ts), fulfilled by
       // Yoycol, NOT Printful: the order webhook makes an unpaid Yoycol order for John to pay.
       // A nature/wildlife all-over like the sky tees (John 11/19), not a city/souvenir shirt.
       // Item price + $7.52 shipping (free-shipping model) = $44.76, the other all-overs' price.
@@ -549,24 +549,24 @@ const products: { products: Product[] } = {
         "A sea otter floating in calm blue water, front and centre, under a soft foggy sky that fades down the whole shirt. The water carries on around the back, with MOP handwritten in the corner.\n\n- All-over print, 100% cotton\n- Regular fit with classic O-neck\n- Fabric weight: 190 g/m²\n- Made to order, ships in about 3-4 weeks",
       price: 37.24,
       options: {
-        // Text (12/28): "No text" (QL5SJ) is the default; "Morro Bay" is QL5SG, the same shirt
+        // Text (12/28): "No text" (QLAS7) is the default; "Morro Bay" is QLAR2, the same shirt
         // with the name beside the otter. Same price.
         text: ["No text", "Morro Bay"],
         size: ["XS", "S", "M", "L", "XL", "2XL"],
       },
       vendor: {
         platform: "yoycol",
-        productId: "SPU 3MTXVYM32 / design QL5SJ (No text), QL5SG (Morro Bay)",
+        productId: "SPU 3MTXVYM32 / design QLAS7 (No text), QLAR2 (Morro Bay)",
       },
       design: "curious-otter",
-      // Yoycol's own model mockups for the template (Open API product_templates/17172772, 2026-11-19).
+      // Yoycol's own model mockups for the template (Open API product_templates/17637696 (QLAS7) and 17637658 (QLAR2), 2026-12-29).
       images: [
-        "/images/curious-otter-allover-tee/model-front.webp",
-        "/images/curious-otter-allover-tee/model-back-water.webp",
+        "/images/curious-otter-allover-tee/model-front-bright.webp",
+        "/images/curious-otter-allover-tee/model-back-bright.webp",
       ],
       textImages: {
-        "No text": ["/images/curious-otter-allover-tee/model-front.webp", "/images/curious-otter-allover-tee/model-back-water.webp"],
-        "Morro Bay": ["/images/curious-otter-allover-tee/morro-bay-model-front-2.webp", "/images/curious-otter-allover-tee/model-back-water.webp"],
+        "No text": ["/images/curious-otter-allover-tee/model-front-bright.webp", "/images/curious-otter-allover-tee/model-back-bright.webp"],
+        "Morro Bay": ["/images/curious-otter-allover-tee/morro-bay-model-front-bright.webp", "/images/curious-otter-allover-tee/model-back-bright.webp"],
       },
       shipping: {
         name: "Standard Shipping",
