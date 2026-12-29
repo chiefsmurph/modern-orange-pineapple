@@ -594,6 +594,23 @@ const products: { products: Product[] } = {
       pageBackground: false,
     },
     {
+      id: "milky-way-allover-tee",
+      // Yoycol all-over tee (template QL6G1, lib/orders/yoycol-config.ts), John 12/28. Same blank, price and one-size-up shift as the
+      // Curious Otter. ESO photo, CC BY 4.0: the credit comes from the design (lib/artists.ts). No royalty.
+      title: "Milky Way All-Over Tee",
+      description:
+        "The Milky Way, photographed for real and printed edge to edge. The stars carry on around the back, with MOP handwritten in the corner.\n\n- All-over print, 100% cotton\n- Regular fit with classic O-neck\n- Fabric weight: 190 g/m²\n- Made to order, ships in about 3-4 weeks",
+      price: 37.24,
+      options: { size: ["XS", "S", "M", "L", "XL", "2XL"] },
+      vendor: { platform: "yoycol", productId: "SPU 3MTXVYM32 / design QL6G1" },
+      design: "milky-way",
+      images: ["/images/milky-way-allover-tee/model-front.webp", "/images/milky-way-allover-tee/model-back.webp"],
+      shipping: { name: "Standard Shipping", cost: 752 },
+      freeShippingMode: true,
+      sizeNote: "True to size: order your normal size.",
+      pageBackground: false,
+    },
+    {
       id: "carlsbad-allover-tee",
       // Yoycol all-over tee (template QL66C, lib/orders/yoycol-config.ts), John 12/28: his own Leica photo of the beach stairs. Same blank,
       // price and one-size-up shift as the Curious Otter. The small pelican is JCM's: $1.50 royalty.
@@ -612,16 +629,16 @@ const products: { products: Product[] } = {
     },
     {
       id: "oceanside-pelican-allover-tee",
-      // Yoycol all-over tee (template QKRU1, lib/orders/yoycol-config.ts), John 12/28. Same blank, price and one-size-up shift as the
+      // Yoycol all-over tee (template QL694, lib/orders/yoycol-config.ts), John 12/28. Same blank, price and one-size-up shift as the
       // Curious Otter. The pelican is JCM's: $1.50 royalty.
       title: "Oceanside Pelican All-Over Tee",
       description:
-        "The pelican on his piling in a big blue Oceanside sky, clouds printed edge to edge, with a seagull soaring across the back.\n\n- All-over print, 100% cotton\n- Regular fit with classic O-neck\n- Fabric weight: 190 g/m²\n- Made to order, ships in about 3-4 weeks",
+        "The pelican on his piling in a big blue Oceanside sky, clouds printed edge to edge, with a seagull soaring across the back and MOP handwritten in the corner.\n\n- All-over print, 100% cotton\n- Regular fit with classic O-neck\n- Fabric weight: 190 g/m²\n- Made to order, ships in about 3-4 weeks",
       price: 37.24,
       options: { size: ["XS", "S", "M", "L", "XL", "2XL"] },
-      vendor: { platform: "yoycol", productId: "SPU 3MTXVYM32 / design QKRU1" },
+      vendor: { platform: "yoycol", productId: "SPU 3MTXVYM32 / design QL694" },
       design: "pelican-classic",
-      images: ["/images/oceanside-pelican-allover-tee/model-front.webp", "/images/oceanside-pelican-allover-tee/model-back.webp"],
+      images: ["/images/oceanside-pelican-allover-tee/model-front-2.webp", "/images/oceanside-pelican-allover-tee/model-back-2.webp"],
       shipping: { name: "Standard Shipping", cost: 752 },
       freeShippingMode: true,
       sizeNote: "True to size: order your normal size.",

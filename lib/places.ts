@@ -53,7 +53,7 @@ export const places: Place[] = [
     name: "Oceanside",
     state: "CA",
     blurb: "The MOP pelican, drawn by JCM and found in Oceanside, on a piling with Oceanside in script.",
-    cardImage: "/images/oceanside-pelican-allover-tee/model-front.webp", // John's favorite
+    cardImage: "/images/oceanside-pelican-allover-tee/model-front-2.webp", // John's favorite
     items: [
       {
         id: "oceanside-classic",
@@ -75,8 +75,8 @@ export const places: Place[] = [
         href: "/oceanside-pelican-allover-tee",
         priceSlug: "oceanside-pelican-allover-tee",
         images: [
-          { src: "/images/oceanside-pelican-allover-tee/model-front.webp", width: 1000, height: 1000, alt: "A model wearing a blue all-over tee covered in clouds, with the MOP pelican on a piling and Oceanside in script" },
-          { src: "/images/oceanside-pelican-allover-tee/model-back.webp", width: 1000, height: 1000, alt: "Back of the blue cloud all-over tee: a seagull soaring across the sky and the small MOP bunny" },
+          { src: "/images/oceanside-pelican-allover-tee/model-front-2.webp", width: 1000, height: 1000, alt: "A model wearing a blue all-over tee covered in clouds, with the MOP pelican on a piling and Oceanside in script" },
+          { src: "/images/oceanside-pelican-allover-tee/model-back-2.webp", width: 1000, height: 1000, alt: "Back of the blue cloud all-over tee: a seagull soaring across the sky, with MOP handwritten in the corner" },
         ],
       },
     ],

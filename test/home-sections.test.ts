@@ -61,3 +61,12 @@ test("the all-over shooting star orders QL5XP one size up, at the all-over price
   assert.equal(item.unitAmount + shippingCents, 4476);
   assert.deepEqual(legacyRoyalties["shooting-star-allover-tee"], [{ artist: "sunshine", perItem: 1.5 }]);
 });
+
+test("Milky Way all-over: its own page in the favorites, QL6G1 one size up, the required photo credit on it (John 12/28)", async () => {
+  const { buildItem, checkoutBlock } = await import("../lib/orders/build-items.ts");
+  const { designs } = await import("../lib/artists.ts");
+  assert.ok(homeSections().find((s) => s.id === "favorite-all-overs")!.cards.some((c) => c.href === "/milky-way-allover-tee"));
+  assert.equal(checkoutBlock("milky-way-allover-tee", { size: "L" }), null);
+  assert.deepEqual(buildItem("milky-way-allover-tee", { size: "L" }, 1, {}).item.yoycol, { designCode: "QL6G1", skuCode: "ADS-3MTXVYM32-00000-FFFFFF-XL" });
+  assert.match(designs["milky-way"].notes!.join(), /ESO\/B\. Tafreshi.*CC BY 4\.0/);
+});

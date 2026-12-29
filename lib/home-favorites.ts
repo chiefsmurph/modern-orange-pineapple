@@ -71,6 +71,6 @@ export const FAVORITE_ALLOVERS: Favorite[] = [
   },
   { slug: "day-all-over" },
   { slug: "curious-otter-allover-tee" },
-  { slug: "sky-tee", query: "sky=milky-way", image: "/images/catalog/sky-tee/milky-way-flat.6a872c1f.webp", title: "Milky Way All-Over Tee", shortTitle: "Milky Way" },
+  { slug: "milky-way-allover-tee" }, // the Yoycol one with the handwritten MOP (John 12/28)
   { slug: "gold-stripes" },
 ];

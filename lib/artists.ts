@@ -81,6 +81,12 @@ export const designs = {
     ],
     notes: ["Night sky photo: W.carter (CC0)", "Moon photo: Giuseppe Donatiello (CC0)"],
   },
+  // The Milky Way photo is CC BY 4.0: this credit has to stay on the page.
+  "milky-way": {
+    title: "Milky Way",
+    credits: [{ artist: "mop", role: "Colour & design" }],
+    notes: ["Photo: ESO/B. Tafreshi (twanight.org) (CC BY 4.0), cropped, stars brightened, colours boosted"],
+  },
   // The otter photo is public domain. The Morro Rock badge (CC BY 3.0) left the shirt 12/28, and its credit with it.
   "curious-otter": {
     title: "Curious Otter",

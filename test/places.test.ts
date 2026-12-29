@@ -152,7 +152,7 @@ test("Oceanside all-over and Joshua Tree UFO tee: for sale from their places, ex
   const by = (slug: string, id: string) => getPlace(slug)!.items.find((i) => i.id === id)!;
   assert.equal(itemPrice(by("oceanside", "oceanside-allover")), "$44.76");
   assert.equal(itemPrice(by("joshua-tree", "jt-ufo-tortoise")), "$27.73");
-  assert.deepEqual(buildItem("oceanside-pelican-allover-tee", { size: "L" }, 1, {}).item.yoycol, { designCode: "QKRU1", skuCode: "ADS-3MTXVYM32-00000-FFFFFF-XL" });
+  assert.deepEqual(buildItem("oceanside-pelican-allover-tee", { size: "L" }, 1, {}).item.yoycol, { designCode: "QL694", skuCode: "ADS-3MTXVYM32-00000-FFFFFF-XL" });
   assert.deepEqual(buildItem("classic-joshua-tree-ufo-tee", { size: "L" }, 1, {}).item.yoycol, { designCode: "Q8UWH", skuCode: "ADS-2MTXMD79-Q8UWH-B3C6E7-L" });
 });
 

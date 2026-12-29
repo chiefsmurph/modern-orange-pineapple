@@ -61,6 +61,13 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
     colorHex: "FFFFFF",
     templateName: "Shooting Star All-Over",
   },
+  // Milky Way all-over (John 12/28): template QL6G1, black thread.
+  "milky-way-allover-tee": {
+    spu: "3MTXVYM32",
+    designCode: "QL6G1",
+    colorHex: "FFFFFF",
+    templateName: "Milky Way All-Over",
+  },
   // Carlsbad all-over (John 12/28): template QL66C, white thread.
   "carlsbad-allover-tee": {
     spu: "3MTXVYM32",
@@ -68,10 +75,10 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
     colorHex: "FFFFFF",
     templateName: "Carlsbad All-Over",
   },
-  // Oceanside pelican all-over (John 12/28): template QKRU1.
+  // Oceanside pelican all-over (John 12/28): template QL694 (12/28 late: new back with the handwritten MOP; was QKRU1).
   "oceanside-pelican-allover-tee": {
     spu: "3MTXVYM32",
-    designCode: "QKRU1",
+    designCode: "QL694",
     colorHex: "FFFFFF",
     templateName: "Oceanside All-Over v5C - Clouds Balanced - Seagull Back",
   },

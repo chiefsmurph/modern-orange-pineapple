@@ -246,6 +246,7 @@ export const shortNames: Record<string, string> = {
   "classic-la-jolla-sea-lion-tee": "La Jolla Sea Lion Classic",
   "classic-joshua-tree-ufo-tee": "Joshua Tree UFO Classic",
   "oceanside-pelican-allover-tee": "Oceanside All-Over",
+  "milky-way-allover-tee": "Milky Way All-Over",
   "carlsbad-allover-tee": "Carlsbad All-Over",
   "shooting-star-allover-tee": "Shooting Star All-Over",
   "classic-naples-rabbit-tee": "Naples Rabbit Classic",
