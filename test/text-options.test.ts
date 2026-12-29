@@ -285,7 +285,7 @@ test("feeds: one listing per text and size with its own link, photo (JPEG), colo
   assert.match(item("classic-shooting-star-tee-joshua-tree-m"), /classic-shooting-star-tee\/joshua-tree-checkout\.jpg/);
   assert.match(item("classic-ufo-desert-alpaca-tee-palm-springs-m"), /classic-ufo-desert-alpaca-tee\/palm-springs-gold-checkout\.jpg/);
   assert.match(item("classic-ufo-desert-alpaca-tee-m"), /classic-ufo-desert-alpaca-tee\/light-blue-checkout\.jpg/);
-  assert.match(item("classic-ufo-desert-alpaca-tee-m"), /<g:title>UFO Desert Visitors Alpaca Classic Tee, size M<\/g:title>/); // unchanged
+  assert.match(item("classic-ufo-desert-alpaca-tee-m"), /<g:title>UFO Desert Visitors Alpaca Classic Tee - Out of This World, Light Blue, size M<\/g:title>/); // unchanged
   for (const f of ["no-text", "los-angeles", "joshua-tree"]) assert.ok(existsSync(path.join(ROOT, `public/images/classic-shooting-star-tee/${f}-checkout.jpg`)));
 });
 
@@ -311,4 +311,19 @@ test("page copy: no em dashes; credit line; nothing says John drew the star", ()
     assert.ok(!/\bI drew|John drew|hand-drawn by John/i.test(p.description), slug);
   }
   assert.equal(isLiveProduct(get(STAR)), true);
+});
+
+test("Meta feed: each text version is its own group, with its own picture, colour and a name shoppers know (John 12/29)", () => {
+  const xml = googleFeedXml(shopProducts, new Date("2026-12-29T00:00:00Z"), "meta");
+  const items = xml.split("<item>").slice(1);
+  const groups = new Map<string, Set<string>>();
+  for (const i of items) {
+    const g = i.match(/<g:item_group_id>(.*?)</)![1], link = i.match(/[?&;]text=([^&<]*)/)?.[1] ?? "";
+    groups.set(g, (groups.get(g) ?? new Set()).add(link));
+  }
+  for (const [g, texts] of groups) assert.equal(texts.size, 1, `${g} mixes ${[...texts]}`);
+  const m = items.find((i) => i.includes("<g:id>classic-ufo-desert-alpaca-tee-m</g:id>"))!;
+  assert.match(m, /Out of This World, Light Blue, size M/);
+  assert.match(m, /<g:item_group_id>classic-ufo-desert-alpaca-tee</);
+  assert.match(items.find((i) => i.includes("<g:id>classic-ufo-desert-alpaca-tee-palm-springs-m</g:id>"))!, /<g:item_group_id>classic-ufo-desert-alpaca-tee-palm-springs</);
 });

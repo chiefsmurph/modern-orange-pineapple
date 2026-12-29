@@ -102,6 +102,22 @@ const LEGACY_CHECKOUT_JPEG_BY_TEXT: Record<string, Record<string, string>> = {
   },
 };
 
+/**
+ * Instagram/Facebook show ONE card per item_group_id, so two versions of a shirt in one group hide each other
+ * (John 12/29: the light blue "Out of This World" UFO tee was missing, only Palm Springs showed). In the Meta feed
+ * every text version is its own group; ids are unchanged, so tags and orders keep working.
+ */
+export const metaGroupId = (id: string, text: string | undefined, defaultText: string | undefined) =>
+  text && text !== defaultText ? `${id}-${text.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` : id;
+/** What the default version is called in the feeds when its option value ("No city") says nothing to a shopper. */
+const FEED_TEXT_LABEL: Record<string, Record<string, string>> = {
+  "classic-ufo-desert-alpaca-tee": { "No city": "Out of This World" },
+};
+/** Garment colour per text, for the feeds only (the page shows no colour line for these). */
+const FEED_TEXT_COLOR: Record<string, Record<string, string>> = {
+  "classic-ufo-desert-alpaca-tee": { "No city": "Light Blue", "Palm Springs": "Light Gold" },
+};
+
 export const SITE = "https://mopclothing.com";
 export const BRAND = "Modern Orange Pineapple";
 
@@ -280,9 +296,10 @@ export function googleFeedXml(products: ShopProduct[], now = new Date(), flavor:
       // getTotalPrice is the same all-in total for an older product.
       const price = getBaseTotalPrice(p, opts.size);
       const salePrice = getTotalPrice(p, opts.size, nowMs);
-      // a text still at the value the shirt sold as before (UFO "No city") adds nothing, so its listing title stays as it was
-      const shownText = withoutAddedDefaults(p.id, opts).text;
-      const color = opts.color ?? colorForText(p, opts.text);
+      // a text still at the value the shirt sold as before (UFO "No city") adds nothing unless FEED_TEXT_LABEL names it
+      const shownText = (opts.text && FEED_TEXT_LABEL[p.id]?.[opts.text]) ?? withoutAddedDefaults(p.id, opts).text;
+      const color = opts.color ?? colorForText(p, opts.text) ?? (opts.text ? FEED_TEXT_COLOR[p.id]?.[opts.text] : undefined);
+      const groupId = flavor === "meta" ? metaGroupId(p.id, opts.text, p.options.text?.[0]) : p.id;
       const summary = [shownText, color, opts.model].filter(Boolean).join(", ");
       const title = `${p.title}${summary ? ` - ${summary}` : ""}${opts.size ? `, size ${opts.size}` : ""}`.slice(0, 150);
       const query = Object.entries(opts)
@@ -292,7 +309,7 @@ export function googleFeedXml(products: ShopProduct[], now = new Date(), flavor:
         [
           "<item>",
           `<g:id>${xml(feedId(p.id, opts))}</g:id>`,
-          `<g:item_group_id>${xml(p.id)}</g:item_group_id>`,
+          `<g:item_group_id>${xml(groupId)}</g:item_group_id>`,
           `<g:title>${xml(title)}</g:title>`,
           `<g:description>${xml(plain(p.description).slice(0, 4900))}</g:description>`,
           `<g:link>${xml(`${SITE}/${p.id}?${[query, FEED_UTM[flavor]].filter(Boolean).join("&")}`)}</g:link>`,
