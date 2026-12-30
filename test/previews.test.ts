@@ -282,9 +282,11 @@ test("custom-hero shop pages: own mock first, price line, 3-4 tee designs, unlis
     assert.equal(p.hero!.caption, `An idea for ${e.shop}`);
     assert.ok(existsSync(path.join(ROOT, "public/preview", e.slug, "hero.webp")));
     assert.ok(e.designs.length >= 3 && e.designs.length <= 4, e.shop);
-    assert.match(p.terms!, /\$12 each wholesale.*\$25.*dozen.*nothing is printed until you like the design.*john@mopclothing\.com/);
+    assert.match(p.terms!, /12 shirts for \$180, shipping included.*\$15 each\. 4 have .* on them.*two of our other designs.*\$28.*30 days.*swap.*nothing is printed until you like the design.*john@mopclothing\.com/i);
+    assert.doesNotMatch(p.terms!, /wholesale|\$25|\$12|consign/i);
+    assert.equal(p.offer, true);
+    assert.doesNotMatch(JSON.stringify(p.options!.map((o) => [o.section, o.tier])), /wholesale|\$12|\$25/i);
     assert.doesNotMatch([p.line, p.terms, p.hero!.alt].join(" "), /—|–|already carry/);
-    for (const o of p.options!) assert.equal(o.wholesale, "$12");
     assert.ok(!sitemapPaths().some((x) => x.includes(e.slug)));
   }
   const cove = heroes.find((e: { shop: string }) => e.shop === "Pelican Cove Inn") as { slug: string };

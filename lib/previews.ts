@@ -37,6 +37,8 @@ export type Preview = {
   privateFor?: string;
   /** Shop pages: a custom mock for this shop, shown first and largest. */
   hero?: PreviewImage;
+  /** Emailed-shop pages: the offer in `terms` is the price, so cards show no per-shirt price line. */
+  offer?: boolean;
   /** Shop pages: a second custom mock below the designs (an idea in progress). */
   inWorks?: PreviewImage;
   /** "The artists behind MOP" page: one section per artist, rendered instead of the gallery. */
@@ -547,8 +549,11 @@ const SHOP_KIND = {
   allover: { section: SHOP_ALLOVER_SECTION, tier: "All-over \u00b7 $24 wholesale", wholesale: "$24", retail: "$45\u2013$54", ships: "Printed to order", word: "All-over tee, printed edge to edge" },
   concept: { section: SHOP_CONCEPT_SECTION, tier: "Concept \u00b7 $24 wholesale", wholesale: "$24", retail: "$45\u2013$54", ships: "Printed once a shop says yes", word: "Concept all-over tee" },
 } as const;
-const SHOP_HERO_TEE_SECTION = { title: "More MOP designs", sub: "$12 each wholesale \u00b7 most shops sell them for $25", featured: true };
-const SHOP_HERO_TERMS = "$12 each wholesale, and most shops sell them for $25. A dozen is enough to start, and nothing is printed until you like the design. Write john@mopclothing.com.";
+// One shared offer for the emailed shops (hero pages), matching the Monday emails: 12 shirts, $180,
+// shipping included ($15 each); 4 with the shop's name + 4 each of two other designs; retail $28.
+const SHOP_HERO_TEE_SECTION = { title: "More MOP designs", sub: "Pick two for your 4 + 4 mix \u00b7 suggested retail $28", featured: true };
+const shopHeroTerms = (shop: string) =>
+  `The offer: 12 shirts for $180, shipping included, which is $15 each. 4 have ${shop} on them, plus 4 each of two of our other designs. Suggested retail is $28. If one of our two designs isn't selling after 30 days, I'll swap it for another. Nothing is printed until you like the design. Write john@mopclothing.com.`;
 export const shopPageFromEntry = (e: ShopPageEntry): Preview => {
   const kinds: (keyof typeof SHOP_KIND)[] = [];
   for (const k of e.designs) if (!kinds.includes(SHOP_DESIGNS[k].kind)) kinds.push(SHOP_DESIGNS[k].kind);
@@ -559,7 +564,7 @@ export const shopPageFromEntry = (e: ShopPageEntry): Preview => {
         name: d.name,
         ...(i === 0 ? { section: e.hero && kind === "tee" ? SHOP_HERO_TEE_SECTION : c.section } : {}),
         featured: true,
-        tier: c.tier,
+        tier: e.hero ? c.tier.split(" \u00b7 $")[0] : c.tier,
         line: `${c.word}. ${d.name}.`,
         wholesale: c.wholesale,
         retail: c.retail,
@@ -578,7 +583,7 @@ export const shopPageFromEntry = (e: ShopPageEntry): Preview => {
     credit: [SHOP_CREDIT, ...e.designs.flatMap((k) => SHOP_PHOTO_CREDITS[k] ?? [])].join(" \u00b7 "),
     ...(e.edition
       ? { terms: `Your own ${e.edition} edition: a tee made just for ${e.shop}, designed with you and sold only there. Write john@mopclothing.com to start.` }
-      : e.hero ? { terms: SHOP_HERO_TERMS } : {}),
+      : e.hero ? { terms: shopHeroTerms(e.shop), offer: true } : {}),
     ...(e.hero ? { hero: img(e.slug, "hero", 1000, 1000, `A shirt idea for ${e.shop}: the MOP character with ${e.shop} in script lettering`, `An idea for ${e.shop}`) } : {}),
     ...(e.extra ? { inWorks: img(e.slug, "extra", 1000, 1000, `${e.extra.name}: flower fields design on a natural tee`, e.extra.name) } : {}),
     options,

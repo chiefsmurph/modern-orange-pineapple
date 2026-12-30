@@ -131,9 +131,11 @@ export default async function PreviewPage({ params }: Props) {
           </div>
           {o.images.length > 1 && <p className={styles.hint}>swipe for more</p>}
           <p className={styles.line}>{o.line}</p>
-          <p className={styles.price}>
-            Wholesale <b>{o.wholesale}</b> each · suggested retail <b>{o.retail}</b>
-          </p>
+          {!p.offer && (
+            <p className={styles.price}>
+              Wholesale <b>{o.wholesale}</b> each · suggested retail <b>{o.retail}</b>
+            </p>
+          )}
           {o.ships && <p className={styles.ships}>{o.ships}</p>}
         </section>
         </Fragment>
