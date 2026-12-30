@@ -109,6 +109,7 @@ const swatches: Record<number, Record<string, string[]>> = {
     maroon: ["#651929"],
     naturalblack: ["#f5eee1", "#2a2a2a"],
     navy: ["#303044"],
+    forest: ["#193129"],
     navyred: ["#303044", "#dd0b2e"],
     red: ["#dd0b2e"],
     royalblue: ["#10337a"],
