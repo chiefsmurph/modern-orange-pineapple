@@ -90,13 +90,13 @@ export const legacyShareImages: Record<string, string> = {
   "sea-otter-phone-case": "/images/share/sea-otter-phone-case.jpg",
   "rabbit-phone-case": "/images/share/rabbit-phone-case.jpg",
   "classic-joshua-tree-ufo-tee": "/images/share/classic-joshua-tree-ufo-tee.jpg",
-  "shooting-star-allover-tee": "/images/share/shooting-star-allover-tee-2.jpg",
+  "shooting-star-allover-tee": "/images/share/shooting-star-allover-tee-3.jpg",
   "blue-sky-cotton-shorts": "/images/share/blue-sky-cotton-shorts-royal.jpg",
   "milky-way-allover-tee": "/images/share/milky-way-allover-tee.jpg",
   "carlsbad-allover-tee": "/images/share/carlsbad-allover-tee-2.jpg",
   "oceanside-pelican-allover-tee": "/images/share/oceanside-pelican-allover-tee-2.jpg",
   "classic-la-jolla-sea-lion-tee": "/images/share/classic-la-jolla-sea-lion-tee.jpg",
-  "classic-naples-rabbit-tee": "/images/share/classic-naples-rabbit-tee-5.jpg",
+  "classic-naples-rabbit-tee": "/images/share/classic-naples-rabbit-tee-6.jpg",
   "classic-pineapple-tee": "/images/share/classic-pineapple-tee-2.jpg",
 };
 

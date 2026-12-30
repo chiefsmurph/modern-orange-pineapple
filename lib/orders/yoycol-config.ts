@@ -54,10 +54,10 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
     colorHex: "FFFFFF",
     templateName: "Curious Otter All-Over",
   },
-  // Shooting star all-over (John 12/28): template QL5XP, black thread.
+  // Shooting star all-over (John 12/28; 12/29 centred art): template QLHVH (was QL5XP), black thread.
   "shooting-star-allover-tee": {
     spu: "3MTXVYM32",
-    designCode: "QL5XP",
+    designCode: "QLHVH",
     colorHex: "FFFFFF",
     templateName: "Shooting Star All-Over",
   },
@@ -101,8 +101,8 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
   "classic-joshua-tree-ufo-tee": classic("Q8UWH", CLASSIC_LIGHT_BLUE, "Joshua Tree UFO Tortoise - Light Blue"),
   // La Jolla sea lion (John 12/28): template QKTQN, Natural.
   "classic-la-jolla-sea-lion-tee": classic("QKTQN", CLASSIC_NATURAL, "La Jolla Sea Lion - Natural"),
-  // Naples golf rabbit (John 12/29: golf-swinging rabbit, template QLH7Z; 12/28 version was QL3LR): one template for both colours; Navy is the default, Forest is in classicColorways.
-  "classic-naples-rabbit-tee": classic("QLH7Z", "222953", "Naples golf swing - Navy"),
+  // Naples golf rabbit (John 12/29: golf-swinging rabbit v5 art, template QLHUF; was QLH7Z, before that QL3LR): one template for both colours; Navy is the default, Forest is in classicColorways.
+  "classic-naples-rabbit-tee": classic("QLHUF", "222953", "Naples golf swing v5 - Navy"),
   // Pineapple Classic (12/28, behind MOP_NEW_CLASSICS): template QKLWY; White is the default, Natural is in classicColorways.
   "classic-pineapple-tee": classic("QKLWY", "FFFFFF", "Pineapple - White"),
   // Template QL5U7 (12/28: royal blue, white clouds; was 13560173 / LRWGN), shorts 3MPXZT40.
@@ -137,8 +137,8 @@ export const classicColorways: Record<string, Record<string, YoycolProduct>> = {
   },
   // Forest = 193129 in the editor's colour list (Yoycol SPU 2MTXMD79).
   "classic-naples-rabbit-tee": {
-    Navy: classic("QLH7Z", "222953", "Naples golf swing - Navy"),
-    Forest: classic("QLH7Z", "193129", "Naples golf swing - Forest"),
+    Navy: classic("QLHUF", "222953", "Naples golf swing v5 - Navy"),
+    Forest: classic("QLHUF", "193129", "Naples golf swing v5 - Forest"),
   },
   "classic-pineapple-tee": {
     White: classic("QKLWY", "FFFFFF", "Pineapple - White"),

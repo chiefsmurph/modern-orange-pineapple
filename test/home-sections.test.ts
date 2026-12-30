@@ -53,13 +53,22 @@ test("the home page shows the gold Palm Springs shirt once: it is in Shop by Pla
   assert.ok(existsSync(path.join(ROOT, "public", card.image)));
 });
 
-test("the all-over shooting star orders QL5XP one size up, at the all-over price, and pays the star's artist (John 12/28)", async () => {
+test("the all-over shooting star orders QLHVH one size up, at the all-over price, and pays the star's artist (John 12/28)", async () => {
   const { buildItem } = await import("../lib/orders/build-items.ts");
   const { legacyRoyalties } = await import("../lib/orders/royalties.ts");
   const { item, shippingCents } = buildItem("shooting-star-allover-tee", { size: "L" }, 1, {});
-  assert.deepEqual(item.yoycol, { designCode: "QL5XP", skuCode: "ADS-3MTXVYM32-00000-FFFFFF-XL" });
+  assert.deepEqual(item.yoycol, { designCode: "QLHVH", skuCode: "ADS-3MTXVYM32-00000-FFFFFF-XL" });
   assert.equal(item.unitAmount + shippingCents, 4476);
   assert.deepEqual(legacyRoyalties["shooting-star-allover-tee"], [{ artist: "sunshine", perItem: 1.5 }]);
+});
+
+test("the all-over shooting star sends the new centred template QLHVH (not QL5XP) for every size, white blank, black thread template", async () => {
+  const { buildItem } = await import("../lib/orders/build-items.ts");
+  for (const size of ["XS", "S", "M", "L", "XL", "2XL"]) {
+    const { item } = buildItem("shooting-star-allover-tee", { size }, 1, {});
+    assert.equal(item.yoycol.designCode, "QLHVH", size);
+    assert.match(item.yoycol.skuCode, /^ADS-3MTXVYM32-00000-FFFFFF-(XS|S|M|L|XL|2XL|3XL)$/, size);
+  }
 });
 
 test("Milky Way all-over: its own page in the favorites, QL6G1 one size up, the required photo credit on it (John 12/28)", async () => {

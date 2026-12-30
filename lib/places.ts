@@ -258,8 +258,8 @@ export const places: Place[] = [
         href: "/classic-naples-rabbit-tee",
         priceSlug: "classic-naples-rabbit-tee",
         images: [
-          { src: "/images/classic-naples-rabbit-tee/navy-front-v5.webp", width: 1000, height: 1000, alt: "Navy tee, flat: a white rabbit in a monocle, orange bow tie and black tuxedo swinging a golf club, with Naples, Florida in script" },
-          { src: "/images/classic-naples-rabbit-tee/forest-model-front-v5.webp", width: 1000, height: 1000, alt: "A model wearing the Naples rabbit golf tee in forest green" },
+          { src: "/images/classic-naples-rabbit-tee/navy-front-v6.webp", width: 1000, height: 1000, alt: "Navy tee, flat: a white rabbit in a monocle, orange bow tie and black tuxedo swinging a golf club, with Naples, Florida in script" },
+          { src: "/images/classic-naples-rabbit-tee/forest-model-front-v6.webp", width: 1000, height: 1000, alt: "A model wearing the Naples rabbit golf tee in forest green" },
         ],
       },
     ],

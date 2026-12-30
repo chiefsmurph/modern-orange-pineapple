@@ -578,16 +578,16 @@ const products: { products: Product[] } = {
     },
     {
       id: "shooting-star-allover-tee",
-      // Yoycol all-over tee (template QL5XP, lib/orders/yoycol-config.ts), John 12/28. Same blank, price and one-size-up shift as the
+      // Yoycol all-over tee (template QLHVH, lib/orders/yoycol-config.ts), John 12/28. Same blank, price and one-size-up shift as the
       // Curious Otter. The star is the Original Star: $1.50 royalty.
       title: "Shooting Star All-Over Tee",
       description:
         "The shooting star, lit up on a real night sky with a crescent moon. The stars carry on around the back, with MOP handwritten in the corner.\n\n- All-over print, 100% cotton\n- Regular fit with classic O-neck\n- Fabric weight: 190 g/m²\n- Made to order, ships in about 3-4 weeks",
       price: 37.24,
       options: { size: ["XS", "S", "M", "L", "XL", "2XL"] },
-      vendor: { platform: "yoycol", productId: "SPU 3MTXVYM32 / design QL5XP" },
+      vendor: { platform: "yoycol", productId: "SPU 3MTXVYM32 / design QLHVH" },
       design: "night-star",
-      images: ["/images/shooting-star-allover-tee/model-front-2.webp", "/images/shooting-star-allover-tee/model-back.webp"],
+      images: ["/images/shooting-star-allover-tee/model-front-3.webp", "/images/shooting-star-allover-tee/model-back.webp"],
       shipping: { name: "Standard Shipping", cost: 752 },
       freeShippingMode: true,
       sizeNote: "True to size: order your normal size.",
@@ -894,7 +894,7 @@ const products: { products: Product[] } = {
     {
       id: "classic-naples-rabbit-tee",
       collection: "classic-tees",
-      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template QLH7Z, Navy and Forest, lib/orders/yoycol-config.ts). Same price and sizes as the
+      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template QLHUF, Navy and Forest, lib/orders/yoycol-config.ts). Same price and sizes as the
       // other Classic Tees: $27.73, $29.73 in 2XL, free shipping (shipping cost 0). Sold from /places/naples, not the home page.
       title: "Naples Rabbit Classic Tee",
       description:
@@ -902,11 +902,11 @@ const products: { products: Product[] } = {
       price: 27.73,
       sizePrices: { "2XL": 29.73 },
       options: { color: ["Navy", "Forest"], size: ["S", "M", "L", "XL", "2XL"] },
-      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QLH7Z (Navy, Forest)", printedIn: "usa" },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QLHUF (Navy, Forest)", printedIn: "usa" },
       design: "classy-rabbit",
       images: {
-        Navy: ["/images/classic-naples-rabbit-tee/navy-front-v5.webp", "/images/classic-naples-rabbit-tee/navy-model-front-v5.webp"],
-        Forest: ["/images/classic-naples-rabbit-tee/forest-front-v5.webp", "/images/classic-naples-rabbit-tee/forest-model-front-v5.webp"],
+        Navy: ["/images/classic-naples-rabbit-tee/navy-front-v6.webp", "/images/classic-naples-rabbit-tee/navy-model-front-v6.webp"],
+        Forest: ["/images/classic-naples-rabbit-tee/forest-front-v6.webp", "/images/classic-naples-rabbit-tee/forest-model-front-v6.webp"],
       },
       shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,
