@@ -68,7 +68,8 @@ const arrangeMore = (cards: ShopCard[]): ShopCard[] => {
 export const splitSkies = (cards: ShopCard[]): ShopCard[] =>
   cards.flatMap((c) => {
     const product = slugOf(c) === "sky-tee" ? getShopProduct("sky-tee") : undefined;
-    const skies = product?.options.sky ?? [];
+    // Milky Way leads (John 12/29); the rest keep the product's own order.
+    const skies = [...(product?.options.sky ?? [])].sort((x, y) => Number(/milky/.test(y)) - Number(/milky/.test(x)));
     if (!product || skies.length < 2) return [c];
     return skies.map((sky) => {
       const sel = { ...normalizeSelection(product), sky };

@@ -12,7 +12,8 @@ test("More All-Overs shows one card per sky, each linking to its own sky", { ski
   const cards = section.cards.filter((c) => slugOf(c) === "sky-tee");
   const skies = product!.options.sky;
   assert.equal(cards.length, skies.length);
-  assert.deepEqual(cards.map((c) => c.href), skies.map((s) => `/sky-tee?sky=${s}`));
+  assert.deepEqual(cards.map((c) => c.href).sort(), skies.map((s) => `/sky-tee?sky=${s}`).sort());
+  assert.match(cards[0].title, /^Milky Way/);
   assert.equal(new Set(cards.map((c) => c.image)).size, skies.length);
   assert.equal(new Set(cards.map((c) => c.title)).size, skies.length);
   const base = shopCards().find((c) => c.href === "/sky-tee")!;
