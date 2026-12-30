@@ -2,7 +2,9 @@
 // except John's favorites (lib/home-favorites.ts): every card comes from the
 // catalog (classicCards + homeCards) and falls into exactly one section.
 import { classicCards, homeCards, type ShopCard } from "./shop-cards.ts";
-import { hiddenFromHome } from "./catalog/copy.ts";
+import { hiddenFromHome, valueLabel } from "./catalog/copy.ts";
+import { getShopProduct } from "./catalog/index.ts";
+import { imagesFor, normalizeSelection, syncedQuery } from "./catalog/select.ts";
 import { FAVORITE_ALLOVERS, favoriteClassics, type Favorite } from "./home-favorites.ts";
 
 export type HomeSection = { id: string; heading: string; jump: string; sub?: string; cards: ShopCard[] };
@@ -58,6 +60,31 @@ const arrangeMore = (cards: ShopCard[]): ShopCard[] => {
     .map((c) => pickFavorites([c], MORE_CLASSICS_LEAD)[0] ?? c);
 };
 
+/**
+ * The Sky Tee as one card per sky (John 12/29): each sky's own flat front picture, its own name, and a link
+ * that opens the same product on that sky (?sky=...). Same price and shipping as the product card; no swatch row.
+ * Only the home section changes: the product, feed, sitemap and variants are untouched.
+ */
+export const splitSkies = (cards: ShopCard[]): ShopCard[] =>
+  cards.flatMap((c) => {
+    const product = slugOf(c) === "sky-tee" ? getShopProduct("sky-tee") : undefined;
+    const skies = product?.options.sky ?? [];
+    if (!product || skies.length < 2) return [c];
+    return skies.map((sky) => {
+      const sel = { ...normalizeSelection(product), sky };
+      const imgs = imagesFor(product, sel);
+      const name = `${valueLabel("sky", sky, product.optionLabels)} Sky Tee`;
+      const { swatches: _swatches, ...rest } = c;
+      return {
+        ...rest,
+        href: `/${product.slug}?${syncedQuery("", ["sky"], sel)}`,
+        image: imgs.find((i) => /-flat\./.test(i)) ?? imgs[0],
+        title: name,
+        shortTitle: name,
+      };
+    });
+  });
+
 const CLASSIC_SUB = "Gildan heavyweight cotton. Free shipping.";
 
 export function homeSections(): HomeSection[] {
@@ -86,7 +113,7 @@ export function homeSections(): HomeSection[] {
     { id: "favorite-classics", heading: "John's Favorites: Classics", jump: "Classics", sub: CLASSIC_SUB, cards: favClassics },
     { id: "favorite-all-overs", heading: "John's Favorites: All-Overs", jump: "All-Overs", cards: favAllOvers },
     { id: "more-classics", heading: "More Classics", jump: "More Classics", sub: CLASSIC_SUB, cards: arrangeMore(without(classics, plainFavs)) },
-    { id: "more-all-overs", heading: "More All-Overs", jump: "More All-Overs", cards: allOvers.filter((c) => !favAllOverSlugs.has(slugOf(c))) },
+    { id: "more-all-overs", heading: "More All-Overs", jump: "More All-Overs", cards: splitSkies(allOvers.filter((c) => !favAllOverSlugs.has(slugOf(c)))) },
     { id: "womens", heading: "Women's", jump: "Women's", cards: women },
     { id: "embroidered", heading: "Embroidered", jump: "Embroidered", cards: embroidered },
     { id: "phone-cases", heading: "Phone Cases", jump: "Phone Cases", sub: "iPhone 14 to 17. Free shipping.", cards: cases },
