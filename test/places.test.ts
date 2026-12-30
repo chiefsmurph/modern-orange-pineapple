@@ -105,7 +105,7 @@ test("places: Naples, FL sells the golf rabbit in Navy and Forest from one templ
   assert.equal(itemPrice(n.items[0]), "$27.73");
   for (const [color, hex] of [["Navy", "222953"], ["Forest", "193129"]]) {
     assert.equal(checkoutBlock(slug, { color, size: "L" }), null);
-    assert.deepEqual(buildItem(slug, { color, size: "L" }, 1, {}).item.yoycol, { designCode: "QL3LR", skuCode: `ADS-2MTXMD79-QL3LR-${hex}-L` });
+    assert.deepEqual(buildItem(slug, { color, size: "L" }, 1, {}).item.yoycol, { designCode: "QLH7Z", skuCode: `ADS-2MTXMD79-QLH7Z-${hex}-L` });
   }
   assert.throws(() => buildItem(slug, { color: "Sand", size: "L" }, 1, {}), /invalid color/);
   for (const p of ["/places/naples", `/${slug}`]) assert.ok(sitemapPaths().includes(p), p);
@@ -116,7 +116,7 @@ test("the Naples and Pineapple links preview their own shirt", async () => {
   const { legacyShareMetaFor } = await import("../lib/share-meta.ts");
   const { existsSync } = await import("node:fs");
   const { default: products } = await import("../public/products.ts");
-  for (const [id, file] of [["classic-naples-rabbit-tee", "classic-naples-rabbit-tee-4"], ["classic-pineapple-tee", "classic-pineapple-tee-2"]]) {
+  for (const [id, file] of [["classic-naples-rabbit-tee", "classic-naples-rabbit-tee-5"], ["classic-pineapple-tee", "classic-pineapple-tee-2"]]) {
     const p = products.products.find((x) => x.id === id)!;
     const og = legacyShareMetaFor(p, undefined, "d").openGraph as { images: { url: string }[]; url: string };
     assert.equal(og.images[0].url, `https://mopclothing.com/images/share/${file}.jpg`);
@@ -172,4 +172,29 @@ test("Los Angeles is a place only while the Shooting Star is on sale; Joshua Tre
   const on = process.env.MOP_SHOOTING_STAR === "1";
   assert.equal(!!getPlace("los-angeles"), on);
   assert.equal(getPlace("joshua-tree")!.items[0].id, on ? "jt-shooting-star" : "jt-ufo-tortoise");
+});
+
+test("Naples tee order path: every colour and size reaches Yoycol with template QLH7Z and that colour's SKU", async () => {
+  const { buildItem } = await import("../lib/orders/build-items.ts");
+  const { checkoutSessionParams } = await import("../lib/orders/checkout.ts");
+  const { itemsFromSessionMetadata } = await import("../lib/orders/metadata.ts");
+  const { yoycolOrderBody } = await import("../lib/orders/yoycol.ts");
+  const slug = "classic-naples-rabbit-tee";
+  const record = {
+    order_ref: "mop-test",
+    created: "2026-12-29T00:00:00Z",
+    customer: { name: "Test Person", email: "t@example.com", phone: "5555550100", address: { country: "US" } },
+  } as any;
+  for (const [color, hex] of [["Navy", "222953"], ["Forest", "193129"]]) {
+    for (const size of ["S", "M", "L", "XL", "2XL"]) {
+      const priced = buildItem(slug, { color, size }, 1, {});
+      assert.deepEqual(priced.item.yoycol, { designCode: "QLH7Z", skuCode: `ADS-2MTXMD79-QLH7Z-${hex}-${size}` }, `${color} ${size}`);
+      // through Stripe metadata and back, as the webhook sees it, into the Yoycol order body
+      const params = checkoutSessionParams(priced);
+      const items = itemsFromSessionMetadata(params.metadata as Record<string, string>)!;
+      const line = yoycolOrderBody(record, items, {}).items[0];
+      assert.equal(line.designCode, "QLH7Z", `${color} ${size}`);
+      assert.equal(line.skuCode, `ADS-2MTXMD79-QLH7Z-${hex}-${size}`, `${color} ${size}`);
+    }
+  }
 });

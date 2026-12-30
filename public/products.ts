@@ -894,19 +894,19 @@ const products: { products: Product[] } = {
     {
       id: "classic-naples-rabbit-tee",
       collection: "classic-tees",
-      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template QL3LR, Navy and Forest, lib/orders/yoycol-config.ts). Same price and sizes as the
+      // Gildan 5000 via Yoycol (SPU 2MTXMD79 / template QLH7Z, Navy and Forest, lib/orders/yoycol-config.ts). Same price and sizes as the
       // other Classic Tees: $27.73, $29.73 in 2XL, free shipping (shipping cost 0). Sold from /places/naples, not the home page.
       title: "Naples Rabbit Classic Tee",
       description:
-        "The classy rabbit in a monocle and orange bow tie, ready for the first tee, with a ball, a driver and Naples, Florida in script.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Colors: Navy, Forest\n- Made to order, ships in about 1-2 weeks",
+        "The classy rabbit in a monocle, orange bow tie and tuxedo, mid golf swing, with Naples, Florida in script.\n\n- Classic Tee: Gildan heavyweight cotton, printed in the USA\n- Colors: Navy, Forest\n- Made to order, ships in about 1-2 weeks",
       price: 27.73,
       sizePrices: { "2XL": 29.73 },
       options: { color: ["Navy", "Forest"], size: ["S", "M", "L", "XL", "2XL"] },
-      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QL3LR (Navy, Forest)", printedIn: "usa" },
+      vendor: { platform: "yoycol", productId: "SPU 2MTXMD79 / design QLH7Z (Navy, Forest)", printedIn: "usa" },
       design: "classy-rabbit",
       images: {
-        Navy: ["/images/classic-naples-rabbit-tee/navy-front-v4.webp", "/images/classic-naples-rabbit-tee/navy-model-front-v4.webp"],
-        Forest: ["/images/classic-naples-rabbit-tee/forest-front-v4.webp", "/images/classic-naples-rabbit-tee/forest-model-front-v4.webp"],
+        Navy: ["/images/classic-naples-rabbit-tee/navy-front-v5.webp", "/images/classic-naples-rabbit-tee/navy-model-front-v5.webp"],
+        Forest: ["/images/classic-naples-rabbit-tee/forest-front-v5.webp", "/images/classic-naples-rabbit-tee/forest-model-front-v5.webp"],
       },
       shipping: { name: "Free shipping", cost: 0 },
       freeShippingMode: true,
