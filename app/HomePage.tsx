@@ -22,7 +22,7 @@ import StockCard from "@/components/StockCard";
 import { stockCards } from "@/lib/in-stock";
 import StoreSection from "@/components/StoreSection";
 import { Fragment, useEffect, useState } from "react";
-import { takeHomeRestore } from "@/lib/home-scroll";
+import RestoreScroll from "@/components/RestoreScroll";
 
 /** "Shop by Place" sits right after John's Favorites, above this section (John 12/28). */
 const PLACES_BEFORE = "more-classics";
@@ -55,27 +55,9 @@ export default function HomePage({ founding50, sections, places }: { founding50:
     track("gallery-open", { from, photo: p?.n });
   };
 
-  // Back from a product page via "← Home": return to the same place in the grid
-  // (lib/home-scroll.ts). Applied now and again once late layout has settled,
-  // so it holds whatever the router or the browser does with scroll on its own.
-  useEffect(() => {
-    let y: number | null = null;
-    try {
-      y = takeHomeRestore(window.sessionStorage);
-    } catch {}
-    if (y == null) return;
-    const go = () => window.scrollTo(0, y!);
-    go();
-    const raf = requestAnimationFrame(go);
-    const timers = [60, 250].map((ms) => setTimeout(go, ms));
-    return () => {
-      cancelAnimationFrame(raf);
-      timers.forEach(clearTimeout);
-    };
-  }, []);
-
   return (
     <main className={styles.main}>
+      <RestoreScroll />
       <header className={`${styles.header} ${styles.fadeIn}`}>
         {/* The logo (John 10/17), as in the emails: the bunny beside the wordmark on a
             white card with an orange stripe. The wordmark is live Orbitron text (crisp

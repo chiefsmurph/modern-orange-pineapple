@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { shareMeta } from "@/lib/share-meta";
 import { places, placePath, placeLabel } from "@/lib/places";
 import HomeLink from "@/components/HomeLink";
+import RestoreScroll from "@/components/RestoreScroll";
+import SpotLink from "@/components/SpotLink";
 import styles from "../[productId]/ProductClientView.module.css";
 import own from "./places.module.css";
 
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
 export default function PlacesPage() {
   return (
     <div className={`${styles.container} ${own.page}`}>
+      <RestoreScroll />
       <HomeLink className={styles.home} />
       <h1 className={own.title}>Places</h1>
       <p className={own.lead}>MOP shirts for the places we love. Pick a place to see its tees and all-overs.</p>
@@ -26,7 +28,7 @@ export default function PlacesPage() {
           const cover = c.items[0].images[0];
           return (
             <li key={c.slug}>
-              <Link href={placePath(c)} className={own.card}>
+              <SpotLink href={placePath(c)} className={own.card}>
                 <Image src={cover.src} width={cover.width} height={cover.height} alt={cover.alt} className={own.cardImg} sizes="(max-width: 640px) 90vw, 300px" />
                 <span className={own.cardBody}>
                   <span className={own.cardName}>{placeLabel(c)}</span>
@@ -34,7 +36,7 @@ export default function PlacesPage() {
                     {c.items.length} {c.items.length === 1 ? "design" : "designs"}
                   </span>
                 </span>
-              </Link>
+              </SpotLink>
             </li>
           );
         })}

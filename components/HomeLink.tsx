@@ -1,12 +1,19 @@
 "use client";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { planReturnHome } from "@/lib/home-scroll";
+import { planReturn, spotFor } from "@/lib/home-scroll";
 
-// "← Home" on product pages: back to the same place in the grid when the
-// visitor came from it (lib/home-scroll.ts), else a plain link to the top.
+// The back link on product and place pages: back to the same spot when the
+// visitor came from the home page or a Places page (lib/home-scroll.ts), else a
+// plain link to the top of the home page. Reads "Back" when it leads elsewhere than home.
 export default function HomeLink({ className }: { className?: string }) {
   const router = useRouter();
+  const [label, setLabel] = useState("Home");
+  useEffect(() => {
+    const spot = spotFor(window.location.pathname);
+    if (spot && spot.from !== "/" && window.history.length > 1) setLabel("Back");
+  }, []);
   return (
     <Link
       href="/"
@@ -15,7 +22,7 @@ export default function HomeLink({ className }: { className?: string }) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; // new tab etc.
         let plan;
         try {
-          plan = planReturnHome(window.sessionStorage, window.location.pathname, window.history.length);
+          plan = planReturn(window.sessionStorage, window.location.pathname, window.history.length);
         } catch {
           return; // no storage: plain link
         }
@@ -26,7 +33,7 @@ export default function HomeLink({ className }: { className?: string }) {
       }}
     >
       {/* the arrow on its own, so a page can nudge it on hover (app/[productId]/ProductClientView.module.css) */}
-      <span>←&nbsp;</span>Home
+      <span>←&nbsp;</span>{label}
     </Link>
   );
 }

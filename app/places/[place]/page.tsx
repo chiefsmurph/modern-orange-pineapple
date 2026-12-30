@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { shareMeta } from "@/lib/share-meta";
 import { places, placePath, getPlace, placeLabel, itemPrice, soonLabel, kindLabel, stockistMapsHref } from "@/lib/places";
 import HomeLink from "@/components/HomeLink";
+import RestoreScroll from "@/components/RestoreScroll";
+import SpotLink from "@/components/SpotLink";
 import styles from "../../[productId]/ProductClientView.module.css";
 import own from "../places.module.css";
 
@@ -34,6 +36,7 @@ export default async function PlacePage({ params }: Props) {
   ].map((g) => ({ ...g, items: c.items.filter((i) => i.kind === g.kind) })).filter((g) => g.items.length);
   return (
     <div className={`${styles.container} ${own.page}`}>
+      <RestoreScroll />
       <HomeLink className={styles.home} />
       <h1 className={own.title}>{placeLabel(c)}</h1>
       <p className={own.lead}>{c.blurb}</p>
@@ -54,7 +57,7 @@ export default async function PlacePage({ params }: Props) {
                   {it.href ? (
                     <>
                       {itemPrice(it) ? <p className={own.price}>{itemPrice(it)}</p> : null}
-                      <Link href={it.href} className={own.shop}>Shop it</Link>
+                      <SpotLink href={it.href} className={own.shop}>Shop it</SpotLink>
                     </>
                   ) : (
                     <p className={own.soon}>{soonLabel(c)}</p>

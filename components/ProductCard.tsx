@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./ProductCard.module.css";
 import type { ShopCard } from "@/lib/shop-cards";
-import { rememberHomeCard } from "@/lib/home-scroll";
+import { rememberSpot } from "@/lib/home-scroll";
 import { track } from "@/lib/umami";
 
 type Props = {
@@ -23,7 +23,7 @@ export default function ProductCard({ card, priority = false, position }: Props)
       // so "← Home" on the product page can bring the visitor back to this spot
       // (by path: a Featured card's link carries its picks, ?version=large&style=beanie)
       onClick={() => {
-        rememberHomeCard(href.split("?")[0], window.scrollY);
+        rememberSpot(href, window.scrollY, window.location.pathname);
         if (position) track("card-click", { slug: href.split("?")[0].slice(1), position });
       }}
     >
