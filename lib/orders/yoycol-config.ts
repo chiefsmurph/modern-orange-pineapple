@@ -101,8 +101,8 @@ export const yoycolProducts: Record<string, YoycolProduct> = {
   "classic-joshua-tree-ufo-tee": classic("Q8UWH", CLASSIC_LIGHT_BLUE, "Joshua Tree UFO Tortoise - Light Blue"),
   // La Jolla sea lion (John 12/28): template QKTQN, Natural.
   "classic-la-jolla-sea-lion-tee": classic("QKTQN", CLASSIC_NATURAL, "La Jolla Sea Lion - Natural"),
-  // Naples golf rabbit (John 12/29: golf-swinging rabbit v5 art, template QLHUF; was QLH7Z, before that QL3LR): one template for both colours; Navy is the default, Forest is in classicColorways.
-  "classic-naples-rabbit-tee": classic("QLHUF", "222953", "Naples golf swing v5 - Navy"),
+  // Naples golf rabbit (John 12/30: waist-up rabbit with the ball flying off, template QLTE4; was QLHUF, QLH7Z, QL3LR): one template for both colours; Forest is the default (first colour), Navy is in classicColorways.
+  "classic-naples-rabbit-tee": classic("QLTE4", "193129", "Naples golf waist up v7 - Forest"),
   // Pineapple Classic (12/28, behind MOP_NEW_CLASSICS): template QKLWY; White is the default, Natural is in classicColorways.
   "classic-pineapple-tee": classic("QKLWY", "FFFFFF", "Pineapple - White"),
   // Template QL5U7 (12/28: royal blue, white clouds; was 13560173 / LRWGN), shorts 3MPXZT40.
@@ -137,8 +137,8 @@ export const classicColorways: Record<string, Record<string, YoycolProduct>> = {
   },
   // Forest = 193129 in the editor's colour list (Yoycol SPU 2MTXMD79).
   "classic-naples-rabbit-tee": {
-    Navy: classic("QLHUF", "222953", "Naples golf swing v5 - Navy"),
-    Forest: classic("QLHUF", "193129", "Naples golf swing v5 - Forest"),
+    Forest: classic("QLTE4", "193129", "Naples golf waist up v7 - Forest"),
+    Navy: classic("QLTE4", "222953", "Naples golf waist up v7 - Navy"),
   },
   "classic-pineapple-tee": {
     White: classic("QKLWY", "FFFFFF", "Pineapple - White"),

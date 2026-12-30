@@ -42,7 +42,7 @@ const LEGACY_CHECKOUT_JPEG: Record<string, string> = {
   "carlsbad-allover-tee": "/images/carlsbad-allover-tee/checkout-2.jpg",
   "oceanside-pelican-allover-tee": "/images/oceanside-pelican-allover-tee/checkout-2.jpg",
   "classic-la-jolla-sea-lion-tee": "/images/classic-la-jolla-sea-lion-tee/checkout.jpg",
-  "classic-naples-rabbit-tee": "/images/classic-naples-rabbit-tee/navy-checkout-v6.jpg",
+  "classic-naples-rabbit-tee": "/images/classic-naples-rabbit-tee/forest-checkout-v7.jpg",
   "classic-pineapple-tee": "/images/classic-pineapple-tee/white-checkout.jpg",
   "sea-lion-phone-case": "/images/sea-lion-phone-case/checkout.jpg",
   "pelican-clouds-phone-case": "/images/pelican-clouds-phone-case/checkout.jpg",
@@ -76,8 +76,8 @@ const LEGACY_CHECKOUT_JPEG_BY_COLOR: Record<string, Record<string, string>> = {
     Navy: "/images/classic-rabbit-tee/navy-checkout.jpg",
   },
   "classic-naples-rabbit-tee": {
-    Navy: "/images/classic-naples-rabbit-tee/navy-checkout-v6.jpg",
-    Forest: "/images/classic-naples-rabbit-tee/forest-checkout-v6.jpg",
+    Forest: "/images/classic-naples-rabbit-tee/forest-checkout-v7.jpg",
+    Navy: "/images/classic-naples-rabbit-tee/navy-checkout-v7.jpg",
   },
   "supersize-alpaca-tee": {
     White: "/images/supersize-alpaca-tee/white-checkout.jpg",

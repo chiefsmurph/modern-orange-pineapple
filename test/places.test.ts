@@ -105,7 +105,7 @@ test("places: Naples, FL sells the golf rabbit in Navy and Forest from one templ
   assert.equal(itemPrice(n.items[0]), "$27.73");
   for (const [color, hex] of [["Navy", "222953"], ["Forest", "193129"]]) {
     assert.equal(checkoutBlock(slug, { color, size: "L" }), null);
-    assert.deepEqual(buildItem(slug, { color, size: "L" }, 1, {}).item.yoycol, { designCode: "QLHUF", skuCode: `ADS-2MTXMD79-QLHUF-${hex}-L` });
+    assert.deepEqual(buildItem(slug, { color, size: "L" }, 1, {}).item.yoycol, { designCode: "QLTE4", skuCode: `ADS-2MTXMD79-QLTE4-${hex}-L` });
   }
   assert.throws(() => buildItem(slug, { color: "Sand", size: "L" }, 1, {}), /invalid color/);
   for (const p of ["/places/naples", `/${slug}`]) assert.ok(sitemapPaths().includes(p), p);
@@ -116,7 +116,7 @@ test("the Naples and Pineapple links preview their own shirt", async () => {
   const { legacyShareMetaFor } = await import("../lib/share-meta.ts");
   const { existsSync } = await import("node:fs");
   const { default: products } = await import("../public/products.ts");
-  for (const [id, file] of [["classic-naples-rabbit-tee", "classic-naples-rabbit-tee-6"], ["classic-pineapple-tee", "classic-pineapple-tee-2"]]) {
+  for (const [id, file] of [["classic-naples-rabbit-tee", "classic-naples-rabbit-tee-7"], ["classic-pineapple-tee", "classic-pineapple-tee-2"]]) {
     const p = products.products.find((x) => x.id === id)!;
     const og = legacyShareMetaFor(p, undefined, "d").openGraph as { images: { url: string }[]; url: string };
     assert.equal(og.images[0].url, `https://mopclothing.com/images/share/${file}.jpg`);
@@ -174,7 +174,7 @@ test("Los Angeles is a place only while the Shooting Star is on sale; Joshua Tre
   assert.equal(getPlace("joshua-tree")!.items[0].id, on ? "jt-shooting-star" : "jt-ufo-tortoise");
 });
 
-test("Naples tee order path: every colour and size reaches Yoycol with template QLHUF and that colour's SKU", async () => {
+test("Naples tee order path: every colour and size reaches Yoycol with template QLTE4 and that colour's SKU", async () => {
   const { buildItem } = await import("../lib/orders/build-items.ts");
   const { checkoutSessionParams } = await import("../lib/orders/checkout.ts");
   const { itemsFromSessionMetadata } = await import("../lib/orders/metadata.ts");
@@ -188,13 +188,28 @@ test("Naples tee order path: every colour and size reaches Yoycol with template 
   for (const [color, hex] of [["Navy", "222953"], ["Forest", "193129"]]) {
     for (const size of ["S", "M", "L", "XL", "2XL"]) {
       const priced = buildItem(slug, { color, size }, 1, {});
-      assert.deepEqual(priced.item.yoycol, { designCode: "QLHUF", skuCode: `ADS-2MTXMD79-QLHUF-${hex}-${size}` }, `${color} ${size}`);
+      assert.deepEqual(priced.item.yoycol, { designCode: "QLTE4", skuCode: `ADS-2MTXMD79-QLTE4-${hex}-${size}` }, `${color} ${size}`);
       // through Stripe metadata and back, as the webhook sees it, into the Yoycol order body
       const params = checkoutSessionParams(priced);
       const items = itemsFromSessionMetadata(params.metadata as Record<string, string>)!;
       const line = yoycolOrderBody(record, items, {}).items[0];
-      assert.equal(line.designCode, "QLHUF", `${color} ${size}`);
-      assert.equal(line.skuCode, `ADS-2MTXMD79-QLHUF-${hex}-${size}`, `${color} ${size}`);
+      assert.equal(line.designCode, "QLTE4", `${color} ${size}`);
+      assert.equal(line.skuCode, `ADS-2MTXMD79-QLTE4-${hex}-${size}`, `${color} ${size}`);
     }
   }
+});
+
+test("Naples tee: Forest is the default and first colour, Navy stays available, and the pictures are the waist-up v7 set", async () => {
+  const { default: products } = await import("../public/products.ts");
+  const { existsSync } = await import("node:fs");
+  const p = products.products.find((x) => x.id === "classic-naples-rabbit-tee")!;
+  assert.deepEqual(p.options.color, ["Forest", "Navy"]);
+  assert.deepEqual(Object.keys(p.images as Record<string, string[]>), ["Forest", "Navy"]);
+  for (const imgs of Object.values(p.images as Record<string, string[]>)) {
+    for (const src of imgs) {
+      assert.match(src, /-v7\.webp$/);
+      assert.ok(existsSync(new URL(`../public${src}`, import.meta.url)), src);
+    }
+  }
+  assert.doesNotMatch(p.description, /\b(full|ball on the ground)\b/i);
 });

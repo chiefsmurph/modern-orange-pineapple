@@ -96,7 +96,7 @@ export const legacyShareImages: Record<string, string> = {
   "carlsbad-allover-tee": "/images/share/carlsbad-allover-tee-2.jpg",
   "oceanside-pelican-allover-tee": "/images/share/oceanside-pelican-allover-tee-2.jpg",
   "classic-la-jolla-sea-lion-tee": "/images/share/classic-la-jolla-sea-lion-tee.jpg",
-  "classic-naples-rabbit-tee": "/images/share/classic-naples-rabbit-tee-6.jpg",
+  "classic-naples-rabbit-tee": "/images/share/classic-naples-rabbit-tee-7.jpg",
   "classic-pineapple-tee": "/images/share/classic-pineapple-tee-2.jpg",
 };
 
