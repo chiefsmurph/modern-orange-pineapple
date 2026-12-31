@@ -418,6 +418,14 @@ const SHOP_SECTION = {
   sub: "Suggested retail $24\u2013$31",
   featured: true,
 };
+// 12/30 (John): new price for shops without a deal yet: $15 each, shipping included, suggested retail $28, same as
+// the emails. Desert Mischief and Music Heals keep the terms they already agreed to.
+const SHOP_SECTION_15 = {
+  title: "Simple Tees: $15 each, shipping included",
+  sub: "Suggested retail $28",
+  featured: true,
+};
+const OLD_DEAL_SLUGS: readonly string[] = ["desert-mischief-d20d01d7", "music-heals-7bbfa550"];
 const DESIGN_NAMES = {
   "mid-mod-postcard": "Mid-Mod Postcard",
   "pool-day": "Pool Day",
@@ -436,12 +444,12 @@ type DesignKey = keyof typeof DESIGN_NAMES;
 const shopItems = (slug: string, keys: DesignKey[]): PreviewOption[] =>
   keys.map((k, i) => ({
     name: DESIGN_NAMES[k],
-    ...(i === 0 ? { section: SHOP_SECTION } : {}),
+    ...(i === 0 ? { section: OLD_DEAL_SLUGS.includes(slug) ? SHOP_SECTION : SHOP_SECTION_15 } : {}),
     featured: true,
-    tier: "Classic tee \u00b7 $12 wholesale",
+    tier: OLD_DEAL_SLUGS.includes(slug) ? "Classic tee \u00b7 $12 wholesale" : "Classic tee \u00b7 $15",
     line: `Gildan 5000 classic tee. ${DESIGN_NAMES[k]}.`,
-    wholesale: "$12",
-    retail: "$24\u2013$31",
+    wholesale: OLD_DEAL_SLUGS.includes(slug) ? "$12" : "$15",
+    retail: OLD_DEAL_SLUGS.includes(slug) ? "$24\u2013$31" : "$28",
     ships: "Printed to order",
     images: [img(slug, `${k}${SHOP_IMAGE_REV}`, 1000, 1000, `${DESIGN_NAMES[k]} tee mockup`, DESIGN_NAMES[k])],
   }));
@@ -539,13 +547,13 @@ previews.push({
 
 // Data-driven shop pages (shops/shop-pages.json, filled by scripts/gen-shop-pages.mjs from a CSV).
 // One entry per shop = one private page "MOP x <Shop>", same pricing block as the Las Vegas page.
-const SHOP_TEE_SECTION = { title: "Simple Tees: $12 wholesale \u00b7 $15 consignment", sub: "Suggested retail $24\u2013$31", featured: true };
+const SHOP_TEE_SECTION = SHOP_SECTION_15;
 const SHOP_ALLOVER_SECTION = { title: "All-Overs: $24 wholesale", sub: "Suggested retail $45\u2013$54 \u00b7 printed edge to edge", featured: true };
 const SHOP_CONCEPT_SECTION = { title: "Exclusive concepts: $24 wholesale", sub: "Suggested retail $45\u2013$54 \u00b7 printed once a shop says yes", featured: true };
 const SHOP_CUSTOM_SECTION = { title: "Concepts for L3 Oasis", sub: "Custom chest-print tees in your colors \u00b7 $12 wholesale \u00b7 suggested retail $24\u2013$31 \u00b7 art and lettering can change", featured: true };
 const SHOP_KIND = {
   custom: { section: SHOP_CUSTOM_SECTION, tier: "Classic tee \u00b7 custom concept \u00b7 $12 wholesale", wholesale: "$12", retail: "$24\u2013$31", ships: "Printed to order once approved", word: "Custom concept on a Gildan 5000 classic tee" },
-  tee: { section: SHOP_TEE_SECTION, tier: "Classic tee \u00b7 $12 wholesale", wholesale: "$12", retail: "$24\u2013$31", ships: "Printed to order", word: "Gildan 5000 classic tee" },
+  tee: { section: SHOP_TEE_SECTION, tier: "Classic tee \u00b7 $15", wholesale: "$15", retail: "$28", ships: "Printed to order", word: "Gildan 5000 classic tee" },
   allover: { section: SHOP_ALLOVER_SECTION, tier: "All-over \u00b7 $24 wholesale", wholesale: "$24", retail: "$45\u2013$54", ships: "Printed to order", word: "All-over tee, printed edge to edge" },
   concept: { section: SHOP_CONCEPT_SECTION, tier: "Concept \u00b7 $24 wholesale", wholesale: "$24", retail: "$45\u2013$54", ships: "Printed once a shop says yes", word: "Concept all-over tee" },
 } as const;
@@ -559,7 +567,11 @@ export const shopPageFromEntry = (e: ShopPageEntry): Preview => {
   for (const k of e.designs) if (!kinds.includes(SHOP_DESIGNS[k].kind)) kinds.push(SHOP_DESIGNS[k].kind);
   const options: PreviewOption[] = kinds.flatMap((kind) =>
     e.designs.filter((k) => SHOP_DESIGNS[k].kind === kind).map((k, i): PreviewOption => {
-      const d = SHOP_DESIGNS[k], c = SHOP_KIND[kind];
+      const d = SHOP_DESIGNS[k];
+      // a page with custom concepts (L3 Oasis) was priced at $12 throughout: keep that one quote consistent
+      const c = kind === "tee" && kinds.includes("custom")
+        ? { ...SHOP_KIND.tee, section: SHOP_SECTION, tier: "Classic tee \u00b7 $12 wholesale", wholesale: "$12", retail: "$24\u2013$31" }
+        : SHOP_KIND[kind];
       return {
         name: d.name,
         ...(i === 0 ? { section: e.hero && kind === "tee" ? SHOP_HERO_TEE_SECTION : c.section } : {}),

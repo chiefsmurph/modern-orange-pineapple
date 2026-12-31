@@ -160,8 +160,17 @@ test("shop pages: simple layout, own items only, UFO shop switch, prices in the 
     const p = getPreview(slug)!;
     assert.equal(p.layout, "simple");
     assert.match(p.headline, /^MOP Clothing · /);
-    assert.match(p.options![0].section!.title, /\$12 wholesale · \$15 consignment/);
-    assert.equal(p.options![0].section!.sub, "Suggested retail $24\u2013$31");
+    // Desert Mischief and Music Heals keep their agreed terms; everyone else sees the new $15 price (John 12/30)
+    if (/^(desert-mischief|music-heals)-/.test(slug)) {
+      assert.match(p.options![0].section!.title, /\$12 wholesale · \$15 consignment/);
+      assert.equal(p.options![0].section!.sub, "Suggested retail $24\u2013$31");
+      for (const o of p.options!) assert.equal(o.wholesale, "$12");
+    } else {
+      assert.equal(p.options![0].section!.title, "Simple Tees: $15 each, shipping included");
+      assert.equal(p.options![0].section!.sub, "Suggested retail $28");
+      for (const o of p.options!) assert.equal(o.wholesale, "$15");
+      assert.doesNotMatch(JSON.stringify(p.options), /\$12\b/);
+    }
     assert.equal(p.options!.filter((o) => o.section).length, 1);
     assert.match(p.credit!, /john@mopclothing\.com/);
   }
@@ -200,11 +209,13 @@ test("data-driven shop pages: headline, pricing, contact, noindex, no casino/hot
     assert.match(p.credit!, /john@mopclothing\.com/);
     assert.deepEqual(new Set(p.options!.map((o) => o.name)).size, e.designs.length);
     for (const o of p.options!) {
-      if (o.tier!.startsWith("Classic tee")) assert.equal(o.wholesale, "$12");
+      const l3 = p.options!.some((x) => /custom concept/.test(x.tier!)); // L3 Oasis: whole page stays at its $12 quote
+      if (l3 && o.tier!.startsWith("Classic tee")) assert.equal(o.wholesale, "$12");
+      else if (o.tier!.startsWith("Classic tee")) assert.equal(o.wholesale, "$15");
       else assert.equal(o.wholesale, "$24");
     }
     const tees = p.options!.find((o) => o.section?.title.startsWith("Simple Tees"));
-    if (tees) assert.match(tees.section!.title, /\$12 wholesale · \$15 consignment/);
+    if (tees) assert.equal(tees.section!.title, p.options!.some((x) => /custom concept/.test(x.tier!)) ? "Simple Tees: $12 wholesale \u00b7 $15 consignment" : "Simple Tees: $15 each, shipping included");
     const text = [p.headline, p.line, p.terms ?? "", p.credit ?? "", ...p.options!.flatMap((o) => [o.name, o.line, o.tier ?? "", ...o.images.flatMap((i) => [i.alt, i.caption])])].join(" ");
     assert.doesNotMatch(text, BANNED_WORDS, e.slug);
   }
