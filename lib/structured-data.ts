@@ -3,7 +3,9 @@
 // carries the store + the website (Google's site name); /about carries the store +
 // the about page. Every fact here is one the site already states: keep them in step
 // with SITE_DESCRIPTION and app/about/page.tsx, and never add one the site can't back.
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./share-meta.ts";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, abs, productShareImage } from "./share-meta.ts";
+import { priceRange } from "./catalog/select.ts";
+import type { PageProduct } from "./product-page.ts";
 
 export const INSTAGRAM_URL = "https://www.instagram.com/mopclothingco/";
 export const ETSY_URL = "https://www.etsy.com/shop/ModOrangePineapple";
@@ -70,6 +72,37 @@ export function aboutJsonLd(description: string): Node {
         isPartOf: { "@id": SITE_ID },
       },
     ],
+  };
+}
+
+/**
+ * schema.org Product for a buyable product page. Only what the catalog holds: name, the copy's first
+ * paragraph, photos, brand, and the live price (sale included, lib/sale.ts) in USD. One price is an Offer;
+ * sizes that cost more make it an AggregateOffer from the lowest ("From $x" on the page) to the highest.
+ * Every product on a live page can be bought now (made to order), so availability is InStock. No sku, ratings
+ * or GTIN: the catalog has none. Callers pass only live, non-hidden products.
+ */
+export function productJsonLd(p: PageProduct, now?: number): Node | null {
+  const r = priceRange(p, {}, now);
+  if (!r) return null;
+  const url = `${SITE_URL}/${p.slug}`;
+  const photos = p.images.flatMap((set) => set.images).filter((src) => /\.(webp|jpe?g|png)$/i.test(src));
+  const share = productShareImage(p.slug);
+  const images = Array.from(new Set([...(share ? [share] : []), ...photos].map(abs))).slice(0, 6);
+  const base = { "@type": "Offer", url, priceCurrency: "USD", availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition" };
+  const money = (n: number) => n.toFixed(2);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: p.title,
+    description: p.description.split(/\n\s*\n/)[0].replace(/\s+/g, " ").trim(),
+    image: images,
+    url,
+    brand: { "@type": "Brand", name: SITE_NAME },
+    offers:
+      r.min === r.max
+        ? { ...base, price: money(r.min) }
+        : { "@type": "AggregateOffer", url, priceCurrency: "USD", lowPrice: money(r.min), highPrice: money(r.max), offerCount: p.variants.length, availability: base.availability },
   };
 }
 

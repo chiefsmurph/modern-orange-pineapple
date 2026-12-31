@@ -255,13 +255,13 @@ test("page: Text picker first, photos follow the text, deep link ?text=joshua-tr
   assert.equal(normalizeSelection({ options: { color: ["Light Blue"], size: ["M"] } }, { color: "light-blue" }).color, "Light Blue");
 });
 
-test("link previews: ?text= shows that version's image; default stays the home image for the UFO", () => {
+test("link previews: ?text= shows that version's image; the default text has its own image too", () => {
   const og = (slug: string, text: string | undefined) => (legacyShareMetaFor(get(slug) as any, text, "d").openGraph!.images as any)[0].url as string;
   assert.match(og(STAR, "Joshua Tree"), /classic-shooting-star-tee--joshua-tree\.jpg$/);
   assert.match(og(STAR, "Los Angeles"), /classic-shooting-star-tee--los-angeles\.jpg$/);
-  assert.match(og(STAR, undefined), /home\./);
+  assert.match(og(STAR, undefined), /classic-shooting-star-tee--no-text\.jpg$/);
   assert.match(og(UFO, "Palm Springs"), /classic-ufo-desert-alpaca-tee--palm-springs-2\.jpg$/);
-  assert.match(og(UFO, "No city"), /home\./);
+  assert.match(og(UFO, "No city"), /classic-ufo-desert-alpaca-tee-og\.jpg$/);
   assert.equal(legacyShareMetaFor(get(UFO) as any, "Palm Springs", "d").openGraph!.url, "https://mopclothing.com/classic-ufo-desert-alpaca-tee?text=Palm%20Springs");
   for (const f of ["classic-shooting-star-tee--no-text", "classic-shooting-star-tee--los-angeles", "classic-shooting-star-tee--joshua-tree", "classic-ufo-desert-alpaca-tee--palm-springs-2"])
     assert.ok(existsSync(path.join(ROOT, "public/images/share", `${f}.jpg`)), f);

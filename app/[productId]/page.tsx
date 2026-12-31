@@ -10,6 +10,8 @@ import CatalogProductView from "./CatalogProductView";
 import { approvedReviews, reviewStore } from "@/lib/reviews";
 import { dataDir } from "@/lib/orders/store";
 import { SITE_DESCRIPTION, legacyShareMetaFor, productShareMeta } from "@/lib/share-meta";
+import JsonLd from "@/components/JsonLd";
+import { productJsonLd } from "@/lib/structured-data";
 import { legacyPageProduct, type PageProduct } from "@/lib/product-page";
 
 type ProductPageProps = {
@@ -85,11 +87,16 @@ export default async function ProductPage({
     .readAll()
     .then((all) => approvedReviews(all, pageProduct.slug))
     .catch(() => null);
+  // schema.org Product, only for a page that is live and buyable (hidden/retired/coming-soon returned above)
+  const ld = product?.retired ? null : productJsonLd(pageProduct);
   return (
-    <CatalogProductView
-      product={pageProduct}
-      initialSelection={normalizeSelection(pageProduct, query)}
-      reviews={reviews}
-    />
+    <>
+      {ld && <JsonLd data={ld} />}
+      <CatalogProductView
+        product={pageProduct}
+        initialSelection={normalizeSelection(pageProduct, query)}
+        reviews={reviews}
+      />
+    </>
   );
 }

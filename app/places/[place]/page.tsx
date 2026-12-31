@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { shareMeta } from "@/lib/share-meta";
+import { shareMeta, placeShareImages } from "@/lib/share-meta";
 import { places, placePath, getPlace, placeLabel, itemPrice, soonLabel, kindLabel, stockistMapsHref } from "@/lib/places";
 import HomeLink from "@/components/HomeLink";
 import RestoreScroll from "@/components/RestoreScroll";
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${c.name} | Modern Orange Pineapple`,
     description,
-    ...shareMeta({ title: `${c.name} | Modern Orange Pineapple`, description, path: placePath(c) }),
+    ...shareMeta({ title: `${c.name} | Modern Orange Pineapple`, description, path: placePath(c), ...(placeShareImages[c.slug] ? { image: placeShareImages[c.slug], alt: `${c.name}: MOP` } : {}) }),
   };
 }
 
