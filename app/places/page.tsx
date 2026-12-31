@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { shareMeta } from "@/lib/share-meta";
+import { shareMeta, placesIndexShareImage } from "@/lib/share-meta";
 import { places, placePath, placeLabel } from "@/lib/places";
 import HomeLink from "@/components/HomeLink";
 import RestoreScroll from "@/components/RestoreScroll";
@@ -13,7 +13,7 @@ const DESCRIPTION = "MOP tees and all-overs by place: Oceanside, Palm Springs, L
 export const metadata: Metadata = {
   title: "Places | Modern Orange Pineapple",
   description: DESCRIPTION,
-  ...shareMeta({ title: "Places | Modern Orange Pineapple", description: DESCRIPTION, path: "/places" }),
+  ...shareMeta({ title: "Places | Modern Orange Pineapple", description: DESCRIPTION, path: "/places", image: placesIndexShareImage, alt: "MOP tees and all-overs by place" }),
 };
 
 export default function PlacesPage() {

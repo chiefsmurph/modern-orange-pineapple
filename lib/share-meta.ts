@@ -12,7 +12,7 @@ export const SITE_NAME = "MOP Clothing";
 export const SITE_DESCRIPTION =
   "Escape the ordinary, own a collectible piece of paradise. Art-inspired designs on real cotton, even the all-overs. Made to order, Morro Bay, CA";
 
-const abs = (p: string) => (p.startsWith("http") ? p : `${SITE_URL}${encodeURI(p)}`);
+export const abs = (p: string) => (p.startsWith("http") ? p : `${SITE_URL}${encodeURI(p)}`);
 
 /** Open Graph + Twitter tags for a page; the home image unless the page has its own. */
 export function shareMeta({
@@ -98,7 +98,41 @@ export const legacyShareImages: Record<string, string> = {
   "classic-la-jolla-sea-lion-tee": "/images/share/classic-la-jolla-sea-lion-tee.jpg",
   "classic-naples-rabbit-tee": "/images/share/classic-naples-rabbit-tee-7.jpg",
   "classic-pineapple-tee": "/images/share/classic-pineapple-tee-2.jpg",
+  "classic-shooting-star-tee": "/images/share/classic-shooting-star-tee--no-text.jpg",
+  // Every hand-written product needs its own image here (test/share-previews.test.ts fails otherwise): a product
+  // missing from this list used to fall back to the home image. Made by scripts/gen-legacy-share-images.py.
+  "supersize-alpaca-tee": "/images/share/supersize-alpaca-tee-og.jpg",
+  "curious-otter-allover-tee": "/images/share/curious-otter-allover-tee-og.jpg",
+  "classic-big-alpaca-tee": "/images/share/classic-big-alpaca-tee-og.jpg",
+  "classic-ufo-desert-alpaca-tee": "/images/share/classic-ufo-desert-alpaca-tee-og.jpg",
+  "classic-ufo-floatie-alpaca-tee": "/images/share/classic-ufo-floatie-alpaca-tee-og.jpg",
+  "classic-star-tee": "/images/share/classic-star-tee-og.jpg",
+  "classic-bolt-tee": "/images/share/classic-bolt-tee-og.jpg",
+  "classic-nolli-tee": "/images/share/classic-nolli-tee-og.jpg",
+  "classic-pelican-tee": "/images/share/classic-pelican-tee-og.jpg",
+  "classic-oceanside-pelican-tee": "/images/share/classic-oceanside-pelican-tee-og.jpg",
+  "classic-rabbit-tee": "/images/share/classic-rabbit-tee-og.jpg",
 };
+
+/** A product's default link-preview image path (generated catalog image, or the hand-written product's own), or undefined. */
+export const productShareImage = (slug: string): string | undefined => legacyShareImages[slug] ?? shareImages[slug];
+
+/**
+ * Link previews for the Places pages: each uses an image of an item sold on that page, so no town
+ * shows another town's design. /places is a four-up of the same images.
+ */
+export const placeShareImages: Record<string, string> = {
+  oceanside: "/images/share/oceanside-pelican-allover-tee-2.jpg",
+  carlsbad: "/images/share/carlsbad-allover-tee-2.jpg",
+  "los-angeles": "/images/share/classic-shooting-star-tee--los-angeles.jpg",
+  "palm-springs": "/images/share/classic-ufo-desert-alpaca-tee--palm-springs-2.jpg",
+  "la-jolla": "/images/share/classic-la-jolla-sea-lion-tee.jpg",
+  "joshua-tree": "/images/share/classic-joshua-tree-ufo-tee.jpg",
+  "morro-bay": "/images/share/curious-otter-allover-tee--morro-bay-bright.jpg",
+  naples: "/images/share/classic-naples-rabbit-tee-7.jpg",
+  "florida-gulf-coast": shareImages["coast-tee"],
+};
+export const placesIndexShareImage = "/images/share/places-index-og.jpg";
 
 /** The preview for an older product's page; `text` is the canonical text value in the link (or undefined). */
 export function legacyShareMetaFor(
@@ -136,7 +170,7 @@ export function productShareMeta(p: ShopProduct, opts: { color?: string } = {}):
     title: colorImage ? productShareTitle(p).replace(p.title, `${p.title} in ${color}`) : productShareTitle(p),
     description: firstSentence(p.description),
     path: colorImage ? `/${p.slug}?color=${encodeURIComponent(color!)}` : `/${p.slug}`,
-    image: colorImage ?? shareImages[p.slug] ?? shareImages.home,
+    image: colorImage ?? productShareImage(p.slug) ?? shareImages.home,
     alt: colorImage ? `${p.title} in ${color}` : p.title,
   });
 }
