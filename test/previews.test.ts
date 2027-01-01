@@ -288,18 +288,20 @@ test("custom-hero shop pages: own mock first, price line, 3-4 tee designs, unlis
   const { sitemapPaths } = await import("../lib/sitemap.ts");
   const heroes = shopEntries.filter((e: { hero?: string }) => e.hero);
   assert.equal(heroes.length, 21);
-  for (const e of heroes as { slug: string; shop: string; hero: string; designs: string[]; extra?: { name: string } }[]) {
+  for (const e of heroes as { slug: string; shop: string; hero: string; six?: boolean; designs: string[]; extra?: { name: string } }[]) {
     const p = getPreview(e.slug)!;
     assert.equal(p.hero!.caption, `An idea for ${e.shop}`);
-    assert.ok(existsSync(path.join(ROOT, "public/preview", e.slug, "hero.webp")));
+    assert.ok(existsSync(path.join(ROOT, "public/preview", e.slug, e.six ? "hero-ivory.webp" : "hero.webp")));
     assert.ok(e.designs.length >= 3 && e.designs.length <= 4, e.shop);
-    assert.match(p.terms!, /12 shirts for \$180, shipping included.*\$15 each\. 4 have .* on them.*two of our other designs.*\$28.*30 days.*swap.*nothing is printed until you like the design.*john@mopclothing\.com/i);
-    assert.doesNotMatch(p.terms!, /wholesale|\$25|\$12|consign/i);
+    if (e.six) assert.match(p.terms!, /made just for .*6 shirts with your name.*\$120, shipping included.*\$20 each.*\$40.*nothing is printed until you okay the design and your name on it.*john@mopclothing\.com/i);
+    else assert.match(p.terms!, /12 shirts for \$180, shipping included.*\$15 each\. 4 have .* on them.*two of our other designs.*\$28.*30 days.*swap.*nothing is printed until you like the design.*john@mopclothing\.com/i);
+    assert.doesNotMatch(p.terms!, /wholesale|\$25|\$12\b|consign/i);
     assert.equal(p.offer, true);
     assert.doesNotMatch(JSON.stringify(p.options!.map((o) => [o.section, o.tier])), /wholesale|\$12|\$25/i);
     assert.doesNotMatch([p.line, p.terms, p.hero!.alt].join(" "), /—|–|already carry/);
     assert.ok(!sitemapPaths().some((x) => x.includes(e.slug)));
   }
+  assert.equal(heroes.filter((e: { six?: boolean }) => e.six).length, 5);
   const cove = heroes.find((e: { shop: string }) => e.shop === "Pelican Cove Inn") as { slug: string };
   assert.equal(getPreview(cove.slug)!.inWorks!.caption, "Carlsbad, in the works");
   for (const e of shopEntries.filter((x: { hero?: string }) => !x.hero)) assert.equal(getPreview((e as { slug: string }).slug)!.hero, undefined);

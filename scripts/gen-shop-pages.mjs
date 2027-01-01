@@ -58,7 +58,7 @@ export function buildEntries(rows, existing = []) {
     const intro = r.hook || `A few of our designs we think would fit ${r.shop}.`;
     if (BANNED.test(intro) || BANNED.test(r.shop)) throw new Error(`${r.shop}: intro/shop name contains casino/hotel/Area 51 wording`);
     const old = entries.find((e) => e.shop.toLowerCase() === r.shop.toLowerCase());
-    const entry = { slug: old?.slug ?? `${kebab(r.shop)}-${randomBytes(4).toString("hex")}`, shop: r.shop, intro, designs, ...(r.edition ? { edition: r.edition } : {}), ...(r.hero ? { hero: r.hero } : {}), ...(r.extra ? { extra: { file: r.extra, name: r.extra_name || "In the works" } } : {}) };
+    const entry = { slug: old?.slug ?? `${kebab(r.shop)}-${randomBytes(4).toString("hex")}`, shop: r.shop, intro, designs, ...(r.edition ? { edition: r.edition } : {}), ...(r.hero ? { hero: r.hero } : {}), ...(old?.six ? { six: true } : {}), ...(r.extra ? { extra: { file: r.extra, name: r.extra_name || "In the works" } } : {}) };
     if (old) entries[entries.indexOf(old)] = entry; else entries.push(entry);
     report.push({ ...r, slug: entry.slug });
   }
@@ -73,7 +73,7 @@ export function copyImages(entries) {
       if (!existsSync(src)) throw new Error(`missing library image ${src}`);
       copyFileSync(src, path.join(dir, `${k}${SHOP_IMAGE_REV}.webp`));
     }
-    for (const [file, out] of [[e.hero, "hero"], [e.extra?.file, "extra"]]) {
+    for (const [file, out] of [[e.hero, e.six ? "hero-ivory" : "hero"], [e.extra?.file, "extra"]]) {
       if (!file) continue;
       const src = path.join(HEROES, file);
       if (!existsSync(src)) throw new Error(`missing hero image ${src}`);

@@ -562,6 +562,10 @@ const SHOP_KIND = {
 const SHOP_HERO_TEE_SECTION = { title: "More MOP designs", sub: "Pick two for your 4 + 4 mix \u00b7 suggested retail $28", featured: true };
 const shopHeroTerms = (shop: string) =>
   `The offer: 12 shirts for $180, shipping included, which is $15 each. 4 have ${shop} on them, plus 4 each of two of our other designs. Suggested retail is $28. If one of our two designs isn't selling after 30 days, I'll swap it for another. Nothing is printed until you like the design. Write john@mopclothing.com.`;
+// First-collection offer (John 1/1/2027): smaller first order, every shirt with the shop's name, approval before printing.
+const SHOP_SIX_TEE_SECTION = { title: "More from MOP", sub: "Other designs, if you ever want to add to your collection", featured: true };
+const shopSixTerms = (shop: string) =>
+  `A small first collection, made just for ${shop}: 6 shirts with your name on them, in the sizes you choose, on soft, heavyweight cotton. $120, shipping included, which is $20 each. Suggested retail is $40. Nothing is printed until you okay the design and your name on it. Write john@mopclothing.com.`;
 export const shopPageFromEntry = (e: ShopPageEntry): Preview => {
   const kinds: (keyof typeof SHOP_KIND)[] = [];
   for (const k of e.designs) if (!kinds.includes(SHOP_DESIGNS[k].kind)) kinds.push(SHOP_DESIGNS[k].kind);
@@ -574,7 +578,7 @@ export const shopPageFromEntry = (e: ShopPageEntry): Preview => {
         : SHOP_KIND[kind];
       return {
         name: d.name,
-        ...(i === 0 ? { section: e.hero && kind === "tee" ? SHOP_HERO_TEE_SECTION : c.section } : {}),
+        ...(i === 0 ? { section: e.six && kind === "tee" ? SHOP_SIX_TEE_SECTION : e.hero && kind === "tee" ? SHOP_HERO_TEE_SECTION : c.section } : {}),
         featured: true,
         tier: e.hero ? c.tier.split(" \u00b7 $")[0] : c.tier,
         line: `${c.word}. ${d.name}.`,
@@ -595,8 +599,8 @@ export const shopPageFromEntry = (e: ShopPageEntry): Preview => {
     credit: [SHOP_CREDIT, ...e.designs.flatMap((k) => SHOP_PHOTO_CREDITS[k] ?? [])].join(" \u00b7 "),
     ...(e.edition
       ? { terms: `Your own ${e.edition} edition: a tee made just for ${e.shop}, designed with you and sold only there. Write john@mopclothing.com to start.` }
-      : e.hero ? { terms: shopHeroTerms(e.shop), offer: true } : {}),
-    ...(e.hero ? { hero: img(e.slug, "hero", 1000, 1000, `A shirt idea for ${e.shop}: the MOP character with ${e.shop} in script lettering`, `An idea for ${e.shop}`) } : {}),
+      : e.hero ? { terms: (e.six ? shopSixTerms : shopHeroTerms)(e.shop), offer: true } : {}),
+    ...(e.hero ? { hero: img(e.slug, e.six ? "hero-ivory" : "hero", 1000, 1000, `A shirt idea for ${e.shop}: the MOP character with ${e.shop} in ${e.six ? "vintage slab" : "script"} lettering`, `An idea for ${e.shop}`) } : {}),
     ...(e.extra ? { inWorks: img(e.slug, "extra", 1000, 1000, `${e.extra.name}: flower fields design on a natural tee`, e.extra.name) } : {}),
     options,
   };

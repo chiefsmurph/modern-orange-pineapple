@@ -185,26 +185,28 @@
   {
     "slug": "pelican-motel-5aa5d9e2",
     "shop": "Pelican Motel",
-    "intro": "We drew a shirt idea for Pelican Motel: our pelican with your name on it. A few more MOP designs are below.",
+    "intro": "We designed a shirt for Pelican Motel: our pelican with your name on it.",
     "designs": [
       "pelican",
       "rabbit",
       "shooting-star",
       "floatie-abduction"
     ],
-    "hero": "pelican-motel.webp"
+    "hero": "pelican-motel-ivory.webp",
+    "six": true
   },
   {
     "slug": "blue-pelican-inn-c8c11260",
     "shop": "Blue Pelican Inn",
-    "intro": "We drew a shirt idea for Blue Pelican Inn: our pelican with your name on it. A few more MOP designs are below.",
+    "intro": "We designed a shirt for Blue Pelican Inn: our pelican with your name on it.",
     "designs": [
       "pelican",
       "rabbit",
       "shooting-star",
       "floatie-abduction"
     ],
-    "hero": "blue-pelican-inn.webp"
+    "hero": "blue-pelican-inn-ivory.webp",
+    "six": true
   },
   {
     "slug": "the-rabbit-hole-bookshop-and-cafe-dc7f9107",
@@ -245,14 +247,15 @@
   {
     "slug": "the-peaceful-pelican-bed-and-breakfast-b52ccdd1",
     "shop": "The Peaceful Pelican Bed & Breakfast",
-    "intro": "We drew a shirt idea for The Peaceful Pelican Bed & Breakfast: our pelican with your name on it. A few more MOP designs are below.",
+    "intro": "We designed a shirt for The Peaceful Pelican Bed & Breakfast: our pelican with your name on it.",
     "designs": [
       "pelican",
       "rabbit",
       "shooting-star",
       "floatie-abduction"
     ],
-    "hero": "the-peaceful-pelican-bed-and-breakfast.webp"
+    "hero": "the-peaceful-pelican-bed-and-breakfast-ivory.webp",
+    "six": true
   },
   {
     "slug": "rabbit-coffee-roasting-company-b898927d",
@@ -293,14 +296,15 @@
   {
     "slug": "d-and-r-pelican-bay-resort-54c11104",
     "shop": "D&R Pelican Bay Resort",
-    "intro": "We drew a shirt idea for D&R Pelican Bay Resort: our pelican with your name on it. A few more MOP designs are below.",
+    "intro": "We designed a shirt for D&R Pelican Bay Resort: our pelican with your name on it.",
     "designs": [
       "pelican",
       "rabbit",
       "shooting-star",
       "floatie-abduction"
     ],
-    "hero": "d-and-r-pelican-bay-resort.webp"
+    "hero": "d-and-r-pelican-bay-resort-ivory.webp",
+    "six": true
   },
   {
     "slug": "mad-llama-coffee-1e9446c1",
@@ -365,14 +369,15 @@
   {
     "slug": "pelican-cottages-96d0bb77",
     "shop": "Pelican Cottages",
-    "intro": "We drew a shirt idea for Pelican Cottages: our pelican with your name on it. A few more MOP designs are below.",
+    "intro": "We designed a shirt for Pelican Cottages: our pelican with your name on it.",
     "designs": [
       "pelican",
       "rabbit",
       "shooting-star",
       "floatie-abduction"
     ],
-    "hero": "pelican-cottages.webp"
+    "hero": "pelican-cottages-ivory.webp",
+    "six": true
   },
   {
     "slug": "rabbit-hole-coffee-co-1dc9c695",
