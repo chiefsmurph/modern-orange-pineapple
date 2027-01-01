@@ -419,5 +419,226 @@
       "file": "carlsbad-flower-fields.webp",
       "name": "Carlsbad, in the works"
     }
+  },
+  {
+    "slug": "pelican-inn-and-suites-6e4e16d5",
+    "shop": "Pelican Inn & Suites",
+    "intro": "We designed a shirt for Pelican Inn & Suites: our pelican with your name on it.",
+    "designs": [
+      "pelican",
+      "rabbit",
+      "shooting-star",
+      "floatie-abduction"
+    ],
+    "hero": "pelican-inn-suites-ivory.webp",
+    "six": true
+  },
+  {
+    "slug": "pelican-hills-rv-resort-0fec5f41",
+    "shop": "Pelican Hills RV Resort",
+    "intro": "We designed a shirt for Pelican Hills RV Resort: our pelican with your name on it.",
+    "designs": [
+      "pelican",
+      "rabbit",
+      "shooting-star",
+      "floatie-abduction"
+    ],
+    "hero": "pelican-hills-rv-resort-ivory.webp",
+    "six": true
+  },
+  {
+    "slug": "pelicans-landing-846c431c",
+    "shop": "Pelican's Landing",
+    "intro": "We designed a shirt for Pelican's Landing: our pelican with your name on it.",
+    "designs": [
+      "pelican",
+      "rabbit",
+      "shooting-star",
+      "floatie-abduction"
+    ],
+    "hero": "pelicans-landing-ivory.webp",
+    "six": true
+  },
+  {
+    "slug": "pelican-lake-resort-5125550d",
+    "shop": "Pelican Lake Resort",
+    "intro": "We designed a shirt for Pelican Lake Resort: our pelican with your name on it.",
+    "designs": [
+      "pelican",
+      "rabbit",
+      "shooting-star",
+      "floatie-abduction"
+    ],
+    "hero": "pelican-lake-resort-ivory.webp",
+    "six": true
+  },
+  {
+    "slug": "white-rabbit-antiques-d0d40bbe",
+    "shop": "White Rabbit Antiques",
+    "intro": "We designed a shirt for White Rabbit Antiques: our rabbit with your name on it.",
+    "designs": [
+      "rabbit",
+      "shooting-star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "white-rabbit-antiques-ivory.webp",
+    "six": true
+  },
+  {
+    "slug": "rabbit-creek-market-dab18ee1",
+    "shop": "Rabbit Creek Market",
+    "intro": "We designed a shirt for Rabbit Creek Market: our rabbit with your name on it.",
+    "designs": [
+      "rabbit",
+      "shooting-star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "rabbit-creek-market-ivory.webp",
+    "six": true
+  },
+  {
+    "slug": "the-rabbit-room-9bb42da5",
+    "shop": "The Rabbit Room",
+    "intro": "We designed a shirt for The Rabbit Room: our rabbit with your name on it.",
+    "designs": [
+      "rabbit",
+      "shooting-star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "the-rabbit-room-ivory.webp",
+    "six": true
+  },
+  {
+    "slug": "pelican-diner-a845a888",
+    "shop": "Pelican Diner",
+    "intro": "We designed a shirt for Pelican Diner: our pelican with your name on it.",
+    "designs": [
+      "pelican",
+      "rabbit",
+      "shooting-star",
+      "floatie-abduction"
+    ],
+    "hero": "pelican-diner-ivory.webp",
+    "six": true
+  },
+  {
+    "slug": "pelican-cafe-871453e0",
+    "shop": "Pelican Cafe",
+    "intro": "We designed a shirt for Pelican Cafe: our pelican with your name on it.",
+    "designs": [
+      "pelican",
+      "rabbit",
+      "shooting-star",
+      "floatie-abduction"
+    ],
+    "hero": "pelican-cafe-ivory.webp",
+    "six": true
+  },
+  {
+    "slug": "jackrabbit-brewing-co-ec0dace2",
+    "shop": "Jackrabbit Brewing Co.",
+    "intro": "We designed a shirt for Jackrabbit Brewing Co.: our rabbit with your name on it.",
+    "designs": [
+      "rabbit",
+      "shooting-star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "jackrabbit-brewing-co-ivory.webp",
+    "six": true
+  },
+  {
+    "slug": "lucky-rabbit-1bdea22c",
+    "shop": "Lucky Rabbit",
+    "intro": "We designed a shirt for Lucky Rabbit: our rabbit with your name on it.",
+    "designs": [
+      "rabbit",
+      "shooting-star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "lucky-rabbit-ivory.webp",
+    "six": true
+  },
+  {
+    "slug": "bunnys-bar-and-grill-ca349644",
+    "shop": "Bunny's Bar & Grill",
+    "intro": "We designed a shirt for Bunny's Bar & Grill: our rabbit with your name on it.",
+    "designs": [
+      "rabbit",
+      "shooting-star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "bunnys-bar-grill-ivory.webp",
+    "six": true
+  },
+  {
+    "slug": "bunnys-buckets-and-bubbles-f60e4290",
+    "shop": "Bunny's Buckets & Bubbles",
+    "intro": "We designed a shirt for Bunny's Buckets & Bubbles: our rabbit with your name on it.",
+    "designs": [
+      "rabbit",
+      "shooting-star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "bunnys-buckets-bubbles-ivory.webp",
+    "six": true
+  },
+  {
+    "slug": "rabbits-bar-and-grill-df822409",
+    "shop": "Rabbits Bar and Grill",
+    "intro": "We designed a shirt for Rabbits Bar and Grill: our rabbit with your name on it.",
+    "designs": [
+      "rabbit",
+      "shooting-star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "rabbits-bar-and-grill-ivory.webp",
+    "six": true
+  },
+  {
+    "slug": "the-rabbit-hole-on-wells-59c26120",
+    "shop": "The Rabbit Hole on Wells",
+    "intro": "We designed a shirt for The Rabbit Hole on Wells: our rabbit with your name on it.",
+    "designs": [
+      "rabbit",
+      "shooting-star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "the-rabbit-hole-on-wells-ivory.webp",
+    "six": true
+  },
+  {
+    "slug": "white-rabbit-kitchen-87b3de18",
+    "shop": "White Rabbit Kitchen",
+    "intro": "We designed a shirt for White Rabbit Kitchen: our rabbit with your name on it.",
+    "designs": [
+      "rabbit",
+      "shooting-star",
+      "pelican",
+      "floatie-abduction"
+    ],
+    "hero": "white-rabbit-kitchen-ivory.webp",
+    "six": true
+  },
+  {
+    "slug": "pelican-bar-and-grill-bb0f4a96",
+    "shop": "Pelican Bar & Grill",
+    "intro": "We designed a shirt for Pelican Bar & Grill: our pelican with your name on it.",
+    "designs": [
+      "pelican",
+      "rabbit",
+      "shooting-star",
+      "floatie-abduction"
+    ],
+    "hero": "pelican-bar-grill-ivory.webp",
+    "six": true
   }
 ]
