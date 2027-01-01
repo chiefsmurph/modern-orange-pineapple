@@ -600,7 +600,7 @@ export const shopPageFromEntry = (e: ShopPageEntry): Preview => {
     ...(e.edition
       ? { terms: `Your own ${e.edition} edition: a tee made just for ${e.shop}, designed with you and sold only there. Write john@mopclothing.com to start.` }
       : e.hero ? { terms: (e.six ? shopSixTerms : shopHeroTerms)(e.shop), offer: true } : {}),
-    ...(e.hero ? { hero: img(e.slug, e.six ? "hero-ivory" : "hero", 1000, 1000, `A shirt idea for ${e.shop}: the MOP character with ${e.shop} in ${e.six ? "vintage slab" : "script"} lettering`, `An idea for ${e.shop}`) } : {}),
+    ...(e.hero ? { hero: img(e.slug, e.six ? "hero-ivory-2" : "hero", 1000, 1000, `A shirt idea for ${e.shop}: the MOP character with ${e.shop} in ${e.six ? "vintage slab" : "script"} lettering`, `An idea for ${e.shop}`) } : {}),
     ...(e.extra ? { inWorks: img(e.slug, "extra", 1000, 1000, `${e.extra.name}: flower fields design on a natural tee`, e.extra.name) } : {}),
     options,
   };

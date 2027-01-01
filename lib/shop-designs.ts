@@ -52,7 +52,7 @@ export type ShopPageEntry = {
   edition?: string;
   /** Optional custom hero mock: file in shops/shop-heroes/ (1000x1000 WebP), shown first and largest as "An idea for <shop>". */
   hero?: string;
-  /** First-collection offer (John 1/1/2027): 6 shirts with the shop's own name, $120 shipped, Comfort Colors Ivory. Hero file is published as hero-ivory.webp. */
+  /** First-collection offer (John 1/1/2027): 6 shirts with the shop's own name, $120 shipped, Comfort Colors Ivory. Hero file is published as hero-ivory-2.webp. */
   six?: boolean;
   /** Optional second custom mock shown below the designs, e.g. an in-progress design for the shop's town. */
   extra?: { file: string; name: string };

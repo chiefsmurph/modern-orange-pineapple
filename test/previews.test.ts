@@ -291,7 +291,7 @@ test("custom-hero shop pages: own mock first, price line, 3-4 tee designs, unlis
   for (const e of heroes as { slug: string; shop: string; hero: string; six?: boolean; designs: string[]; extra?: { name: string } }[]) {
     const p = getPreview(e.slug)!;
     assert.equal(p.hero!.caption, `An idea for ${e.shop}`);
-    assert.ok(existsSync(path.join(ROOT, "public/preview", e.slug, e.six ? "hero-ivory.webp" : "hero.webp")));
+    assert.ok(existsSync(path.join(ROOT, "public/preview", e.slug, e.six ? "hero-ivory-2.webp" : "hero.webp")));
     assert.ok(e.designs.length >= 3 && e.designs.length <= 4, e.shop);
     if (e.six) assert.match(p.terms!, /made just for .*6 shirts with your name.*\$120, shipping included.*\$20 each.*\$40.*nothing is printed until you okay the design and your name on it.*john@mopclothing\.com/i);
     else assert.match(p.terms!, /12 shirts for \$180, shipping included.*\$15 each\. 4 have .* on them.*two of our other designs.*\$28.*30 days.*swap.*nothing is printed until you like the design.*john@mopclothing\.com/i);

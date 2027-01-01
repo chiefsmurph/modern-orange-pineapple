@@ -73,7 +73,7 @@ export function copyImages(entries) {
       if (!existsSync(src)) throw new Error(`missing library image ${src}`);
       copyFileSync(src, path.join(dir, `${k}${SHOP_IMAGE_REV}.webp`));
     }
-    for (const [file, out] of [[e.hero, e.six ? "hero-ivory" : "hero"], [e.extra?.file, "extra"]]) {
+    for (const [file, out] of [[e.hero, e.six ? "hero-ivory-2" : "hero"], [e.extra?.file, "extra"]]) {
       if (!file) continue;
       const src = path.join(HEROES, file);
       if (!existsSync(src)) throw new Error(`missing hero image ${src}`);
