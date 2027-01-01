@@ -287,7 +287,7 @@ test("custom-hero shop pages: own mock first, price line, 3-4 tee designs, unlis
   const { existsSync } = await import("node:fs");
   const { sitemapPaths } = await import("../lib/sitemap.ts");
   const heroes = shopEntries.filter((e: { hero?: string }) => e.hero);
-  assert.equal(heroes.length, 38);
+  assert.equal(heroes.length, 42);
   for (const e of heroes as { slug: string; shop: string; hero: string; six?: boolean; designs: string[]; extra?: { name: string } }[]) {
     const p = getPreview(e.slug)!;
     assert.equal(p.hero!.caption, `An idea for ${e.shop}`);
@@ -301,7 +301,7 @@ test("custom-hero shop pages: own mock first, price line, 3-4 tee designs, unlis
     assert.doesNotMatch([p.line, p.terms, p.hero!.alt].join(" "), /—|–|already carry/);
     assert.ok(!sitemapPaths().some((x) => x.includes(e.slug)));
   }
-  assert.equal(heroes.filter((e: { six?: boolean }) => e.six).length, 35);
+  assert.equal(heroes.filter((e: { six?: boolean }) => e.six).length, 39);
   const cove = heroes.find((e: { shop: string }) => e.shop === "Pelican Cove Inn") as { slug: string };
   assert.equal(getPreview(cove.slug)!.inWorks!.caption, "Carlsbad, in the works");
   for (const e of shopEntries.filter((x: { hero?: string }) => !x.hero)) assert.equal(getPreview((e as { slug: string }).slug)!.hero, undefined);

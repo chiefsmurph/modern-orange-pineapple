@@ -640,5 +640,57 @@
     ],
     "hero": "pelican-bar-grill-ivory.webp",
     "six": true
+  },
+  {
+    "slug": "pineapple-hill-inn-dd8c4f0c",
+    "shop": "Pineapple Hill Inn",
+    "intro": "We designed a shirt for Pineapple Hill Inn: our pineapple with your name on it.",
+    "designs": [
+      "rabbit",
+      "pelican",
+      "shooting-star",
+      "floatie-abduction"
+    ],
+    "hero": "pineapple-hill-inn-ivory.webp",
+    "six": true
+  },
+  {
+    "slug": "the-pink-pineapple-c3af173a",
+    "shop": "The Pink Pineapple",
+    "intro": "We designed a shirt for The Pink Pineapple: our pineapple with your name on it.",
+    "designs": [
+      "rabbit",
+      "pelican",
+      "shooting-star",
+      "floatie-abduction"
+    ],
+    "hero": "the-pink-pineapple-ivory.webp",
+    "six": true
+  },
+  {
+    "slug": "maui-pineapple-store-dad811c5",
+    "shop": "Maui Pineapple Store",
+    "intro": "We designed a shirt for Maui Pineapple Store: our pineapple with your name on it.",
+    "designs": [
+      "rabbit",
+      "pelican",
+      "shooting-star",
+      "floatie-abduction"
+    ],
+    "hero": "maui-pineapple-store-ivory.webp",
+    "six": true
+  },
+  {
+    "slug": "pineapple-club-11faa4c8",
+    "shop": "Pineapple Club",
+    "intro": "We designed a shirt for Pineapple Club: our pineapple with your name on it.",
+    "designs": [
+      "rabbit",
+      "pelican",
+      "shooting-star",
+      "floatie-abduction"
+    ],
+    "hero": "pineapple-club-ivory.webp",
+    "six": true
   }
 ]
