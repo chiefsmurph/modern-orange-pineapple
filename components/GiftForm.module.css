@@ -1,0 +1,25 @@
+.page { max-width: 560px; margin: 0 auto; padding: 1rem 16px 3rem; box-sizing: border-box; text-align: center; font-family: var(--font-orbitron), sans-serif; display: flex; flex-direction: column; gap: 1.4rem; color: #fff; }
+.brand { margin: 0; font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; text-shadow: 0 0 6px #ff8c00, 0 0 14px #ff8c00; }
+.headline { margin: 0; font-size: 1.7rem; font-weight: 900; line-height: 1.2; text-shadow: 0 0 8px #ff8c00, 0 0 16px #ff8c00; overflow-wrap: anywhere; }
+.line { margin: 0; font-family: system-ui, sans-serif; font-size: 1rem; line-height: 1.55; }
+.kicker { margin: 0 0 0.6rem; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; color: #ffd9a0; }
+.h2 { margin: 0.6rem 0 0; font-size: 1.1rem; }
+.panel, .featured, .others, .form, .thanks { background: rgba(0, 0, 0, 0.68); border-radius: 14px; padding: 1rem; box-sizing: border-box; }
+.big { width: 100%; height: auto; border-radius: 10px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tile { background: rgba(255, 255, 255, 0.08); border: 2px solid transparent; border-radius: 10px; padding: 6px; color: #fff; cursor: pointer; font: inherit; display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.tile img { width: 100%; height: auto; border-radius: 6px; }
+.tile span { font-family: system-ui, sans-serif; font-size: 0.7rem; line-height: 1.2; }
+.on { border-color: #ff8c00; background: rgba(255, 140, 0, 0.18); }
+.form { display: flex; flex-direction: column; gap: 0.9rem; text-align: left; }
+.chosen { margin: 0; font-family: system-ui, sans-serif; }
+.label { display: flex; flex-direction: column; gap: 4px; font-family: system-ui, sans-serif; font-size: 0.9rem; }
+.input { font: inherit; font-size: 16px; padding: 0.65rem; border-radius: 8px; border: 1px solid #888; background: #fff; color: #111; width: 100%; box-sizing: border-box; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.send { font: inherit; font-weight: 800; font-size: 1rem; padding: 0.9rem; border: 0; border-radius: 10px; background: #ff8c00; color: #111; cursor: pointer; }
+.send:disabled { opacity: 0.6; }
+.error { margin: 0; color: #ffb4a8; font-family: system-ui, sans-serif; font-size: 0.9rem; }
+.terms { margin: 0; font-family: system-ui, sans-serif; font-size: 0.85rem; line-height: 1.5; }
+.thanks { text-align: center; display: flex; flex-direction: column; gap: 0.8rem; }
+.fine { margin: 0; align-self: center; background: rgba(0, 0, 0, 0.7); padding: 0.4rem 0.8rem; border-radius: 999px; font-family: system-ui, sans-serif; font-size: 0.75rem; }
+@media (min-width: 600px) { .headline { font-size: 2.2rem; } }
