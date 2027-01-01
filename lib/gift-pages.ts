@@ -46,6 +46,25 @@ export const giftPages: GiftPage[] = [
     featured: "star-allover",
     others: ["milky-way-allover", "otter-allover", "rabbit-navy", "pelican-natural", "star-natural"],
   },
+  {
+    slug: "danz-cm-fa8786ac",
+    name: "Danz CM",
+    featured: "milky-way-allover",
+    second: "star-allover",
+    others: ["star-natural", "otter-allover", "rabbit-navy", "pelican-natural"],
+  },
+  {
+    slug: "dent-may-e2281386",
+    name: "Dent May",
+    featured: "pelican-natural",
+    others: ["otter-allover", "rabbit-navy", "star-allover", "milky-way-allover", "star-natural"],
+  },
+  {
+    slug: "mac-demarco-dde9d056",
+    name: "Mac DeMarco",
+    featured: "otter-allover",
+    others: ["pelican-natural", "rabbit-navy", "star-allover", "milky-way-allover", "star-natural"],
+  },
 ];
 
 export const getGiftPage = (slug: string) => giftPages.find((g) => g.slug === slug) ?? null;
