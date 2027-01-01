@@ -40,7 +40,8 @@ test("the page uses the sections with jump links, and no dashes in the copy", ()
   const page = readFileSync(path.join(ROOT, "app/HomePage.tsx"), "utf8");
   assert.match(readFileSync(path.join(ROOT, "app/page.tsx"), "utf8"), /homeSections\(\)/);
   assert.match(page, /sections: HomeSection\[\]/);
-  assert.match(page, /href=\{`#\$\{s\.id\}`\}/);
+  assert.match(page, /href=\{`#\$\{j\.id\}`\}/);
+  assert.match(page, /\{ id: s\.id, label: s\.jump \}/);
   for (const s of homeSections()) assert.doesNotMatch(s.heading + (s.sub ?? "") + s.jump, /[–—]/);
 });
 

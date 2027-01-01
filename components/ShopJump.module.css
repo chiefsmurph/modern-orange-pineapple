@@ -1,0 +1,23 @@
+.wrap { display: none; }
+@media (max-width: 768px) {
+  .wrap {
+    position: fixed; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 140;
+    display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none;
+  }
+}
+.button {
+  pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px;
+  border: 2px solid #ff8c00; border-radius: 999px; background: #14232b; color: #fff; font: inherit; font-size: 1rem; font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .3); cursor: pointer; animation: rise .2s ease-out;
+}
+.menu {
+  pointer-events: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: min(340px, calc(100vw - 32px)); padding: 12px; box-sizing: border-box;
+  border-radius: 18px; background: #fff; box-shadow: 0 8px 30px rgba(0, 0, 0, .35); animation: rise .2s ease-out;
+}
+.link {
+  display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 8px; box-sizing: border-box;
+  border: 2px solid #ff8c00; border-radius: 12px; color: #14232b; font-size: .9rem; font-weight: 700; text-align: center; text-decoration: none;
+}
+.button:focus-visible, .link:focus-visible { outline: 3px solid #14b8d4; outline-offset: 2px; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .button, .menu { animation: none; } }

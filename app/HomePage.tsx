@@ -21,6 +21,7 @@ import SplitFlap from "@/components/SplitFlap";
 import StockCard from "@/components/StockCard";
 import { stockCards } from "@/lib/in-stock";
 import StoreSection from "@/components/StoreSection";
+import ShopJump from "@/components/ShopJump";
 import { Fragment, useEffect, useState } from "react";
 import RestoreScroll from "@/components/RestoreScroll";
 
@@ -54,6 +55,12 @@ export default function HomePage({ founding50, sections, places }: { founding50:
     setLightbox(p ? Math.max(0, wildPhotos.indexOf(p)) : 0);
     track("gallery-open", { from, photo: p?.n });
   };
+
+  // the section links, used at the top of the shop and in the phone "Shop" button
+  const jumps = sections.flatMap((s) => [
+    ...(s.id === PLACES_BEFORE && places.length > 0 ? [{ id: "places", label: "Places" }] : []),
+    { id: s.id, label: s.jump },
+  ]);
 
   return (
     <main className={styles.main}>
@@ -142,14 +149,10 @@ export default function HomePage({ founding50, sections, places }: { founding50:
       })}
 
       {/* The shop in sections (John 12/28, lib/home-sections.ts): jump links, then each section; empty ones are left out. */}
-      <nav className={styles.jump} aria-label="Shop sections">
-        {sections.map((s) => (
-          <Fragment key={s.id}>
-            {s.id === PLACES_BEFORE && places.length > 0 && <a href="#places" className={styles.jumpLink}>Places</a>}
-            <a href={`#${s.id}`} className={styles.jumpLink}>{s.jump}</a>
-          </Fragment>
-        ))}
+      <nav id="shop-sections" className={styles.jump} aria-label="Shop sections">
+        {jumps.map((j) => <a key={j.id} href={`#${j.id}`} className={styles.jumpLink}>{j.label}</a>)}
       </nav>
+      <ShopJump links={jumps} watch="shop-sections" until="our-story" />
       {sections.map((s, n) => {
         const start = sections.slice(0, n).reduce((t, x) => t + x.cards.length, 0);
         return (
