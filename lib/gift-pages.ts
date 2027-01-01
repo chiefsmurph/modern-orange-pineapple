@@ -49,8 +49,8 @@ export const giftPages: GiftPage[] = [
   {
     slug: "danz-cm-fa8786ac",
     name: "Danz CM",
-    featured: "milky-way-allover",
-    second: "star-allover",
+    featured: "star-allover",
+    second: "milky-way-allover",
     others: ["star-natural", "otter-allover", "rabbit-navy", "pelican-natural"],
   },
   {
