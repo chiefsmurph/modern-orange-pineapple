@@ -301,7 +301,7 @@ test("custom-hero shop pages: own mock first, price line, 3-4 tee designs, unlis
     assert.doesNotMatch([p.line, p.terms, p.hero!.alt].join(" "), /—|–|already carry/);
     assert.ok(!sitemapPaths().some((x) => x.includes(e.slug)));
   }
-  assert.equal(heroes.filter((e: { six?: boolean }) => e.six).length, 5);
+  assert.equal(heroes.filter((e: { six?: boolean }) => e.six).length, 18);
   const cove = heroes.find((e: { shop: string }) => e.shop === "Pelican Cove Inn") as { slug: string };
   assert.equal(getPreview(cove.slug)!.inWorks!.caption, "Carlsbad, in the works");
   for (const e of shopEntries.filter((x: { hero?: string }) => !x.hero)) assert.equal(getPreview((e as { slug: string }).slug)!.hero, undefined);
