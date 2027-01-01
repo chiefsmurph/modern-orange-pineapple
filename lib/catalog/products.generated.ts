@@ -9556,9 +9556,9 @@ export const catalogProducts: CatalogProduct[] = [
         },
         "images": [
           "/images/catalog/rabbit-crop-top/real-rabbit-crop-white.e38e0dcf.webp",
-          "/images/catalog/rabbit-crop-top-classic/white-model-womens-lifestyle-2.fc532f34.webp",
-          "/images/catalog/rabbit-crop-top-classic/white-model-womens-3.0437a8ee.webp",
-          "/images/catalog/rabbit-crop-top-classic/white-flat.a1089bcd.webp"
+          "/images/catalog/rabbit-crop-top-classic/white-model-womens-lifestyle-2.7f3f331f.webp",
+          "/images/catalog/rabbit-crop-top-classic/white-model-womens-3.ba935ec1.webp",
+          "/images/catalog/rabbit-crop-top-classic/white-flat.8a8256c9.webp"
         ],
         "checkout": "/images/catalog/rabbit-crop-top/real-rabbit-crop-white.e38e0dcf-checkout.jpg"
       },
@@ -9567,22 +9567,22 @@ export const catalogProducts: CatalogProduct[] = [
           "color": "Black"
         },
         "images": [
-          "/images/catalog/rabbit-crop-top-classic/black-model-womens-lifestyle-2.ee4d8ef4.webp",
-          "/images/catalog/rabbit-crop-top-classic/black-model-womens-3.106775cf.webp",
-          "/images/catalog/rabbit-crop-top-classic/black-flat.f178f757.webp"
+          "/images/catalog/rabbit-crop-top-classic/black-model-womens-lifestyle-2.fec486ef.webp",
+          "/images/catalog/rabbit-crop-top-classic/black-model-womens-3.fb0d63d4.webp",
+          "/images/catalog/rabbit-crop-top-classic/black-flat.9d4098f1.webp"
         ],
-        "checkout": "/images/catalog/rabbit-crop-top-classic/black-model-womens-lifestyle-2.ee4d8ef4-checkout.jpg"
+        "checkout": "/images/catalog/rabbit-crop-top-classic/black-model-womens-lifestyle-2.fec486ef-checkout.jpg"
       },
       {
         "when": {
           "color": "Washed Black"
         },
         "images": [
-          "/images/catalog/rabbit-crop-top/model.95e49449.webp",
-          "/images/catalog/rabbit-crop-top/flat.c9a7d896.webp",
+          "/images/catalog/rabbit-crop-top/model.26557c7c.webp",
+          "/images/catalog/rabbit-crop-top/flat.42a687be.webp",
           "/images/catalog/rabbit-crop-top/ghost.1bc1a851.webp"
         ],
-        "checkout": "/images/catalog/rabbit-crop-top/model.95e49449-checkout.jpg"
+        "checkout": "/images/catalog/rabbit-crop-top/model.26557c7c-checkout.jpg"
       },
       {
         "when": {

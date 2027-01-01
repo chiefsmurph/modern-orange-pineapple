@@ -3,6 +3,7 @@ import { useState } from "react";
 import { track } from "@/lib/umami";
 import styles from "./DropsSignup.module.css";
 
+// The offer first (John 1/1/2027): 10% off = MOP_WELCOME_CODE, shown after signing up; keep the words and the code in step.
 // "Get notified of new drops": email + button, posting to /api/subscribe.
 // `compact` is the smaller one under a product's description.
 export default function DropsSignup({ source, compact = false }: { source: string; compact?: boolean }) {
@@ -38,9 +39,9 @@ export default function DropsSignup({ source, compact = false }: { source: strin
   return (
     <section className={`${styles.signup} ${compact ? styles.compact : ""}`} aria-labelledby={`drops-${source}`}>
       <h2 id={`drops-${source}`} className={styles.title}>
-        Get notified of new drops
+        10% off your first shirt
       </h2>
-      <p className={styles.line}>New skies and drops, first. No spam.</p>
+      <p className={styles.line}>Plus new drops before anyone else. No spam.</p>
       {state === "done" ? (
         code ? (
           <div className={styles.done} role="status">
@@ -93,7 +94,7 @@ export default function DropsSignup({ source, compact = false }: { source: strin
           {/* honeypot: hidden from people, bots fill it in */}
           <input className={styles.honeypot} type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <button className={styles.button} type="submit" disabled={state === "sending"}>
-            {state === "sending" ? "…" : "Notify me"}
+            {state === "sending" ? "…" : "Get 10% off"}
           </button>
         </form>
       )}
